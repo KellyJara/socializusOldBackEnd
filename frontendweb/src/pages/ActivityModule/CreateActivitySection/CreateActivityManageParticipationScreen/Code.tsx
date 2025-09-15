@@ -75,7 +75,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     if(!ticketing){
         setBuyTicketsLink('');
     }
-  });
+  },[ticketing]);
 
   useEffect(() => {
     setCurrentActivity({

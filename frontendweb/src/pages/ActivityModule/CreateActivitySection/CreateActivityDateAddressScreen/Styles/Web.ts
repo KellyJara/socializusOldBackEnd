@@ -7,7 +7,6 @@ import { StyleSheet } from 'react-native';
 const Web = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: 'column',
     justifyContent: 'flex-start',
   },
   titleContainer: {

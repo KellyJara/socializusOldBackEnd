@@ -24,6 +24,7 @@ interface Props {
   setSwitchBtn16: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn17: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn18: Dispatch<SetStateAction<boolean>>;
+  setSwitchBtn6?: Dispatch<SetStateAction<boolean>>;
   switchBtn14: boolean;
   switchBtn15: boolean;
   switchBtn16: boolean;
@@ -34,7 +35,7 @@ interface Props {
 
 const AskCoOrganisers:React.FC<Props> = ({
   setIsCoOrga,switchBtn14, switchBtn15, switchBtn16, switchBtn17, switchBtn18,
-  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18, createOrNo = true}) => {
+  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18, createOrNo = true, setSwitchBtn6}) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const { /*currentActivity,*/ currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
@@ -50,6 +51,8 @@ const AskCoOrganisers:React.FC<Props> = ({
     setSwitchBtn14(true);
     setSwitchBtn15(true);
     setSwitchBtn18(true);
+    setSwitchBtn16(false);
+    setSwitchBtn17(false);
     setIsCoOrga(true);
     dispatch(ActivitiesSlice.actions.setCurrentActivity({
         ...currentActivity,
@@ -153,6 +156,7 @@ const AskCoOrganisers:React.FC<Props> = ({
       otherNumber = currentActivity.coOrganizerGifts?.length;
     }
     setIsCoOrga(otherNumber ? (otherNumber + value) > 0 : value > 0);
+    setSwitchBtn6?.(otherNumber ? (otherNumber + value) > 0 : value > 0);
   }
 
   return (

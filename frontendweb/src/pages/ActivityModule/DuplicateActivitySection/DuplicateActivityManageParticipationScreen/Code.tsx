@@ -71,11 +71,13 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
   };
 
   useEffect(() => {
-    if (currentActivity.inviteMore) setUseInviteMorePeople?.(currentActivity.inviteMore);
-    if(!ticketing){
+    if(ticketing === false){
         setBuyTicketsLink('');
     }
-  });
+  }, [ticketing]);
+  useEffect(() => {
+    if (currentActivity.inviteMore) setUseInviteMorePeople?.(currentActivity.inviteMore);
+  }, []);
 
   //Fonction pour gerer l'état du switch price
   const handleSwitchPrice = (state: boolean) => {

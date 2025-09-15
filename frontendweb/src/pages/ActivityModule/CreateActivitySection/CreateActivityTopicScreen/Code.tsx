@@ -50,11 +50,11 @@ const CreateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, use
   const [isError, setIsError] = useState<boolean>(false);
 
   const resetHeader = () => {
-      setHeaderTitle('');
-      setTimeout(() => {
-          setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
-          setIsError(false);
-      }, 10);        
+    setHeaderTitle('');
+    setTimeout(() => {
+        setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
+        setIsError(false);
+    }, 10);        
   };
 
   const showErrorInHeader = (errorMessage: string) => {
