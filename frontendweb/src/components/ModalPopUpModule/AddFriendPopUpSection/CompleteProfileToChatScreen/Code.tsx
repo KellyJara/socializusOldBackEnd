@@ -102,13 +102,13 @@ interface CompleteProfileScreenProps {
                     <View style={styles.innerContainer}>
                     <ButtonNext
                         handleNextStep={() => {
-                            onClose();
                             navigation.navigate('EditProfile', {
                             currentStep: step ,
                             userFriendId: userFriendId, 
                             action: action,
                             activityId: activityId,
-                            });
+                            });                            
+                            onClose();
                         }}
                         btnText={translations.JsonProfilePages.JsonEditProfileScreen.JsonContinueButton}
                         />
