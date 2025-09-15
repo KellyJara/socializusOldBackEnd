@@ -1,0 +1,41 @@
+import React from 'react';
+import { View, Text } from 'react-native';
+import MyButtonPress from '../../../ButtonSection/PressButton/Code';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../../redux/Store';
+
+interface UserDeleteModalProps {
+    setModalVisible: (_visible: boolean) => void;
+    deleteAct: () => void;
+}
+
+// Import Styles
+import styles from "./Styles/Web";
+
+const UserDeleteModal: React.FC<UserDeleteModalProps> = ({ setModalVisible, deleteAct }) => {
+
+    const {translations} = useSelector((state: RootState) => state.language);
+    return (
+        <>
+            <Text style={styles.modalText}>{translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonDeleteConfirmation}</Text>
+            <View style={styles.modalButtons}>
+                <MyButtonPress
+                    text={translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonConfirmButton} 
+                    txtCol="#59C09B" txtS={20} txtFW={'700'}
+                    w={113} h={35} bgC="white" br={11} b={1} bC="#59C09B"
+                    cb={deleteAct}
+                />
+                <MyButtonPress
+                    text={translations.JsonActivityPages.JsonActivityScreen.JsonActivityDescriptionScreen.JsonActivityDescriptionIsWaitingListModal.JsonIsWaitingListModalCancelButton} 
+                    txtCol="white" txtS={20} txtFW={'700'}
+                    w={113} h={35} bgC="#59C09B" br={11}
+                    cb={() => setModalVisible(false)}
+                />
+            </View>
+        </>
+    );
+};
+
+export default UserDeleteModal;
+
+
