@@ -2,11 +2,16 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE } from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LanguageSlice from './Features/Language/LanguagesSlice';
-import authSlice from './featuresNew/Auth/authSlice';
-import userSlice from './featuresNew/Users/userSlice'; // Remplacé UserSlice par userSlice
-import ActivitiesSlice from './Features/Activities/AtivitiesSlice';
-import LocationSlice from './Features/Location/LocationSlice';
-// chat features
+import authSlice from './Features/Auth/authSlice'; // Mis à jour : de featuresNew/Auth à Features/Auth
+import userSlice from './Features/Users/userSlice'; // Mis à jour : de featuresNew/Users à Features/Users
+import activitySlice from './Features/Activity/activitySlice'; // Remplacé ActivitiesSlice par activitySlice
+import mapsSlice from './Features/Maps/mapsSlice'; // Remplacé LocationSlice par mapsSlice
+import adminSlice from './Features/Admin/adminSlice'; // Ajouté
+import mediaActivitiesSlice from './Features/MediaActivities/mediaActivitiesSlice'; // Ajouté
+import mediaUserSlice from './Features/MediaUser/mediaUserSlice'; // Ajouté
+import organisersRatingsSlice from './Features/OrganisersRatings/organisersRatingsSlice'; // Ajouté
+import participantsRatingsSlice from './Features/ParticipantsRatings/participantsRatingsSlice'; // Ajouté
+// chat features (inchangés)
 import chatSlice from './chatFeatures/chat/chatSlice/chatSlice';
 import userChatSlice from './chatFeatures/chat/userChat/userChatSlice';
 import friendSlice from './chatFeatures/chat/friendSlice/friendSlice';
@@ -17,10 +22,15 @@ import postChatSlice from './chatFeatures/chat/postChat/postChatSlice';
 interface AppReducerState {
   language: ReturnType<typeof LanguageSlice.reducer>;
   auth: ReturnType<typeof authSlice>;
-  user: ReturnType<typeof userSlice>; // Corrigé pour userSlice
-  activities: ReturnType<typeof ActivitiesSlice.reducer>;
-  location: ReturnType<typeof LocationSlice.reducer>;
-  // chat features
+  user: ReturnType<typeof userSlice>;
+  activity: ReturnType<typeof activitySlice>; // Mis à jour : activities → activity
+  maps: ReturnType<typeof mapsSlice>; // Mis à jour : location → maps
+  admin: ReturnType<typeof adminSlice>;
+  mediaActivities: ReturnType<typeof mediaActivitiesSlice>;
+  mediaUser: ReturnType<typeof mediaUserSlice>;
+  organisersRatings: ReturnType<typeof organisersRatingsSlice>;
+  participantsRatings: ReturnType<typeof participantsRatingsSlice>;
+  // chat features (inchangés)
   chat: ReturnType<typeof chatSlice>;
   userChat: ReturnType<typeof userChatSlice>;
   friend: ReturnType<typeof friendSlice>;
@@ -37,10 +47,15 @@ type AppAction = {
 const appReducer = combineReducers({
   language: LanguageSlice.reducer,
   auth: authSlice,
-  user: userSlice, // Corrigé pour userSlice
-  activities: ActivitiesSlice.reducer,
-  location: LocationSlice.reducer,
-  // chat features
+  user: userSlice,
+  activity: activitySlice, // Mis à jour : activities → activity
+  maps: mapsSlice, // Mis à jour : location → maps
+  admin: adminSlice,
+  mediaActivities: mediaActivitiesSlice,
+  mediaUser: mediaUserSlice,
+  organisersRatings: organisersRatingsSlice,
+  participantsRatings: participantsRatingsSlice,
+  // chat features (inchangés)
   chat: chatSlice,
   userChat: userChatSlice,
   friend: friendSlice,
@@ -61,7 +76,7 @@ const rootReducer = (state: AppReducerState | undefined, action: AppAction) => {
 const persistConfig = {
   key: 'socializus2024',
   storage: AsyncStorage,
-  whitelist: ['auth', 'user', 'chat', 'userChat'],
+  whitelist: ['auth', 'user', 'chat', 'userChat', 'activity', 'maps'], // Ajouté activity et maps pour la persistance
 };
 
 // Création du store Redux
