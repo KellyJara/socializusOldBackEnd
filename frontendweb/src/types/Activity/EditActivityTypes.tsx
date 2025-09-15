@@ -6,6 +6,10 @@ export interface EditActivityLocationSectionProps{
     onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
 }
 
+export interface EditActivityInviteMorePeopleScreenProps{
+    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+}
+
 export interface EditActivityLocationScreenProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, setButLoc:(_butLoc:string)=>void, setIsError:(_value:boolean) => void
 }

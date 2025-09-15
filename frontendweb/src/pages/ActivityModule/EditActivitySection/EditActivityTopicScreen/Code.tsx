@@ -17,7 +17,10 @@ import IActivity from '../../../../types/Activity/IActivity';
 // Import Styles
 import styles from "./Styles/Web";
 
-const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: EditActivityTopicScreenProps) => {
+type Props = EditActivityTopicScreenProps & {
+  useInviteMorePeople?: boolean;
+}
+const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useInviteMorePeople }: Props) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity } = useSelector((state: RootState) => state.activities);
   console.log('currentActivity at EditActivityTopicScreen', currentActivity);
@@ -25,7 +28,6 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: Edi
   const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data }));
   };
-
 
   const [topic, setTopic] = useState<number | null>(currentActivity.topic != null ? currentActivity.topic : null);
 
@@ -74,7 +76,11 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: Edi
   };
 
   const handlePrevStep = () => {
-    setHeaderTitle('Help for organizers')
+    if (useInviteMorePeople) {
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+    } else {
+      setHeaderTitle("Manage Participation");
+    }
     setIsError(false);
     onPrevStep();
   }
@@ -117,7 +123,7 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: Edi
                       color: topic === index ? 'white' : 'black',
                     },
                   ]}>
-                  {translations?.JsonAllTopics?.[activity.activityTitle]} 
+                  {translations?.JsonAllTopics?.[activity.activityTitle]}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -132,5 +138,4 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: Edi
     </TouchableWithoutFeedback>
   );
 };
-
 export default EditActivityTopicScreen;

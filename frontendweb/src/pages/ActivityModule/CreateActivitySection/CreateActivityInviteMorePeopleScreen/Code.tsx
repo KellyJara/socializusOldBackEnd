@@ -12,6 +12,7 @@ import { CreateActivityInviteMorePeopleScreenProps } from '../../../../types/Act
 import styles from './Styles/Mobile';
 import SwitchBtn from '../../../../components/ButtonSection/SwitchButton/Code';
 import IActivity from '../../../../types/Activity/IActivity';
+import Modal from '../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/Code';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import SliderComponent from '../../../../components/GeneralSection/Slider/SliderComponent';
 import { useNavigation } from '@react-navigation/native';
@@ -34,14 +35,11 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
   //const [isError, setIsError] = useState<boolean>(false);
   const [sliderValue1, setSliderValue1] = useState<number | number[]>(currentActivity.friendsNumber || 1);
   const [sliderValue2, setSliderValue2] = useState<number | number[]>(currentActivity.friendsNumber || 1);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
   const navigation = useNavigation();
   const handlePrevStep = () => {
-    setHeaderTitle('Manage Participation');
-    setCurrentActivity({
-      ...currentActivity,
-      friendsNumber: null,
-      notifyPreviousAttendees: false,
-    } as unknown as IActivity);
+    setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
     setCurrentActivitySwitch({
       ...currentActivitySwitch,
       switchBtn7: switchBtn7,
@@ -93,26 +91,14 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
         switchBtn12: switchBtn12,
         switchBtn13: switchBtn13,
       });
-      setHeaderTitle('Activity topic');
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
       onNextStep();
     }
 
   };
 
-  /*const handleSwitchInviteMore = (state: boolean) => {
-    setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-      inviteMore: !state,
-    } as IActivity);
-  };*/
-
-  const handleSliderPeopleAroundNumber = (value: number) => {
+  const handleSliderPeopleAroundNumber = () => {
     //setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-      friendsNumber: value,
-    } as unknown as IActivity);
   };
   const handleSwitchPreviousAttendees = (state: boolean) => {
     //setIsError(false);
@@ -124,30 +110,28 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
 
   const handleSwitchAroundMe = () => {
     //setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-    } as IActivity);
+    setSwitchBtn8(false);
+    setModalVisible(true);
+    setModalMessage(translations.JsonProfilePages.JsonEditProfileScreen.JsonErrorMessage.JsonDisponibleFeature);
   };
 
   const handleSwitchAroundMeetingPoint = () => {
     //setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-    } as IActivity);
+    setSwitchBtn9(false);
+    setModalVisible(true);
+    setModalMessage(translations.JsonProfilePages.JsonEditProfileScreen.JsonErrorMessage.JsonDisponibleFeature);
   };
   const handleSliderPeopleAroundMeetingPointNumber = () => {
     //setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-    } as unknown as IActivity);
   };
 
   const handleSwitchChooseYourCommunity = () => {
     //setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-    } as IActivity);
+    setSwitchBtn10(false);
+    setModalVisible(true);
+    setModalMessage(translations.JsonProfilePages.JsonEditProfileScreen.JsonErrorMessage.JsonDisponibleFeature);
   };
+
 
 
   return (
@@ -193,11 +177,12 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
         </View>
       </View>
 
+      <Modal modalVisible={modalVisible} onClose={() => setModalVisible(false)} ><Text>{modalMessage}</Text></Modal>
 
       <View style={styles.content}>
         <View style={styles.contentTop}>
           <Text style={styles.textTop}>
-            {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountInvitationFeatures.JsonChooseYourCommunity}
+            {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonChooseCommunity}
           </Text>
           <SwitchBtn state={switchBtn10} setState={setSwitchBtn10} callBack={handleSwitchChooseYourCommunity} />
         </View>
@@ -206,19 +191,19 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
             <View style={styles.contentBottom}>
               <View style={styles.contentBottomItem}>
                 <Text style={styles.textBottom}>
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountInvitationFeatures.JsonPeopleWithMyLanguage}
+                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCommunityPeopleIveMet}
                 </Text>
                 <SwitchBtn state={switchBtn11} setState={setSwitchBtn11}/>
               </View>
               <View style={styles.contentBottomItem}>
                 <Text style={styles.textBottom}>
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountInvitationFeatures.JsonPeopleIMet}
+                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCommunityPeopleSpeakingLanguage}
                 </Text>
                 <SwitchBtn state={switchBtn12} setState={setSwitchBtn12}  />
               </View>
               <View style={{...styles.contentBottomItem, marginBottom: 10}}>
                 <Text style={styles.textBottom}>
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountInvitationFeatures.JsonPeopleWhoLoveMyTopic}
+                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCommunityPeopleLoveTopics}
                 </Text>
                 <SwitchBtn state={switchBtn13} setState={setSwitchBtn13} />
               </View>
@@ -242,6 +227,7 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
             ]}
           />          
       }
+
     </View>
   );
 };

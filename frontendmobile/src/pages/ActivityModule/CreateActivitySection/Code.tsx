@@ -172,7 +172,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         );
       case 3:
         if (questionType === 'Classic') {
-          return <CreateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} setUseInviteMorePeople={setUseInviteMorePeople} useInviteMorePeople={useInviteMorePeople}/>;
+          return <CreateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} setUseInviteMorePeople={setUseInviteMorePeople} useInviteMorePeople={useInviteMorePeople} resetSteps={resetSteps}/>;
         } else {
           return (
             <CreateActivityAddressOfStepsScreen
@@ -189,6 +189,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             onNextStep={onNextStep}
             onPrevStep={onPrevStep}
             setHeaderTitle={setHeaderTitle}
+            resetSteps={resetSteps}
           />
         ) : (
           <>{onNextStep()}</>
@@ -219,7 +220,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         if (questionType === 'Classic') {
           return <CreateActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople}  />;
         } else {
-          return <CreateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <CreateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} resetSteps={resetSteps}/>;
         }
       case 8:
         if (questionType === 'Classic') {

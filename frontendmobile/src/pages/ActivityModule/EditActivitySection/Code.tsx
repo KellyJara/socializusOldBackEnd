@@ -11,7 +11,7 @@ import EditActivityAddressOfStepsScreen from './EditActivityAddressOfStepsScreen
 import EditActivityManageParticipationScreen from './EditActivityManageParticipationScreen/Code';
 import EditActivityTopicScreen from './EditActivityTopicScreen/Code';
 import EditActivityDescriptionScreen from './EditActivityDescriptionScreen/Code';
-import EditActivityHelpForOrganizersScreen from './EditActivityHelpForOrganizersScreen/Code';
+import EditActivityInviteMorePeopleScreen from './EditActivityInviteMorePeopleScreen/Code'
 import EditActivityPremiumFeaturesScreen from './EditActivityPremiumFeaturesScreen/Code';
 import EditActivityAmbassadorFeaturesScreen from './EditActivityAmbassadorFeaturesScreen/Code';
 import Vectors from '../../../constants/Vectors';
@@ -53,6 +53,7 @@ const EditActivityScreen = () => {
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
   const [roleApp] = useState<string | null>(user.roleApp ?? null);
   const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
     // setStep(1);
@@ -113,8 +114,12 @@ const EditActivityScreen = () => {
   };
   
   const onPrevStep = () => {
-    if (step === 7 && roleApp === 'basicUser') {
-      setStep(4);
+    if (step === 7 && user.roleApp === 'basicUser') {
+      if (useInviteMorePeople) {
+        setStep(4);
+      } else {
+        setStep(3);
+      }
     } else {
       step === 2 ? setHeaderTitle(currentActivity?.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType!) :
       step === 3 ? setHeaderTitle(`Activity ${currentActivitySwitch.butLoc}`) :
@@ -149,7 +154,7 @@ const EditActivityScreen = () => {
         );
       case 3:
         if (questionType === 'Classic') {
-          return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} setUseInviteMorePeople={setUseInviteMorePeople} useInviteMorePeople={useInviteMorePeople} />;
         } else {
           return (
             <EditActivityAddressOfStepsScreen
@@ -161,13 +166,14 @@ const EditActivityScreen = () => {
           );
         }
       case 4:
-        return (
-          <EditActivityHelpForOrganizersScreen
-            rolePremium={rolePremium}
+        return useInviteMorePeople ?(
+          <EditActivityInviteMorePeopleScreen
             onNextStep={onNextStep}
             onPrevStep={onPrevStep}
             setHeaderTitle={setHeaderTitle}
           />
+        ) : (
+          <>{onNextStep()}</>
         );
       case 5:
         if (rolePremium !== 'noStarUser') {
@@ -192,7 +198,7 @@ const EditActivityScreen = () => {
         }
       case 7:
         if (questionType === 'Classic') {
-          return <EditActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <EditActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople}  />;
         } else {
           return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
         }

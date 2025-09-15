@@ -27,8 +27,11 @@ const getStyles = () => {
 };
 const styles = getStyles();
 
+type Props = DuplicateActivityTopicScreenProps & {
+  useInviteMorePeople?: boolean;
+}
 
-const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: DuplicateActivityTopicScreenProps) => {
+const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useInviteMorePeople }: Props) => {
   console.log('EditActivityTopicScreen 1');
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity } = useSelector((state: RootState) => state.activities);
@@ -85,7 +88,11 @@ const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }
   };
 
   const handlePrevStep = () => {
-    setHeaderTitle('Help for organizers')
+    if (useInviteMorePeople) {
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+    } else {
+      setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
+    }
     setIsError(false);
     onPrevStep();
   }
@@ -93,7 +100,7 @@ const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }
   const handleNextStep = () => {
     if (selectedTopicIndex != null) {
       setIsError(false);
-      setHeaderTitle('Activity description')
+      setHeaderTitle(translations.JsonDrawerNavMenu.JsonCreateEvent)
       onNextStep(); // Appeler la fonction pour passer à l'étape suivante
     } else {
       setIsError(true);

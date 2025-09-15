@@ -17,7 +17,11 @@ import IActivity from '../../../../types/Activity/IActivity';
 // Import Styles
 import styles from "./Styles/Web";
 
-const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: DuplicateActivityTopicScreenProps) => {
+type Props = DuplicateActivityTopicScreenProps & {
+  useInviteMorePeople?: boolean;
+}
+
+const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useInviteMorePeople }: Props) => {
   console.log('EditActivityTopicScreen 1');
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity } = useSelector((state: RootState) => state.activities);
@@ -73,11 +77,15 @@ const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle }
   };
 
   const handlePrevStep = () => {
-    setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers)
+    if (useInviteMorePeople) {
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+    } else {
+      setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
+    }
     setIsError(false);
     onPrevStep();
   }
-
+  
   const handleNextStep = () => {
     if (selectedTopicIndex != null) {
       setIsError(false);

@@ -632,13 +632,16 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             </Pressable>
           </View>
         </View>
-        <BottomWhiteNavigator 
-          items={[
-            {label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: () => handleNextStep(), 
-              disabled: !conditionNeedRef.current || !title || !currentActivity.date || !valideDate(currentActivity.date, startTime, endTime) || datePassed()
-            },
-          ]}
-        />
+        <View style={{ marginTop: 120 }}>
+          <BottomWhiteNavigator 
+            items={[
+              {label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: () => handleNextStep(), 
+                disabled: !conditionNeedRef.current || !title || !currentActivity.date || !valideDate(currentActivity.date, startTime, endTime) || datePassed()
+              },
+            ]}
+          />          
+        </View>
+
       </View>
     </TouchableWithoutFeedback>
   );

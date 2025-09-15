@@ -1,12 +1,12 @@
 // Fr Cette page affiche un formulaire pour modifier une activité étape par étape (FrameFigma031)
 // En This component displays a form to edit an activity step by step (FrameFigma031)
 
-import {View, TouchableOpacity, StyleSheet, useWindowDimensions} from 'react-native';
+import {View, TouchableOpacity, StyleSheet, /*useWindowDimensions*/} from 'react-native';
 import React, {useState, useLayoutEffect, useEffect} from 'react';
 import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
 
 import CreateClassicOrStepByStepActivityScreen from './CreateClassicOrStepByStepActivityScreen/Code';
-import CreateActivityDateAddressScreen from './CreateActivityDateAddressScreen/Code';
+//import CreateActivityDateAddressScreen from './CreateActivityDateAddressScreen/Code';
 // import CreateActivityLocationScreen from './CreateActivityLocationScreen/CreateActivityLocationScreen';
 import CreateActivityLocationSection from './CreateActivityLocationSection/Code';
 import CreateActivityCustomizingStepsScreen from './CreateActivityCustomizingStepsScreen/Code';
@@ -24,10 +24,10 @@ import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
 import IActivity from '../../../types/Activity/IActivity';
-import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
-import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
-import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
-import {desktopStyles} from './Styles/StyleDesktop';
+//import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
+//import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
+//import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
+//import {desktopStyles} from './Styles/StyleDesktop';
 
 const CreateActivityScreen = () => {
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
@@ -38,7 +38,7 @@ const CreateActivityScreen = () => {
   const {currentActivity, currentActivitySwitch} = useSelector((state: RootState) => state.activities);
   const [questionType, setQuestionType] = useState<string | null>(null);
   const [step, setStep] = useState(1);
-  const [step2, setStep2] = useState(1);
+//  const [step2, setStep2] = useState(1);
   const [sliderValue, setSliderValue] = useState<number>(0);
   const {translations} = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(translations.JsonActivityPages.JsonActivityManagement.JsonTitleCreateActivity);
@@ -47,8 +47,8 @@ const CreateActivityScreen = () => {
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
   const dispatch = useDispatch();
 
-  const {width} = useWindowDimensions();
-  const isMobile = width < 1080;
+//  const {width} = useWindowDimensions();
+//  const isMobile = width < 1080;
 
   const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
@@ -72,7 +72,7 @@ const CreateActivityScreen = () => {
 
   const resetSteps = () => {
     setStep(1);
-    setStep2(1);
+//    setStep2(1);
     setQuestionType(null);
     setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
@@ -92,6 +92,11 @@ const CreateActivityScreen = () => {
       googleResponse: undefined,
       switchMetroBtn: false,
       conditionNeedLoc: false,
+      switchBtn18: false,
+      switchBtn17: false,
+      switchBtn16: false,
+      switchBtn15: false,
+      switchBtn14: false,
       switchBtn13: false,
       switchBtn12: false,
       switchBtn11: false,
@@ -125,7 +130,7 @@ const CreateActivityScreen = () => {
     }
     if (step < 9) {
       setStep(prevStep => prevStep + 1);
-      switch (step) {
+/*      switch (step) {
         case 1:
           setStep2(1);
           break;
@@ -152,7 +157,7 @@ const CreateActivityScreen = () => {
           break;
         default:
           break;
-      }
+      }*/
     }
   };
 
@@ -172,7 +177,7 @@ const CreateActivityScreen = () => {
       else setHeaderTitle(defaultTitle);
       console.log('Going to step', step - 1);
       setStep(prevStep => prevStep - 1);
-      switch (step) {
+/*      switch (step) {
         case 1:
           setStep2(1);
           break;
@@ -199,10 +204,10 @@ const CreateActivityScreen = () => {
           break;
         default:
           break;
-      }
+      }*/
     }
   };
-  const onNextStep2 = async (sliderValue?: number, selectedQuestion?: string) => {
+/*  const onNextStep2 = async (sliderValue?: number, selectedQuestion?: string) => {
     if (sliderValue) setSliderValue(sliderValue);
     if (step2 === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
@@ -228,7 +233,7 @@ const CreateActivityScreen = () => {
       }
     }
   };
-
+*/
   /*  const onPrevStep2 = () => {
     if (step2 === 7 && user.roleApp === 'basicUser') {
       setStep2(2);
@@ -359,7 +364,7 @@ const CreateActivityScreen = () => {
     }
   };
 
-  const renderStep2 = () => {
+/*  const renderStep2 = () => {
     switch (step2) {
       case 1:
         return (
@@ -374,27 +379,27 @@ const CreateActivityScreen = () => {
       default:
         return null;
     }
-  };
+  };*/
+/*
+<View style={styles.PContainer}>
+  {!isMobile ? (
+    <View style={desktopStyles.rowContainer}>
+      <View style={desktopStyles.drawerContainer}>
+        <DrawerWeb />
+      </View>
 
-  return (
-    <View style={styles.PContainer}>
-      {!isMobile ? (
-        <View style={desktopStyles.rowContainer}>
-          <View style={desktopStyles.drawerContainer}>
-            <DrawerWeb />
-          </View>
+      <View style={desktopStyles.rightContentContainer}>
+        <WhiteUpperTabBar />
 
-          <View style={desktopStyles.rightContentContainer}>
-            <WhiteUpperTabBar />
-
-            <View style={desktopStyles.desktopContainer}>{renderStep2()}</View>
-          </View>
-        </View>
-      ) : (
-        renderStep()
-      )}
+        <View style={desktopStyles.desktopContainer}>{renderStep2()}</View>
+      </View>
     </View>
-  );
+  ) : (
+    renderStep()
+  )}
+</View>
+*/
+  return <View style={styles.PContainer}>{renderStep()}</View>;
 };
 
 const styles = StyleSheet.create({

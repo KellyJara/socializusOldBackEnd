@@ -10,6 +10,10 @@ export interface DuplicateActivityLocationSectionProps{
     onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
 }
 
+export interface DuplicateActivityInviteMorePeopleScreenProps{
+    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+}
+
 
 export interface DuplicateActivityLocationScreenProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, setButLoc:(_butLoc:string)=>void, setIsError:(_value:boolean) => void

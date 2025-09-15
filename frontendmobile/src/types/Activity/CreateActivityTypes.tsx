@@ -13,7 +13,6 @@ export interface CreateActivityInviteMorePeopleScreenProps{
     onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
 }
 
-
 export interface CreateActivityLocationScreenProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, setButLoc:(_butLoc:string)=>void, setIsError:(_value:boolean) => void
 }

@@ -11,7 +11,7 @@ import EditActivityAddressOfStepsScreen from './EditActivityAddressOfStepsScreen
 import EditActivityManageParticipationScreen from './EditActivityManageParticipationScreen/Code';
 import EditActivityTopicScreen from './EditActivityTopicScreen/Code';
 import EditActivityDescriptionScreen from './EditActivityDescriptionScreen/Code';
-import EditActivityHelpForOrganizersScreen from './EditActivityHelpForOrganizersScreen/Code';
+import EditActivityInviteMorePeopleScreen from './EditActivityInviteMorePeopleScreen/Code'
 import EditActivityPremiumFeaturesScreen from './EditActivityPremiumFeaturesScreen/Code';
 import EditActivityAmbassadorFeaturesScreen from './EditActivityAmbassadorFeaturesScreen/Code';
 import Vectors from '../../../constants/Vectors';
@@ -54,6 +54,8 @@ const EditActivityScreen = () => {
   const [roleApp, _setRoleApp] = useState<string | null>(user.roleApp ?? null);
   const [rolePremium, _setRolePremium] = useState<string | null>(user.rolePremium ?? null);
   const [_locationActif, _setLocationActif] = useState<string>(currentActivitySwitch.butLoc)
+  const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
+
 
   const resetSteps = () => {
     // setStep(1);
@@ -75,6 +77,11 @@ const EditActivityScreen = () => {
       googleResponse: undefined,
       switchMetroBtn: false,
       conditionNeedLoc: false,
+      switchBtn18: false,
+      switchBtn17: false,
+      switchBtn16: false,
+      switchBtn15: false,
+      switchBtn14: false,
       switchBtn13: false,
       switchBtn12: false,
       switchBtn11: false,
@@ -110,8 +117,12 @@ const EditActivityScreen = () => {
   const defaultTitle = 'Edit Activity'
   
   const onPrevStep = () => {
-    if (step === 7 && roleApp === 'basicUser') {
-      setStep(4);
+    if (step === 7 && user.roleApp === 'basicUser') {
+      if (useInviteMorePeople) {
+        setStep(4);
+      } else {
+        setStep(3);
+      }
     } else {
       if (step === 2) setHeaderTitle(currentActivity?.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType!);
       else setHeaderTitle(defaultTitle);
@@ -149,7 +160,7 @@ const EditActivityScreen = () => {
         );
       case 3:
         if (questionType === 'Classic') {
-          return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} setUseInviteMorePeople={setUseInviteMorePeople} useInviteMorePeople={useInviteMorePeople} />;
         } else {
           return (
             <EditActivityAddressOfStepsScreen
@@ -161,13 +172,14 @@ const EditActivityScreen = () => {
           );
         }
       case 4:
-        return (
-          <EditActivityHelpForOrganizersScreen
-            rolePremium={rolePremium}
+        return useInviteMorePeople ?(
+          <EditActivityInviteMorePeopleScreen
             onNextStep={onNextStep}
             onPrevStep={onPrevStep}
             setHeaderTitle={setHeaderTitle}
           />
+        ) : (
+          <>{onNextStep()}</>
         );
       case 5:
         if (rolePremium !== 'noStarUser') {
@@ -181,18 +193,18 @@ const EditActivityScreen = () => {
           );
         } else {
           onNextStep();
+          break;
         }
-        break;
       case 6:
         if (roleApp === 'adminUser' || roleApp === 'ambassadorUser') {
           return <EditActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();
+          break;
         }
-        break;
       case 7:
         if (questionType === 'Classic') {
-          return <EditActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <EditActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople}  />;
         } else {
           return <EditActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
         }
@@ -209,7 +221,6 @@ const EditActivityScreen = () => {
 
   return <View style={styles.PContainer}>{renderStep()}</View>;
 };
-
 const styles = StyleSheet.create({
   PContainer: {
     flex: 1,

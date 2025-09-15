@@ -1,4 +1,5 @@
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native';
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native';
+
 
 interface StylesType {
   container: ViewStyle;
@@ -6,69 +7,57 @@ interface StylesType {
   label: TextStyle;
   slider: ViewStyle | ImageStyle;
   valueContainer: ViewStyle;
-  sliderValueContainer: ViewStyle;
   VectorsContainerTop: ViewStyle;
-  sliderValueContainerTop: ViewStyle;
-  sliderValueContainerAge: ViewStyle;
+  sliderValueFollower: ViewStyle;
+  sliderValueFollowerTop: ViewStyle;
+  sliderValueFollowerAge: ViewStyle;
   sliderValue: TextStyle;
 }
 
 const styles: StylesType = StyleSheet.create<StylesType>({
   container: {
-    flexDirection: 'column',
-    alignItems: 'center',
-    //width: '90%',
+    width: '100%',
+    padding: 2,
+    borderRadius: 5,
   },
   containerForParity: {
     flexDirection: 'column',
     alignItems: 'center',
     marginTop: 30,
-    width: '90%',
-  },
-  label: {
-    fontSize: 18,
-    marginRight: 10,
-  },
-  slider: {
     width: '100%',
-    height: 40,
   },
+  label: { fontSize: 15 },
+  slider: { width: '95%' },
   valueContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
   },
-  sliderValueContainer: {
-    position: 'absolute',
-    top: 0,
-    left: '50%',
-    transform: [{translateX: -10}],
-    marginTop: 20,
-  },
   VectorsContainerTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginTop: -20,
-    position: 'absolute',
   },
-  sliderValueContainerTop: {
-    position: 'absolute',
+
+  // 🔽 Les 3 badges “suiveurs” (un par variante)
+  sliderValueFollower: {
+    position: "absolute"
+  },
+  sliderValueFollowerTop: {
     top: 0,
-    left: '50%',
-    transform: [{translateX: -10}],
+    left: 0,
     marginTop: -20,
   },
-  sliderValueContainerAge: {
-    position: 'absolute',
+  sliderValueFollowerAge: {
     top: 0,
-    left: '47%',
-    transform: [{translateX: -10}],
+    left: 0,
     marginTop: 10,
   },
+
   sliderValue: {
     fontSize: 16,
     fontWeight: 'bold',
+
   },
 });
 

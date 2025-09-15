@@ -2,7 +2,7 @@
 // En This page displays the third step of the form to Create an activity (FrameFigma035A,FrameFigma035B)
 
 import React, { useState, useEffect } from 'react';
-import { ScrollView, View, Text, Platform , TouchableWithoutFeedback} from 'react-native';
+import { ScrollView, View, Text, Platform , TouchableWithoutFeedback, TouchableOpacity } from 'react-native';
 import SwitchBtn from '../../../../components/ButtonSection/SwitchButton/Code';
 import SliderComponent from '../../../../components/GeneralSection/Slider/SliderComponent';
 import TextInputCustomComponent from '../../../../components/GeneralSection/TextInputCustom/Code';
@@ -19,7 +19,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
 import IActivity from '../../../../types/Activity/IActivity';
-//import { Vectors } from '../../../../constants/Vectors';
+import { Vectors } from '../../../../constants/Vectors';
 
 import AskCoOrganisers from '../../../../components/ActivitySection/ActivityDetailsAskCoOrganisers/Code'
 
@@ -39,9 +39,10 @@ const styles = getStyles();
 type Props = CreateActivityManageParticipationScreenProps & {
   setUseInviteMorePeople?: React.Dispatch<React.SetStateAction<boolean>>;
   useInviteMorePeople?: boolean;
+  resetSteps: ()=>void;
 };
 
-const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHeaderTitle, setUseInviteMorePeople, useInviteMorePeople }: Props) => {
+const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHeaderTitle, setUseInviteMorePeople, useInviteMorePeople, resetSteps }: Props) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const navigation = useNavigation();
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
@@ -124,6 +125,24 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
 
   //Fonction pour gerer l'état du switch invitation
   const handleSwitchInviteMore = (state: boolean) => {
+    if (state){
+      setCurrentActivity({
+        ...currentActivity,
+        friendsNumber: null,
+        notifyPreviousAttendees: false,
+      } as unknown as IActivity);
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn7: false,
+        switchBtn8: false,
+        switchBtn9: false,
+        switchBtn10: false,
+        switchBtn11: false,
+        switchBtn12: false,
+        switchBtn13: false,
+      });
+    }
+
     setUseInviteMorePeople?.(!state);
     setIsError(false);
     setCurrentActivity({
@@ -138,6 +157,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
 
   //Fonction pour gerer l'état du switch invitation
   const handleSwitchRequestCoOrga = (state: boolean) => {
+    if(switchBtn6 === false) setSwitchBtn18(!switchBtn18);
     setIsError(false);
     setCurrentActivity({
       ...currentActivity,
@@ -176,7 +196,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   const resetHeader = () => {
       setHeaderTitle('');
       setTimeout(() => {
-          setHeaderTitle("Manage Participation");
+          setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
           setIsError(false);
       }, 10);        
   };
@@ -199,7 +219,22 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
         headerStyle: { backgroundColor: 'red' },
         headerLeft: false,
       });
-  };
+
+      // Après 10 secondes, on revient à l'état de base
+      setTimeout(() => {
+        navigation.setOptions({
+          headerLeft: () => (
+            <TouchableOpacity onPress={resetSteps} style={{ marginLeft: 15 }}>
+              <Vectors.Exit />
+            </TouchableOpacity>
+          ),
+          headerTitle: translations.JsonDrawerNavMenu.JsonManageParticipation,
+          headerStyle: { backgroundColor: '#59C09B' },
+          headerTintColor: 'white',
+          headerTitleStyle: { fontWeight: 'bold', fontSize: 20 },
+        });
+      }, 5000);
+};
 
 
   const handlePrevStep = () => {
@@ -270,7 +305,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
           switchBtn16: switchBtn16,
           switchBtn17: switchBtn17,
           switchBtn18: switchBtn18,
-          switchBtn6: false,
+          switchBtn6: switchBtn6,
         });
         if (useInviteMorePeople){
           setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
@@ -286,7 +321,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
           //switchBtn3: true,
           //switchBtn4: switchBtn4,
           switchBtn5: switchBtn5,
-          switchBtn6: true,
+          switchBtn6: switchBtn6,
           switchBtn14: switchBtn14,
           switchBtn15: switchBtn15,
           switchBtn16: switchBtn16,
@@ -309,8 +344,6 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivitySwitch({
       ...currentActivitySwitch,
       switchBtnUnlimitted: switchBtnUnlimitted,
-      //switchBtn3: !switchBtn4 && !switchBtn5 && !switchBtn6 ? false : true,
-      //switchBtn4: switchBtn4,
       switchBtn5: switchBtn5,
       switchBtn6: switchBtn6,
       switchBtn14: switchBtn14,

@@ -1,128 +1,245 @@
-// FR (FrameFigma031,FrameFigma032A,FrameFigma035A,FrameFigma035B,FrameFigma033,FrameFigma038A,FrameFigma038B,FrameFigma039)
-import {View, Text} from 'react-native';
-import React, {useEffect, ElementType} from 'react';
-// import Slider from '@react-native-community/slider';
-// import VectorsOnOff from '../../components/VectorsOnOff/VectorsOnOff';
+import { View, Text, Platform, LayoutChangeEvent } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import Vectors from '../../../constants/Vectors';
-import {Slider as SliderRange} from '@miblanchard/react-native-slider';
-// import { TranslationObject } from '../../../redux/Features/Language/Languages';
-import {TranslationObject} from '../../../redux/Features/Language/TranslationsType';
+import { Slider as SliderRange } from '@miblanchard/react-native-slider';
+import { TranslationObject } from '../../../redux/Features/Language/TranslationsType';
 
-// Import Styles
 import styles from './Styles/Web';
 
-// Import conditionnel pour Slider multiplateforme
-const Slider: ElementType = (props: {minimumValue: number; maximumValue: number; value: number; onValueChange?: (_value: number) => void}) => (
-  <input
-    type="range"
-    min={props.minimumValue}
-    max={props.maximumValue}
-    value={props.value}
-    onChange={e => props.onValueChange?.(parseFloat(e.target.value))}
-    style={{width: '100%'}}
-  />
-);
+// 1) Déclare les props pour la version web
+type WebSliderProps = {
+  minimumValue: number;
+  maximumValue: number;
+  value: number;
+  onValueChange?: (_value: number) => void;
+  onSlidingStart?: () => void;
+  onSlidingComplete?: () => void;
+};
+/*
+const Slider: ElementType = Platform.OS !== 'web'
+  ? require('@react-native-community/slider').default
+  : (props: {minimumValue : number, maximumValue: number, value: number, onValueChange?: (_value: number) => void}) => (
+      <input
+        type="range"
+        min={props.minimumValue}
+        max={props.maximumValue}
+        value={props.value}
+        onChange={(e) => props.onValueChange?.(parseFloat(e.target.value))}
+        style={{ width: '100%' }}
+      />
+    );
+*/
+// 2) Fabrique un composant compatible avec les deux plateformes
+const Slider = (
+  Platform.OS !== 'web'
+    ? require('@react-native-community/slider').default
+    : (props: WebSliderProps) => (
+        <input
+          type="range"
+          min={props.minimumValue}
+          max={props.maximumValue}
+          value={props.value}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+          props.onValueChange?.(parseFloat(e.target.value))
+        }
 
-//Definir le type des props
-/*interface translationsType{
-  JsonProfilePages:{
-    JsonMyProfileScreen:{
-      JsonYears:string
-    }
-  }
-}*/
-interface SliderComponentProps {
+          // soulève le badge au début du drag
+          onMouseDown={props.onSlidingStart}
+          onTouchStart={props.onSlidingStart}
+          // le rabaisse à la fin
+          onMouseUp={props.onSlidingComplete}
+          onTouchEnd={props.onSlidingComplete}
+          style={{ width: '100%'}}
+        />
+      ));
+
+
+interface SliderComponentProps{
   min: number;
   max: number;
   sliderValue: number[] | number;
-  setSliderValue: (_value: number[] | number) => void;
+  setSliderValue: (_value:number[]|number)=>void;
   type?: string;
   translations?: TranslationObject;
-  callBack?: (_value: number) => void | null;
+  callBack?: (_value:number)=>void | null;
 }
 
-const SliderComponent = ({min, max, sliderValue, setSliderValue, type = '', translations, callBack}: SliderComponentProps) => {
-  useEffect(() => {
-    console.log('sliderValue', sliderValue);
-  }, [sliderValue]);
+// constants
+const THUMB_VISUAL_SIZE = 25;       // taille visuelle approximative du pouce
+const TRACK_SIDE_PADDING = 0;       // padding latéral de ta piste (si tu en as)
 
-  return type === '' ? (
-    <View style={styles.container}>
-      <Slider
-        style={styles.slider}
-        minimumValue={min}
-        maximumValue={max}
-        value={typeof sliderValue != 'number' ? undefined : sliderValue}
-        onValueChange={(value: number) => {
-          if (isNaN(value)) {
-            setSliderValue(0);
-            if (callBack) callBack(Math.round(0));
-          } else {
-            setSliderValue(value);
-            if (callBack) callBack(Math.round(value));
-          }
-        }}
-      />
-      {/* pour deplacer les valeur min et max en ligne suivant, pour mieux correpondant a figma */}
+// bornage
+const clamp = (v:number, a:number, b:number) => Math.max(a, Math.min(v, b));
+
+const SliderComponent = ({min, max, sliderValue, setSliderValue, type = '', translations, callBack}: SliderComponentProps) => {
+  const [trackWidth, setTrackWidth] = useState(0);
+  const [labelWidth, setLabelWidth] = useState(0);
+  const [dragging, setDragging] = useState(false);
+// valeur numérique courante (moyenne si range)
+
+// calcule le X pour centrer le badge sur le pouce, sans absolute
+const computeX = (val: number) => {
+  if (!trackWidth) return 0;
+  const v = clamp(val, min, max);
+  const progress = (v - min) / (max - min || 1);
+
+  // largeur utile de la piste (moins padding)
+  const usable = Math.max(trackWidth - 2 * TRACK_SIDE_PADDING, 0);
+
+  // position du centre du pouce sur la piste
+  const thumbCenterX = TRACK_SIDE_PADDING + progress * (usable - THUMB_VISUAL_SIZE) + THUMB_VISUAL_SIZE / 2;
+
+  // on centre le badge sur le pouce (– labelWidth/2)
+  return Math.max(0, thumbCenterX - (labelWidth || 0) / 2);
+};
+
+  const onTrackLayout = (e: LayoutChangeEvent) => {
+    setTrackWidth(e.nativeEvent.layout.width);
+  };
+
+  const onLabelLayout = (e: LayoutChangeEvent) => {
+    setLabelWidth(e.nativeEvent.layout.width);
+  };
+
+  // valeur numérique “courante” (si range, on prend la moyenne des deux pour centrer)
+  const currentValue = Array.isArray(sliderValue)
+    ? (sliderValue.length === 1 ? sliderValue[0] : (sliderValue[0] + sliderValue[sliderValue.length - 1]) / 2)
+    : sliderValue;
+
+  useEffect(() => {
+    // debug
+    console.log({ trackWidth, labelWidth, currentValue, x: computeX(Number(currentValue)) });
+  }, [trackWidth, labelWidth, currentValue]);
+
+  if (type === '') {
+    return (
+    <View style={{...styles.container, marginTop: dragging ? 40 : 20,}}>
+      {/* Ligne du badge (reste dans le flux) */}
+      <View
+        onLayout={onLabelLayout}
+        style={[
+          styles.sliderValueFollower, // PAS d'absolute ici
+          { transform: [{ translateX: computeX(Number(currentValue) || 0) }] },
+        ]}
+      >
+        <Text style={{ ...styles.sliderValue, transform: [{translateY: dragging ? -30 : -17}] }}>
+          {isNaN(Math.round(Number(currentValue))) ? 0 : Math.round(Number(currentValue))}
+        </Text>
+      </View>
+
+      {/* Ligne de la piste (mesure de largeur) */}
+      <View style={{ width: '100%' }} onLayout={onTrackLayout}>
+        <Slider
+          style={styles.slider}
+          minimumValue={min}
+          maximumValue={max}
+          value={typeof sliderValue !== 'number' ? 0 : sliderValue}
+          onSlidingStart={() => setDragging(true)}
+          onSlidingComplete={() => setDragging(false)}
+          onValueChange={(value: number) => {
+            if (isNaN(value)) {
+              setSliderValue(0);
+              callBack && callBack(0);
+            } else {
+              setSliderValue(value);
+              callBack && callBack(Math.round(value));
+            }
+          }}
+        />
+      </View>
+
+      {/* Bornes */}
       <View style={styles.valueContainer}>
         <Text style={styles.label}>{min}</Text>
         <Text style={styles.label}>{max}</Text>
       </View>
-
-      <View style={styles.sliderValueContainer}>
-        {/* Avant d'afficher sliderValue, assurez-vous qu'il s'agit d'un nombre valide */}
-        <Text style={styles.sliderValue}>{isNaN(Math.round(Number(sliderValue))) ? 0 : Math.round(Number(sliderValue))}</Text>
-      </View>
     </View>
-  ) : type === 'parity' ? (
-    <View style={styles.containerForParity}>
-      <Slider
-        style={styles.slider}
-        minimumValue={min}
-        maximumValue={max}
-        value={typeof sliderValue != 'number' ? undefined : sliderValue}
-        onValueChange={(value: number) => setSliderValue(value)}
-        thumbTintColor="#A5CCF2"
-        minimumTrackTintColor="#A5CCF2"
-        maximumTrackTintColor="#FF4181"
-      />
-      {/* pour deplacer les valeur min et max en ligne suivant, pour mieux correpondant a figma */}
-      <View style={styles.valueContainer}>
-        <Text style={styles.label}>{min}%</Text>
-        <Text style={styles.label}>{max}%</Text>
-      </View>
 
-      <View style={styles.VectorsContainerTop}>
-        <Vectors.ProfilesMaleSign />
-        <Vectors.ProfilesFemaleSign />
-      </View>
+    );
+  }
 
-      <View style={styles.sliderValueContainerTop}>
-        <Text style={styles.sliderValue}>{typeof sliderValue != 'number' ? '' : Math.round(sliderValue)}%</Text>
+  if (type === 'parity') {
+    return (
+      <View style={styles.containerForParity}>
+        <View style={{ width: '100%' }} onLayout={onTrackLayout}>
+        <Slider
+          style={{...styles.slider, marginTop: dragging ? 40 : 17}}
+          minimumValue={min}
+          maximumValue={max}
+          value={typeof sliderValue !== "number" ? 0 : sliderValue}
+          onSlidingStart={() => setDragging(true)}
+          onSlidingComplete={() => setDragging(false)}
+          onValueChange={(value: number) => setSliderValue(value)}
+          thumbTintColor="#A5CCF2"
+          minimumTrackTintColor="#A5CCF2"
+          maximumTrackTintColor="#FF4181"
+        />
+        </View>
+
+        <View style={styles.valueContainer}>
+          <Text style={styles.label}>{min}%</Text>
+          <Text style={styles.label}>{max}%</Text>
+        </View>
+
+        <View style={styles.VectorsContainerTop}>
+          <Vectors.ProfilesMaleSign />
+          <Vectors.ProfilesFemaleSign />
+        </View>
+
+        {/* Badge */}
+        <View
+          onLayout={onLabelLayout}
+          style={[
+            styles.sliderValueFollowerTop,
+            { transform: [{ translateX: computeX(Number(currentValue) || 0) }] }
+          ]}
+        >
+          <Text style={styles.sliderValue}>
+            {typeof currentValue !== "number" ? "" : Math.round(currentValue)}%
+          </Text>
+        </View>
       </View>
-    </View>
-  ) : (
+    );
+  }
+
+  // Cas range (miblanchard)
+  return (
     <View style={styles.container}>
-      <SliderRange
-        containerStyle={styles.slider}
-        maximumTrackTintColor="#d3d3d3"
-        maximumValue={max}
-        minimumTrackTintColor="#1fb28a"
-        minimumValue={min}
-        value={sliderValue}
-        onValueChange={value => setSliderValue(value)}
-        thumbTintColor="#1a9274"
-      />
-      {/* pour deplacer les valeur min et max en ligne suivant, pour mieux correpondant a figma */}
+      <View style={{ width: '100%' }} onLayout={onTrackLayout}>
+        <SliderRange
+          containerStyle={{...styles.slider, marginTop: dragging ? 40 : 17}}
+          maximumTrackTintColor="#d3d3d3"
+          maximumValue={max}
+          minimumTrackTintColor="#1fb28a"
+          minimumValue={min}
+          value={sliderValue}
+          onSlidingStart={() => setDragging(true)}
+          onSlidingComplete={() => setDragging(false)}
+          onValueChange={(value) => setSliderValue(value)}
+          thumbTintColor="#1a9274"
+        />
+      </View>
+
       <View style={styles.valueContainer}>
         <Text style={styles.label}>{min}</Text>
         <Text style={styles.label}>
-          {max} {translations && translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+          {max} {translations?.JsonProfilePages?.JsonMyProfileScreen?.JsonYears}
         </Text>
       </View>
 
-      <View style={styles.sliderValueContainerAge}>
-        <Text style={styles.sliderValue}>{typeof sliderValue != 'number' ? '' : Math.round(sliderValue) - Math.round(sliderValue)}</Text>
+      {/* Badge centré sur la moyenne du range */}
+      <View
+        onLayout={onLabelLayout}
+        style={[
+          styles.sliderValueFollowerAge,
+          { transform: [{ translateX: computeX(Number(currentValue) || 0) }] }
+        ]}
+      >
+        <Text style={styles.sliderValue}>
+          {Array.isArray(sliderValue)
+            ? `${Math.round(sliderValue[0])}–${Math.round(sliderValue[sliderValue.length - 1])}`
+            : Math.round(Number(currentValue))}
+        </Text>
       </View>
     </View>
   );

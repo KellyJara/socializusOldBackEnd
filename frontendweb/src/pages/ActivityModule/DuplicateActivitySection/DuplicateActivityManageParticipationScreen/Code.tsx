@@ -9,7 +9,7 @@ import TextInputCustomComponent from '../../../../components/GeneralSection/Text
 import { useNavigation } from '@react-navigation/native';
 
 // Import Components
-import RequestCoOrganisers from '../../../../components/ActivitySection/ActivityDetailsRequestCoOrganisers/Code';
+import AskCoOrganisers from '../../../../components/ActivitySection/ActivityDetailsAskCoOrganisers/Code'
 
 //Import type des props
 import { DuplicateActivityManageParticipationScreenProps } from '../../../../types/Activity/DuplicateActivityTypes';
@@ -23,7 +23,12 @@ import ProgressBar from '../../../../components/ProgressBarSection/Code';
 // Import Styles
 import styles from "./Styles/Web";
 
-const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHeaderTitle }: DuplicateActivityManageParticipationScreenProps) => {
+type Props = DuplicateActivityManageParticipationScreenProps & {
+  setUseInviteMorePeople?: React.Dispatch<React.SetStateAction<boolean>>;
+  useInviteMorePeople?: boolean;
+};
+
+const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useInviteMorePeople, setUseInviteMorePeople }: Props) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const navigation = useNavigation();
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
@@ -36,33 +41,37 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
         ...data,
     }));
 };
-  const { user } = useSelector((state: RootState) => state.user); 
+
   const [ticketing, setTicketing] = useState(currentActivitySwitch.price || false);
   const [sliderValue, setSliderValue] = useState<number | number[] >(currentActivity.attendeeLimit || 2);
   const [sliderValue1, setSliderValue1] = useState<number | number[]>(currentActivity.friendsNumber || 0);
   const [buyTicketsLink, setBuyTicketsLink] = useState('');
 
   const [switchBtnUnlimitted, setSwitchBtnUnlimitted] = useState(currentActivitySwitch.switchBtnUnlimitted || false);
-  const [switchBtn3, setSwitchBtn3] = useState(currentActivitySwitch.switchBtn3 || false);
-  const [switchBtn4, setSwitchBtn4] = useState(currentActivitySwitch.switchBtn4 || false);
   const [switchBtn5, setSwitchBtn5] = useState(currentActivitySwitch.switchBtn5 || false);
   const [switchBtn6, setSwitchBtn6] = useState(currentActivitySwitch.switchBtn6 || false);
+  const [switchBtn14, setSwitchBtn14] = useState(currentActivitySwitch.switchBtn14 || false);
+  const [switchBtn15, setSwitchBtn15] = useState(currentActivitySwitch.switchBtn15 || false);
+  const [switchBtn16, setSwitchBtn16] = useState(currentActivitySwitch.switchBtn16 || false);
+  const [switchBtn17, setSwitchBtn17] = useState(currentActivitySwitch.switchBtn17 || false);
+  const [switchBtn18, setSwitchBtn18] = useState(currentActivitySwitch.switchBtn18 || false);
+  const [isCoOrga, setIsCoOrga] = useState<boolean>(true);
+  const [createOrNo, setCreateOrNo] = useState<boolean>(false);
 
   const conditionNeedRef = useRef<boolean>(true);
-  
-  const hasElevatedRole = user?.roleApp === 'adminUser' || user?.roleApp === 'moderatorUser' || user?.rolePremium === 'diamondStarUser';
 
   //Fonction pour activiter l'option illimité d'invités
   const handleSwitchUnlimitted = (state: boolean) => {
     setSliderValue(2)
     setCurrentActivity({
       ...currentActivity,
-      attendeeLimit : state ? 2 : 1000000,
+      attendeeLimit : state ? 20 : 1000000,
       switchBtnUnlimitted: !state,
     } as IActivity);
   };
 
   useEffect(() => {
+    if (currentActivity.inviteMore) setUseInviteMorePeople?.(currentActivity.inviteMore);
     if(!ticketing){
         setBuyTicketsLink('');
     }
@@ -94,41 +103,32 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
     conditionNeedRef.current = true;
   };
 
-  //Fonction pour gerer l'état du switch notification
-  const handleSwitchHelpOrganizers = (state: boolean) => {
-    setIsError(false);
-    const myState = !state;
-    if (!myState) setSwitchBtn6(false) ;
-    if(!state && !switchBtn4 && !switchBtn5 && !switchBtn6){
-      conditionNeedRef.current = false;
-      return;
-    }
-    conditionNeedRef.current = true;
-    resetHeader();
-  };
-  //Fonction pour gerer l'état du switch notification
-  const handleSwitchNotifyPreviousAttendees = (state: boolean) => {
-    setIsError(false);
-    setCurrentActivity({
-      ...currentActivity,
-      notifyPreviousAttendees: !state,
-    } as IActivity);
-    if(switchBtn3 && state){
-      conditionNeedRef.current = false;
-      return;
-    }
-    conditionNeedRef.current = true;
-    resetHeader();
-  };
-
   //Fonction pour gerer l'état du switch invitation
   const handleSwitchInviteMore = (state: boolean) => {
+    if (state){
+      setCurrentActivity({
+        ...currentActivity,
+        friendsNumber: null,
+        notifyPreviousAttendees: false,
+      } as unknown as IActivity);
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn7: false,
+        switchBtn8: false,
+        switchBtn9: false,
+        switchBtn10: false,
+        switchBtn11: false,
+        switchBtn12: false,
+        switchBtn13: false,
+      });
+    }
+    setUseInviteMorePeople?.(!state);
     setIsError(false);
     setCurrentActivity({
       ...currentActivity,
       inviteMore: !state,
     } as IActivity);
-    if(switchBtn3 && state){
+    if(state){
       conditionNeedRef.current = false;
       return;
     }
@@ -138,14 +138,16 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
 
   //Fonction pour gerer l'état du switch invitation
   const handleSwitchRequestCoOrga = (state: boolean) => {
+    if(switchBtn6 === false) setSwitchBtn18(!switchBtn18);
     setIsError(false);
+    setCreateOrNo(true);
     setCurrentActivity({
       ...currentActivity,
       requestCoOrga: !state,
       coOrganizerConditions: '',
       coOrganizerGifts: '',
     } as unknown as IActivity);
-    if(switchBtn3 && state){
+    if(state){
       conditionNeedRef.current = false;
       return;
     }
@@ -178,7 +180,7 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
   const resetHeader = () => {
       setHeaderTitle('');
       setTimeout(() => {
-          setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
+          setHeaderTitle("Manage Participation");
           setIsError(false);
       }, 10);        
   };
@@ -209,9 +211,12 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
       ...currentActivitySwitch,
       switchBtnUnlimitted: switchBtnUnlimitted,
       price: !!ticketing && buyTicketsLink === '' ? false : ticketing,
-      switchBtn3: !switchBtn4 && !switchBtn5 && !switchBtn6 ? false : true,
-      switchBtn4: switchBtn4,
       switchBtn5: switchBtn5,
+      switchBtn14: switchBtn14,
+      switchBtn15: switchBtn15,
+      switchBtn16: switchBtn16,
+      switchBtn17: switchBtn17,
+      switchBtn18: switchBtn18,
       switchBtn6: switchBtn6,
     })
     onPrevStep();
@@ -222,9 +227,9 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
     let errorMessage = '';
     if ((ticketing && buyTicketsLink === '') || (ticketing && buyTicketsLink && !urlRegex.test(buyTicketsLink))) {
       errorMessage = translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonTicketingLinkErrorMessage;
-    } else if (switchBtn3 && !switchBtn4 && !switchBtn5 && !switchBtn6) {
-      errorMessage =
-        'Sélectionne au moins une option parmi "Notifier mes participants précédents", "Inviter plus de personnes" ou "Demander un co-organisateur".';
+    } 
+    if ((switchBtn6 === true) && (isCoOrga === false)) {
+      errorMessage = translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCoOrganizerError;
     }
     if (errorMessage !== '') {
       showErrorInHeader(errorMessage);
@@ -242,29 +247,6 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
 
     console.log("activity {"+JSON.stringify(currentActivity,null,2)+"}");
     
-
-    if (!switchBtn3) {
-      console.log('switchBtn3 désactivé');
-      setCurrentActivity({
-        ...currentActivity,
-        coOrganizerConditions: '',
-        coOrganizerGifts: '',
-        notifyPreviousAttendees: false,
-        inviteMore: false,
-        requestCoOrga: false,
-      } as unknown as IActivity);
-      setCurrentActivitySwitch({
-        ...currentActivitySwitch,
-        switchBtnUnlimitted: switchBtnUnlimitted,
-        switchBtn3: false,
-        switchBtn4: false,
-        switchBtn5: false,
-        switchBtn6: false,
-      });
-      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers);
-      onNextStep();
-      return
-    }
 
     if (switchBtn6) {
       console.log('switchBtn6 activé');
@@ -285,24 +267,38 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
         setCurrentActivitySwitch({
           ...currentActivitySwitch,
           switchBtnUnlimitted: switchBtnUnlimitted,
-          switchBtn3: !switchBtn4 && !switchBtn5 ? false : true,
-          switchBtn4: switchBtn4,
           switchBtn5: switchBtn5,
-          switchBtn6: false,
+          switchBtn14: switchBtn14,
+          switchBtn15: switchBtn15,
+          switchBtn16: switchBtn16,
+          switchBtn17: switchBtn17,
+          switchBtn18: switchBtn18,
+          switchBtn6: switchBtn6,
         });
-        setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers);
+        if (useInviteMorePeople){
+          setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+        } else {
+          setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
+        }
         onNextStep();
         return
       } else {
         setCurrentActivitySwitch({
           ...currentActivitySwitch,
           switchBtnUnlimitted: switchBtnUnlimitted,
-          switchBtn3: true,
-          switchBtn4: switchBtn4,
           switchBtn5: switchBtn5,
-          switchBtn6: true,
+          switchBtn14: switchBtn14,
+          switchBtn15: switchBtn15,
+          switchBtn16: switchBtn16,
+          switchBtn17: switchBtn17,
+          switchBtn18: switchBtn18,
+          switchBtn6: switchBtn6,
         });
-        setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers);
+        if (useInviteMorePeople){
+          setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+        } else {
+          setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
+        }
         onNextStep();
         return
       }
@@ -314,9 +310,12 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
     setCurrentActivitySwitch({
       ...currentActivitySwitch,
       switchBtnUnlimitted: switchBtnUnlimitted,
-      switchBtn3: !switchBtn4 && !switchBtn5 && !switchBtn6 ? false : true,
-      switchBtn4: switchBtn4,
       switchBtn5: switchBtn5,
+      switchBtn14: switchBtn14,
+      switchBtn15: switchBtn15,
+      switchBtn16: switchBtn16,
+      switchBtn17: switchBtn17,
+      switchBtn18: switchBtn18,
       switchBtn6: switchBtn6,
       date: undefined,
       endTime: '',
@@ -330,7 +329,11 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
       switchBtn1: false,
       repeatEvent: false,
     });
-    setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers);
+    if (useInviteMorePeople){
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople);
+    } else {
+      setHeaderTitle(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonActivityTopic);
+    }
     onNextStep();
     return
   }
@@ -339,7 +342,10 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>
       <View style={styles.container}>
         <ProgressBar currentStepIndex={2}/>
-        <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+        <ScrollView style={styles.scrollContainer}
+          contentContainerStyle={{ paddingBottom: 120 }}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.contentContainer}>
             <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
               {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonUnlimitedAttendees}
@@ -352,7 +358,7 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
               <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
                 {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonAttendeesLimitation}
               </Text>
-                <SliderComponent min={2} max={hasElevatedRole ? 100 : 30} sliderValue={sliderValue} setSliderValue={setSliderValue} callBack={handleSliderAttendeeLimitation} />
+              <SliderComponent min={2} max={30} sliderValue={sliderValue} setSliderValue={setSliderValue} callBack={handleSliderAttendeeLimitation} />
             </View>
           )}
           <View style={styles.sliderContainer}>
@@ -375,46 +381,41 @@ const DuplicateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, se
               </View>
             </View>
           )}
-          <View style={styles.contentContainer}>
-            <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">{translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonHelpOrganizers}</Text>
-            <SwitchBtn state={switchBtn3} setState={setSwitchBtn3} callBack={handleSwitchHelpOrganizers} />
-          </View>
-          {switchBtn3 === true && (
-            <View>
-              {/* ici pour reculer(des marginLeft) les sous boutton */}
-              <View style={styles.contentContainer}>
-                <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonNotifyMyPreviousAttendees}
-                </Text>
-                <SwitchBtn state={switchBtn4} setState={setSwitchBtn4} callBack={handleSwitchNotifyPreviousAttendees} />
-              </View>
-              <View style={styles.contentContainer}>
-                <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople}
-                </Text>
-                <SwitchBtn state={switchBtn5} setState={setSwitchBtn5} callBack={handleSwitchInviteMore} />
-              </View>
-              <View style={styles.contentContainer}>
-                <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
-                  {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCoOrganizerRequestAsk}
-                </Text>
-                <SwitchBtn state={switchBtn6} setState={setSwitchBtn6} callBack={handleSwitchRequestCoOrga} />
-              </View>
+          <View>
+            {/* ici pour reculer(des marginLeft) les sous boutton */}
+            <View style={styles.contentContainer}>
+              <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
+                {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonInviteMorePeople}
+              </Text>
+              <SwitchBtn state={switchBtn5} setState={setSwitchBtn5} callBack={handleSwitchInviteMore} />
             </View>
-          )}
+            <View style={styles.contentContainer}>
+              <Text style={styles.textbtn} numberOfLines={4} ellipsizeMode="tail">
+                {translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonCoOrganizerRequestAsk}
+              </Text>
+              <SwitchBtn state={switchBtn6} setState={setSwitchBtn6} callBack={handleSwitchRequestCoOrga} />
+            </View>
+          </View>
           <View>
             {switchBtn6 && (
+              <AskCoOrganisers setIsCoOrga={setIsCoOrga} switchBtn14={switchBtn14}
+              switchBtn15={switchBtn15} switchBtn16={switchBtn16} switchBtn17={switchBtn17}
+              switchBtn18={switchBtn18} setSwitchBtn14={setSwitchBtn14}
+              setSwitchBtn15={setSwitchBtn15} setSwitchBtn16={setSwitchBtn16}
+              setSwitchBtn17={setSwitchBtn17} setSwitchBtn18={setSwitchBtn18} createOrNo={createOrNo} />
+              /*
               <RequestCoOrganisers
                 coOrgConditionsExisting={currentActivity?.coOrganizerConditions?.[0] ?? ""}
                 coOrgOffersExisting={currentActivity?.coOrganizerGifts?.[0] ?? ""}
-              />
+                setIsGiftCoOrga={setIsGiftCoOrga}
+              />*/
             )}
           </View>
         </ScrollView>
         <BottomWhiteNavigator 
           items={[
             {label: translations.JsonActivityPages.JsonActivityManagement.JsonPreviousButton, onPress: () => handlePrevStep()},
-            {label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: () => handleNextStep(), disabled: !conditionNeedRef.current},
+            {label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: () => handleNextStep(), disabled: switchBtn6 && !isCoOrga },
           ]}
         />
       </View>

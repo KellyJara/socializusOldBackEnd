@@ -11,7 +11,7 @@ import DuplicateActivityAddressOfStepsScreen from './DuplicateActivityAddressOfS
 import DuplicateActivityManageParticipationScreen from './DuplicateActivityManageParticipationScreen/Code';
 import DuplicateActivityTopicScreen from './DuplicateActivityTopicScreen/Code';
 import DuplicateActivityDescriptionScreen from './DuplicateActivityDescriptionScreen/Code';
-import DuplicateActivityHelpForOrganizersScreen from './DuplicateActivityHelpForOrganizersScreen/Code';
+import DuplicateActivityInviteMorePeopleScreen from './DuplicateActivityInviteMorePeopleScreen/Code';
 import DuplicateActivityPremiumFeaturesScreen from './DuplicateActivityPremiumFeaturesScreen/Code';
 import DuplicateActivityAmbassadorFeaturesScreen from './DuplicateActivityAmbassadorFeaturesScreen/Code';
 import Vectors from '../../../constants/Vectors';
@@ -51,8 +51,9 @@ const DuplicateActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   const { translations } = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp, _setRoleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium, _setRolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [roleApp] = useState<string | null>(user.roleApp ?? null);
+  const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
     // setStep(1);
@@ -74,6 +75,11 @@ const DuplicateActivityScreen = () => {
       googleResponse: undefined,
       switchMetroBtn: false,
       conditionNeedLoc: false,
+      switchBtn18: false,
+      switchBtn17: false,
+      switchBtn16: false,
+      switchBtn15: false,
+      switchBtn14: false,
       switchBtn13: false,
       switchBtn12: false,
       switchBtn11: false,
@@ -109,8 +115,12 @@ const DuplicateActivityScreen = () => {
   const defaultTitle: string = translations.JsonActivityPages.JsonActivityManagement.JsonTitleCopyActivity
   
   const onPrevStep = () => {
-    if (step === 7 && roleApp === 'basicUser') {
-      setStep(4);
+    if (step === 7 && user.roleApp === 'basicUser') {
+      if (useInviteMorePeople) {
+        setStep(4);
+      } else {
+        setStep(3);
+      }
     } else {
       if (step === 2) setHeaderTitle(currentActivity?.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType!); 
       else setHeaderTitle(defaultTitle);
@@ -148,7 +158,7 @@ const DuplicateActivityScreen = () => {
         );
       case 3:
         if (questionType === 'Classic') {
-          return <DuplicateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <DuplicateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} setUseInviteMorePeople={setUseInviteMorePeople} useInviteMorePeople={useInviteMorePeople} />;
         } else {
           return (
             <DuplicateActivityAddressOfStepsScreen
@@ -160,13 +170,14 @@ const DuplicateActivityScreen = () => {
           );
         }
       case 4:
-        return (
-          <DuplicateActivityHelpForOrganizersScreen
-            rolePremium={rolePremium}
+        return useInviteMorePeople ?(
+          <DuplicateActivityInviteMorePeopleScreen
             onNextStep={onNextStep}
             onPrevStep={onPrevStep}
             setHeaderTitle={setHeaderTitle}
           />
+        ) : (
+          <>{onNextStep()}</>
         );
       case 5:
         if (rolePremium !== 'noStarUser') {
@@ -180,18 +191,18 @@ const DuplicateActivityScreen = () => {
           );
         } else {
           onNextStep();
-        } 
-        break;
+          break;
+        }
       case 6:
         if (roleApp === 'adminUser' || roleApp === 'ambassadorUser') {
           return <DuplicateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();
+          break;
         }
-        break;
       case 7:
         if (questionType === 'Classic') {
-          return <DuplicateActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
+          return <DuplicateActivityTopicScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople}  />;
         } else {
           return <DuplicateActivityManageParticipationScreen onNextStep={onNextStep} onPrevStep={onPrevStep} setHeaderTitle={setHeaderTitle} />;
         }

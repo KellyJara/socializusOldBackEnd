@@ -732,7 +732,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             </Pressable>
           </View>
         </View>
-        <View style={{ marginTop: 80 }}>
+        <View style={{ marginTop: 120 }}>
           <BottomWhiteNavigator 
             items={[
               {

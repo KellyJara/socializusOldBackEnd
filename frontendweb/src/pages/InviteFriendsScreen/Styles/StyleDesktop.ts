@@ -17,7 +17,7 @@ rowContainer: {
   height: '100%',
 },
 drawerContainer: {
-  width: '20%',
+  flexGrow: 1,
   backgroundColor: '#f0f0f0',
   borderRightWidth: 1,
   borderRightColor: '#ddd',
@@ -28,7 +28,7 @@ contentContainer: {
   borderRightColor: '#ddd',
 },
 rightContentContainer: {
-  width: '80%', // ou flex: 1
+  flexGrow: 2,// ou flex: 1
   //flexDirection: 'column',
   //padding: 5,
   backgroundColor: '#fff',

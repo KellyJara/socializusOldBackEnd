@@ -1,4 +1,7 @@
-import React, {useState, useEffect, Dispatch, SetStateAction } from 'react';
+// Fr Cette page affiche l'étape 3 du formulaire pour modifier une activité (FrameFigma035A,FrameFigma035B)
+// En This page displays the third step of the form to Create an activity (FrameFigma035A,FrameFigma035B)
+
+import React, { useEffect, Dispatch, SetStateAction } from 'react';
 import { View, Text, Platform } from 'react-native';
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -8,7 +11,7 @@ import { Vectors } from '../../../constants/Vectors';
 import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
 
 
-import ActivitiesSlice, { CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
 
 
 // Import Styles
@@ -36,11 +39,12 @@ interface Props {
   switchBtn16: boolean;
   switchBtn17: boolean;
   switchBtn18: boolean;
+  createOrNo?: boolean;
 }
 
 const AskCoOrganisers:React.FC<Props> = ({
   setIsCoOrga,switchBtn14, switchBtn15, switchBtn16, switchBtn17, switchBtn18,
-  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18}) => {
+  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18, createOrNo = true}) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const { /*currentActivity,*/ currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
@@ -48,6 +52,7 @@ const AskCoOrganisers:React.FC<Props> = ({
   
   
   useEffect(()=>{
+    if (createOrNo === false) return;
     if ((currentActivitySwitch.switchBtn14 === switchBtn14) && (currentActivitySwitch.switchBtn15 === switchBtn15) &&
       (currentActivitySwitch.switchBtn18 === switchBtn18)) {
         return;
