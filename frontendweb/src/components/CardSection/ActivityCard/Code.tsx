@@ -1,0 +1,240 @@
+// fr pour afficher des activités de manière attrayante et permettre aux utilisateurs d'interagir avec elles de manière intuitive(FrameFigma020)
+// En To display activities in an attractive manner and allow users to interact with them intuitively.(FrameFigma020)
+import React from 'react';
+import {useState, useEffect} from 'react';
+import {View, Text, Pressable, Image, ActivityIndicator} from 'react-native';
+import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
+
+//import vectors (anciennement icons)
+import {Vectors} from '../../../constants/Vectors';
+import {activitiesIcon} from '../../../constants/VectorsOnOff/ActivityListIcon';
+
+//import components
+import ActivityLikeButton from '../../ButtonSection/ActivityLikeButton/Code'
+
+//import services
+import {authorServices} from '../../../services/activities/auhorServices';
+import {ActivityServices} from '../../../services/activities/ActivityServices';
+import {useDispatch, useSelector} from 'react-redux';
+import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import {RootState} from '../../../redux/Store';
+import IActivity from '../../../types/Activity/IActivity';
+import IUser from '../../../types/User/IUser';
+
+// import styles
+import styles from './Styles/Web';
+
+interface ActivityCardProps {
+  activity: IActivity;
+  userId: string;
+}
+const ActivityCard = ({activity, userId}: ActivityCardProps) => {
+  const navigation = useNavigation<NavigationProp<ParamListBase>>();
+
+  const {translations} = useSelector((state: RootState) => state.language);
+
+  const dispatch = useDispatch();
+  const setAuthor = (data: IUser) => {
+    dispatch(
+      ActivitiesSlice.actions.setAuthor({
+        ...data,
+        _id: data._id,
+      }),
+    );
+  };
+
+  const setActivityView = (data: IActivity) => {
+    dispatch(
+      ActivitiesSlice.actions.setActivityView({
+        ...data,
+      }),
+    );
+  };
+
+  const setActivityTopicTitle = (data: string) => {
+    dispatch(ActivitiesSlice.actions.setActivityTopicTitle(data));
+  };
+
+  // const [isUserParticpate, setIsUserParticpate] = useState<boolean>(false);
+  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+
+  const getActAuthor = async (authorID: string) => {
+    try {
+      const author = await authorServices.getAuthor(authorID);
+      setAuthorDetails(author);
+      return author;
+    } catch (error) {
+      console.log('Error from getActAuthor', error);
+    }
+  };
+
+  const userStatus = {
+    // Retourne boolean si l'utilisateur est participant ou dans la liste d'attente pour modifier le style de la carte
+    participant:
+      (activity?.attendees?.length ? activity.attendees.includes(userId) : false) ||
+      (activity?.coOrganizers?.length ? activity.coOrganizers.includes(userId) : false),
+    inWaitingList:
+      (activity?.waitingList?.length ? activity.waitingList.includes(userId) : false) ||
+      (activity?.coOrganizerRequests?.length ? activity.coOrganizerRequests.includes(userId) : false),
+  };
+
+  // logique des données contexts et navigation vers details de l activité
+  async function displayActivityDetails(activityId: string) {
+    const response = await ActivityServices.getActivity(activityId);
+    const activity = response.data;
+    setActivityView({...activity});
+    if (authorDetails) {
+      setAuthor(authorDetails);
+    }
+    const topicTitleKey = activitiesIcon[activity.topic]?.activityTitle;
+    const translatedTopicTitle = translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen[topicTitleKey] || topicTitleKey || 'Activity';
+    setActivityTopicTitle(translatedTopicTitle);
+    navigation.navigate('Activity', { activityId: activity._id });
+  }
+
+  //Gestion de l'affichage de l'heure de début l'activité
+  const [formattedStartTime, setFormattedStartTime] = useState('');
+
+  //Gestion de l'affichage de l'heure de fin l'activité
+  const [formattedEndTime, setFormattedEndTime] = useState('');
+
+  useEffect(() => {
+    console.log('useEffectAuthor');
+    getActAuthor(activity.author);
+  }, []);
+
+
+  useEffect(() => {
+    if (activity.date) {
+      // Convertir la chaîne de caractères en objet Date
+      const dateObject = new Date(activity.date);
+
+      // Vérifier si la conversion a réussi
+      if (!isNaN(dateObject.getTime())) {
+        const hours = dateObject.getUTCHours().toString().padStart(2, '0');
+        const minutes = dateObject.getUTCMinutes().toString().padStart(2, '0');
+        setFormattedStartTime(`${hours}:${minutes}`);
+      } else {
+        console.error('Date invalide');
+      }
+    }
+    if (activity.endDate) {
+      // Convertir la chaîne de caractères en objet Date
+      const endDateObject = new Date(activity.endDate);
+
+      // Vérifier si la conversion a réussi
+      if (!isNaN(endDateObject.getTime())) {
+        const hours = endDateObject.getUTCHours().toString().padStart(2, '0');
+        const minutes = endDateObject.getUTCMinutes().toString().padStart(2, '0');
+        setFormattedEndTime(`${hours}:${minutes}`);
+      } else {
+        console.error('Date invalide');
+      }
+    }
+  }, [activity]);
+
+  const isAuthorShadowBanned = authorDetails?.isShadowBanned ?? false;
+  const isAuthor = activity.author === userId;
+
+  const getPins = () => {
+    return activity.infoLine ? (
+      <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
+    ) : activity.metroStation ? (
+      <Vectors.Metro style={styles.NotificationsVectors} />
+    ) : (
+      <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
+    );
+  };
+
+  const getLocationInfo = (): string => {
+    const postalCode: string = activity.location?.postalCode ?? '';
+    let location = '';
+
+    if (activity.infoLine) {
+      location = translations.JsonActivityPages.JsonActivityScreen.JsonOnline || 'Online';
+    } else if (postalCode.length > 0) {
+      location = postalCode;
+    }
+
+    return location;
+  };
+
+  return (
+    <>
+      {authorDetails ? (
+        <>
+          <Pressable
+            style={[
+              styles.activityCard,
+              userStatus.participant && styles.activityCardParticipant,
+              userStatus.inWaitingList && styles.activityCardWaitingList,
+              (activity.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedCard,
+            ]}
+            onPress={() => displayActivityDetails(activity._id)}>
+            <View style={styles.leftSide}>
+              <View style={styles.activityImage}>
+                <View style={styles.imageContainer}>
+                  <Image source={{uri: typeof activity.activityImage === 'string' ? activity.activityImage : ''}} style={styles.activityImageOne} />
+                </View>
+                <View
+                  style={[
+                    styles.userStatusTag,
+                    userStatus.participant ? styles.participant : userStatus.inWaitingList ? styles.waitingList : styles.topic,
+                  ]}>
+                  <Text style={styles.text}>
+                    {userStatus.participant
+                      ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendeeCard
+                      : userStatus.inWaitingList
+                        ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonWaitingList
+                        : translations.JsonAllTopics[activitiesIcon[activity.topic]?.activityTitle] || 'Activity'}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.componentHeart}>
+                <ActivityLikeButton/>
+              </View>
+            </View>
+            <View style={styles.rightSide}>
+              <View style={styles.centerItemUp}>
+                <View style={styles.activityTitleContainer}>
+                  <Text style={[styles.activityTitle, (activity.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedText]}>
+                    {activity.title}
+                  </Text>
+                </View>
+                <View style={styles.authorImageView}>
+                  {authorDetails ? <Image source={{uri: authorDetails.profileImage}} style={styles.authorImage} /> : null}
+                </View>
+              </View>
+              <View style={styles.centerItem}>
+                <View style={styles.bottomItem}>
+                  <View style={[styles.bottomItemCenter, {minWidth: 70}]}>
+                    <View>
+                      <Vectors.NavbarMembersBottom style={styles.NotificationsVectors} />
+                    </View>
+                    <Text style={styles.textParticipants}>
+                      {`${activity.attendees?.length ?? 1}${
+                        activity.attendeeLimit === 1000000 || !activity.attendeeLimit ? '' : '/' + activity.attendeeLimit
+                      }`}
+                    </Text>
+                  </View>
+                  <View style={[styles.bottomItemCenter, {marginLeft: 20}]}>
+                    <View style={{marginRight: 5, marginBottom: 5}}>{getPins()}</View>
+                    <Text>{getLocationInfo()}</Text>
+                  </View>
+                </View>
+                <View style={styles.timeContainer}>
+                  <Text style={styles.activityTime}>{formattedStartTime}</Text>
+                  {activity.endTime && <Text style={styles.activityTime}>{formattedEndTime}</Text>}
+                </View>
+              </View>
+            </View>
+          </Pressable>
+        </>
+      ) : (
+        <ActivityIndicator size="large" color="#0000ff" />
+      )}
+    </>
+  );
+};
+
+export default ActivityCard;

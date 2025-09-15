@@ -1,0 +1,1008 @@
+{
+	"info": {
+		"_postman_id": "6523576a-7c83-44e8-80e0-e0cd44a3fdd1",
+		"name": "2024-socializus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31457636",
+		"_collection_link": "https://socializus.postman.co/workspace/Team-Workspace~f4ea3204-b15d-4986-8114-373db3ea4015/collection/31457636-6523576a-7c83-44e8-80e0-e0cd44a3fdd1?action=share&source=collection_link&creator=31457636"
+	},
+	"item": [
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "addUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"miboun\",\r\n  \"email\": \"john1234.doe@example.com\",\r\n  \"password\": \"securepassword\",\r\n  \"profileImage\": \"https://example.com/profile.jpg\",\r\n  \"dateOfBirth\": \"1990-01-01\",\r\n  \"firstName\": \"John\",\r\n  \"lastName\": \"Doe\",\r\n  \"city\": \"New York\",\r\n  \"university\": \"Harvard\",\r\n  \"studies\": \"Computer Science\",\r\n  \"phone\": \"123-456-7890\",\r\n  \"about\": \"I love coding and exploring new technologies!\",\r\n  \"isPhonePublic\": false,\r\n  \"isLastNamePublic\": false,\r\n  \"isBirthdayPublic\": false,\r\n  \"salt\": \"randomsal2t4\",\r\n  \"token\": \"randomtoken124\",\r\n  \"hash\": \"hashedpassword124\",\r\n  \"verificationCode\": \"123456154\",\r\n  \"verificationCodeTime\": 1643068800000, // Unix timestamp for a date in the future\r\n  \"nativeLanguage\": \"English\",\r\n  \"spokenLanguage\": [\"French\", \"Spanish\"],\r\n  \"hobbies\": [\"Reading\", \"Traveling\"],\r\n  \"children\": 0,\r\n  \"tobacco\": 1, // Example value, adjust as needed\r\n  \"alcohol\": 2, // Example value, adjust as needed\r\n  \"sexe\": \"Male\",\r\n  \"age\": 32,\r\n  \"friends\": [],\r\n  \"friendRequests\": [],\r\n  \"blockList\": [],\r\n  \"chats\": [],\r\n  \"evaluations\": [],\r\n  \"activities\": [],\r\n  \"activityInvitations\": [],\r\n  \"likes\": [],\r\n  \"activityLikes\": [],\r\n  \"isPersonalAccount\": false,\r\n  \"isVerified\": false,\r\n  \"role\": {\r\n    \"id\": [\"user1\"],\r\n    \"name\": [\"User1\"]\r\n  },\r\n  \"lastActionTime\": \"2024-01-24T12:00:00Z\", // Example value, adjust as needed\r\n  \"createdAt\": \"2024-01-24T10:00:00Z\", // Example value, adjust as needed\r\n  \"updatedAt\": \"2024-01-24T12:30:00Z\" // Example value, adjust as needed\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUser:id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users/65b238abfd3abe16733a35ff",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"users",
+								"65b238abfd3abe16733a35ff"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "puthUser",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\":\"sormok wil bon\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/users/65b238abfd3abe16733a35ff",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"users",
+								"65b238abfd3abe16733a35ff"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteUser",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/users/65b238abfd3abe16733a35ff",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"users",
+								"65b238abfd3abe16733a35ff"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDYyODAwMTUsImV4cCI6MTcwNjI5NDQxNX0.A6vY7n5REuFapjNOBiu1QW1akaQQw04LXuWWneEoXdY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"email\": \"dev7@socializus.org\",\r\n\"password\":\"securepassword\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDcxMjgzODcsImV4cCI6MTcwNzE0Mjc4N30.ITj_epYPQwSGxq0ImZgCVnbPLEDuCqSBKKtCtjGFylw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "sendCode",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDc0ODAwNzUsImV4cCI6MTcwNzQ5NDQ3NX0.1FSlhck72AjOGsUEDTDhasU8p0NcLvQHSlP6DNXBvc8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"dev7@socializus.org\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/sendVerification",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"sendVerification"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verifyCode",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDcyOTk3NzcsImV4cCI6MTcwNzMxNDE3N30.6-cnP8l9ON9Q5JJ03yThG7t3CLoqpiH1yIoutK_2xSQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"verificationCode\": \"373312\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/verifyEmail",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"verifyEmail"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VerifyExitingEmail",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"email\": \"dev2@socializus.org\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/verifyEmail",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"verifyEmail"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VerifiyExistingUserName",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/verifyEmail",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"verifyEmail"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "activities",
+			"item": [
+				{
+					"name": "addActivity",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Match de football amical\",\r\n  \"description\": \"Rejoignez-nous pour un match de football amical ce week-end.\",\r\n  \"author\": \"6225f49eaa7d1f3d6b5e4e22\", // Remplacez par un ObjectId valide de votre base de données\r\n  \"date\": \"2024-02-15\",\r\n  \"startTime\": {\r\n    \"hour\": 15,\r\n    \"minute\": 30\r\n  },\r\n  \"endTime\": {\r\n    \"hour\": 17,\r\n    \"minute\": 0\r\n  },\r\n  \"location\": {\r\n    \"address\": \"123 Rue du Parc, 75001 Paris\",\r\n    \"latitude\": 48.8566,\r\n    \"longitude\": 2.3522,\r\n    \"latitudeDelta\": 0.0922,\r\n    \"longitudeDelta\": 0.0421\r\n  },\r\n  \"ages\": [\"Tous âges\"],\r\n  \"ageRestriction\": false,\r\n  \"attendeeLimit\": 20,\r\n  \"hasPrice\": true,\r\n  \"price\": 10,\r\n  \"ticketLink\": \"https://example.com/tickets\",\r\n  \"activityImage\": \"https://example.com/image.jpg\",\r\n  \"infoLine\": \"Apportez vos équipements de sport\",\r\n  \"howToFind\": \"Cherchez le drapeau rouge à l'entrée du parc\",\r\n  \"topic\": 5,\r\n  \"isOnline\": false,\r\n  \"attendees\": [\"6225f4b5aa7d1f3d6b5e4e24\"], // Remplacez par des ObjectId valides\r\n  \"waitingList\": [],\r\n  \"allowGuests\": true,\r\n  \"allowPhoneNumberDisplay\": true,\r\n  \"friendsOnly\": false,\r\n  \"selectPeople\": false,\r\n  \"repeatEvent\": false,\r\n  \"repeatEventFrequency\": \"Hebdomadaire\",\r\n  \"repeatEventDays\": [\"Samedi\"],\r\n  \"requestCoOrganizers\": false,\r\n  \"coOrganizerGift\": \"T-shirt de l'événement\",\r\n  \"helpForOrganizers\": true,\r\n  \"coOrganizerRequests\": [],\r\n  \"coOrganizerOffers\": [],\r\n  \"whatsappLink\": \"https://chat.whatsapp.com/example\",\r\n  \"fbPageLink\": \"https://www.facebook.com/example\",\r\n  \"fbGroupLink\": \"\",\r\n  \"meetupLink\": \"\",\r\n  \"telegramLink\": \"https://t.me/example\",\r\n  \"otherLink\": \"\",\r\n  \"likes\": [],\r\n  \"comments\": [],\r\n  \"interested\": 15\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activities",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllActivity",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activities",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateActivity",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\":\"ras l7am\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activities/65b25723363d1e4c52b65a95",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities",
+								"65b25723363d1e4c52b65a95"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteActivity",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activities/65b25723363d1e4c52b65a95",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities",
+								"65b25723363d1e4c52b65a95"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "JoinActivity",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWU4MmNjNTM5Zjg1Y2I5ZTU4M2U3MjQiLCJpYXQiOjE3MDk3NDM4NTIsImV4cCI6MTcwOTc1ODI1Mn0.e1ntkva6g9iF4HC42T9HQWBhne3YC0uhXt3dXyl80ng",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"65e82cc539f85cb9e583e724\",\r\n    \"activityId\": \"65e82ded39f85cb9e583e743\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activities/65e82ded39f85cb9e583e743/join/65e82cc539f85cb9e583e724",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities",
+								"65e82ded39f85cb9e583e743",
+								"join",
+								"65e82cc539f85cb9e583e724"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "leaveActivity",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWU5ODY4ZjQ0ZGM1NTA1MGY1MWY2YWUiLCJpYXQiOjE3MDk4MDgwMTMsImV4cCI6MTcwOTgyMjQxM30.sCtmgYyIFqwnKd_dr3kXUBC6qh4T9h6Y0YkIpU9ijQI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": \"65e9868f44dc55050f51f6ae\", \r\n  \"activityId\": \"65e987e944dc55050f51f6d1\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activities/65e987e944dc55050f51f6d1/leave/65e9868f44dc55050f51f6ae",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activities",
+								"65e987e944dc55050f51f6d1",
+								"leave",
+								"65e9868f44dc55050f51f6ae"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "userLikes",
+			"item": [
+				{
+					"name": "addLike",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"likedBy\": \"65b2463d709ad87377c503bb\",   // Remplacez ceci par l'ID réel de l'utilisateur qui donne le like\r\n  \"likedUser\": \"65b24e4c20c8c9fba0a2a209\", // Remplacez ceci par l'ID réel de l'utilisateur qui reçoit le like\r\n  \"type\": \"like\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/userLikes/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"userLikes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteUserLike",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/userLikes/65b25df33e2c7c338124e9b7",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"userLikes",
+								"65b25df33e2c7c338124e9b7"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserLikes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/userLikes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"userLikes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserLikeByID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/userLikes/65b25f976a1a89e2f7a062dd",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"userLikes",
+								"65b25f976a1a89e2f7a062dd"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteLikeById",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/userLikes/65b25f976a1a89e2f7a062dd",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"userLikes",
+								"65b25f976a1a89e2f7a062dd"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "organiserRating",
+			"item": [
+				{
+					"name": "addRating",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"ratedBy\": \"65b238abfd3abe16733a35ff\",\r\n  \"organizer\": \"607c06c04f7dce1764b7ab1d\",\r\n  \"activity\": \"65b24017709ad87377c503b5\",\r\n  \"rating\": 4,\r\n  \"comment\": \"This was a great experience!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/organiserRatings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"organiserRatings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllRatings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/organiserRatings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"organiserRatings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getRatingById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/organiserRatings/65b37cd726b9fb8dd023cb7a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"organiserRatings",
+								"65b37cd726b9fb8dd023cb7a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/organiserRatings/65b76ef7e5d3a7513a9c5900",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"organiserRatings",
+								"65b76ef7e5d3a7513a9c5900"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "chat",
+			"item": [
+				{
+					"name": "addChat",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"participants\": [\"65b2463d709ad87377c503bb\", \"65b24e4c20c8c9fba0a2a209\"],\r\n  \"messages\": [\r\n    {\r\n      \"sender\": \"65b2463d709ad87377c503bb\",\r\n      \"content\": \"Hello!\",\r\n      \"timestamp\": \"2024-01-26T12:00:00.000Z\"\r\n    },\r\n    {\r\n      \"sender\": \"65b24e4c20c8c9fba0a2a209\",\r\n      \"content\": \"Hi there!\",\r\n      \"timestamp\": \"2024-01-26T12:05:00.000Z\"\r\n    }\r\n  ],\r\n  \"isGroupChat\": false,\r\n  \"groupName\": \"My Group\",\r\n  \"groupImage\": \"https://cherry.img.pmdstatic.net/fit/https.3A.2F.2Fimg.2Esport.2Egentside.2Ecom.2Fs3.2Ffrgss.2F1024.2Ffootball.2Fdefault_2022-01-31_e172e610-3dcc-4cc1-bba5-df6d02cc0a28.2Ejpeg/640x360/quality/80/kylian-mbappe.jpg\" \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/chats",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"chats"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteChat",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/chats/65b3853df67acf35b329bc1b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"chats",
+								"65b3853df67acf35b329bc1b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllChats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDcxMjgzODcsImV4cCI6MTcwNzE0Mjc4N30.ITj_epYPQwSGxq0ImZgCVnbPLEDuCqSBKKtCtjGFylw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/chats",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"chats"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getChatById",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NWIzYTk3NzUwZmM5ODk0ZWY5MWQwMmYiLCJpYXQiOjE3MDcxMjgzODcsImV4cCI6MTcwNzE0Mjc4N30.ITj_epYPQwSGxq0ImZgCVnbPLEDuCqSBKKtCtjGFylw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/chats/65c0b9b1e6ed7052d90fb9cc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"chats",
+								"65c0b9b1e6ed7052d90fb9cc"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "activityLike",
+			"item": [
+				{
+					"name": "addLike",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"likedBy\": \"65b24e4c20c8c9fba0a2a209\",\r\n  \"activity\": \"65b24017709ad87377c503b5\",\r\n  \"type\": \"like\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activityLikes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityLikes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteActivity",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activityLikes/65b772718ba3593522bdd86f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityLikes",
+								"65b772718ba3593522bdd86f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllLikes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activityLikes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityLikes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getLikesById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activityLikes/65b772718ba3593522bdd86f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityLikes",
+								"65b772718ba3593522bdd86f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "activityComment",
+			"item": [
+				{
+					"name": "addComment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"commentedBy\": \"65b24e4c20c8c9fba0a2a209\",\r\n  \"activity\": \"65b24017709ad87377c503b5\",\r\n  \"comment\": \"This activity was amazing!\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activityComments",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityComments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateComment",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"comment\": \"Comment updated\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/activityComments/65b7732989751ac8340acb8f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityComments",
+								"65b7732989751ac8340acb8f"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteComment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/activityComments/65b7732989751ac8340acb8f",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"activityComments",
+								"65b7732989751ac8340acb8f"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

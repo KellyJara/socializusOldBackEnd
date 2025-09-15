@@ -1,0 +1,603 @@
+openapi: 3.0.0
+info:
+  title: 2024-socializus
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+tags:
+  - name: users
+  - name: activities
+  - name: userLikes
+  - name: organiserRating
+  - name: chat
+  - name: activityLike
+  - name: activityComment
+paths:
+  /users:
+    post:
+      tags:
+        - users
+      summary: addUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                username: miboun
+                email: john1234.doe@example.com
+                password: securepassword
+                profileImage: https://example.com/profile.jpg
+                dateOfBirth: '1990-01-01'
+                firstName: John
+                lastName: Doe
+                city: New York
+                university: Harvard
+                studies: Computer Science
+                phone: 123-456-7890
+                about: I love coding and exploring new technologies!
+                isPhonePublic: false
+                isLastNamePublic: false
+                isBirthdayPublic: false
+                salt: randomsal2t4
+                token: randomtoken124
+                hash: hashedpassword124
+                verificationCode: '123456154'
+                verificationCodeTime: 1643068800000
+                nativeLanguage: English
+                spokenLanguage:
+                  - French
+                  - Spanish
+                hobbies:
+                  - Reading
+                  - Traveling
+                children: 0
+                tobacco: 1
+                alcohol: 2
+                sexe: Male
+                age: 32
+                friends: []
+                friendRequests: []
+                blockList: []
+                usersBlockedMe: []
+                usersBlockedByMe: []
+                chats: []
+                evaluations: []
+                activities: []
+                activityInvitations: []
+                likes: []
+                activityLikes: []
+                isPersonalAccount: false
+                isVerified: false
+                role:
+                  id:
+                    - user1
+                  name:
+                    - User1
+                lastActionTime: '2024-01-24T12:00:00Z'
+                createdAt: '2024-01-24T10:00:00Z'
+                updatedAt: '2024-01-24T12:30:00Z'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - users
+      summary: getAllUsers
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /users/65b238abfd3abe16733a35ff:
+    get:
+      tags:
+        - users
+      summary: getUser:id
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    put:
+      tags:
+        - users
+      summary: puthUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                username: sormok wil bon
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    delete:
+      tags:
+        - users
+      summary: deleteUser
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /login:
+    post:
+      tags:
+        - users
+      summary: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                email: dev7@socializus.org
+                password: securepassword
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /logout:
+    get:
+      tags:
+        - users
+      summary: logout
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /sendVerification:
+    post:
+      tags:
+        - users
+      summary: sendCode
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                email: dev7@socializus.org
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /verifyEmail:
+    post:
+      tags:
+        - users
+      summary: VerifiyExistingUserName
+      requestBody:
+        content: {}
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activities:
+    post:
+      tags:
+        - activities
+      summary: addActivity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                title: Match de football amical
+                description: Rejoignez-nous pour un match de football amical ce week-end.
+                author: 6225f49eaa7d1f3d6b5e4e22
+                date: '2024-02-15'
+                startTime:
+                  hour: 15
+                  minute: 30
+                endTime:
+                  hour: 17
+                  minute: 0
+                location:
+                  address: 123 Rue du Parc, 75001 Paris
+                  latitude: 48.8566
+                  longitude: 2.3522
+                  latitudeDelta: 0.0922
+                  longitudeDelta: 0.0421
+                ages:
+                  - Tous âges
+                ageRestriction: false
+                attendeeLimit: 20
+                hasPrice: true
+                price: 10
+                ticketLink: https://example.com/tickets
+                activityImage: https://example.com/image.jpg
+                infoLine: Apportez vos équipements de sport
+                howToFind: Cherchez le drapeau rouge à l'entrée du parc
+                topic: 5
+                isOnline: false
+                attendees:
+                  - 6225f4b5aa7d1f3d6b5e4e24
+                waitingList: []
+                allowGuests: true
+                allowPhoneNumberDisplay: true
+                friendsOnly: false
+                selectPeople: false
+                repeatEvent: false
+                repeatEventFrequency: Hebdomadaire
+                repeatEventDays:
+                  - Samedi
+                requestCoOrganizers: false
+                coOrganizerGift: T-shirt de l'événement
+                helpForOrganizers: true
+                coOrganizerRequests: []
+                coOrganizerOffers: []
+                whatsappLink: https://chat.whatsapp.com/example
+                fbPageLink: https://www.facebook.com/example
+                fbGroupLink: ''
+                meetupLink: ''
+                telegramLink: https://t.me/example
+                otherLink: ''
+                likes: []
+                comments: []
+                interested: 15
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - activities
+      summary: getAllActivity
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activities/65b25723363d1e4c52b65a95:
+    put:
+      tags:
+        - activities
+      summary: updateActivity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                title: ras l7am
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    delete:
+      tags:
+        - activities
+      summary: deleteActivity
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activities/65e82ded39f85cb9e583e743/join/65e82cc539f85cb9e583e724:
+    post:
+      tags:
+        - activities
+      summary: JoinActivity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                userId: 65e82cc539f85cb9e583e724
+                activityId: 65e82ded39f85cb9e583e743
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activities/65e987e944dc55050f51f6d1/leave/65e9868f44dc55050f51f6ae:
+    post:
+      tags:
+        - activities
+      summary: leaveActivity
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                userId: 65e9868f44dc55050f51f6ae
+                activityId: 65e987e944dc55050f51f6d1
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /userLikes/:
+    post:
+      tags:
+        - userLikes
+      summary: addLike
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                likedBy: 65b2463d709ad87377c503bb
+                likedUser: 65b24e4c20c8c9fba0a2a209
+                type: like
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /userLikes/65b25df33e2c7c338124e9b7:
+    delete:
+      tags:
+        - userLikes
+      summary: deleteUserLike
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /userLikes:
+    get:
+      tags:
+        - userLikes
+      summary: getUserLikes
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /userLikes/65b25f976a1a89e2f7a062dd:
+    get:
+      tags:
+        - userLikes
+      summary: getUserLikeByID
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    delete:
+      tags:
+        - userLikes
+      summary: deleteLikeById
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /organiserRatings:
+    post:
+      tags:
+        - organiserRating
+      summary: addRating
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                ratedBy: 65b238abfd3abe16733a35ff
+                organizer: 607c06c04f7dce1764b7ab1d
+                activity: 65b24017709ad87377c503b5
+                rating: 4
+                comment: This was a great experience!
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - organiserRating
+      summary: getAllRatings
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /organiserRatings/65b37cd726b9fb8dd023cb7a:
+    get:
+      tags:
+        - organiserRating
+      summary: getRatingById
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /organiserRatings/65b76ef7e5d3a7513a9c5900:
+    delete:
+      tags:
+        - organiserRating
+      summary: delete
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /chats:
+    post:
+      tags:
+        - chat
+      summary: addChat
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                participants:
+                  - 65b2463d709ad87377c503bb
+                  - 65b24e4c20c8c9fba0a2a209
+                messages:
+                  - sender: 65b2463d709ad87377c503bb
+                    content: Hello!
+                    timestamp: '2024-01-26T12:00:00.000Z'
+                  - sender: 65b24e4c20c8c9fba0a2a209
+                    content: Hi there!
+                    timestamp: '2024-01-26T12:05:00.000Z'
+                isGroupChat: false
+                groupName: My Group
+                groupImage: >-
+                  https://cherry.img.pmdstatic.net/fit/https.3A.2F.2Fimg.2Esport.2Egentside.2Ecom.2Fs3.2Ffrgss.2F1024.2Ffootball.2Fdefault_2022-01-31_e172e610-3dcc-4cc1-bba5-df6d02cc0a28.2Ejpeg/640x360/quality/80/kylian-mbappe.jpg
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - chat
+      summary: getAllChats
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /chats/65b3853df67acf35b329bc1b:
+    delete:
+      tags:
+        - chat
+      summary: deleteChat
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /chats/65c0b9b1e6ed7052d90fb9cc:
+    get:
+      tags:
+        - chat
+      summary: getChatById
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activityLikes:
+    post:
+      tags:
+        - activityLike
+      summary: addLike
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                likedBy: 65b24e4c20c8c9fba0a2a209
+                activity: 65b24017709ad87377c503b5
+                type: like
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - activityLike
+      summary: getAllLikes
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activityLikes/65b772718ba3593522bdd86f:
+    delete:
+      tags:
+        - activityLike
+      summary: deleteActivity
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    get:
+      tags:
+        - activityLike
+      summary: getLikesById
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activityComments:
+    post:
+      tags:
+        - activityComment
+      summary: addComment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                commentedBy: 65b24e4c20c8c9fba0a2a209
+                activity: 65b24017709ad87377c503b5
+                comment: This activity was amazing!
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+  /activityComments/65b7732989751ac8340acb8f:
+    put:
+      tags:
+        - activityComment
+      summary: updateComment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                comment: Comment updated
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}
+    delete:
+      tags:
+        - activityComment
+      summary: deleteComment
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json: {}

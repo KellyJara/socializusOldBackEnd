@@ -1,0 +1,62 @@
+
+diff --git a/node_modules/react-native-maps/src/createFabricMap.tsx b/node_modules/react-native-maps/src/createFabricMap.tsx
+index abcdefg..hijklmn 100644
+--- a/node_modules/react-native-maps/src/createFabricMap.tsx
++++ b/node_modules/react-native-maps/src/createFabricMap.tsx
+@@ -43,7 +43,7 @@ const createFabricMap = (ViewComponent: React.ComponentType, Commands: any) => {
+     return forwardRef<FabricMapHandle, FabricMapViewProps>((props, ref) => {
+-        const fabricRef = useRef<React.ElementRef<typeof ViewComponent>>(null);
++        const fabricRef = useRef<any>(null);
+ 
+         useImperativeHandle(ref, () => ({
+             async getMarkersFrames(onlyVisible: boolean) {
+                 if (fabricRef.current) {
+                     return NativeAirMapsModule.getMarkersFrames(
+                         findNodeHandle(fabricRef.current) ?? -1,
+                         onlyVisible,
+                     );
+                 } else {
+                     throw new Error('Map is not ready');
+                 }
+             },
+         }));
+ 
+         return <ViewComponent ref={fabricRef} {...props} />;
+     });
+ };
+
+diff --git a/node_modules/react-native-maps/src/decorateMapComponent.ts b/node_modules/react-native-maps/src/decorateMapComponent.ts
+index abcdefg..hijklmn 100644
+--- a/node_modules/react-native-maps/src/decorateMapComponent.ts
++++ b/node_modules/react-native-maps/src/decorateMapComponent.ts
+@@ -128,7 +128,7 @@ const decorateMapComponent = (Component: any, config: any) => {
+     if (config.provider) {
+         const providerInfo = providers[provider];
+     }
+ 
+diff --git a/node_modules/react-native-maps/src/MapView.tsx b/node_modules/react-native-maps/src/MapView.tsx
+index abcdefg..hijklmn 100644
+--- a/node_modules/react-native-maps/src/MapView.tsx
++++ b/node_modules/react-native-maps/src/MapView.tsx
+@@ -760,7 +760,7 @@ class MapView extends React.Component<MapViewProps, MapViewState> {
+     this.map = React.createRef<MapViewNativeComponentType>();
+     this.fabricMap = React.createRef<FabricMapHandle>();
+-    this.fabricMap = React.createRef<FabricMapHandle>();
++    this.fabricMap = React.createRef<any>();
+ 
+diff --git a/node_modules/react-native-maps/src/specs/NativeComponentGoogleMapView.ts b/node_modules/react-native-maps/src/specs/NativeComponentGoogleMapView.ts
+index abcdefg..hijklmn 100644
+--- a/node_modules/react-native-maps/src/specs/NativeComponentGoogleMapView.ts
++++ b/node_modules/react-native-maps/src/specs/NativeComponentGoogleMapView.ts
+@@ -863,7 +863,7 @@ export interface NativeCommands {
+     animateToRegion: (
+         viewRef: React.ElementRef<React.ComponentType>,
+         regionJSON: string,
+         duration: Int32,
+     ) => void;
+     setCamera: (
+         viewRef: React.ElementRef<React.ComponentType>,
+         cameraJSON: string,
+     ) => void;
++    animateCamera: (viewRef: any, cameraJSON: string, duration: Int32) => void;
+ 

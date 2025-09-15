@@ -1,0 +1,15 @@
+version: '3.7'
+
+services: 
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli:latest
+    volumes:
+      - ../../../:/usr/src
+    networks:
+      - ${REVERSE_PROXY_NETWORK}
+networks:
+  reverse-proxy:
+    external: true
+
+
+  

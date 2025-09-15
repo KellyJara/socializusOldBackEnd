@@ -1,0 +1,14 @@
+{
+  "source": {
+    "include": [
+      "."
+    ],
+    "includePattern": ".+\\.js$",
+    "exclude": [
+      "node_modules"
+    ]
+  },
+  "opts": {
+    "destination": "docs/"
+  }
+}

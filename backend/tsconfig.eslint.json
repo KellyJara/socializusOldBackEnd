@@ -1,0 +1,4 @@
+{
+    "extends": "./tsconfig.json",
+    "include": ["src/**/*.ts", "test/**/*.ts"] //, "Server.ts", "ecosystem.config.js, ServerHelper.ts, StartBackend.ts"]
+}

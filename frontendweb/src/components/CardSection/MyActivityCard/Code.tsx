@@ -1,0 +1,196 @@
+// 🇫🇷 Carte affichant les détails d'une activité et gérant le statut utilisateur. (FrameFigma041)
+// 🇬🇧 Card displaying activity details and managing user status. (FrameFigma041)
+
+import React, {useState, useEffect} from 'react';
+import {View, Text, Pressable, Image} from 'react-native';
+import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
+// import AsyncStorage from '@react-native-async-storage/async-storage';
+// import { hostname } from '../../../../hostName/hostName';
+import {Vectors} from '../../../constants/Vectors';
+import {activitiesIcon} from '../../../constants/VectorsOnOff/ActivityListIcon';
+
+//import contexts
+
+//import services
+import {authorServices} from '../../../services/activities/auhorServices';
+import {ActivityServices} from '../../../services/activities/ActivityServices';
+import {RootState} from '../../../redux/Store';
+import {useDispatch, useSelector} from 'react-redux';
+import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import IUser from '../../../types/User/IUser';
+import IActivity from '../../../types/Activity/IActivity';
+
+// import styless
+import styles from './Styles/Web';
+
+const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string}) => {
+  const navigation: NavigationProp<ParamListBase> = useNavigation();
+  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+  const {translations} = useSelector((state: RootState) => state.language);
+  const dispatch = useDispatch();
+
+  const setAuthor = (data: IUser) => {
+    dispatch(
+      ActivitiesSlice.actions.setAuthor({
+        ...data,
+      }),
+    );
+  };
+  const setActivityView = (data: IActivity) => {
+    dispatch(
+      ActivitiesSlice.actions.setActivityView({
+        ...data,
+      }),
+    );
+  };
+
+  const getActAuthor = async (authorID: string) => {
+    try {
+      const author = await authorServices.getAuthor(authorID);
+      setAuthorDetails(author);
+    } catch (error) {
+      console.error("Erreur lors de la récupération de l'auteur de l'activité:", error);
+    }
+  };
+
+  useEffect(() => {
+    getActAuthor(activity.author);
+    return () => {
+      setAuthorDetails(null);
+    };
+  }, [activity.author]);
+
+  const userStatus = {
+    participant: activity?.attendees?.length ? activity.attendees.includes(userId) : false,
+    inWaitingList: activity?.waitingList?.length ? activity.waitingList.includes(userId) : false,
+  };
+
+  const displayActivityDetails = async () => {
+    if (authorDetails !== null) {
+      setAuthor(authorDetails);
+    }
+    const response = await ActivityServices.getActivity(activity._id);
+    const act = response.data;
+    if (new Date(activity.date).getTime() > new Date().getTime()) setActivityView(activity);
+    else setActivityView({...act, isPassed: true
+      });
+    navigation.navigate('Activity', {activityId: activity._id});
+  };
+
+  const formatString = (inputString: string, maxCharactersPerLine = 64) => {
+    // Éliminer les retours à la ligne et les espaces en début et fin de chaîne
+    const trimmedString = inputString.trim().replace(/\n/g, '');
+
+    // Vérifier si la chaîne est plus longue que la limite par ligne
+    if (trimmedString.length > maxCharactersPerLine) {
+      // Tronquer la chaîne après 62 caractères et ajouter ".."
+      return trimmedString.slice(0, maxCharactersPerLine - 2) + '..';
+    } else {
+      return trimmedString;
+    }
+  };
+
+  const getPins = () => {
+    return activity.infoLine ? (
+      <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
+    ) : activity.metroStation ? (
+      <Vectors.Metro style={styles.NotificationsVectors} />
+    ) : (
+      <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
+    );
+  };
+
+  const getLocationInfo = (): string => {
+    const postalCode: string = activity.location?.postalCode ?? '';
+    let location = '';
+
+    if (activity.infoLine) {
+      location = 'Online';
+    } else if (postalCode.length > 0) {
+      location = postalCode;
+    }
+
+    return location;
+  };
+
+  return (
+    <Pressable
+      style={[
+        styles.activityCard,
+        userStatus.participant && styles.activityCardParticipant,
+        userStatus.inWaitingList && styles.activityCardWaitingList,
+      ]}
+      onPress={displayActivityDetails}>
+      <View style={styles.rightSide}>
+        <View style={styles.iconContainer}>
+          <View style={styles.circle}>
+            <Text style={[styles.circleText, {fontSize: (activity?.price ?? 0) > 0 ? 10 : 4}]}>{(activity?.price ?? 0) > 0 ? '$' : 'GRATUIT'}</Text>
+          </View>
+        </View>
+        <View style={styles.centerItemUp}>
+          <View style={styles.activityTitleContainer}>
+            <Text style={styles.activityTitle}>★ {formatString(activity.title)} ★</Text>
+          </View>
+          <View style={styles.authorImageView}>
+            {authorDetails ? <Image source={{uri: authorDetails.profileImage}} style={styles.authorImage} /> : null}
+          </View>
+        </View>
+        <View style={styles.centerItem}>
+          <View style={styles.userStatusTagContainer}>
+            <View
+              style={[
+                styles.userStatusTag,
+                userStatus.participant
+                  ? styles.userStatusTagParticipant
+                  : userStatus.inWaitingList
+                  ? styles.userStatusTagWaitingList
+                  : styles.userStatusTagTopic,
+              ]}>
+              <Text style={styles.userStatusTagText}>
+                {userStatus.participant
+                  ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendeeCard
+                  : userStatus.inWaitingList
+                  ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonWaitingList
+                  : activitiesIcon[activity.topic]?.activityTitle ||
+                    translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonTitleActivity}
+              </Text>
+            </View>
+          </View>
+          <View style={styles.bottomItem}>
+            <View style={[styles.bottomItemCenter, {minWidth: 70}]}>
+              <View>
+                <Vectors.NavbarMembersBottom style={styles.NotificationsVectors} />
+              </View>
+              <Text style={styles.textParticipants}>
+                {activity.attendeeLimit != null
+                  ? activity.attendeeLimit === 1000000
+                    ? activity.attendees?.length ?? 0
+                    : `${activity.attendees?.length ?? 0}/${activity.attendeeLimit}`
+                  : activity.attendees?.length ?? 0}
+              </Text>
+            </View>
+            <View style={[styles.bottomItemCenter, {marginLeft: 20}]}>
+              <View style={{marginRight: 5, marginBottom: 5}}>{getPins()}</View>
+              <Text>{getLocationInfo()}</Text>
+            </View>
+          </View>
+          <View style={styles.timeContainer}>
+            <Text style={styles.activityTime}>
+              {activity.startTime?.hour}:{activity.startTime.minute > 9 ? activity.startTime?.minute : `0${activity.startTime?.minute}`}
+            </Text>
+            {activity.endTime && (
+              <>
+                <Text style={styles.activityTime}> - </Text>
+                <Text style={styles.activityTime}>
+                  {activity.endTime?.hour}:{activity.endTime.minute > 9 ? activity.endTime?.minute : `0${activity.endTime?.minute}`}
+                </Text>
+              </>
+            )}
+          </View>
+        </View>
+      </View>
+    </Pressable>
+  );
+};
+
+export default MyActivityCard;

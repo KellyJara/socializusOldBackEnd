@@ -1,0 +1,86 @@
+version: '3.7'
+
+services: 
+  sonarqube:
+    image: sonarqube:9.9.5-community
+    container_name: sonarqube
+    depends_on:
+      - db
+    environment:
+      SONAR_JDBC_URL: ${SONAR_JDBC_URL}
+      SONAR_JDBC_USERNAME: ${SONAR_JDBC_USERNAME}
+      SONAR_JDBC_PASSWORD: ${SONAR_JDBC_PASSWORD}
+      SONAR_SEARCH_HTTPREQUESTTIMEOUT: ${SONAR_SEARCH_HTTPREQUESTTIMEOUT} # Adjust timeout value as needed
+    # SONAR_ES_JAVA_ADDITIONAL: ${SONAR_ES_JAVA_ADDITIONAL}
+    volumes:
+    # - ../../docker/conf/sonarqube/sonar.properties:/opt/sonarqube/conf/sonar.properties
+      - sonarqube_conf:/opt/sonarqube/conf
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+    # - sonarqube_extensions:/opt/sonarqube/extensions
+      - ../../conf/sonarqube/original-sonar-javascript-plugin-10.15.0-SNAPSHOT.jar:/opt/sonarqube/extensions/plugins/original-sonar-javascript-plugin-10.15.0-SNAPSHOT.jar
+    networks:
+      - TraefikGlobalProxy 
+      - MySocializusNetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=TraefikGlobalProxy"
+      - "traefik.http.routers.sonarqube-secure.entrypoints=websecure"
+      - "traefik.http.routers.sonarqube-secure.rule=Host(`${SONARQUBE_URL}`)"
+      - "traefik.http.routers.sonarqube-secure.service=sonarqube"
+      - "traefik.http.services.sonarqube.loadbalancer.server.port=${SONARQUBE_PORT}"
+#     - "traefik.http.routers.sonarqube-secure.middlewares=ipwhitelist-for-socializus-tools@file" # we apply our middleware 
+#   cpus: 0.5  # Limiting to half a CPU core
+  db:
+    image: postgres:12
+    container_name: postgresql
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgresql:/var/lib/postgresql
+      - postgresql_data:/var/lib/postgresql/data
+    networks:
+      - TraefikGlobalProxy 
+      - MySocializusNetwork
+
+# portainer:
+#   image: portainer/portainer-ce:2.17.1-alpine
+#   container_name: portainer
+#   security_opt:
+#     - no-new-privileges:true
+#   command:
+#     - '--admin-password=${PORTAINER_ADMIN_PASSWORD}'
+#     - '--no-analytics'
+#   networks:
+#     - TraefikGlobalProxy
+#   volumes:
+#     - /etc/localtime:/etc/localtime:ro
+#     - /var/run/docker.sock:/var/run/docker.sock:ro
+#     - portainer-data:/data
+#   labels:
+#     - "traefik.enable=true"
+#     - "traefik.docker.network=TraefikGlobalProxy"
+#     - "traefik.http.routers.portainer-secure.entrypoints=websecure"
+#     - "traefik.http.routers.portainer-secure.rule=Host(`${PORTAINER_URL}`)"
+#     - "traefik.http.routers.portainer-secure.service=portainer"
+#     - "traefik.http.services.portainer.loadbalancer.server.port=${PORTAINER_PORT}"   
+#     - "traefik.http.routers.portainer-secure.middlewares=ipwhitelist-for-socializus-tools@file" # we apply our middleware 
+
+networks:
+  MySocializusNetwork:
+    driver: bridge
+  TraefikGlobalProxy:
+    external: true
+volumes:
+  sonarqube_conf:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:
+  sonarqube_bundled-plugins:
+  postgresql:
+  postgresql_data:
+  #portainer-data:
+
+  

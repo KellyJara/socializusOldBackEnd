@@ -1,0 +1,36 @@
+version: "3.3"
+networks:
+  reverse-proxy:
+    external: true
+  back:
+    driver: bridge
+services:
+  traefik:
+    image: "traefik:v2.2"
+    container_name: "traefik"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - .env
+    networks:
+      - ${REVERSE_PROXY_NETWORK}
+      - back
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - $PWD/devops/env/local/traefikV2/${CONFIG_TRAEFIK_FILENAME}:/etc/traefik/traefik.yaml
+      - $PWD/devops/env/local/ssl/certificats:/tools/certs
+      - $PWD/devops/env/local/traefikV2/config-ssl.yml:/etc/traefik/dynamic_conf/config-ssl.yml:ro
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${REVERSE_PROXY_NETWORK}
+      # Dashboard
+      traefik.http.routers.socle-traefik-secure.service: "api@internal"
+      # HTTPS
+      traefik.http.services.traefik.loadbalancer.server.port: "8080"
+      traefik.http.routers.socle-traefik-secure.tls: "true"
+      traefik.http.routers.socle-traefik-secure.entrypoints: "websecure"
+      traefik.http.routers.socle-traefik-secure.rule: "Host(`${TRAEFIK_DOMAIN}`)"

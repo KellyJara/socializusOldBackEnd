@@ -1,0 +1,159 @@
+version: '3.8'
+services:
+  nginx-front:
+    container_name: socializus_nginx_front_web
+    build:
+      context: ../../
+      dockerfile: docker/images/nginx/Dockerfile.ProdNginxFront
+    restart: always
+    volumes:
+      - ../../../frontendweb/web-build:/usr/share/nginx/html/:z,ro
+      - ../../docker/conf/nginx/nginx-front.conf:/etc/nginx/conf.d/default.conf:z,ro
+    depends_on:
+      back:
+        condition: service_healthy
+    networks:
+      - MySocializusNetwork
+      - TraefikGlobalProxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=TraefikGlobalProxy"
+      - "traefik.http.routers.nginx-front-secure.entrypoints=websecure"
+      - "traefik.http.routers.nginx-front-secure.rule=Host(`${NGINX_FRONT_URL}`)"
+      - "traefik.http.routers.nginx-front-secure.service=nginx-front"
+      - "traefik.http.services.nginx-front.loadbalancer.server.port=${NGINX_FRONT_PORT}"
+  back:
+    container_name: socializus_backend
+    build:
+      context: ../../../backend
+      dockerfile: ../devops/docker/images/express/Dockerfile
+      args:
+        BACKEND_PORT: ${BACKEND_PORT}
+    command: sh -c "yarn install && npm run pm2-prod"
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    environment:
+      - NODE_ENV=${NODE_ENV}
+      - INSTANCES_NUM=${INSTANCES_NUM}
+      - BACKEND_PORT=${BACKEND_PORT}
+      - BACKEND_URL=${BACKEND_URL}
+      - DATABASE_URL=${DATABASE_URL}
+      - CORS_ORIGINS=${CORS_ORIGINS}
+#     - DATABASE_SSL=${DATABASE_SSL}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_USER=${REDIS_USER}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - CRYPTO_SECRET=${CRYPTO_SECRET}
+      - SECRET_JWT=${SECRET_JWT}
+      - MAIL_MAILER=${MAIL_MAILER}
+      - MAIL_HOST=${MAIL_HOST}
+      - MAIL_PORT=${MAIL_PORT}
+      - MAIL_USERNAME=${MAIL_USERNAME}
+      - MAIL_PASSWORD=${MAIL_PASSWORD}
+      - MAIL_ENCRYPTION=${MAIL_ENCRYPTION}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS}
+      - MAIL_SUBJECT=${MAIL_SUBJECT}
+      - MAIL_FROM_NAME=${MAIL_FROM_NAME}
+      - OAUTH2_CLIENT_ID=${OAUTH2_CLIENT_ID}
+      - OAUTH2_CLIENT_SECRET=${OAUTH2_CLIENT_SECRET}
+      - OAUTH2_REDIRECT_URI=${OAUTH2_REDIRECT_URI}
+      - OAUTH2_REFRESH_TOKEN=${OAUTH2_REFRESH_TOKEN}
+      - ELASTIC_APM_SERVICE_NAME=${ELASTIC_APM_SERVICE_NAME}
+      - ELASTIC_APM_SECRET_TOKEN=${ELASTIC_APM_SECRET_TOKEN}
+      - ELASTIC_APM_SERVER_URL=${ELASTIC_APM_SERVER_URL}
+      - IMAGE_UPLOAD_URL=${IMAGE_UPLOAD_URL}
+      - IMAGE_DELETE_URL=${IMAGE_DELETE_URL}
+    volumes:
+      - ../../../backend/:/usr/src/app
+#     - node_modules_backend:/usr/src/app/node_modules
+    networks:
+      - MySocializusNetwork
+      - MongoDBNetwork
+      - TraefikGlobalProxy
+    depends_on:
+      - mongodb
+      - redis
+#     - elasticsearch:
+#         condition: service_started
+#     - apm-server:
+#         condition: service_started
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=TraefikGlobalProxy"
+      - "traefik.http.routers.back-secure.entrypoints=websecure"
+      - "traefik.http.routers.back-secure.rule=Host(`${BACKEND_URL}`)"
+      - "traefik.http.routers.back-secure.service=back"
+      - "traefik.http.services.back.loadbalancer.server.port=${BACKEND_PORT}"
+#     - "traefik.http.routers.back-secure.middlewares=ipwhitelist-for-socializus-tools@file"
+  redis:
+    container_name: socializus_redis_service
+    image: redis:6.2-alpine
+    environment:
+ #    - REDIS_PASSWORD=${REDIS_PASSWORD}
+ #      ALLOW_EMPTY_PASSWORD is recommended only for development.
+      - ALLOW_EMPTY_PASSWORD=no
+ #    - REDIS_DISABLE_COMMANDS=FLUSHDB,FLUSHALL
+ #  ports:
+ #    - '6379:6379'
+ #  entrypoint: redis-server --appendonly yes
+    command: redis-server --save 20 1 --loglevel warning --requirepass $REDIS_PASSWORD
+    restart: always
+    volumes:
+      - redis-cache:/data
+    networks:
+      - TraefikGlobalProxy
+      - MySocializusNetwork
+      - MongoDBNetwork
+  mongodb:
+    container_name: socializus_mongodb
+    image: mongo:6.0
+    command: mongod --auth
+    restart: always
+    ports:
+      - 27017:27017
+    environment:
+      - MONGO_INITDB_ROOT_DATABASE=${MONGO_DB_ADMIN_DATABASE}
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_DB_ADMIN_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_DB_ADMIN_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_DB_CUSTOM_DATABASE}
+      - MONGO_INITDB_USERNAME=${MONGO_DB_CUSTOM_USERNAME}
+      - MONGO_INITDB_PASSWORD=${MONGO_DB_CUSTOM_PASSWORD}
+    volumes:
+#     seeding scripts
+      - ../../docker/script/mongodb/mongo-entrypoint:/docker-entrypoint-initdb.d
+#     named volumes
+      - mongodb:/data/db
+      - mongoconfig:/data/configdb
+    networks:
+      MongoDBNetwork:
+        ipv4_address: 172.20.0.10
+#   labels:
+#     - "traefik.enable=true"
+#     - "traefik.docker.network=MongoDBNetwork"
+#     - "traefik.http.routers.mongodb-secure.entrypoints=websecure"
+#     - "traefik.http.routers.mongodb-secure.rule=Host(`${MONGODB_URL}`)"
+#     - "traefik.http.routers.mongodb-secure.service=mongodb"
+#     - "traefik.http.services.mongodb.loadbalancer.server.port=${MONGODB_PORT}"
+#     - "traefik.http.routers.mongodb-secure.middlewares=ipwhitelist-for-socializus-tools@file"
+volumes:
+# default dir on Ubuntu: /var/lib/docker/volumes
+  mongodb:
+  mongoconfig:
+  redis-cache:
+networks:
+  MySocializusNetwork:
+    driver: bridge
+  TraefikGlobalProxy:
+    external: true
+  MongoDBNetwork:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
