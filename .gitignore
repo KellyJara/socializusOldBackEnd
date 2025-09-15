@@ -137,3 +137,12 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+.DS_Store
+devops/.DS_Store
+devops/env/.DS_Store
+frontendmobile/.DS_Store
+frontendmobile/android/.DS_Store
+frontendmobile/ios/.DS_Store
+frontendmobile/src/.DS_Store
+frontendweb/.DS_Store
+frontendweb/src/.DS_Store
