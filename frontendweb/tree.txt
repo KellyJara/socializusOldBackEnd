@@ -1,0 +1,1535 @@
+./
+├── __tests__/
+│   └── App.test.tsx
+├── .bundle/
+│   └── config
+├── .webpack_cache/
+│   └── default-development/
+│       ├── 0.pack
+│       ├── 1.pack
+│       ├── 10.pack
+│       ├── 100.pack
+│       ├── 101.pack
+│       ├── 102.pack
+│       ├── 103.pack
+│       ├── 104.pack
+│       ├── 105.pack
+│       ├── 106.pack
+│       ├── 107.pack
+│       ├── 108.pack
+│       ├── 109.pack
+│       ├── 11.pack
+│       ├── 110.pack
+│       ├── 111.pack
+│       ├── 112.pack
+│       ├── 113.pack
+│       ├── 114.pack
+│       ├── 115.pack
+│       ├── 116.pack
+│       ├── 117.pack
+│       ├── 118.pack
+│       ├── 119.pack
+│       ├── 12.pack
+│       ├── 120.pack
+│       ├── 121.pack
+│       ├── 122.pack
+│       ├── 123.pack
+│       ├── 124.pack
+│       ├── 125.pack
+│       ├── 126.pack
+│       ├── 127.pack
+│       ├── 128.pack
+│       ├── 129.pack
+│       ├── 13.pack
+│       ├── 130.pack
+│       ├── 131.pack
+│       ├── 132.pack
+│       ├── 133.pack
+│       ├── 134.pack
+│       ├── 135.pack
+│       ├── 136.pack
+│       ├── 137.pack
+│       ├── 138.pack
+│       ├── 139.pack
+│       ├── 14.pack
+│       ├── 140.pack
+│       ├── 141.pack
+│       ├── 142.pack
+│       ├── 143.pack
+│       ├── 144.pack
+│       ├── 145.pack
+│       ├── 146.pack
+│       ├── 147.pack
+│       ├── 148.pack
+│       ├── 149.pack
+│       ├── 15.pack
+│       ├── 150.pack
+│       ├── 151.pack
+│       ├── 152.pack
+│       ├── 153.pack
+│       ├── 154.pack
+│       ├── 155.pack
+│       ├── 156.pack
+│       ├── 157.pack
+│       ├── 158.pack
+│       ├── 16.pack
+│       ├── 17.pack
+│       ├── 18.pack
+│       ├── 19.pack
+│       ├── 2.pack
+│       ├── 20.pack
+│       ├── 21.pack
+│       ├── 22.pack
+│       ├── 23.pack
+│       ├── 24.pack
+│       ├── 25.pack
+│       ├── 26.pack
+│       ├── 27.pack
+│       ├── 28.pack
+│       ├── 29.pack
+│       ├── 3.pack
+│       ├── 30.pack
+│       ├── 31.pack
+│       ├── 32.pack
+│       ├── 33.pack
+│       ├── 34.pack
+│       ├── 35.pack
+│       ├── 36.pack
+│       ├── 37.pack
+│       ├── 38.pack
+│       ├── 39.pack
+│       ├── 4.pack
+│       ├── 40.pack
+│       ├── 41.pack
+│       ├── 42.pack
+│       ├── 43.pack
+│       ├── 44.pack
+│       ├── 45.pack
+│       ├── 46.pack
+│       ├── 47.pack
+│       ├── 48.pack
+│       ├── 49.pack
+│       ├── 5.pack
+│       ├── 50.pack
+│       ├── 51.pack
+│       ├── 52.pack
+│       ├── 53.pack
+│       ├── 54.pack
+│       ├── 55.pack
+│       ├── 56.pack
+│       ├── 57.pack
+│       ├── 58.pack
+│       ├── 59.pack
+│       ├── 6.pack
+│       ├── 60.pack
+│       ├── 61.pack
+│       ├── 62.pack
+│       ├── 63.pack
+│       ├── 64.pack
+│       ├── 65.pack
+│       ├── 66.pack
+│       ├── 67.pack
+│       ├── 68.pack
+│       ├── 69.pack
+│       ├── 7.pack
+│       ├── 70.pack
+│       ├── 71.pack
+│       ├── 72.pack
+│       ├── 73.pack
+│       ├── 74.pack
+│       ├── 75.pack
+│       ├── 76.pack
+│       ├── 77.pack
+│       ├── 78.pack
+│       ├── 79.pack
+│       ├── 8.pack
+│       ├── 80.pack
+│       ├── 81.pack
+│       ├── 82.pack
+│       ├── 83.pack
+│       ├── 84.pack
+│       ├── 85.pack
+│       ├── 86.pack
+│       ├── 87.pack
+│       ├── 88.pack
+│       ├── 89.pack
+│       ├── 9.pack
+│       ├── 90.pack
+│       ├── 91.pack
+│       ├── 92.pack
+│       ├── 93.pack
+│       ├── 94.pack
+│       ├── 95.pack
+│       ├── 96.pack
+│       ├── 97.pack
+│       ├── 98.pack
+│       ├── 99.pack
+│       ├── index.pack
+│       └── index.pack.old
+├── .yarn/
+│   ├── releases/
+│   │   └── yarn-4.4.1.cjs
+│   └── install-state.gz
+├── hostName/
+│   ├── hostName.backup
+│   ├── hostName.js
+│   └── hostName.js.backup
+├── patches/
+│   ├── react-native-image-crop-tools+1.6.4.patch
+│   └── react-native-maps-1.22.0.patch
+├── public/
+│   ├── assets/
+│   │   └── LogoSocializus.png
+│   ├── global.css
+│   └── index.html
+├── src/
+│   ├── assets/
+│   │   ├── Images/
+│   │   │   └── General/
+│   │   │       └── SettingsGif.gif
+│   │   ├── Asset.d.ts
+│   │   └── ReadMe.md
+│   ├── components/
+│   │   ├── ActivitySection/
+│   │   │   ├── ActivityDetailsAdressMapComponent/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsAuthorOrganiserComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsBecomeCoOrganiserComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsDescriptionComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsHeaderComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsMetroOrPostalDisplayComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsParticipantsDisplayComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsRequestCoOrganisersComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsScrollBarParticipantsComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   ├── Code.tsx
+│   │   │   │   └── JoinWaitlist.tsx
+│   │   │   ├── ActivityDetailsUserListHorizontalComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── CoOrganizeButtonComponent/
+│   │   │       └── Code.tsx
+│   │   ├── BannerSection/
+│   │   │   ├── ActivityDetailsAddressBanner/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MyActivitiesDisplayBanner/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MyActivityOnlineBanner/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── ProfilActivitiesBanner/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── ButtonSection/
+│   │   │   ├── AccountTypeSelector/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsBottomButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsOnlinePopupButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsTopButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityFiltersCheckboxButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityLikeButton/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityParticipateButton/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── AddFriendButton/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── BlockUserButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── BurgerButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── BuyTicketButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── FiltersButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── InviteFriendButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LogoutButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── NextButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── PressButton/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── PreviousButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── SeeMoreButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── SelectWithIconButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── SponsorshipSwitchButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   ├── SwitchButton/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserChatButton/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserLikeButton/
+│   │   │   │   └── Code.tsx
+│   │   │   └── VipBoardExplanationButton/
+│   │   │       └── Code.tsx
+│   │   ├── CardSection/
+│   │   │   ├── ActivitiesLikeNotificationCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── FriendAddedNotificationCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LevelCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleMobile.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LikedNotificationCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MyActivityCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ParticpantsCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserCard/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserCardBasic/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserCardFriend/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserCardHorizontal/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── UserCardNetwork/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── VisitedNotificationCard/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── DrawerNavigator/
+│   │   │   ├── DrawerWeb/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   ├── Code.tsx
+│   │   │   │   ├── StyleWeb.tsx
+│   │   │   │   └── WebDrawerContext.tsx
+│   │   │   └── HeaderLeftArrow/
+│   │   │       ├── BackToActivities.tsx
+│   │   │       └── BackToVipBagdes.tsx
+│   │   ├── GeneralSection/
+│   │   │   ├── ErrorMessageGeneralComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── ErrorMessage.tsx
+│   │   │   ├── InputScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LanguagesFlagsComponent/
+│   │   │   │   ├── LanguagesFlags.tsx
+│   │   │   │   └── LanguagesFlagsSquare.tsx
+│   │   │   ├── NotificationBulles/
+│   │   │   │   ├── OnlineStatus.tsx
+│   │   │   │   └── OrganizerFriend.tsx
+│   │   │   ├── OnlineUsersComponent/
+│   │   │   │   ├── OnlineFriends.tsx
+│   │   │   │   └── OnlineUsers.tsx
+│   │   │   ├── Permissions/
+│   │   │   │   ├── PermissionIOS.tsx
+│   │   │   │   ├── PermissionsAndroid.tsx
+│   │   │   │   └── PermissionsWeb.tsx
+│   │   │   ├── SliderComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── SliderComponent.tsx
+│   │   │   ├── TextInputCustom/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleMobile.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── TextInputCustomSizeComponent/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── VectorsOnOffComponent/
+│   │   │       └── VectorsOnOff.tsx
+│   │   ├── ImageCropperSection/
+│   │   │   ├── ImageActivityCrop/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   ├── CanvasPreview.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ImageProfileCrop/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── useDebounceEffect.tsx
+│   │   ├── MessageSection/
+│   │   │   ├── MessageBuddle/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MessageViewers/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Android.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── PreviewChatItem/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── code.tsx
+│   │   │   └── PrivateChatNavigationHeader/
+│   │   │       ├── styles/
+│   │   │       │   ├── StyleDesktop.ts
+│   │   │       │   ├── StyleMobile.ts
+│   │   │       │   └── StyleTablet.ts
+│   │   │       └── Code.tsx
+│   │   ├── ModalPopUpModule/
+│   │   │   ├── AddFriendPopUpSection/
+│   │   │   │   ├── BirthdayInputScreen/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CompleteProfileToChatScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   ├── Code.tsx
+│   │   │   │   │   └── OnlyFriendsCanChatModal.tsx
+│   │   │   │   ├── EmailInputScreen/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── LastNameInputScreen/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── MemberNumberInputScreen/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── PhoneInputScreen/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── Step1InputScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── Step2ConfirmationScreen/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   └── ModalSection/
+│   │   │       ├── ActivityAdressModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityChatModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityDateConfirmationModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── ActivityDateConfirmationModal.tsx
+│   │   │       ├── ActivityDeleteModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityDeleteRepeatModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityDetails/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityDetailsModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   ├── Code.tsx
+│   │   │       │   └── MyModal.tsx
+│   │   │       ├── ActivityDetailsOnlineJoinOrCopyPopup/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityEditRepeatModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityJoinWaitingListModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ActivityListParticipateModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── AddFriendModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── BecomeCoOrganiserConfirmationModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   ├── ConfirmationModal.tsx
+│   │   │       │   ├── CreateRequestModal.tsx
+│   │   │       │   └── ExistingRequestModal.tsx
+│   │   │       ├── ChatModal/
+│   │   │       │   ├── ChatMenuModal/
+│   │   │       │   │   ├── Styles/
+│   │   │       │   │   │   └── Web.ts
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ConfirmDeleteModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── ConfirmDeleteModal.tsx
+│   │   │       ├── LocationPermissionModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── ShadowBanModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── SuccesModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── UnavailableFeatureModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── UnbanModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── UserDeleteModal/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       └── WeekDayModal/
+│   │   │           ├── Styles/
+│   │   │           │   └── Web.ts
+│   │   │           └── Code.tsx
+│   │   ├── NavigatorsSection/
+│   │   │   ├── ActivitiesNavigator/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ActivityDetailsNavigator/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── BottomNavigator/
+│   │   │   │   ├── BottomGreenNavigator/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── BottomWhiteNavigator/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   ├── CalendarNavigator/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── GreenHeader/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MainNavigator/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MembersNavigator/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── SettingsNavigator/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── TopNavigator/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── StyleDesktop.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── TopTabNavigator/
+│   │   │       └── Code.tsx
+│   │   ├── NotificationSection/
+│   │   │   └── StarRating.tsx
+│   │   ├── PickerSection/
+│   │   │   ├── ActivityImagePicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── AddressAutoAcitivitiesPicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   ├── AddressAutoActivitesPicker.tsx
+│   │   │   │   └── AddressAutoPickerActivity.tsx
+│   │   │   ├── AddressMapPickerWeb/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   ├── AddressMapWebPicker.tsx
+│   │   │   │   └── Maps.tsx
+│   │   │   ├── AdressAutoProfilePicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleMobile.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── DatePicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── DateWheelPicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ImagePicker/
+│   │   │   │   ├── ImagePickerWeb.tsx
+│   │   │   │   └── ProfileImagePickerModal.tsx
+│   │   │   ├── PhonePicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── TimePicker/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── UnsplashPicker/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── ProfileSection/
+│   │   │   ├── HorizontalScrollWrapper/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LanguageSelector/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MultipleProfilePictures/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ProfileMedal/
+│   │   │   │   ├── DiamondStarMedals/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── EmeraldStartMedals/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── GoldStartMedals/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── NoStarMedals/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── RubyStartMedals/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── ProgressBar/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── Rating/
+│   │   │   │   ├── OrganizerRate/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── OrganizerRating.tsx
+│   │   │   │   ├── StarRating/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── StarRatingAverage/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   └── UniqueUserName/
+│   │   │       └── Code.tsx
+│   │   ├── ProgressBarSection/
+│   │   │   ├── Styles/
+│   │   │   │   └── Web.ts
+│   │   │   └── Code.tsx
+│   │   ├── RewardsSection/
+│   │   │   ├── MedalRewards/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── MedalsPopup/
+│   │   │       ├── Styles/
+│   │   │       │   ├── StyleDesktop.ts
+│   │   │       │   ├── StyleMobile.ts
+│   │   │       │   └── StyleTablet.ts
+│   │   │       └── Code.tsx
+│   │   └── TopicsSection/
+│   │       ├── ActivityTopicsComponent/
+│   │       │   ├── Styles/
+│   │       │   │   └── Web.ts
+│   │       │   └── Code.tsx
+│   │       └── TopicsComponent/
+│   │           └── Code.tsx
+│   ├── constants/
+│   │   ├── VectorsOnOff/
+│   │   │   ├── ActivityListIcon.tsx
+│   │   │   └── VectorsOnOff.tsx
+│   │   ├── Images.tsx
+│   │   ├── index.tsx
+│   │   └── Vectors.tsx
+│   ├── contexts/
+│   │   ├── ActivityModalContext.tsx
+│   │   ├── ActivityUpdateContext.tsx
+│   │   └── ErrorContext.tsx
+│   ├── data/
+│   │   └── Slides.ts
+│   ├── json/
+│   │   └── Emoji/
+│   │       └── EmojiData.json
+│   ├── navigation/
+│   │   ├── LoggedInScreens.tsx
+│   │   ├── Navigator.tsx
+│   │   └── SettingsWrapper.tsx
+│   ├── pages/
+│   │   ├── AchievementModule/
+│   │   │   ├── CupsAndAwardsScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── RewardScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── VipBadgesSection/
+│   │   │   │   ├── VipBadgeAdvantagesDiamondScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── VipBadgeAdvantagesEmeraldScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── VipBadgeAdvantagesGoldScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── VipBadgeAdvantagesRubyScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── VipBadgeExplanationSelector/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── StyleDesktop.ts
+│   │   │   │       └── Code.tsx
+│   │   │   └── VipBoardExplanationScreen/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── ActivityModule/
+│   │   │   ├── ActivityDetailsSection/
+│   │   │   │   ├── ActivityDetailsResponsive/
+│   │   │   │   │   ├── Code.tsx
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── ActivityDetailsScreens/
+│   │   │   │       ├── ActivityDetailsAddressScreen/
+│   │   │   │       │   ├── Styles/
+│   │   │   │       │   │   ├── StyleMobile.ts
+│   │   │   │       │   │   └── StyleTablet.ts
+│   │   │   │       │   ├── ActivityDetailsAddressSecretScreen.tsx
+│   │   │   │       │   └── Code.tsx
+│   │   │   │       ├── ActivityDetailsAttendeesScreen/
+│   │   │   │       │   ├── Styles/
+│   │   │   │       │   │   └── Web.ts
+│   │   │   │       │   └── Code.tsx
+│   │   │   │       ├── ActivityDetailsChatScreen/
+│   │   │   │       │   ├── Styles/
+│   │   │   │       │   │   └── Web.ts
+│   │   │   │       │   └── Code.tsx
+│   │   │   │       ├── ActivityDetailsDescriptionScreen/
+│   │   │   │       │   ├── Styles/
+│   │   │   │       │   │   ├── StyleMobile.ts
+│   │   │   │       │   │   └── StyleTablet.ts
+│   │   │   │       │   └── Code.tsx
+│   │   │   │       ├── ActivityDetailsFreeShooterScreen/
+│   │   │   │       │   ├── Styles/
+│   │   │   │       │   │   └── Web.ts
+│   │   │   │       │   └── Code.tsx
+│   │   │   │       └── ActivityDetailsOnlineScreen/
+│   │   │   │           ├── Styles/
+│   │   │   │           │   ├── StyleMobile.ts
+│   │   │   │           │   └── StyleTablet.ts
+│   │   │   │           └── Code.tsx
+│   │   │   ├── CreateActivitySection/
+│   │   │   │   ├── CreateActivityAddressOfStepsScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityAmbassadorFeaturesScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityCustomizingStepsScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityDescriptionScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityHelpForOrganizersScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityLocationSection/
+│   │   │   │   │   ├── CreateActivityAdresseScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── CreateActivityGoogleMapsScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── CreateActivityOnlineScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityManageParticipationScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityPremiumFeaturesScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateActivityTopicScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateClassicOrStepByStepActivityScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   ├── DuplicateActivitySection/
+│   │   │   │   ├── DuplicateActivityAddressOfStepsScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityAmbassadorFeaturesScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityCustomizingStepsScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityDescriptionScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityHelpForOrganizersScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityLocationSection/
+│   │   │   │   │   ├── DuplicateActivityAdresseScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── DuplicateActivityGoogleMapsScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── DuplicateActivityOnlineScreen/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityManageParticipationScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityPremiumFeaturesScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityTopicScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateActivityVipOrUserWithAStarScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── DuplicateClassicOrStepByStepActivityScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   └── EditActivitySection/
+│   │   │       ├── EditActivityAddressOfStepsScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityAmbassadorFeaturesScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityCustomizingStepsScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityDescriptionScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityHelpForOrganizersScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityLocationSection/
+│   │   │       │   ├── EditActivityAdresseScreen/
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── EditActivityGoogleMapsScreen/
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── EditActivityOnlineScreen/
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityManageParticipationScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityPremiumFeaturesScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditActivityTopicScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── EditClassicOrStepByStepActivityScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       └── Code.tsx
+│   │   ├── AppStartSection/
+│   │   │   ├── HomeScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── LanguagesScreen/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── CalendarSection/
+│   │   │   ├── ActivitesListScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── CalendarResponsive/
+│   │   │   │   ├── Code.tsx
+│   │   │   │   ├── StyleLarge.ts
+│   │   │   │   └── StyleSmall.ts
+│   │   │   └── MyActivitiesScreen/
+│   │   │       ├── MyActivitiesLikedScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── MyActivitiesOrganizedScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── MyActivitiesPastScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   ├── Code.tsx
+│   │   │       │   └── PastscreenTest.tsx
+│   │   │       ├── MyActivitiesUpcomingScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── MyActivitiesNavigator.tsx
+│   │   ├── ConceptSlidesScreen/
+│   │   │   ├── Styles/
+│   │   │   │   ├── StyleLarge.ts
+│   │   │   │   ├── StyleSmall.ts
+│   │   │   │   └── Web.ts
+│   │   │   └── Code.tsx
+│   │   ├── ContactUsScreen/
+│   │   │   ├── Styles/
+│   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   └── StyleMobile.ts
+│   │   │   └── Code.tsx
+│   │   ├── DeleteAccountSection/
+│   │   │   ├── ConfirmationModal/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── DeleteAccountScreenStep1/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleMobile.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── DeleteAccountScreenStep2/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── DeleteAccountScreenURL/
+│   │   │       ├── Styles/
+│   │   │       │   └── Web.ts
+│   │   │       └── Code.tsx
+│   │   ├── FilterScreen/
+│   │   │   ├── Styles/
+│   │   │   │   └── Web.ts
+│   │   │   └── Code.tsx
+│   │   ├── InProcess/
+│   │   │   ├── Styles/
+│   │   │   │   └── Web.ts
+│   │   │   └── Code.tsx
+│   │   ├── InviteFriendsScreen/
+│   │   │   ├── Styles/
+│   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   ├── StyleMobile.ts
+│   │   │   │   └── StyleTablet.ts
+│   │   │   └── Code.tsx
+│   │   ├── LoginRegisterSection/
+│   │   │   ├── EmailScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── LoginRegisterResponsive/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── PasswordScreen/
+│   │   │   │   ├── ExistingUserPasswordScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── NewUserPasswordScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── ResetPasswordScreen/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   ├── PhoneScreen/
+│   │   │   │   └── PhoneUserScreen/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   ├── Sponsorship/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── VerifyEmail/
+│   │   │   │   ├── VerifyEmailExistingUserScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── VerifyEmailNewUserScreen/
+│   │   │   │       ├── Styles/
+│   │   │   │       │   └── Web.ts
+│   │   │   │       └── Code.tsx
+│   │   │   └── VerifyPhoneScreen/
+│   │   │       └── VerifyPhoneUserScreen/
+│   │   │           ├── Styles/
+│   │   │           │   └── Web.ts
+│   │   │           └── Code.tsx
+│   │   ├── MapsSection/
+│   │   │   ├── ActivitiesMapScreen/
+│   │   │   │   ├── ActivitiesMapWeb/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MapsResponsive/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   └── StyleMobile.ts
+│   │   │   │   ├── Code.tsx
+│   │   │   │   ├── CodeDesktop.tsx
+│   │   │   │   ├── MapsDesktopScreen.tsx
+│   │   │   │   └── MapsMobileScreen.tsx
+│   │   │   ├── UsersMapsScreen/
+│   │   │   │   ├── UsersMapWeb/
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── Code.tsx
+│   │   │   └── Code.tsx
+│   │   ├── MembersSection/
+│   │   │   ├── FriendListScreen/
+│   │   │   │   └── Code.tsx
+│   │   │   ├── MembersResponsive/
+│   │   │   │   ├── Code.tsx
+│   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   └── StyleMobile.ts
+│   │   │   ├── MembersScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── TopListsStyles.ts
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── NetworkScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── TopLists/
+│   │   │       ├── Styles/
+│   │   │       │   ├── TopListsStyles.ts
+│   │   │       │   └── Web.ts
+│   │   │       ├── TopListsContainer.tsx
+│   │   │       └── TopListSection.tsx
+│   │   ├── MessagesSection/
+│   │   │   ├── InboxScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   ├── PrivateMessageScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── ResponsiveMessages/
+│   │   │       ├── Styles/
+│   │   │       │   ├── StyleDesktop.ts
+│   │   │       │   └── StyleTablet.ts
+│   │   │       └── Code.tsx
+│   │   ├── NewsScreen/
+│   │   │   ├── Styles/
+│   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   ├── StyleMobile.ts
+│   │   │   │   └── StyleTablet.ts
+│   │   │   └── Code.tsx
+│   │   ├── NotificationsSection/
+│   │   │   ├── NotificationsAppScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── NotificationsAppScreen.tsx
+│   │   │   ├── NotificationsInfoScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── NotificationsInfoScreen.tsx
+│   │   │   ├── NotificationsInteractionRateAuthorScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   └── Web.ts
+│   │   │   │   └── NotificationsInteractionRateAuthorScreen.tsx
+│   │   │   ├── NotificationsManageScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── NotificationsManageScreen.tsx
+│   │   │   ├── NotificationsMembersScreen/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── NotificationsMembersScreen.tsx
+│   │   │   ├── Styles/
+│   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   ├── StyleMobile.ts
+│   │   │   │   └── StyleTablet.ts
+│   │   │   ├── NotificationsNavigator.tsx
+│   │   │   └── NotificationsNavigatorResponsive.tsx
+│   │   ├── PrivateChatScreen/
+│   │   │   └── Code.tsx
+│   │   ├── ProfileModule/
+│   │   │   ├── CreateProfileSection/
+│   │   │   │   ├── CreateProfileResponsive/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateProfileStep1Screen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateProfileStep2Screen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateProfileStep3PersoScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateProfileStep3ProScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── CreateProfileStep4Screen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   └── CreateProfileNavigator.tsx
+│   │   │   ├── EditProfileSection/
+│   │   │   │   ├── EditMainInformation/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── EditPublicInformation/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   ├── StyleDesktop.ts
+│   │   │   │   │   │   ├── StyleMobile.ts
+│   │   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── EditSecretInformation/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── EditProfileNavigator.tsx
+│   │   │   │   ├── StyleLarge.ts
+│   │   │   │   └── StyleSmall.ts
+│   │   │   ├── MyProfileSection/
+│   │   │   │   ├── MyProfileActivitiesScreen/
+│   │   │   │   │   ├── LastActionBoard/
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── NextActivitiesBoard/
+│   │   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   │   └── Code.tsx
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── MyProfileBodyTopScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── MyProfileInfoScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── MyProfileNetworkScreen/
+│   │   │   │   │   ├── Styles/
+│   │   │   │   │   │   └── Web.ts
+│   │   │   │   │   └── Code.tsx
+│   │   │   │   ├── MyProfileBottomNavigator.tsx
+│   │   │   │   ├── MyProfileParents.tsx
+│   │   │   │   ├── StyleLarge.ts
+│   │   │   │   └── StyleSmall.ts
+│   │   │   └── PublicProfileSection/
+│   │   │       ├── PublicProfileActivitiesScreen/
+│   │   │       │   ├── LastActionBoard/
+│   │   │       │   │   ├── Styles/
+│   │   │       │   │   │   └── Web.ts
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── NextActivitiesBoard/
+│   │   │       │   │   ├── Styles/
+│   │   │       │   │   │   └── Web.ts
+│   │   │       │   │   └── Code.tsx
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileDescriptionScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileFavoriteScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileInfoScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileNetworkScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileTopScreen/
+│   │   │       │   ├── Styles/
+│   │   │       │   │   └── Web.ts
+│   │   │       │   └── Code.tsx
+│   │   │       ├── PublicProfileBottomNavigator.tsx
+│   │   │       ├── PublicProfileParents.tsx
+│   │   │       ├── PublicProfileParentsResponsive.tsx
+│   │   │       └── PublicProfileResponsiveNavigator.tsx
+│   │   ├── QrCodeScreen/
+│   │   │   └── Code.tsx
+│   │   ├── QrScanScreen/
+│   │   │   └── Code.tsx
+│   │   ├── SettingsSection/
+│   │   │   ├── SettingsResponsive/
+│   │   │   │   ├── Styles/
+│   │   │   │   │   ├── StyleLarge.ts
+│   │   │   │   │   ├── StyleSmall.ts
+│   │   │   │   │   └── StyleTablet.ts
+│   │   │   │   └── Code.tsx
+│   │   │   └── SettingsScreen/
+│   │   │       ├── Styles/
+│   │   │       │   ├── StyleDesktop.ts
+│   │   │       │   ├── StyleMobile.ts
+│   │   │       │   └── StyleTablet.ts
+│   │   │       └── Code.tsx
+│   │   ├── TermsAndConditionsScreen/
+│   │   │   └── Code.tsx
+│   │   ├── UpdateScreen/
+│   │   │   ├── Styles/
+│   │   │   │   └── Web.ts
+│   │   │   └── Code.tsx
+│   │   └── UserLikedBlocked/
+│   │       ├── Styles/
+│   │       │   ├── StyleDesktop.ts
+│   │       │   ├── StyleMobile.ts
+│   │       │   └── StyleTablet.ts
+│   │       └── Code.tsx
+│   ├── redux/
+│   │   ├── chatFeatures/
+│   │   │   ├── chat/
+│   │   │   │   ├── chatSlice/
+│   │   │   │   │   ├── features/
+│   │   │   │   │   │   ├── chatActions.ts
+│   │   │   │   │   │   ├── chatSliceActions.ts
+│   │   │   │   │   │   ├── conversationActions.ts
+│   │   │   │   │   │   ├── messageActions.ts
+│   │   │   │   │   │   └── reactionActions.ts
+│   │   │   │   │   ├── chatSlice.ts
+│   │   │   │   │   └── chatTypes.ts
+│   │   │   │   ├── commentChat/
+│   │   │   │   │   ├── commentChatSlice.ts
+│   │   │   │   │   └── commentChatTypes.ts
+│   │   │   │   ├── friendSlice/
+│   │   │   │   │   ├── friendChatType.ts
+│   │   │   │   │   └── friendSlice.ts
+│   │   │   │   ├── notificationSlice/
+│   │   │   │   │   ├── notificationSlice.ts
+│   │   │   │   │   └── NotificationType.ts
+│   │   │   │   ├── postChat/
+│   │   │   │   │   ├── postChatSlice.ts
+│   │   │   │   │   ├── postChatTypes.ts
+│   │   │   │   │   └── postUtils.ts
+│   │   │   │   └── userChat/
+│   │   │   │       ├── features/
+│   │   │   │       │   ├── blockActions.ts
+│   │   │   │       │   ├── chatActions.ts
+│   │   │   │       │   ├── likeActions.ts
+│   │   │   │       │   ├── reportActions.ts
+│   │   │   │       │   └── userChatActions.ts
+│   │   │   │       ├── userChatSlice.ts
+│   │   │   │       └── userChatTypes.ts
+│   │   │   └── selectors/
+│   │   │       ├── notificationSelectors.ts
+│   │   │       └── userChatSelectors.ts
+│   │   ├── Features/
+│   │   │   ├── Activities/
+│   │   │   │   └── AtivitiesSlice.ts
+│   │   │   ├── Auth/
+│   │   │   │   └── AuthSlice.ts
+│   │   │   ├── Language/
+│   │   │   │   ├── Languages.ts
+│   │   │   │   ├── LanguagesSlice.ts
+│   │   │   │   └── TranslationsType.d.ts
+│   │   │   ├── Location/
+│   │   │   │   └── LocationSlice.ts
+│   │   │   └── User/
+│   │   │       └── UserSlice.tsx
+│   │   └── Store.ts
+│   ├── services/
+│   │   ├── activities/
+│   │   │   ├── ActivityCRUD.ts
+│   │   │   ├── ActivityParticpate.ts
+│   │   │   ├── ActivityServices.tsx
+│   │   │   ├── auhorServices.tsx
+│   │   │   ├── CoOrganizerServices.ts
+│   │   │   ├── imageServices.tsx
+│   │   │   └── ParticipantsServices.ts
+│   │   ├── Axios/
+│   │   │   └── AxiosService.tsx
+│   │   ├── googleMapsApi/
+│   │   │   ├── GeoLocationUtils.ts
+│   │   │   └── GoogleMapsApiServices.ts
+│   │   ├── Location/
+│   │   │   └── LocationService.ts
+│   │   ├── user/
+│   │   │   └── UserServices.ts
+│   │   └── ChatIntegrationService.ts
+│   ├── shims/
+│   │   └── geolocation.web.js
+│   ├── socketsServices/
+│   │   ├── chatApi/
+│   │   │   ├── chatMethods.ts
+│   │   │   ├── commentMethods.ts
+│   │   │   ├── friendMethods.ts
+│   │   │   ├── httpMethods.ts
+│   │   │   ├── likeDislikeMethods.ts
+│   │   │   ├── notificationMethods.ts
+│   │   │   ├── postMethods.ts
+│   │   │   ├── types.ts
+│   │   │   └── userMethods.ts
+│   │   ├── socket/
+│   │   │   ├── chat/
+│   │   │   │   ├── chatService/
+│   │   │   │   │   ├── utils/
+│   │   │   │   │   │   └── Helpers.ts
+│   │   │   │   │   ├── ConnectionManager.ts
+│   │   │   │   │   ├── ConversationManager.ts
+│   │   │   │   │   ├── EventHandler.ts
+│   │   │   │   │   └── MessageHandler.ts
+│   │   │   │   ├── chat.ts
+│   │   │   │   └── chatTypes.ts
+│   │   │   ├── comments/
+│   │   │   │   ├── comment.ts
+│   │   │   │   └── commentTypes.ts
+│   │   │   ├── friends/
+│   │   │   │   ├── friend.ts
+│   │   │   │   └── friendTypes.ts
+│   │   │   ├── notification/
+│   │   │   │   ├── notification.ts
+│   │   │   │   └── notificationTypes.ts
+│   │   │   ├── post/
+│   │   │   │   ├── post.ts
+│   │   │   │   └── postTypes.ts
+│   │   │   ├── user/
+│   │   │   │   ├── user.ts
+│   │   │   │   └── userTypes.ts
+│   │   │   └── types.ts
+│   │   ├── types/
+│   │   │   ├── chatTypes.ts
+│   │   │   ├── commentTypes.ts
+│   │   │   ├── friendChatType.ts
+│   │   │   ├── postTypes.ts
+│   │   │   └── userChatTypes.ts
+│   │   ├── chatApiClient.ts
+│   │   ├── config.ts
+│   │   └── socketService.ts
+│   ├── types/
+│   │   ├── Activity/
+│   │   │   ├── CreateActivityTypes.tsx
+│   │   │   ├── DuplicateActivityTypes.tsx
+│   │   │   ├── EditActivityTypes.tsx
+│   │   │   ├── IActivity.tsx
+│   │   │   ├── ImageTypes.tsx
+│   │   │   ├── LocationsTypes.tsx
+│   │   │   └── MapsProps.tsx
+│   │   ├── Chat/
+│   │   │   ├── DateTypes.tsx
+│   │   │   ├── ILatestMessage.tsx
+│   │   │   └── IMessage.tsx
+│   │   ├── Generics/
+│   │   │   └── GenericsTypes.tsx
+│   │   ├── GoogleApi/
+│   │   │   └── MapsApi/
+│   │   │       └── GoogleMapApiTypes.ts
+│   │   ├── Navigation/
+│   │   │   └── RootStackTypes.tsx
+│   │   ├── Notifications/
+│   │   │   └── Translation.ts
+│   │   ├── Others/
+│   │   │   ├── FilesTypes.ts
+│   │   │   └── TabContextType.ts
+│   │   ├── Profile/
+│   │   │   ├── MyProfile/
+│   │   │   │   └── MyProfileType.tsx
+│   │   │   └── PublicProfile/
+│   │   │       └── MyProfileType.tsx
+│   │   └── User/
+│   │       ├── IUser.tsx
+│   │       └── IUserBasics.tsx
+│   └── utils/
+│       └── Functions/
+│           ├── CalculateUserPointsDrawer.tsx
+│           ├── chat.tsx
+│           ├── CopyPasteFunctions.tsx
+│           ├── FetchUserBasics.tsx
+│           ├── FilterTextCharacters.ts
+│           ├── functions.tsx
+│           ├── Geolocation.ts
+│           ├── GetTranslation.tsx
+│           └── UserPointsCalculator.tsx
+├── web-build/
+│   └── report.html
+├── .env
+├── .eslintrc.js
+├── .gitignore
+├── .prettierrc
+├── .prettierrc.js
+├── .watchmanconfig
+├── .yarnrc.yml
+├── @env.d.ts
+├── app.json
+├── App.tsx
+├── babel.config.js
+├── declaration.d.ts
+├── eslint.config.mjs
+├── Gemfile
+├── Gemfile.lock
+├── index.js
+├── index.web.js
+├── jest.config.js
+├── loadIcons.js
+├── metro.config.js
+├── package.json
+├── README.md
+├── tree.js
+├── tsconfig.json
+└── webpack.config.js

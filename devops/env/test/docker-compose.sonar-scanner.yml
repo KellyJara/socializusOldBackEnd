@@ -1,0 +1,17 @@
+version: '3.7'
+
+services: 
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli:latest
+    volumes:
+      - ../../../:/usr/src
+    networks:
+      - TraefikGlobalProxy 
+networks:
+  MySocializusNetwork:
+    driver: bridge
+  TraefikGlobalProxy:
+    external: true
+
+
+  

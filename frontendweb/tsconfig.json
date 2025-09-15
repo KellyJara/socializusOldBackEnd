@@ -1,0 +1,26 @@
+{
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "target": "esnext", // Utilise les dernières fonctionnalités JS pour les navigateurs modernes
+    "module": "esnext", // Compatible avec Webpack et React Native Web
+    "moduleResolution": "bundler", // Résout TS5098 et s'aligne avec Webpack
+    "jsx": "react-jsx", // Optimisé pour react-native-web
+    "types": ["offscreencanvas", "@types/google.maps", "node"],
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true, // Webpack gère la compilation, pas TypeScript
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@env": ["./.env"] // Support pour react-native-dotenv
+    }
+  },
+  "include": ["src", "@env.d.ts", "declarations.d.ts"],
+  "exclude": ["node_modules", "web-build"]
+}

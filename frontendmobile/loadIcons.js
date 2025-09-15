@@ -1,0 +1,12 @@
+import './node_modules/react-native-vector-icons/Fonts/Ionicons.ttf';
+import './node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf';
+import './node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf';
+import './node_modules/react-native-vector-icons/Fonts/Feather.ttf';
+import './node_modules/react-native-vector-icons/Fonts/AntDesign.ttf';
+import './node_modules/react-native-vector-icons/Fonts/Entypo.ttf';
+import './node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf';
+import './node_modules/react-native-vector-icons/Fonts/FontAwesome5.ttf';
+import './node_modules/react-native-vector-icons/Fonts/Foundation.ttf';
+import './node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf';
+import './node_modules/react-native-vector-icons/Fonts/SimpleLineIcons.ttf';
+import './node_modules/react-native-vector-icons/Fonts/Zocial.ttf';

@@ -1,0 +1,190 @@
+// Fr  Styles Web RewardScreen( FrameFigma054 )
+// En   Web Styles Reward( FrameFigma054 )
+import { StyleSheet } from "react-native";
+
+
+const styles = StyleSheet.create({
+// FR : Définir un conteneur flexible qui occupe tout l'espace disponible
+// EN : Define a flexible container that takes up all available space
+  container: {
+    flex: 1,
+  },
+  levelProgressContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    width: '100%',
+    flexWrap: 'wrap', // Allow wrapping for smaller screens or more cards
+  },
+
+  // Fr: Style simple pour texte  
+  // En: Simple text style
+  text: {
+    fontWeight: 'bold',
+    alignItems: 'center',
+    fontSize: 13,
+  },
+
+  // Fr: Style texte avec une taille plus grande  
+  // En: Text style with larger font size
+  Text: {
+    fontWeight: 'bold',
+    alignItems: 'center',
+    top: 40,
+    padding: 8,
+    fontSize: 30,
+    marginBottom: '4%',
+    marginTop: '-2%',
+  },
+
+  // Fr: Style pour image avec taille spécifique  
+  // En: Style for image with specific size
+  img: {
+    width: 130,
+    height: 165,
+    justifyContent: 'center',
+  },
+  
+  // Fr: Style pour le texte des boutons (couleur or)  
+  // En: Style for button text (gold color)
+  buttonText: {
+    color: '#FABE2C',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    marginTop: '-10%',
+    fontSize: 15,
+  },
+
+  // Fr: Style pour une ligne horizontale contenant des onglets  
+  // En: Style for a horizontal row containing tabs
+  rowTab: {
+    flexDirection: 'row',
+    backgroundColor: '#888',
+    borderRadius: 10,
+    paddingLeft: 27,
+  },
+
+  // Fr: Style pour le texte dans les lignes d'onglets  
+  // En: Style for text inside tab rows
+  rowText: {
+    alignItems: 'center',
+    fontSize: 10,
+    padding: 10,
+  },
+
+// FR : Conteneur alignant les éléments en ligne, centrés verticalement et alignés au début horizontalement
+// EN : Container aligning items in a row, vertically centered and horizontally aligned to the start
+  conteneurMemeberId: {
+    flexDirection: 'row',      
+    alignItems: 'center',       
+    justifyContent: 'flex-start', 
+  },
+// FR : Conteneur de parrainage positionné relativement, centré avec dimensions fixes et une marge supérieure
+// EN : Sponsorship container with relative positioning, centered content, fixed dimensions, and top margin
+  conteneurSponsorship: {
+    position: 'relative',
+    width: 220,           
+    height: 60,           
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 10 ,
+  },
+ // FR : Texte de parrainage positionné absolument, en blanc, centré, avec taille et poids définis
+// EN : Sponsorship text with absolute positioning, white color, centered alignment, and defined size and weight
+  textSponsorShip: {
+    position: 'absolute',
+    color: 'white',        
+    fontSize: 14,
+    fontWeight: 'bold',
+    width:600,
+    textAlign:'center',
+    
+  },
+// FR : Bouton d'invitation avec bordures arrondies, ombre portée, couleur de fond personnalisée et contenu centré
+// EN : Invite button with rounded borders, shadow effect, custom background color, and centered content
+  buttonInvite: {
+    borderColor: '#fff',
+    borderRadius: 10,
+    height: 30, 
+    width: 200, 
+    overflow: 'hidden',
+    shadowColor: 'rgba(0, 0, 0, 0.5)',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    elevation: 10,
+    backgroundColor: '#59C09B',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 10 ,
+  },
+// FR : Texte du bouton centré, en blanc, en gras et avec une taille de police définie
+// EN : Button text centered, white, bold, and with a defined font size
+  textbutton: {
+    textAlign: 'center',
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+// FR : Boîte avec disposition en ligne, contenu centré, fond gris, coins arrondis et dimensions définies
+// EN : Box with row layout, centered content, gray background, rounded corners, and defined dimensions
+  Box: {
+    flexDirection: 'row',
+    alignItems: 'center', 
+    padding: 8,
+    backgroundColor: '#b0b0b0',
+    borderRadius: 5,
+    width: '80%',
+    marginTop: 10,
+    height: 40,
+  },
+  // FR : Boîte pour numéro avec alignement à gauche, texte en gras, taille de police définie et marge à droite
+// EN : Number box with left alignment, bold text, defined font size, and right margin
+  NumberBox: {
+    width: 20,
+    textAlign: 'left',
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginRight: 10,
+  },
+  // FR : Zone de texte flexible avec taille de police, couleur noire et texte centré
+// EN : Flexible text box with font size, black color, and centered text
+  TextBox: {
+    flex: 1,
+    fontSize: 16,
+    color: '#000',
+    textAlign: 'center',
+  },
+// FR : Table avec disposition en ligne, retour à la ligne automatique, espace entre les éléments, et marges verticales
+// EN : Table with row layout, automatic wrapping, space between items, and vertical margins
+  table: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginTop: 5 ,
+    marginBottom: 5 , 
+  },
+ 
+  // FR : Image de bouton avec dimensions fixes et légère marge supérieure
+// EN : Button image with fixed dimensions and slight top margin
+  buttonimg: {
+    width: 120,
+    height: 120,
+    marginTop: 20,
+    marginBottom: 5,
+  },
+  // FR : Image de bouton diamant avec marge inférieure
+// EN : Diamond button image with bottom margin
+  buttonimgdiamond: {
+    marginBottom: 5,
+  },
+   // FR : Texte de carte centré horizontalement avec largeur pleine
+// EN : Card text centered horizontally with full width
+  textCard: {
+    textAlign: 'center',
+    alignSelf: 'center',  
+    marginBottom: 5,
+  },
+  
+});
+
+export default styles;

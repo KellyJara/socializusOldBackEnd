@@ -1,0 +1,2 @@
+🇫🇷 Les assets sont centralisés uniquement dans le dossier du projet React Native (frontendmobile), afin de permettre leur utilisation lors des builds iOS et Android. Cela permet d’avoir un seul emplacement commun pour stocker toutes les images et fichiers SVG de l’application.
+🇬🇧 All assets are centralized exclusively in the React Native project folder (frontendmobile), to ensure compatibility with both iOS and Android builds. This setup provides a single shared location for storing all image and SVG elements used across the application.

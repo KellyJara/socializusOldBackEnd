@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  mongo-backup:
+    container_name: socializus_mongodb_backup
+    build: 
+      context: ../../docker/images/mongo-db-backup
+      dockerfile: Dockerfile
+    environment:
+      - MONGO_HOST=mongodb
+      - MONGO_PORT=${MONGODB_PORT}
+      - MONGO_USER=${MONGO_DB_ADMIN_USERNAME}
+      - MONGO_PASS=${MONGO_DB_ADMIN_PASSWORD}
+      - MONGO_AUTH_DB=${MONGO_DB_ADMIN_DATABASE}
+      - MONGO_DB=${MONGO_DB_CUSTOM_DATABASE}
+      - CRON_TIME=0 0 * * *
+      - INIT_BACKUP='false'          
+      - INIT_RESTORE_LATEST='false'  # See the list of backups, you can run: docker exec mongo-backup ls /backup
+      - MAX_BACKUPS='7'             # To restore database from a certain backup, simply run: docker exec mongo-backup /restore.sh /backup/2015.08.06.171901
+    volumes:
+      - ../../../../backup-mongodb:/backup    # Replace '/host/backup' with your backup folder path   
+    networks:
+      - MongoDBNetwork         
+networks:
+  MySocializusNetwork:
+    driver: bridge
+  TraefikGlobalProxy:
+    external: true	
+  MongoDBNetwork:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16 
+          gateway: 172.20.0.1
+

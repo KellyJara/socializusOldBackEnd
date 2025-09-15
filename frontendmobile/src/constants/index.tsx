@@ -1,0 +1,39 @@
+// Export des langues principales de l'application
+export const langueEn = 'English';
+export const langueFr = 'French';
+
+// Export des autres langues :
+export const langueAr = 'Arabic';
+export const langueBs = 'Bosnian';
+export const langueBg = 'Bulgarian';
+export const langueZh = 'Chinese';
+export const langueHr = 'Croatian';
+export const langueCs = 'Czech';
+export const langueDa = 'Danish';
+export const langueNl = 'Dutch';
+export const langueEt = 'Estonian';
+export const langueFi = 'Finnish';
+export const langueDe = 'German';
+export const langueEl = 'Greek';
+export const langueHe = 'Hebrew';
+export const langueHi = 'Hindi';
+export const langueHu = 'Hungarian';
+export const langueIs = 'Icelandic';
+export const langueGa = 'Irish';
+export const langueIt = 'Italian';
+export const langueJa = 'Japanese';
+export const langueLv = 'Latvian';
+export const langueLt = 'Lithuanian';
+export const langueMg = 'Malagasy';
+export const langueNo = 'Norwegian';
+export const languePo = 'Polish';
+export const languePt = 'Portuguese';
+export const langueRo = 'Romanian';
+export const langueRu = 'Russian';
+export const langueGd = 'Scottish Gaelic';
+export const langueSr = 'Serbian';
+export const langueSk = 'Slovak';
+export const langueSl = 'Slovenian';
+export const langueEs = 'Spanish';
+export const langueSv = 'Swedish';
+export const langueUk = 'Ukrainian';
