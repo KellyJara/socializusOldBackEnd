@@ -107,7 +107,8 @@ interface CompleteProfileScreenProps {
                             userFriendId: userFriendId, 
                             action: action,
                             activityId: activityId,
-                            });                            
+                            });        
+                            onClose()                    
                         }}
                         btnText={translations.JsonProfilePages.JsonEditProfileScreen.JsonContinueButton}
                         />

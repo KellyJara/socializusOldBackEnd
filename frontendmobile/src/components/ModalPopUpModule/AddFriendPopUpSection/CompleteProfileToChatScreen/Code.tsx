@@ -125,7 +125,8 @@ export const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({
                             userFriendId: userFriendId, 
                             action: action,
                             activityId: activityId,
-                            });  
+                            });
+                            onClose();  
                         }}
                         btnText={translations.JsonProfilePages.JsonEditProfileScreen.JsonContinueButton}
                         />
