@@ -42,7 +42,7 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
   const [userActivities, setUserActivities] = useState<IActivity[]>([]);
   const {width} = useWindowDimensions();
   const {isOpen, toggleDrawer} = useWebDrawer();
-  const isMobile = width <= 768;
+  const isMobile = width <= 480;
 
   console.log('MyProfileParents', width);
   useEffect(() => {
@@ -125,6 +125,7 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
             profileOwner={profileOwner as ProfileOwner}
             userActivities={userActivities}
           />
+         
         </ScrollView>
       )}
     </View>
@@ -133,43 +134,3 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
 
 export default MyProfileParent;
 
-// const Stack = createStackNavigator();
-
-// const headerLeftArrow = () => {
-//   const navigation = useNavigation();
-//   return (<TouchableOpacity onPress={() => navigation.goBack()}>
-//     <View style={{ marginLeft: 15 }}>
-//       <Vectors.LeftArrow />
-//     </View>
-//   </TouchableOpacity>);
-// }
-
-// export const ProfileStack = () => {
-//     const translations = useSelector((state: RootState) => state.language.translations);
-
-//   const defaultScreenOptions: StackNavigationOptions = {
-//     headerShown: true,
-//     headerStyle: { backgroundColor: '#59C09B' },
-//     headerTintColor: 'white',
-//     headerTitleStyle: { fontWeight: 'bold', fontSize: 20 },
-//     headerTitleAlign: "center",
-//   };
-
-//   return (
-//     <Stack.Navigator>
-//       <Stack.Screen component={ProfileParent} name="MyProfileScreen"
-//         options={() => ({
-//           title: translations.JsonDrawerNavMenu.JsonMyProfile,
-//           ...defaultScreenOptions,
-//           headerLeft: () => headerLeftArrow(),
-//         })} />
-//       <Stack.Screen component={EditProfileScreen} name="EditProfile"
-//         options={() => ({
-//           ...defaultScreenOptions,
-//           headerLeft: () => headerLeftArrow(),
-//         })} />
-//     </Stack.Navigator>
-//   )
-// }
-
-// export default ProfileStack;

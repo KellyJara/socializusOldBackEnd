@@ -38,16 +38,16 @@ export default StyleSheet.create({
   likeButton: {
     position: 'absolute',
     bottom: 10,
-    right: 10,
+    left: 10,
     zIndex: 1,
   },
   cupIconContainer: {
-    position: 'absolute', // 👈 nécessaire pour positionner précisément
-    top: 10, // 👈 espace depuis le haut
-    right: 10, // 👈 espace depuis la droite
-    zIndex: 2, // 👈 s'assurer qu'il est au-dessus
+    position: 'absolute', 
+    bottom: -30, // 👈 la moitié dehors et la moitié dedans l'image
+    zIndex: 2, 
     justifyContent: 'center',
     alignItems: 'center',
+    left: "40%"
   },
 
   cupIcon: {

@@ -15,7 +15,7 @@ import PhonePicker from '../../../../components/PickerSection/PhonePicker/Code';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
 import { countries as COUNTRY_CODES } from 'country-codes-flags-phone-codes';

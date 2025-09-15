@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Text, Pressable, ViewStyle, useWindowDimensions } from 'react-native';
+import { Text, Pressable, ViewStyle, useWindowDimensions} from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
 import { userServices } from '../../../services/user/UserServices';
 import { ParticipantsServices } from '../../../services/activities/ParticipantsServices';
 import { Vectors } from '../../../constants/Vectors';
-import StylesWeb from './Styles/Web'; // Assurez-vous d'importer les styles appropriés
+
+import StyleDesktop from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleDesktop'
+import StyleMobile from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleMobile'
 
 interface BlockUnblockButtonProps {
   currentUserId: string;
@@ -14,8 +16,8 @@ interface BlockUnblockButtonProps {
   onToggle?: () => void;
 }
 
-const getStyles = () => {
-  return StylesWeb;
+const getStyles = (width: number) => {
+  return width <= 480 ? StyleMobile : StyleDesktop;
 };
 
 const BlockUnblockButton: React.FC<BlockUnblockButtonProps> = ({
@@ -25,10 +27,9 @@ const BlockUnblockButton: React.FC<BlockUnblockButtonProps> = ({
   onToggle,
 }) => {
   const { translations } = useSelector((state: RootState) => state.language);
-  const styles = getStyles();
-  const {width} = useWindowDimensions();
-  const isMobile = width <= 480;
-  const isTablet = width >= 481 && width < 1024;
+   const {width} = useWindowDimensions();
+    const styles = getStyles(width);
+
   const [isBlocked, setIsBlocked] = useState(false);
 
   // Fr Cette fonction vérifie si l'utilisateur est bloqué par l'auteur de l'activité.
@@ -97,19 +98,12 @@ const BlockUnblockButton: React.FC<BlockUnblockButtonProps> = ({
 
   return (
     <Pressable style={[styles.actionButton, styles.blockButton, style]} onPress={handleToggleBlock}>
-      {isMobile || isTablet ? (
-        <Vectors.ProfilesBlockFriend width={18} height={18} />
-      ):(
-        <>
-         <Vectors.ProfilesBlockFriend width={18} height={18} />
-         <Text style={styles.buttonText}>
-        {isBlocked
-          ? translations.JsonProfilePages.JsonMyProfileScreen.JsonUnBlock
-          : translations.JsonProfilePages.JsonMyProfileScreen.JsonBlock}
+      <Vectors.ProfilesBlockFriend width={18} height={18} />
+      <Text style={styles.buttonText}>
+      {isBlocked
+      ? translations.JsonProfilePages.JsonMyProfileScreen.JsonUnBlock
+      : translations.JsonProfilePages.JsonMyProfileScreen.JsonBlock}
       </Text>
-        </>
-      )}
-     
     </Pressable>
   );
 };

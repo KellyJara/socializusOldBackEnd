@@ -67,9 +67,9 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
           <View>
             <ProfilActivitiesBanner
               Json={
-                translations.JsonProfilePages.JsonMyProfileScreen.JsonNextJsonNoUpcomingActivities +
-                Math.min(5, upcomingActivities.length) +
-                translations.JsonProfilePages.JsonMyProfileScreen.JsonActivitiesParticipation +
+                translations.JsonProfilePages.JsonMyProfileScreen.JsonNextJsonNoUpcomingActivities + " " +
+                Math.min(5, upcomingActivities.length) + " " +
+                translations.JsonProfilePages.JsonMyProfileScreen.JsonActivitiesParticipation + " " +
                 userName
               }
             />
@@ -81,7 +81,7 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
 
         {pastActivities.length > 0 ? (
           <View>
-            <ProfilActivitiesBanner Json={translations.JsonProfilePages.JsonMyProfileScreen.JsonLastAction + userName} />
+            <ProfilActivitiesBanner Json={`${translations.JsonProfilePages.JsonMyProfileScreen.JsonLastAction} ${userName}`}/>
             <LastActionBoard users={allUsers} userActivities={pastActivities} />
           </View>
         ) : (

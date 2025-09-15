@@ -128,15 +128,15 @@ const PublicProfileParent = ({route}: PublicProfileParentProps) => {
       <PublicProfileTopScreen userId={userID} user={user} initialProfileOwner={profileOwner} status={status as boolean} />
       <PublicProfileDescriptionScreen userId={userID} user={user} profileOwner={profileOwner} status={status as boolean} />
       <PublicProfileBottomNavigator
+        initialProfileOwner={profileOwner}
+        userId={userID} 
+        user={user}
         allUsers={allUsers.map(u => ({...u, lastName: u.lastName ?? ''}))}
         profileOwner={profileOwner}
         userActivities={userActivities}
+        status={status as boolean}
       />
-      <PublicProfileResponsiveNavigator
-        allUsers={allUsers.map(u => ({...u, lastName: u.lastName ?? ''}))}
-        profileOwner={profileOwner}
-        userActivities={userActivities}
-        />
+      
     </ScrollView>
   );
 };

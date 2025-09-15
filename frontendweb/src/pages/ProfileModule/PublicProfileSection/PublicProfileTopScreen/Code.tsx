@@ -26,6 +26,7 @@ import BlockUnblockButton from '../../../../components/ButtonSection/BlockUserBu
 import AddFriendButton from '../../../../components/ButtonSection/AddFriendButton/Code';
 import UserLikeButton from '../../../../components/ButtonSection/UserLikeButton/Code';
 import UserChatButton from '../../../../components/ButtonSection/UserChatButton/Code';
+
 interface PublicProfileTopScreenProps {
   userId: string;
   status: boolean;
@@ -45,7 +46,7 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
   const {user} = useSelector((state: RootState) => state.user);
   const {translations} = useSelector((state: RootState) => state.language);
   const {width} = useWindowDimensions();
-
+  const isMobile = width <= 480;
   const [profileOwnerState, setProfileOwnerState] = useState<User>(initialProfileOwner);
 
   const [showModal, setShowModal] = useState(false);
@@ -290,6 +291,9 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
           </View>
           {userId !== user?._id ? (
             <View style={styles.btnsAmiContainer}>
+              <>
+              {!isMobile && (
+                <>
               {friendsWithUser() ? null : <AddFriendButton onPress={handleAddFriend} />}
               <UserChatButton
                 userId={userId}
@@ -299,14 +303,22 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
                 friendsWithUser={friendsWithUser}
               />
               {showChatModal && (
-                <ChatModal
+              <ChatModal
                   activityId={''}
                   isVisible={showChatModal}
                   closeModal={() => toggleChatModal()}
                   participants={[user._id, profileOwnerState._id]}
                 />
               )}
-              <BlockUnblockButton currentUserId={user._id} profileOwnerId={profileOwnerState._id} onToggle={fetchProfileOwner} />
+              <BlockUnblockButton 
+                currentUserId={user._id} 
+                profileOwnerId={profileOwnerState._id} 
+                onToggle={fetchProfileOwner} 
+                />
+                </>
+              )}
+              
+              </>
             </View>
           ) : null}
         </ImageBackground>

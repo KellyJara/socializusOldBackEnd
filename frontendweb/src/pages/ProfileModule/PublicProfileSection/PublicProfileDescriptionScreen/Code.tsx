@@ -22,6 +22,7 @@ import {MainRootStackParamsList} from '../../../../types/Navigation/RootStackTyp
 import UnBanModal from '../../../../components/ModalPopUpModule/ModalSection/UnbanModal/Code';
 import UserDeleteModal from '../../../../components/ModalPopUpModule/ModalSection/UserDeleteModal/Code';
 import OrganizerRating from '../../../../components/ProfileSection/Rating/OrganizerRate/OrganizerRating';
+import PublicProfileResponsiveBottoms from '../PublicProfileResponsiveBottoms/Code';
 
 //Fr Interface des propriétés utilisées pour l'affichage du haut du profil public d'un utilisateur. Contient l'identifiant utilisateur, son statut en ligne, les données de l'utilisateur connecté,
 // le propriétaire du profil affiché, ainsi qu'un indicateur de complétion du profil.
@@ -252,6 +253,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
       </MyModal>
       {isMobile ? (
         <>
+         
           <View style={styles.infosContainer}>
             <Text style={styles.info}>{translations.JsonContactScreen.JsonOrganizer}:</Text>
             <OrganizerRating rating={5} />
@@ -267,6 +269,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
                 {calculYears(profileOwner?.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
               </Text>
             )}
+            
             <View style={styles.infosCityRow}>
               <Vectors.PinBlackAndWhite width={24} height={24} />
 
@@ -279,7 +282,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
               ) : (
                 <Text>{adressArray && adressArray[2]}</Text>
               )}
-            </View>
+            </View>            
           </View>
         </>
       ) : (

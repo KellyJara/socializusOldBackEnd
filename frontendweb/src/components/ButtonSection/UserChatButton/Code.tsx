@@ -6,7 +6,8 @@ import {RootState} from '../../../redux/Store';
 import IUser from '../../../types/User/IUser';
 
 // Assume StylesWeb is imported or defined similarly to the original file
-import StylesWeb from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileTopScreen/Styles/StyleMobile'; // You might need to adjust this path
+import StyleDesktop from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleDesktop'
+import StyleMobile from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleMobile'
 
 interface UserChatButtonProps {
   userId: string; // The ID of the user whose profile is being viewed
@@ -16,8 +17,8 @@ interface UserChatButtonProps {
   friendsWithUser: () => boolean;
 }
 
-const getStyles = () => {
-  return StylesWeb;
+const getStyles = (width: number) => {
+  return width <= 480 ? StyleMobile : StyleDesktop;
 };
 
 const UserChatButton = ({
@@ -27,11 +28,9 @@ const UserChatButton = ({
 }: UserChatButtonProps) => {
   const {user} = useSelector((state: RootState) => state.user);
   const {translations} = useSelector((state: RootState) => state.language);
-
-  const styles = getStyles();
   const {width} = useWindowDimensions();
-  const isMobile = width <= 480;
-  const isTablet = width >= 481 && width < 1024;
+  const styles = getStyles(width);
+  
 
   // Function that checks if the user is allowed to send a message
   async function canSendMessage(): Promise<boolean> {
@@ -75,17 +74,10 @@ const UserChatButton = ({
         }
       }}
       style={[styles.actionButton, styles.chatButton]}>
-      {isMobile || isTablet ? (
-        <Vectors.ProfilesChatColors width={18} height={18} />
-      ):(
-        <>
         <Vectors.ProfilesChatColors width={18} height={18} />
         <Text style={styles.buttonText}>
         {translations.JsonProfilePages.JsonMyProfileScreen.JsonChat}
         </Text>
-        </>
-      )}
-     
     </Pressable>
   );
 };

@@ -2,7 +2,7 @@
 //EN  displays the profile information of a user (FrameFigma071A - MyProfile)
 
 import React from 'react';
-import {View, Text} from 'react-native';
+import {View, Text, useWindowDimensions} from 'react-native';
 import countriesListCircleFlags from '../../../../components/GeneralSection/LanguagesFlags/LanguagesFlags.tsx';
 import HorizontalScrollWrapper from '../../../../components/ProfileSection/HorizontalScrollWrapper/Code.tsx';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
@@ -11,10 +11,11 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 
 // Import Styles
-import StylesWeb from './Styles/Web';
+import StyleDesktop from './Styles/StyleDesktop.ts';
+import StyleMobile from './Styles/StyleMobile.ts'
 
 const getStyles = () => {
-  return StylesWeb;
+  return StyleDesktop;
 };
 
 interface MyProfileFavoriteScreenProps {
@@ -24,6 +25,8 @@ interface MyProfileFavoriteScreenProps {
 const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) => {
   const styles = getStyles();
   const {translations} = useSelector((state: RootState) => state.language);
+  const { width } = useWindowDimensions();
+  const isMobile = width < 468;
   const _LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.nativeLanguage);
 
   const mapLanguagesToFlags = (Languages?: string[]) => {
@@ -81,13 +84,21 @@ const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) =
           {userActivityVectors.length > 5 ? (
             // FR Si 6 activités ou plus, on affiche un scroll horizontal
             // EN If 6 or more activities, we display a horizontal scroll
-            <HorizontalScrollWrapper contentContainerStyle={styles.activitiesVectorsHorizontalContainer}>
-              {userActivityVectors.map(icon => (
-                <View key={icon.id} style={styles.activitiesIconContainer}>
-                  {icon.activityIconOn}
+            isMobile?(
+              <View style={StyleMobile.activitiesVectorsHorizontalContainer}>
+                {userActivityVectors.map(icon => (
+                <View key={icon.id} style={StyleMobile.activitiesIconContainer}>
+                {icon.activityIconOn}
                 </View>
+                ))}
+            </View>
+            ):( <HorizontalScrollWrapper  contentContainerStyle={styles.activitiesVectorsHorizontalContainer}>
+              {userActivityVectors.map(icon => (
+              <View key={icon.id} style={styles.activitiesIconContainer}>
+              {icon.activityIconOn}
+              </View>
               ))}
-            </HorizontalScrollWrapper>
+          </HorizontalScrollWrapper>)
           ) : (
             // FR Si moins de 6 activités, centrées
             // EN If less than 6 activities, centered

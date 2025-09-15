@@ -3,7 +3,7 @@
 import React, { useState} from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
 import { ProfileOwner, User } from '../../../types/Profile/MyProfile/MyProfileType'
-
+import MyProfileFavoriteScreen from './MyProfileFavoriteScreen/Code';
 import MyProfileInfoScreen from './MyProfileInfoScreen/Code';
 import MyProfileActivitiesScreen from './MyProfileActivitiesScreen/Code';
 import MyProfileNetworkScreen from './MyProfileNetworkScreen/Code';
@@ -27,15 +27,20 @@ const MyProfileBottomNavigator = ({allUsers, profileOwner, userActivities }:MyPr
 
     const renderScreen = () => {
         switch (screen) {
-            case 'Info':
-                return <MyProfileInfoScreen profileOwner={profileOwner} />;
-            case 'Activities':
-                return <MyProfileActivitiesScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
-            case 'Network':
-                return <MyProfileNetworkScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
-            default:
-                return <MyProfileInfoScreen profileOwner={profileOwner} />;
-        }
+        case 'Info':
+            return (
+            <View>
+            <MyProfileInfoScreen profileOwner={profileOwner} />
+            <MyProfileFavoriteScreen profileOwner={profileOwner} />
+            </View>
+            );
+        case 'Activities':
+            return <MyProfileActivitiesScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
+        case 'Network':
+            return <MyProfileNetworkScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
+        default:
+            return <MyProfileInfoScreen profileOwner={profileOwner} />;
+    }
     };
 
     return (
