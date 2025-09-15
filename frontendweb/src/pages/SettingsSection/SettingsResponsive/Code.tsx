@@ -19,7 +19,6 @@ import EditProfileScreen from '../../ProfileModule/EditProfileSection/EditProfil
 import ContactUsScreen from '../../ContactUsScreen/Code';
 import DeleteAccountStep1 from '../../DeleteAccountSection/DeleteAccountScreenStep1/Code';
 import DeleteAccountStep2 from '../../DeleteAccountSection/DeleteAccountScreenStep2/Code';
-import TermsAndConditionsScreen from '../../TermsAndConditionsScreen/Code';
 import Rewards from '../../AchievementModule/RewardScreen/Code';
 import NewsScreen from '../../NewsScreen/Code';
 import VipBadges from '../../AchievementModule/VipBadgesSection/VipBadgeExplanationSelector/Code';
@@ -152,8 +151,6 @@ const SettingsResponsive: React.FC = () => {
         return <VipBadgesEmerald />;
       case 'VipBadgeDiamond':
         return <VipBadgesDiamond />;
-      // case 'TermsAndConditions':
-      //   return <TermsAndConditionsScreen />;
       case 'InviteFriend':
         return <InviteFriend />;
       case 'VipBoardExplanation':

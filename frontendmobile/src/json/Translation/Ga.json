@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Iontráil seoladh ríomhphoist bailí le do thoil",
       "JsonEmailEmptyErrorMessage": "Tá r-phost ag teastáil",
       "JsonEmailResetPassword": "Beidh sé ar fáil do phasfhocal a athshocrú tar éis do sheoladh ríomhphoist a iontráil.",
-      "JsonEmailWithSponsorship": "Le urraíocht",
-      "JsonEmailWithOutSponsorship": "Gan urraíocht",
+      "JsonEmailWithSponsorship": "Le moladh",
+      "JsonEmailWithOutSponsorship": "Gan moladh",
       "JsonPresentation": "Eagraigh nó glac páirt i ngníomhaíochtaí",
       "JsonEmailNoSpaces": "Ní cheadaítear spásanna san seoladh ríomhphoist.",
       "JsonEmail100Chars": "Ní mór don ríomhphost a bheith 100 carachtar nó níos lú."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Ní cheadaítear ach uimhreacha"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "An bhfuil uimhir urraíochta agat?",
-      "JsonSponsorshipInvalid": "Tá an uimhir urraíochta a chuir tú isteach neamhbhailí.",
-      "JsonSponsorshipError": "Tharla earráid le linn d'uimhir urraíochta a fhíorú.",
-      "JsonSponsorshipFlavorText": "Faigh uimhir urraíochta le haghaidh sochar eisiach!"
+      "JsonSponsorshipInformation": "An bhfuil uimhir moltaí agat?",
+      "JsonSponsorshipInvalid": "Tá an uimhir moltaí a chuir tú isteach neamhbhailí.",
+      "JsonSponsorshipError": "Tharla earráid le linn d'uimhir moltaí a fhíorú.",
+      "JsonSponsorshipFlavorText": "Faigh uimhir moltaí le haghaidh sochar eisiach!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Nuacht",
     "JsonContactUs": "Déan teagmháil linn",
     "JsonNotifications": "Fógraí",
-    "JsonSponsorShip": "Urraíocht",
+    "JsonSponsorShip": "Moladh",
     "JsonUpdate": "Nuashonraithe",
     "JsonQrCode": "Cód QR",
     "JsonTerms": "Téarmaí Úsáide",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Go raibh maith agat as an nuashonrú! 👍Tá gach rud réidh, is féidir leat leanúint ar aghaidh.",
         "JsonPhone": "Tá do uimhir ag teastáil chun gníomhaíocht a chruthú.Cuir leis i do phróifíl rúnda ☎️",
         "JsonBirthDayCreateActivity": "Céim thapaidh sula leanann tú ar aghaidh: do bhreithlá 🎂Fanann sé príobháideach de réir réamhshocraithe.",
-        "JsonAboutMePrompt": "Maith thú as na gníomhaíochtaí go léir! 👏Cuir cúpla focal fút féin sa rannán “Fúm féin”?"
+        "JsonAboutMePrompt":"Go hiontach leis na hoidhreachtai seo go léir! 👏 Cad faoi roinnt focal fút féin i “Fúm”? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "An pubcrawl nó barathon é?",
@@ -386,17 +386,21 @@
         "JsonTicketing": "Ticéid",
         "JsonBuyTicket": "Nasc chun ticéad a cheannach",
         "JsonHowMuchFriends": "Cé mhéad rannpháirtí atá cheana féin liom?",
-        "JsonHelpOrganizers": "Cabhair d'Eagraithe",
+        "JsonHelpOrganizers": "Cabhair d'eagraithe",
         "JsonNotifyMyPreviousAttendees": "Cuir in iúl do mo lucht freastail roimhe seo",
         "JsonInviteMorePeople": "Tabhair cuireadh do níos mó daoine",
+        "JsonChooseCommunity": "Roghnaigh do phobal",
+        "JsonCommunityPeopleIveMet": "Daoine a casadh orm",
+        "JsonCommunityPeopleSpeakingLanguage": "Daoine a labhraíonn mo theanga",
+        "JsonCommunityPeopleLoveTopics": "Daoine ar maith leo mo thopaicí",
         "JsonCoOrganizerRequestAsk": "Iarr comheagraithe",
         "JsonCoOrganizerRequestChoose": "Roghnaigh an t-iarratas comheagraithe:",
         "JsonCoOrganizerReceivePrivateMessage": "Faigh teachtaireacht phríobháideach",
-        "JsonCoOrganizerComeEarly": "Sroich 5 nóiméad go luath ag an ngníomhaíocht",
+        "JsonCoOrganizerComeEarly": "Sroich 5 nóiméad roimh an ngníomhaíocht",
         "JsonCoOrganizerMyOffer": "Ba mhaith liom a thairiscint:",
         "JsonCoOrganizerOfferDrink": "Deoch saor in aisce",
         "JsonCoOrganizerOfferPass": "Pas saor in aisce",
-        "JsonCoOrganizerOfferOtherGift": "Bronntanas Eile",
+        "JsonCoOrganizerOfferOtherGift": "Bronntanas nó aoibh gháire",
         "JsonCoOrganizerOtherGiftName": "Cad atá tú ag dul a thairiscint?",
         "JsonCoOrganizerError": "Roghnaigh le do thoil ar a laghad iarratas nó bronntanas amháin",
         "JsonTicketingLinkErrorMessage": "Ní mór tús a chur leis an nasc díolacháin ticéad le 'http://' nó 'https://'"
@@ -785,18 +789,19 @@
         "JsonFirstNameMissing": "Céadainm ar iarraidh",
         "JsonFirstNameCannotContainSpecialCharacter": "Ní féidir uimhreacha ná carachtair speisialta a bheith sa chéad ainm",
         "JsonNicknameMissing": "Leasainm ar iarraidh",
-        "JsonNickname15LetterMax": "Leasainm max 15 litreacha",
+        "JsonNickname15LetterMax": "Leasainm suas le 15 litir",
         "JsonNicknameAlreadyExist": "Tá an leasainm ann cheana",
         "JsonNicknameCannotContainSpecialCharacter": "Ní féidir carachtair speisialta a bheith sa leasainm",
         "JsonCityMissing": "Cathair ar iarraidh",
         "JsonCityCannotContainSpecialCharacter": "Ní féidir uimhreacha ná carachtair speisialta a bheith i réimse na cathrach",
-        "JsonLastNameMissing": "An t-ainm deireanach ar iarraidh",
+        "JsonLastNameMissing": "Ainm deireanach ar iarraidh",
         "JsonLastNameCannotContainSpecialCharacter": "Ní féidir uimhreacha ná carachtair speisialta a bheith san ainm deireanach",
         "JsonPhoneNotValid": "Iontráil uimhir bhailí, le do thoil.",
         "JsonBirthFormat": "LL/MM/BBBB",
         "JsonBirthMustBeMajor": "Ní mór duit a bheith in aois dhlíthiúil",
         "JsonEmailMissing": "Ríomhphost ar iarraidh",
-        "JsonEmailNotValid": "Ionsáigh ríomhphost bailí le do thoil"
+        "JsonEmailNotValid": "Iontráil ríomhphost bailí, le do thoil",
+        "JsonDisponibleFeature": "Níl an fheidhm seo ar fáil fós."
       },
       "JsonMonth": {
         "JsonJanuary": "Eanáir",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Thaitin úsáideoirí",
     "JsonEditProfile": "Cuir mo phróifíl in eagar",
     "JsonMedals": "Boinn",
-    "JsonSponsorship": "Urraíocht",
+    "JsonSponsorship": "Moladh",
     "JsonNotifications": "Fógraí",
     "JsonContactUs": "Déan teagmháil linn",
     "JsonNews": "Nuacht",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Cupan agus duaisean",
     "JsonTitleVipBadges": "Bràistean VIP",
     "JsonTitleVipBadgesAdvantages": "Buntáistí suaitheantais VIP",
-    "JsonTitleSponsorship": "Urraíocht",
+    "JsonTitleSponsorship": "Moladh",
     "JsonGoldStar": "Réalta Óir",
     "JsonBuyGold": "Ag Ceannach Óir",
     "JsonEmeraldStar": "Réalta Emerald",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Rannpháirtíocht i ngníomhaíochtaí",
       "JsonActivitiesOrganisation": "Gníomhaíochtaí a eagrú",
       "JsonActivitiesCoOrganisation": "Gníomhaíochtaí a chomheagrú",
-      "JsonSponsorship": "Urraíocht"
+      "JsonSponsorship": "Moladh"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Tabhair cuireadh do chairde réalta a fháil agus pribhléidí VIP breise a fháil",
@@ -1045,18 +1050,18 @@
       "JsonDiamondLevel": "Leibhéal Diamond"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Mo Leibhéil & Dámhachtainí",
-    "JsonSponsorshipText": "Urraigh do chara chun bheith ina VIP agus díghlasáil buntáistí eisiacha!",
-    "JsonSponsorshipLeft": "urraíochtaí fágtha roimh an chéad leibhéal eile",
-    "JsonGainPointsReward": "Faigh pointí, dreap leibhéil agus déan d'imeacht gan dearmad",
-    "JsonBestSponsors": "Barr na nUrraitheoirí is Fearr",
-    "JsonHistorySuccess": "Stair an Rath",
-    "JsonMedalsButton": "Féach ar na boinn go léir",
-    "JsonActiveRewards": "Dá ghníomhaí atá tú, is mó a fhásann do sciatháin!",
+      "JsonSponsorshipTitle": "Mo Leibhéil & Dámhachtainí",
+      "JsonSponsorshipText": "Mol do chara chun bheith ina VIP agus díghlasáil buntáistí eisiacha!",
+      "JsonSponsorshipLeft": "moltaí fágtha roimh an chéad leibhéal eile",
+      "JsonGainPointsReward": "Faigh pointí, dreap leibhéil agus déan d'imeacht gan dearmad",
+      "JsonBestSponsors": "Barr na gCúnamh",
+      "JsonHistorySuccess": "Stair an Rath",
+      "JsonMedalsButton": "Féach ar na boinn go léir",
+      "JsonActiveRewards": "Dá ghníomhaí atá tú, is mó a fhásann do sciatháin!",
       "JsonGetForFree": "Faigh é saor in aisce",
       "JsonVIPPack": "Pacáistí VIP trí thagairt a dhéanamh do do chairde",
       "JsonSponsorCode": "Cód Atreoraithe:",
-      "JsonSponsorshipNumber": "Líon na nUrraíochtaí",
+      "JsonSponsorshipNumber": "Líon na mMoltaí",
       "JsonShareSponsorCodeToFriend": "Roinn do chód atreoraithe le cara.",
       "JsonShareNow": "Comhroinn Anois",
       "JsonAccumulateSponsorship": "Atreoruithe a charnadh chun pacáiste VIP a fháil",
@@ -1066,12 +1071,12 @@
       "Json20Sponsorship": "20 atreorú",
       "Json50Sponsorship": "50 atreorú",
       "Json100Sponsorship": "100 atreorú",
-      "JsonSponsorshipMissing": "Urraíocht ar Iarraidh",
-      "JsonGetVipPacks": "Faigh pacaí VIP saor in aisce trí urraíocht a dhéanamh do do chairde",
-      "JsonSponsorshipCompleted": "urraíochtaí críochnaithe",
+      "JsonSponsorshipMissing": "Atreoruithe ar Iarraidh",
+      "JsonGetVipPacks": "Faigh pacaí VIP saor in aisce trí atreorú a dhéanamh do do chairde",
+      "JsonSponsorshipCompleted": "atreoruithe críochnaithe",
       "JsonVIPBoardExplanation": "Fianáin Leagan amach",
       "JsonLevelUnlocked": "Maith thú, tá an leibhéal seo díghlasáilte agat!",
-  "JsonPrivilegesLocked": "Pribhléidí faoi ghlas"
+      "JsonPrivilegesLocked": "Pribhléidí faoi ghlas"
     }
   },
   "JsonImagePickerModal": {

@@ -46,14 +46,14 @@ export default StyleSheet.create({
   },
   headerError: {
     backgroundColor: 'red',
-    padding: 10, // Adjusted to 5% of screen width
+    padding: 30, 
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
   },
   headerErrorText: {
     color: 'white',
-    fontSize: 5, // Adjusted to 4.5% of screen width
+    fontSize: 18, 
     fontWeight: 'bold',
   },
 });

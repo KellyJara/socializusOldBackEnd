@@ -19,7 +19,7 @@ import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
 import { userServices } from '../../../../services/user/UserServices';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import IUser, { LoginResponse } from '../../../../types/User/IUser';
-
+import {TranslationObject} from '../../../../redux/Features/Language/TranslationsType';
 // Import Styles
 import StylesAndroid from "./Styles/Android";
 import StylesIos from "./Styles/Ios";
@@ -92,7 +92,7 @@ useEffect(() => {
    * 🇫🇷 Schéma de validation utilisant Yup pour garantir le format et l'exigence du mot de passe.
    */
 
-  const validationSchema = Yup.object().shape({
+  const validationSchema = (translations: TranslationObject) => Yup.object().shape({
     password: Yup.string()
       .min(8, translations.JsonLoginRegisterPages.JsonPasswordScreen.JsonPasswordErrorMessageTooShort)
       .required(translations.JsonLoginRegisterPages.JsonPasswordScreen.JsonPasswordErrorMessageEmpty),
@@ -107,7 +107,7 @@ useEffect(() => {
 
       console.log("HandleNext");
       // Validate the password against the schema
-      await validationSchema.validate({ password });
+      await validationSchema({ password });
       console.log('Email for login:', email);
 
       // Attempt to log in with the provided email and password
@@ -200,12 +200,20 @@ useEffect(() => {
     if (error) {
       setError('');
     }
+    // Vérifie si le mot de passe est trop court
+  if (text.length < 8) {
+    setError(translations.JsonLoginRegisterPages.JsonPasswordScreen.JsonPasswordErrorMessageTooShort);
+};
   };
 
   return (
     <View key={language} style={styles.container}>
       <View style={styles.content}>
-        
+         {error ? (
+                <View style={styles.headerError}>
+                  <Text style={styles.headerErrorText}>{error}</Text>
+                </View>
+              ) : null}
       <View style={styles.passwordContent}>
         <TextInputCustomComponent
           Icon={Vectors.ProfilesPasswordPadLock}

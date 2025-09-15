@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Unesite valjanu adresu e-pošte",
       "JsonEmailEmptyErrorMessage": "Adresu e-pošte je obavezan",
       "JsonEmailResetPassword": "Moguće je resetirati vašu lozinku nakon što unesete svoju e-mail adresu.",
-      "JsonEmailWithSponsorship": "uz sponzorstvo",
-      "JsonEmailWithOutSponsorship": "bez sponzorstva",
+      "JsonEmailWithSponsorship": "s preporukom",
+      "JsonEmailWithOutSponsorship": "bez preporuke",
       "JsonPresentation": "Organizirajte ili sudjelujte u aktivnostima",
       "JsonEmailNoSpaces": "Email ne smije sadržavati razmake.",
       "JsonEmail100Chars": "Email mora imati najviše 100 znakova."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Dozvoljeni su samo brojevi"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Imaš li broj sponzora?",
-      "JsonSponsorshipInvalid": "Broj sponzora koji si dostavio nije važeći.",
-      "JsonSponsorshipError": "Došlo je do pogreške prilikom provjere tvog broja sponzora.",
-      "JsonSponsorshipFlavorText": "Dobijte sponzorski broj za posebne pogodnosti!"
+      "JsonSponsorshipInformation": "Imaš li broj preporuke?",
+      "JsonSponsorshipInvalid": "Broj preporuke koji si dostavio nije važeći.",
+      "JsonSponsorshipError": "Došlo je do pogreške prilikom provjere tvog broja preporuke.",
+      "JsonSponsorshipFlavorText": "Dobijte broj preporuke za posebne pogodnosti!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Novosti",
     "JsonContactUs": "Obratite nam se",
     "JsonNotifications": "Obavijesti",
-    "JsonSponsorShip": "Sponzorstvo",
+    "JsonSponsorShip": "Preporuka",
     "JsonUpdate": "Ažuriran",
     "JsonQrCode": "QR kôd",
     "JsonTerms": "Uvjeti korištenja",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Hvala na ažuriranju! 👍Sve je u redu, možeš nastaviti.",
         "JsonPhone": "Tvoj broj je potreban za kreiranje aktivnosti.Dodaj ga u svoj tajni profil ☎️",
         "JsonBirthDayCreateActivity": "Brzi korak prije nego nastaviš: tvoj rođendan 🎂Po zadanim postavkama ostaje privatan",
-        "JsonAboutMePrompt": "Bravo za sve aktivnosti! 👏Želiš li dodati nešto o sebi u „O meni“?"
+        "JsonAboutMePrompt": "Super sve ove aktivnosti! 👏 Što kažeš da napišeš malo više o sebi u „O meni“? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Je li pubcrawl ili barathon?",
@@ -388,17 +388,21 @@
         "JsonHowMuchFriends": "Koliko je sudionika već sa mnom?",
         "JsonHelpOrganizers": "Pomoć za organizatore",
         "JsonNotifyMyPreviousAttendees": "Obavijesti moje prethodne sudionike",
-        "JsonInviteMorePeople": "Pozivanje drugih osoba",
+        "JsonInviteMorePeople": "Pozovi još osoba",
+        "JsonChooseCommunity": "Odaberi svoju zajednicu",
+        "JsonCommunityPeopleIveMet": "Ljudi koje sam upoznao",
+        "JsonCommunityPeopleSpeakingLanguage": "Ljudi koji govore moj jezik",
+        "JsonCommunityPeopleLoveTopics": "Ljudi kojima se sviđaju moje teme",
         "JsonCoOrganizerRequestAsk": "Zatraži suorganizatore",
-        "JsonCoOrganizerRequestChoose": "Odaberite zahtjev suorganizatora:",
+        "JsonCoOrganizerRequestChoose": "Odaberi zahtjev suorganizatora:",
         "JsonCoOrganizerReceivePrivateMessage": "Primanje privatne poruke",
-        "JsonCoOrganizerComeEarly": "Dođite 5 minuta ranije na aktivnost",
+        "JsonCoOrganizerComeEarly": "Dođi 5 minuta ranije na aktivnost",
         "JsonCoOrganizerMyOffer": "Želim ponuditi:",
         "JsonCoOrganizerOfferDrink": "Besplatno piće",
         "JsonCoOrganizerOfferPass": "Slobodan prolaz",
-        "JsonCoOrganizerOfferOtherGift": "Drugi dar",
+        "JsonCoOrganizerOfferOtherGift": "Dar ili osmijeh",
         "JsonCoOrganizerOtherGiftName": "Što ćeš ponuditi?",
-        "JsonCoOrganizerError": "Odaberite najmanje jedan zahtjev ili dar",
+        "JsonCoOrganizerError": "Odaberi najmanje jedan zahtjev ili dar",
         "JsonTicketingLinkErrorMessage": "Veza za prodaju ulaznica mora početi s 'http://' ili 'https://'"
       },
       "JsonChooseTopicScreen": {
@@ -784,18 +788,19 @@
         "JsonFirstNameMissing": "Nedostaje ime",
         "JsonFirstNameCannotContainSpecialCharacter": "Ime ne može sadržavati brojeve ili posebne znakove",
         "JsonNicknameMissing": "Nedostaje nadimak",
-        "JsonNickname15LetterMax": "Nadimak najviše 15 slova",
+        "JsonNickname15LetterMax": "Nadimak može imati najviše 15 slova",
         "JsonNicknameAlreadyExist": "Nadimak već postoji",
         "JsonNicknameCannotContainSpecialCharacter": "Nadimak ne može sadržavati posebne znakove",
-        "JsonCityMissing": "Grad koji nedostaje",
+        "JsonCityMissing": "Nedostaje grad",
         "JsonCityCannotContainSpecialCharacter": "Polje grada ne može sadržavati brojeve ili posebne znakove",
         "JsonLastNameMissing": "Nedostaje prezime",
         "JsonLastNameCannotContainSpecialCharacter": "Prezime ne može sadržavati brojeve ili posebne znakove",
-        "JsonPhoneNotValid": "Unesite valjani broj.",
+        "JsonPhoneNotValid": "Unesite važeći broj.",
         "JsonBirthFormat": "DD/MM/GGGG",
         "JsonBirthMustBeMajor": "Morate biti punoljetni",
         "JsonEmailMissing": "Nedostaje e-pošta",
-        "JsonEmailNotValid": "Umetnite valjanu e-poštu"
+        "JsonEmailNotValid": "Unesite važeću e-poštu",
+        "JsonDisponibleFeature": "Ova funkcionalnost još nije dostupna."
       },
       "JsonMonth": {
         "JsonJanuary": "Siječanj",
@@ -904,7 +909,7 @@
     "JsonLikedUsers": "Omiljeni korisnici",
     "JsonEditProfile": "Uredi moj profil",
     "JsonMedals": "Medalje",
-    "JsonSponsorship": "Sponzorstvo",
+    "JsonSponsorship": "Preporuka",
     "JsonNotifications": "Obavijesti",
     "JsonContactUs": "Obratite nam se",
     "JsonNews": "Novosti",
@@ -969,7 +974,7 @@
     "JsonPopupReport": "Signal",
     "JsonPopupBlock": "Blokirati",
     "JsonPopupClearContent": "Brisanje sadržaja",
-     "JsonSelectPrivateChat": "Odaberite razgovor",
+    "JsonSelectPrivateChat": "Odaberite razgovor",
     "JsonPopupDisplayActivity": "Prikaži aktivnost",
     "JsonNoChatAvailable": "Nema dostupnih rasprava."
   },
@@ -977,7 +982,7 @@
     "JsonTitleCupsAndAwards": "pehare i nagrade",
     "JsonTitleVipBadges": "VIP značke",
     "JsonTitleVipBadgesAdvantages": "Prednosti VIP bedževa",
-    "JsonTitleSponsorship": "Sponzorstvo",
+    "JsonTitleSponsorship": "Preporuka",
     "JsonGoldStar": "Zlatna zvijezda",
     "JsonBuyGold": "Kupnja zlata",
     "JsonEmeraldStar": "Smaragdna zvijezda",
@@ -1012,7 +1017,7 @@
       "JsonActivitiesParticipation": "Sudjelovanje u aktivnostima",
       "JsonActivitiesOrganisation": "Organizacija aktivnosti",
       "JsonActivitiesCoOrganisation": "Suorganizacija aktivnosti",
-      "JsonSponsorship": "Sponzorstva"
+      "JsonSponsorship": "Preporuke"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Pozovite svoje prijatelje da dobiju zvjezdicu i dobiju dodatne VIP privilegije",
@@ -1035,18 +1040,19 @@
       "JsonDiamondLevel": "Razina dijamanta"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Moje Razine i Nagrade",
-    "JsonSponsorshipText": "Sponzorirajte svog prijatelja da postane VIP i otključajte ekskluzivne pogodnosti!",
-    "JsonSponsorshipLeft": "sponzorstva preostalo do sljedeće razine",
-    "JsonGainPointsReward": "Osvojite bodove, penjite se po razinama i učinite svoj događaj nezaboravnim",
-    "JsonBestSponsors": "Vrh najboljih sponzora",
-    "JsonHistorySuccess": "Povijest uspjeha",
-    "JsonMedalsButton": "Pogledajte sve medalje",
-    "JsonActiveRewards": "Što ste aktivniji, to vam krila više rastu!",
+      "JsonSponsorshipTitle": "Moje Razine i Nagrade",
+      "JsonSponsorshipText": "Preporučite svog prijatelja da postane VIP i otključajte ekskluzivne pogodnosti!",
+      "JsonSponsorshipLeft": "preporuke preostale do sljedeće razine",
+
+      "JsonGainPointsReward": "Osvojite bodove, penjite se po razinama i učinite svoj događaj nezaboravnim",
+      "JsonBestSponsors": "Najbolji preporuke",
+      "JsonHistorySuccess": "Povijest uspjeha",
+      "JsonMedalsButton": "Pogledajte sve medalje",
+      "JsonActiveRewards": "Što ste aktivniji, to vam krila više rastu!",
       "JsonGetForFree": "Nabavite ga besplatno",
       "JsonVIPPack": "VIP paketi upućivanjem prijatelja",
-      "JsonSponsorCode": "Šifra preporuke:",
-      "JsonSponsorshipNumber": "Broj sponzorstava",
+      "JsonSponsorCode": "Šifra preporuka:",
+      "JsonSponsorshipNumber": "Broj preporuka",
       "JsonShareSponsorCodeToFriend": "Podijelite svoj referentni kôd s prijateljem.",
       "JsonShareNow": "Podijeli sada",
       "JsonAccumulateSponsorship": "Akumulirajte preporuke da biste dobili VIP paket",
@@ -1056,12 +1062,13 @@
       "Json20Sponsorship": "20 preporuka",
       "Json50Sponsorship": "50 preporuka",
       "Json100Sponsorship": "100 preporuka",
-      "JsonSponsorshipMissing": "Nedostaju sponzorstva",
-      "JsonGetVipPacks": "Dobijte VIP pakete besplatno sponzorirajući svoje prijatelje",
-      "JsonSponsorshipCompleted": "Ponzorstva završena",
+      "JsonSponsorshipMissing": "Nedostaju preporuke",
+      "JsonGetVipPacks": "Dobijte VIP pakete besplatno preporučujući svoje prijatelje",
+      "JsonSponsorshipCompleted": "Preporuke završene",
+
       "JsonVIPBoardExplanation": "Objašnjenje VIP ploče",
       "JsonLevelUnlocked": "Odlično, otključali ste ovu razinu!",
-  "JsonPrivilegesLocked": "Privilegije su zaključane"
+      "JsonPrivilegesLocked": "Privilegije su zaključane"
     }
   },
   "JsonImagePickerModal": {

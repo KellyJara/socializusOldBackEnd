@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Будь ласка, введіть дійсну адресу електронної пошти",
       "JsonEmailEmptyErrorMessage": "Потрібна електронна адреса",
       "JsonEmailResetPassword": "Після введення вашої адреси електронної пошти буде можливо скинути ваш пароль.",
-      "JsonEmailWithSponsorship": "Спонсорство",
-      "JsonEmailWithOutSponsorship": "Без спонсорства",
+      "JsonEmailWithSponsorship": "З рефералом",
+      "JsonEmailWithOutSponsorship": "Без рефералу",
       "JsonPresentation": "Організовувати заходи або брати участь у них",
       "JsonEmailNoSpaces": "Електронна адреса не повинна містити пробілів.",
       "JsonEmail100Chars": "Електронна адреса має містити не більше 100 символів."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Дозволені лише цифри"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Чи маєш номер спонсора?",
-      "JsonSponsorshipInvalid": "Номер спонсора, який ти надав, недійсний.",
-      "JsonSponsorshipError": "Сталася помилка під час перевірки твого номера спонсора.",
-      "JsonSponsorshipFlavorText": "Отримайте спонсорський номер для ексклюзивних переваг!"
+      "JsonSponsorshipInformation": "У вас є реферальний номер?",
+      "JsonSponsorshipInvalid": "Вказаний вами реферальний номер недійсний.",
+      "JsonSponsorshipError": "Сталася помилка під час перевірки вашого реферального номера.",
+      "JsonSponsorshipFlavorText": "Отримайте реферальний номер для ексклюзивних переваг!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Вісті",
     "JsonContactUs": "Зв'яжіться з нами",
     "JsonNotifications": "Сповіщення",
-    "JsonSponsorShip": "Спонсорство",
+    "JsonSponsorShip": "Реферал",
     "JsonUpdate": "Оновлено",
     "JsonQrCode": "QR-код",
     "JsonTerms": "Умови використання",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Дякуємо за оновлення! 👍Усе гаразд, можеш продовжувати.",
         "JsonPhone": "Твій номер потрібен для створення активності.Додай його до свого таємного профілю ☎️",
         "JsonBirthDayCreateActivity": "Швидкий крок перед продовженням: твій день народження 🎂За замовчуванням залишається приватним.",
-        "JsonAboutMePrompt": "Молодець за всі активності! 👏Додаси щось про себе в розділ «Про мене»?"
+        "JsonAboutMePrompt": "Чудово з усіма цими активностями! 👏 Як щодо того, щоб розповісти трохи більше про себе в «Про мене»? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Це пабкроул чи баратон?",
@@ -389,14 +389,18 @@
         "JsonHelpOrganizers": "Допомога організаторам",
         "JsonNotifyMyPreviousAttendees": "Сповістити моїх попередніх учасників",
         "JsonInviteMorePeople": "Запросіть більше людей",
+        "JsonChooseCommunity": "Обери свою спільноту",
+        "JsonCommunityPeopleIveMet": "Люди, яких я зустрів",
+        "JsonCommunityPeopleSpeakingLanguage": "Люди, які розмовляють моєю мовою",
+        "JsonCommunityPeopleLoveTopics": "Люди, яким подобаються мої теми",
         "JsonCoOrganizerRequestAsk": "Запит співорганізаторів",
         "JsonCoOrganizerRequestChoose": "Оберіть запит співорганізатора:",
-        "JsonCoOrganizerReceivePrivateMessage": "Отримайте приватне повідомлення",
+        "JsonCoOrganizerReceivePrivateMessage": "Отримати приватне повідомлення",
         "JsonCoOrganizerComeEarly": "Приходьте на заняття на 5 хвилин раніше",
         "JsonCoOrganizerMyOffer": "Хочу запропонувати:",
         "JsonCoOrganizerOfferDrink": "Безкоштовний напій",
         "JsonCoOrganizerOfferPass": "Безкоштовний абонемент",
-        "JsonCoOrganizerOfferOtherGift": "Інший подарунок",
+        "JsonCoOrganizerOfferOtherGift": "Подарунок або усмішка",
         "JsonCoOrganizerOtherGiftName": "Що ви збираєтеся запропонувати?",
         "JsonCoOrganizerError": "Будь ласка, оберіть принаймні один запит або подарунок",
         "JsonTicketingLinkErrorMessage": "Посилання на продаж квитків має починатися з 'http://' або 'https://'"
@@ -796,7 +800,8 @@
         "JsonBirthFormat": "ДД/ММ/РРРР",
         "JsonBirthMustBeMajor": "Ви повинні бути повнолітніми",
         "JsonEmailMissing": "Відсутня електронна адреса",
-        "JsonEmailNotValid": "Будь ласка, вставте дійсну адресу електронної пошти"
+        "JsonEmailNotValid": "Будь ласка, введіть дійсну електронну адресу",
+        "JsonDisponibleFeature": "Ця функція ще недоступна"
       },
       "JsonMonth": {
         "JsonJanuary": "Січень",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Користувачі, які сподобалися",
     "JsonEditProfile": "Редагувати мій профіль",
     "JsonMedals": "Медалі",
-    "JsonSponsorship": "Спонсорство",
+    "JsonSponsorship": "Реферал",
     "JsonNotifications": "Сповіщення",
     "JsonContactUs": "Зв'яжіться з нами",
     "JsonNews": "Вісті",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Кубки та нагороди",
     "JsonTitleVipBadges": "VIP значки",
     "JsonTitleVipBadgesAdvantages": "Переваги значків VIP",
-    "JsonTitleSponsorship": "Спонсорство",
+    "JsonTitleSponsorship": "Реферал",
     "JsonGoldStar": "Золота Зірка",
     "JsonBuyGold": "Купівля золота",
     "JsonEmeraldStar": "Смарагдова зірка",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Участь у заходах",
       "JsonActivitiesOrganisation": "Організація діяльності",
       "JsonActivitiesCoOrganisation": "Спільна організація діяльності",
-      "JsonSponsorship": "Спонсорство"
+      "JsonSponsorship": "Реферал"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Запросіть своїх друзів, щоб отримати зірку та отримати більше VIP-привілеїв.",
@@ -1045,33 +1050,30 @@
       "JsonDiamondLevel": "Діамантовий рівень"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Мої рівні та нагороди",
-    "JsonSponsorshipText": "Спонсоруйте свого друга, щоб стати VIP та розблокувати ексклюзивні переваги!",
-    "JsonSponsorshipLeft": "спонсорських місць залишилося до наступного рівня",
-    "JsonGainPointsReward": "Набирайте бали, піднімайтеся по рівнях і зробіть свою подію незабутньою",
-    "JsonBestSponsors": "Топ найкращих спонсорів",
-    "JsonHistorySuccess": "Історія успіху",
-    "JsonMedalsButton": "Переглянути всі медалі",
-    "JsonActiveRewards": "Чим активніші ви, тим більші ваші крила ростуть!",
+      "JsonSponsorshipTitle": "Мої рівні та винагороди",
+      "JsonSponsorshipText": "Запросіть друга стати VIP та відкрийте ексклюзивні переваги!",
+      "JsonSponsorshipLeft": "рефералів до наступного рівня",
+      "JsonGainPointsReward": "Набирайте бали, піднімайтеся по рівнях і зробіть свою подію незабутньою",
+      "JsonBestSponsors": "Топ найкращих рефералів",
+      "JsonHistorySuccess": "Історія успіху",
+      "JsonMedalsButton": "Переглянути всі медалі",
+      "JsonActiveRewards": "Чим активніші ви, тим більші ваші крила ростуть!",
       "JsonGetForFree": "Отримати безкоштовно",
       "JsonVIPPack": "VIP-пакети, запрошуючи друзів",
       "JsonSponsorCode": "Реферальний код:",
-      "JsonSponsorshipNumber": "Кількість спонсорських внесків",
-      "JsonShareSponsorCodeToFriend": "Поділіться своїм реферальним кодом з другом.",
-      "JsonShareNow": "Поділитися зараз",
-      "JsonAccumulateSponsorship": "Накопичуйте рефералів, щоб отримати VIP-пакет",
-      "JsonClickOnTheGift": "Натисніть на подарунок, щоб отримати свої нагороди.",
-      "JsonRewards": "Нагороди",
-      "Json10Sponsorship": "10 спонсорств",
-      "Json20Sponsorship": "20 спонсорств",
-      "Json50Sponsorship": "50 спонсорств",
-      "Json100Sponsorship": "100 спонсорств",
-      "JsonSponsorshipMissing": "Відсутність спонсорства",
-      "JsonGetVipPacks": "Отримайте VIP-пакети безкоштовно, спонсоруючи своїх друзів",
-      "JsonSponsorshipCompleted": "спонсорство завершено",
+      "JsonAccumulateSponsorship": "Збирайте реферали, щоб отримати VIP-пакет",
+      "JsonClickOnTheGift": "Натисніть на подарунок, щоб отримати свої винагороди.",
+      "JsonRewards": "Винагороди",
+      "Json10Sponsorship": "10 рефералів",
+      "Json20Sponsorship": "200 рефералів",
+      "Json50Sponsorship": "50 рефералів",
+      "Json100Sponsorship": "100 рефералів",
+      "JsonSponsorshipMissing": "Реферал не знайдено",
+      "JsonGetVipPacks": "Отримуйте безкоштовні VIP-пакети, запрошуючи друзів за реферальним посиланням",
+      "JsonSponsorshipCompleted": "Реферал завершено",
       "JsonVIPBoardExplanation": "Пояснення до VIP-дошки",
       "JsonLevelUnlocked": "Чудово, ви розблокували цей рівень!",
-  "JsonPrivilegesLocked": "Привілеї заблоковано"
+      "JsonPrivilegesLocked": "Привілеї заблоковано"
     }
   },
   "JsonImagePickerModal": {

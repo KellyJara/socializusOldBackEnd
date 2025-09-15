@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "אנא הכנס כתובת דוא\"ל חוקית",
       "JsonEmailEmptyErrorMessage": "נדרש דוא\"ל",
       "JsonEmailResetPassword": "יהיה ניתן לאפס את הסיסמה שלך לאחר הזנת כתובת האימייל שלך.",
-      "JsonEmailWithSponsorship": "עם חסות",
-      "JsonEmailWithOutSponsorship": "בלי חסות",
+      "JsonEmailWithSponsorship": "עם הפניה",
+      "JsonEmailWithOutSponsorship": "בלי הפניה",
       "JsonPresentation": "ארגון פעילויות או השתתפות בהן",
       "JsonEmailNoSpaces": "כתובת האימייל לא יכולה להכיל רווחים.",
       "JsonEmail100Chars": "האימייל חייב להכיל עד 100 תווים."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "רק מספרים מותרים"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "יש לך מספר חסות?",
-      "JsonSponsorshipInvalid": "מספר החסות שסיפקת אינו תקין.",
-      "JsonSponsorshipError": "אירעה שגיאה בעת אימות מספר החסות שלך.",
-      "JsonSponsorshipFlavorText": "קבל מספר חסות להטבות בלעדיות!"
+      "JsonSponsorshipInformation": "יש לך מספר הפניה?",
+      "JsonSponsorshipInvalid": "מספר ההפניה שסיפקת אינו תקין.",
+      "JsonSponsorshipError": "אירעה שגיאה בעת אימות מספר ההפניה שלך.",
+      "JsonSponsorshipFlavorText": "קבל מספר הפניה להטבות בלעדיות!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "חדשות",
     "JsonContactUs": "צור קשר",
     "JsonNotifications": "הודעות",
-    "JsonSponsorShip": "חסות",
+    "JsonSponsorShip": "הפניה",
     "JsonUpdate": "מעודכן",
     "JsonQrCode": "קוד QR",
     "JsonTerms": "תנאי שימוש",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "תודה על העדכון! 👍הכול מוכן, אפשר להמשיך.",
         "JsonPhone": "צריך את המספר שלך כדי ליצור פעילות.הוסף אותו בפרופיל הסודי שלך ☎️",
         "JsonBirthDayCreateActivity": "שלב מהיר לפני שממשיכים: יום ההולדת שלך 🎂נשאר פרטי כברירת מחדל.",
-        "JsonAboutMePrompt": "כל הכבוד על כל הפעילויות! 👏אולי תוסיף מילה על עצמך בעליי?"
+        "JsonAboutMePrompt": "מעולה כל הפעילויות האלה! 👏 מה דעתך לשתף קצת יותר עליך ב”עליי”? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "האם זה פאבקרול או ברתון?",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "עזרה למארגנים",
         "JsonNotifyMyPreviousAttendees": "הודע למשתתפים הקודמים שלי",
         "JsonInviteMorePeople": "הזמנת אנשים נוספים",
+        "JsonChooseCommunity": "בחר את הקהילה שלך",
+        "JsonCommunityPeopleIveMet": "אנשים שפגשתי",
+        "JsonCommunityPeopleSpeakingLanguage": "אנשים המדברים את שפתי",
+        "JsonCommunityPeopleLoveTopics": "אנשים שאוהבים את הנושאים שלי",
         "JsonCoOrganizerRequestAsk": "בקש מארגנים שותפים",
         "JsonCoOrganizerRequestChoose": "בחר את בקשת המארגן השותף:",
         "JsonCoOrganizerReceivePrivateMessage": "קבלת הודעה פרטית",
@@ -396,10 +400,10 @@
         "JsonCoOrganizerMyOffer": "אני רוצה להציע:",
         "JsonCoOrganizerOfferDrink": "משקה חינם",
         "JsonCoOrganizerOfferPass": "כרטיס חופשי",
-        "JsonCoOrganizerOfferOtherGift": "מתנה אחרת",
+        "JsonCoOrganizerOfferOtherGift": "מתנה או חיוך",
         "JsonCoOrganizerOtherGiftName": "מה אתה הולך להציע?",
         "JsonCoOrganizerError": "אנא בחר לפחות בקשה אחת או מתנה אחת",
-        "JsonTicketingLinkErrorMessage": "הקישור למכירת כרטיסים חייב להתחיל ב- 'http://' או 'https://'"
+        "JsonTicketingLinkErrorMessage": "הקישור למכירת כרטיסים חייב להתחיל ב־'http://' או 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "בחר נושא:",
@@ -782,21 +786,22 @@
       },
       "JsonErrorMessage": {
         "JsonAvatarImageMissing": "תמונה חסרה",
-        "JsonFirstNameMissing": "חסר שם פרטי",
-        "JsonFirstNameCannotContainSpecialCharacter": "השם הפרטי אינו יכול להכיל מספרים או תווים מיוחדים",
-        "JsonNicknameMissing": "חסר כינוי",
-        "JsonNickname15LetterMax": "כינוי: max1966",
+        "JsonFirstNameMissing": "שם פרטי חסר",
+        "JsonFirstNameCannotContainSpecialCharacter": "השם הפרטי לא יכול להכיל מספרים או תווים מיוחדים",
+        "JsonNicknameMissing": "כינוי חסר",
+        "JsonNickname15LetterMax": "כינוי יכול להכיל עד 15 תווים",
         "JsonNicknameAlreadyExist": "הכינוי כבר קיים",
-        "JsonNicknameCannotContainSpecialCharacter": "הכינוי אינו יכול להכיל תווים מיוחדים",
-        "JsonCityMissing": "עיר נעדרת",
-        "JsonCityCannotContainSpecialCharacter": "השדה city אינו יכול להכיל מספרים או תווים מיוחדים",
+        "JsonNicknameCannotContainSpecialCharacter": "הכינוי לא יכול להכיל תווים מיוחדים",
+        "JsonCityMissing": "עיר חסרה",
+        "JsonCityCannotContainSpecialCharacter": "שדה העיר לא יכול להכיל מספרים או תווים מיוחדים",
         "JsonLastNameMissing": "שם משפחה חסר",
-        "JsonLastNameCannotContainSpecialCharacter": "שם המשפחה אינו יכול להכיל מספרים או תווים מיוחדים",
-        "JsonPhoneNotValid": "הזן מספר חוקי.",
-        "JsonBirthFormat": "DD/MM/YYYY",
+        "JsonLastNameCannotContainSpecialCharacter": "שם המשפחה לא יכול להכיל מספרים או תווים מיוחדים",
+        "JsonPhoneNotValid": "אנא הזן מספר חוקי",
+        "JsonBirthFormat": "יום/חודש/שנה",
         "JsonBirthMustBeMajor": "עליך להיות בגיל החוקי",
         "JsonEmailMissing": "דואר אלקטרוני חסר",
-        "JsonEmailNotValid": "אנא הכנס דוא\"ל חוקי"
+        "JsonEmailNotValid": "אנא הזן דואר אלקטרוני חוקי",
+        "JsonDisponibleFeature": "תכונה זו אינה זמינה עדיין"
       },
       "JsonMonth": {
         "JsonJanuary": "יָנוּאָר ",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "משתמשים שאהבו",
     "JsonEditProfile": "עריכת הפרופיל שלי",
     "JsonMedals": "מדליות",
-    "JsonSponsorship": "חסות",
+    "JsonSponsorship": "הפניה",
     "JsonNotifications": "הודעות",
     "JsonContactUs": "צור קשר",
     "JsonNews": "חדשות",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "מכות ותגמוליםה",
     "JsonTitleVipBadges": "תגי VIPי",
     "JsonTitleVipBadgesAdvantages": "יתרונות תגי VIP",
-    "JsonTitleSponsorship": "חסות",
+    "JsonTitleSponsorship": "הפניה",
     "JsonGoldStar": "כוכב הזהב",
     "JsonBuyGold": "קניית זהב",
     "JsonEmeraldStar": "אמרלד סטאר",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "השתתפות בפעילויות",
       "JsonActivitiesOrganisation": "ארגון פעילויות",
       "JsonActivitiesCoOrganisation": "ארגון משותף של פעילויות",
-      "JsonSponsorship": "חסויות"
+      "JsonSponsorship": "הפניות"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "הזמן את החברים שלך לקבל כוכב ולקבל הרשאות VIP נוספות",
@@ -1045,18 +1050,18 @@
       "JsonDiamondLevel": "רמת יהלום"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "הרמות והתגמולים שלי",
-    "JsonSponsorshipText": "ספונסר את חברך כדי להפוך ל-VIP ולפתוח הטבות בלעדיות!",
-    "JsonSponsorshipLeft": "חסויות נותרו לפני הרמה הבאה",
-    "JsonGainPointsReward": "צבור נקודות, טפס רמות והפוך את האירוע שלך לבלתי נשכח",
-    "JsonBestSponsors": "ראשוני הספונסרים הטובים ביותר",
-    "JsonHistorySuccess": "היסטוריית הצלחות",
-    "JsonMedalsButton": "ראה את כל המדליות",
-    "JsonActiveRewards": "ככל שאתה פעיל יותר, כך כנפיך גדלות!",
+      "JsonSponsorshipTitle": "הרמות והתגמולים שלי",
+      "JsonSponsorshipText": "הפנה את חברך כדי להפוך ל-VIP ולפתוח הטבות בלעדיות!",
+      "JsonSponsorshipLeft": "הפניות שנותרו לפני הרמה הבאה",
+      "JsonGainPointsReward": "צבור נקודות, טפס רמות והפוך את האירוע שלך לבלתי נשכח",
+      "JsonBestSponsors": "הטובים ביותר בתמיכה",
+      "JsonHistorySuccess": "היסטוריית הצלחות",
+      "JsonMedalsButton": "ראה את כל המדליות",
+      "JsonActiveRewards": "ככל שאתה פעיל יותר, כך כנפיך גדלות!",
       "JsonGetForFree": "קבל אותו בחינם",
       "JsonVIPPack": "חבילות VIP על ידי הפניית החברים שלך",
       "JsonSponsorCode": "קוד הפניה:",
-      "JsonSponsorshipNumber": "מספר חסויות",
+      "JsonSponsorshipNumber": "מספר הפניות",
       "JsonShareSponsorCodeToFriend": "שתף את קוד ההפניה שלך עם חבר.",
       "JsonShareNow": "שתף עכשיו",
       "JsonAccumulateSponsorship": "צבור הפניות כדי לקבל חבילת VIP",
@@ -1066,12 +1071,13 @@
       "Json20Sponsorship": "20 הפניות",
       "Json50Sponsorship": "50 הפניות",
       "Json100Sponsorship": "100 הפניות",
-      "JsonSponsorshipMissing": "חסויות חסרות",
-      "JsonGetVipPacks": "קבל חבילות VIP בחינם על ידי מתן חסות לחברים שלך",
-      "JsonSponsorshipCompleted": "חסויות הושלמו",
+      "JsonSponsorshipMissing": "הפניות חסרות",
+      "JsonGetVipPacks": "קבל חבילות VIP בחינם על ידי מתן הפניות לחברים שלך",
+      "JsonSponsorshipCompleted": "הפניות הושלמו",
+
       "JsonVIPBoardExplanation": "הסבר לוח VIP",
       "JsonLevelUnlocked": "כל הכבוד, פתחת את השלב הזה!",
-  "JsonPrivilegesLocked": "הרשאות נעולות"
+      "JsonPrivilegesLocked": "הרשאות נעולות"
     }
   },
   "JsonImagePickerModal": {

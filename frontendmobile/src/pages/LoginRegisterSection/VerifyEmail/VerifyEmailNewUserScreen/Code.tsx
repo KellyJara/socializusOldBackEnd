@@ -199,8 +199,9 @@ const isDesktop = width >= 1024;
       setPins(newPins);
       setError('');
 
-      if (value && index < 5 && pinRefs.current[index + 1]) {
+      if (value && index < 6 && pinRefs.current[index + 1]) {
         pinRefs.current[index + 1].current?.focus();
+        setError( translations.JsonLoginRegisterPages.JsonVerificationCode.JsonShortMessage)
       } else if (!value && index > 0 && pinRefs.current[index - 1]) {
         pinRefs.current[index - 1].current?.focus();
       }

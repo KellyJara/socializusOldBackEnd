@@ -73,7 +73,7 @@ export default StyleSheet.create({
   },
   headerError: {
     backgroundColor: 'red',
-    padding: 200,
+    padding: 30,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',

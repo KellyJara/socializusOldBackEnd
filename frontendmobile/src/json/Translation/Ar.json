@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "أدخل بريد إلكتروني متاح",
       "JsonEmailEmptyErrorMessage": "البريد الإلكتروني مطلوب",
       "JsonEmailResetPassword": "سيكون من الممكن إعادة تعيين كلمة المرور الخاصة بك بعد إدخال عنوان بريدك الإلكتروني",
-      "JsonEmailWithSponsorship": "مع الرعاية",
-      "JsonEmailWithOutSponsorship": "بدون رعاية",
+      "JsonEmailWithSponsorship": "مع الإحالة",
+      "JsonEmailWithOutSponsorship": "بدون إحالة",
       "JsonPresentation": "تنظيم أو المشاركة في الأنشطة",
       "JsonEmailNoSpaces": "يجب ألا تحتوي البريد الإلكتروني على فراغات.",
       "JsonEmail100Chars": "يجب ألا يتجاوز البريد الإلكتروني 100 حرف."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "يُقبل فقط الأرقام"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "هل لديك رقم رعاية؟",
-      "JsonSponsorshipInvalid": "رقم الرعاية الذي قدمته غير صالح.",
-      "JsonSponsorshipError": "حدث خطأ أثناء التحقق من رقم الرعاية الخاص بك.",
-      "JsonSponsorshipFlavorText": "احصل على رقم رعاية للحصول على مزايا حصرية!"
+      "JsonSponsorshipInformation": "هل لديك رقم إحالة؟",
+      "JsonSponsorshipInvalid": "رقم الإحالة الذي قدمته غير صالح.",
+      "JsonSponsorshiplError": "حدث خطأ أثناء التحقق من رقم الإحالة الخاص بك.",
+      "JsonSponsorshipFlavorText": "احصل على رقم إحالة للحصول على مزايا حصرية!"
     }
   },
   "JsonCreateProfilePages": {
@@ -216,7 +216,7 @@
     "JsonNews": "أخبار",
     "JsonContactUs": "اتصل بنا",
     "JsonNotifications": "إشعارات",
-    "JsonSponsorShip": "رعاية",
+    "JsonSponsorship": "إحالة",
     "JsonUpdate": "تحديث",
     "JsonQrCode": "رمز الاستجابة السريعة",
     "JsonTerms": "شروط الاستعمال",
@@ -353,7 +353,7 @@
         "JsonUpdateDone": "شكرًا على التحديث! 👍كل شيء تمام، يمكنك المتابعة.",
         "JsonPhone": "رقمك مطلوب لإنشاء نشاط.أضفه في ملفك السري ☎️",
         "JsonBirthDayCreateActivity": "خطوة سريعة قبل المتابعة: تاريخ ميلادك 🎂يبقى خاصًا بشكل افتراضي",
-        "JsonAboutMePrompt": "أحسنت في كل هذه الأنشطة! 👏ما رأيك بكلمة عنك في قسم « معلومات عني »؟"
+        "JsonAboutMePrompt":"رائع كل هذه الأنشطة! 👏 ماذا لو أخبرتنا قليلاً عنك في «عني نفسك»؟ 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "هل هذه حانة أم باراثون؟",
@@ -390,14 +390,18 @@
         "JsonHelpOrganizers": "مساعدة للمنظمين",
         "JsonNotifyMyPreviousAttendees": "إخطار المشاركين السابقين",
         "JsonInviteMorePeople": "دعوة المزيد من الناس",
-        "JsonCoOrganizerRequestAsk": "طلب المنظمين المشاركين",
+        "JsonChooseCommunity": "اختر مجتمعك",
+        "JsonCommunityPeopleIveMet": "أشخاص قابلتهم",
+        "JsonCommunityPeopleSpeakingLanguage": "أشخاص يتحدثون لغتي",
+        "JsonCommunityPeopleLoveTopics": "أشخاص يحبون مواضيعي",
+        "JsonCoOrganizerRequestAsk": "طلب منظمين مشاركين",
         "JsonCoOrganizerRequestChoose": "اختر طلب المنظم المشارك:",
         "JsonCoOrganizerReceivePrivateMessage": "تلقي رسالة خاصة",
-        "JsonCoOrganizerComeEarly": "الوصول مبكرًا بخمس دقائق إلى مكان النشاط",
+        "JsonCoOrganizerComeEarly": "الوصول قبل النشاط بخمس دقائق",
         "JsonCoOrganizerMyOffer": "أريد أن أقدم:",
         "JsonCoOrganizerOfferDrink": "مشروب مجاني",
-        "JsonCoOrganizerOfferPass": "تمريرة مجانية",
-        "JsonCoOrganizerOfferOtherGift": "هدية أخرى",
+        "JsonCoOrganizerOfferPass": "بطاقة دخول مجانية",
+        "JsonCoOrganizerOfferOtherGift": "هدية أو ابتسامة",
         "JsonCoOrganizerOtherGiftName": "ماذا ستقدم؟",
         "JsonCoOrganizerError": "الرجاء تحديد طلب واحد على الأقل أو هدية",
         "JsonTicketingLinkErrorMessage": "يجب أن يبدأ رابط مبيعات التذاكر بـ 'http://' أو 'https://'"
@@ -782,22 +786,23 @@
         "JsonForSpecialOccasions": "في المناسبات الخاصة"
       },
       "JsonErrorMessage": {
-        "JsonAvatarImageMissing": "صورة مفقودة",
+        "JsonAvatarImageMissing": "الصورة مفقودة",
         "JsonFirstNameMissing": "الاسم الأول مفقود",
         "JsonFirstNameCannotContainSpecialCharacter": "لا يمكن أن يحتوي الاسم الأول على أرقام أو أحرف خاصة",
         "JsonNicknameMissing": "اسم المستخدم مفقود",
-        "JsonNickname15LetterMax": "اسم المستخدم بحد أقصى 15 حرف",
-        "JsonNicknameAlreadyExist": "اللقب موجود بالفعل",
-        "JsonNicknameCannotContainSpecialCharacter": "لا يمكن أن يحتوي اللقب على أحرف خاصة",
-        "JsonCityMissing": "المدينة المفقودة",
-        "JsonCityCannotContainSpecialCharacter": "لا يمكن أن يحتوي حقل المدينة على أرقام أو أحرف خاصة",
-        "JsonLastNameMissing": "الاسم الأخير مفقود",
+        "JsonNickname15LetterMax": "اسم المستخدم بحد أقصى 15 حرفًا",
+        "JsonNicknameAlreadyExist": "اسم المستخدم موجود بالفعل",
+        "JsonNicknameCannotContainSpecialCharacter": "لا يمكن أن يحتوي اسم المستخدم على أحرف خاصة",
+        "JsonCityMissing": "المدينة مفقودة",
+        "JsonCityCannotContainSpecialCharacter": "لا يمكن أن يحتوي اسم المدينة على أرقام أو أحرف خاصة",
+        "JsonLastNameMissing": "اسم العائلة مفقود",
         "JsonLastNameCannotContainSpecialCharacter": "لا يمكن أن يحتوي اسم العائلة على أرقام أو أحرف خاصة",
-        "JsonPhoneNotValid": "من فضلك أدخل رقما صالحا.",
+        "JsonPhoneNotValid": "من فضلك أدخل رقمًا صالحًا",
         "JsonBirthFormat": "يوم/شهر/سنة",
         "JsonBirthMustBeMajor": "يجب أن تكون بالغًا",
         "JsonEmailMissing": "البريد الإلكتروني مفقود",
-        "JsonEmailNotValid": "الرجاء إدخال بريد إلكتروني صالح"
+        "JsonEmailNotValid": "من فضلك أدخل بريدًا إلكترونيًا صالحًا",
+        "JsonDisponibleFeature": "هذه الميزة غير متاحة بعد"
       },
       "JsonMonth": {
         "JsonJanuary": "يناير",
@@ -870,7 +875,7 @@
     "JsonFindEventButton": "ابحث عن الحدث الخاص بي"
   },
   "JsonInviteFriendsScreen": {
-    "JsonInviteFriendReferralCode": "قم بدعوة أصدقائك باستخدام رمز الإحالة الخاص بك:",
+    "JsonInviteFriendSponsorshipCode": "قم بدعوة أصدقائك باستخدام رمز الإحالة الخاص بك:",
     "JsonInvitationFriendsMethods": "اختر طريقتك لإرسال رمز الرعاية الخاص بك:",
     "JsonNumberContactJoinedYourSocializusCercle": "لقد انضمت {عدد} جهة اتصال إلى دائرة Socializus الخاصة بك حتى الآن",
     "JsonInvite": "المشاركة بطرق أخرى",
@@ -1023,7 +1028,7 @@
       "JsonActivitiesParticipation": "المشاركة في الأنشطة",
       "JsonActivitiesOrganisation": "تنظيم الأنشطة",
       "JsonActivitiesCoOrganisation": "التنظيم المشترك للأنشطة",
-      "JsonSponsorship": "الرعاية"
+      "JsonSponsorship": "الإحالة"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "كن متبرعًا واحصل على الامتيازات",
@@ -1046,33 +1051,33 @@
       "JsonDiamondLevel": "المستوى الماسي"
     },
     "JsonSponsorshipScreen": {
-    "JsonSponsorshipTitle": "مستوياتي ومكافآتي",
-    "JsonSponsorshipText": "ادعم صديقك ليصبح VIP وافتح امتيازات حصرية!",
-    "JsonSponsorshipLeft": "عدد مرات الدعم المتبقية قبل المستوى التالي",
-    "JsonGainPointsReward": "اكسب النقاط، ارتقِ المستويات واجعل حدثك لا يُنسى",
-    "JsonBestSponsors": "أفضل الرعاة",
-    "JsonHistorySuccess": "تاريخ النجاح",
-    "JsonMedalsButton": "مشاهدة جميع الميداليات",
-    "JsonActiveRewards": "كلما كنت أكثر نشاطًا، زادت أجنحتك!",
+      "JsonSponsorshipTitle": "مستوياتي ومكافآتي",
+      "JsonSponsorshipText": "ادعم صديقك ليصبح VIP وافتح امتيازات حصرية!",
+      "JsonSponsorshipLeft": "عدد مرات الإحالة المتبقية قبل المستوى التالي",
+      "JsonGainPointsReward": "اكسب النقاط، ارتقِ المستويات واجعل حدثك لا يُنسى",
+      "JsonBestSponsors": "أفضل الرعاة",
+      "JsonHistorySuccess": "تاريخ النجاح",
+      "JsonMedalsButton": "مشاهدة جميع الميداليات",
+      "JsonActiveRewards": "كلما كنت أكثر نشاطًا، زادت أجنحتك!",
       "JsonGetForFree": "احصل علية بدون مقابل",
       "JsonVIPPack": "حزم VIP من خلال رعاية أصدقائك",
       "JsonSponsorCode": "رمز الراعي:",
-      "JsonSponsorshipNumber": "عدد الكفالات",
+      "JsonSponsorshipNumber": "عدد الإحالات",
       "JsonShareSponsorCodeToFriend": "شارك رمز الراعي الخاص بك مع صديق.",
       "JsonShareNow": "شارك الآن",
-      "JsonAccumulateSponsorship": "قم بتجميع الرعاية للحصول على حزمة في آي بي",
+      "JsonAccumulateSponsorship": "قم بتجميع الإحالات للحصول على حزمة في آي بي",
       "JsonClickOnTheGift": "انقر على الهدية للحصول على المكافآت الخاصة بك.",
       "JsonRewards": "الجوائز",
-      "Json10Sponsorship": "10 رعاية",
-      "Json20Sponsorship": "2O رعاية",
-      "Json50Sponsorship": "50 رعاية",
-      "Json100Sponsorship": "100 كفالة",
-      "JsonSponsorshipMissing": "الرعاية المفقودة",
-      "JsonGetVipPacks": " احصل على حزم في آي بي مجاناً من خلال رعاية أصدقائك",
-      "JsonSponsorshipCompleted": "اكتملت عمليات الرعاية",
+      "Json10Sponsorship": "10 إحالات",
+      "Json20Sponsorship": "20 إحالة",
+      "Json50Sponsorship": "50 إحالة",
+      "Json100Sponsorship": "100 إحالة",
+      "JsonSponsorshipMissing": "الإحالات المفقودة",
+      "JsonGetVipPacks": "احصل على حزم في آي بي مجاناً من خلال إحالة أصدقائك",
+      "JsonSponsorshipCompleted": "اكتملت عمليات الإحالة",
       "JsonVIPBoardExplanation": "تفسير لوحة الـ في آي بي",
       "JsonLevelUnlocked": "أحسنت، لقد فتحت هذا المستوى!",
-  "JsonPrivilegesLocked": "الامتيازات مقفلة"
+      "JsonPrivilegesLocked": "الامتيازات مقفلة"
     }
   },
   "JsonImagePickerModal": {

@@ -39,7 +39,7 @@ interface CompleteProfileScreenProps {
     const navigation: NavigationProp<ParamListBase> = useNavigation();
     const { translations } = useSelector((state: RootState) => state.language);
 
-    const step = moreAboutYou ? 3 : 2 ;
+    const step = moreAboutYou ? 2 : 3 ;
     const t = translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen
 
     /**
@@ -104,7 +104,7 @@ interface CompleteProfileScreenProps {
                         handleNextStep={() => {
                             onClose();
                             navigation.navigate('EditProfile', {
-                            // currentStep: step ,
+                            currentStep: step ,
                             userFriendId: userFriendId, 
                             action: action,
                             activityId: activityId,

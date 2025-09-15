@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Įveskite galiojantį el. pašto adresą",
       "JsonEmailEmptyErrorMessage": "El. paštas yra privalomas",
       "JsonEmailResetPassword": "Po įvesties savo el. pašto adreso, bus galima iš naujo nustatyti slaptažodį.",
-      "JsonEmailWithSponsorship": "Su rėmimu",
-      "JsonEmailWithOutSponsorship": "Be rėmimo",
+      "JsonEmailWithSponsorship": "Su rekomendacija",
+      "JsonEmailWithOutSponsorship": "Be rekomendacijos",
       "JsonPresentation": "Organizuokite veiklą arba dalyvaukite jose",
       "JsonEmailNoSpaces": "El. paštas neturi turėti tarpų.",
       "JsonEmail100Chars": "El. paštas turi būti ne ilgesnis nei 100 simbolių."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Leidžiami tik skaičiai"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Ar turi rėmėjo numerį?",
-      "JsonSponsorshipInvalid": "Pateiktas rėmėjo numeris yra negaliojantis.",
-      "JsonSponsorshipError": "Įvyko klaida tikrinant tavo rėmėjo numerį.",
-      "JsonSponsorshipFlavorText": "Gaukite rėmimo numerį ir gaukite išskirtinių privilegijų!"
+      "JsonSponsorshipInformation": "Ar turi rekomendacijos numerį?",
+      "JsonSponsorshipInvalid": "Pateiktas rekomendacijos numeris yra negaliojantis.",
+      "JsonSponsorshipError": "Įvyko klaida tikrinant tavo rekomendacijos numerį.",
+      "JsonSponsorshipFlavorText": "Gaukite rekomendacijos numerį ir gaukite išskirtinių privilegijų!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Naujiena",
     "JsonContactUs": "Susisiekite su mumis",
     "JsonNotifications": "Pranešimus",
-    "JsonSponsorShip": "Rėmimas",
+    "JsonSponsorShip": "Rekomendacija",
     "JsonUpdate": "Atnaujinta",
     "JsonQrCode": "QR kodas",
     "JsonTerms": "Naudojimo sąlygos",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Ačiū už atnaujinimą! 👍Viskas gerai, gali tęsti.",
         "JsonPhone": "Tavo numeris reikalingas veiklai sukurti.Pridėk jį prie savo slapto profilio ☎️",
         "JsonBirthDayCreateActivity": "Greitas žingsnis prieš tęsiant: tavo gimtadienis 🎂Numatyta – jis lieka privatus.",
-        "JsonAboutMePrompt": "Šaunuolis už visas veiklas! 👏Gal nori ką nors apie save įrašyti į „Apie mane“?"
+        "JsonAboutMePrompt": "Šaunu visos šios veiklos! 👏 Kaip būtų, jei šiek tiek daugiau papasakotum apie save „Apie mane“? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Ar tai pubcrawl ar barathon?",
@@ -389,14 +389,18 @@
         "JsonHelpOrganizers": "Pagalba organizatoriams",
         "JsonNotifyMyPreviousAttendees": "Pranešti mano ankstesniems dalyviams",
         "JsonInviteMorePeople": "Pakvieskite daugiau žmonių",
+        "JsonChooseCommunity": "Pasirink savo bendruomenę",
+        "JsonCommunityPeopleIveMet": "Žmonės, kuriuos sutikau",
+        "JsonCommunityPeopleSpeakingLanguage": "Žmonės, kalbantys mano kalba",
+        "JsonCommunityPeopleLoveTopics": "Žmonės, kuriems patinka mano temos",
         "JsonCoOrganizerRequestAsk": "Paprašykite bendraorganizatorių",
         "JsonCoOrganizerRequestChoose": "Pasirinkite bendro organizatoriaus užklausą:",
-        "JsonCoOrganizerReceivePrivateMessage": "Asmeninės žinutės gavimas",
+        "JsonCoOrganizerReceivePrivateMessage": "Gauti asmeninę žinutę",
         "JsonCoOrganizerComeEarly": "Į veiklą atvykite 5 minutėmis anksčiau",
         "JsonCoOrganizerMyOffer": "Noriu pasiūlyti:",
         "JsonCoOrganizerOfferDrink": "Nemokamas gėrimas",
         "JsonCoOrganizerOfferPass": "Nemokamas leidimas",
-        "JsonCoOrganizerOfferOtherGift": "Kita dovana",
+        "JsonCoOrganizerOfferOtherGift": "Dovana arba šypsena",
         "JsonCoOrganizerOtherGiftName": "Ką ketinate pasiūlyti?",
         "JsonCoOrganizerError": "Pasirinkite bent vieną užklausą arba dovaną",
         "JsonTicketingLinkErrorMessage": "Bilietų pardavimo nuoroda turi prasidėti 'http://' arba 'https://'"
@@ -785,10 +789,10 @@
         "JsonFirstNameMissing": "Trūksta vardo",
         "JsonFirstNameCannotContainSpecialCharacter": "Varde negali būti skaičių ar specialiųjų simbolių",
         "JsonNicknameMissing": "Trūksta slapyvardžio",
-        "JsonNickname15LetterMax": "Slapyvardis ne daugiau kaip 15 raidžių",
+        "JsonNickname15LetterMax": "Slapyvardis gali būti ne ilgesnis nei 15 raidžių",
         "JsonNicknameAlreadyExist": "Slapyvardis jau egzistuoja",
         "JsonNicknameCannotContainSpecialCharacter": "Slapyvardyje negali būti specialių simbolių",
-        "JsonCityMissing": "Dingęs miestas",
+        "JsonCityMissing": "Trūksta miesto",
         "JsonCityCannotContainSpecialCharacter": "Miesto lauke negali būti skaičių ar specialiųjų simbolių",
         "JsonLastNameMissing": "Trūksta pavardės",
         "JsonLastNameCannotContainSpecialCharacter": "Pavardėje negali būti skaičių ar specialiųjų simbolių",
@@ -796,7 +800,8 @@
         "JsonBirthFormat": "DD/MM/YYYY",
         "JsonBirthMustBeMajor": "Turite būti pilnametis",
         "JsonEmailMissing": "Trūksta el. pašto",
-        "JsonEmailNotValid": "Prašome įrašyti galiojantį el. pašto adresą"
+        "JsonEmailNotValid": "Įveskite galiojantį el. pašto adresą",
+        "JsonDisponibleFeature": "Ši funkcija dar neprieinama"
       },
       "JsonMonth": {
         "JsonJanuary": "Sausio",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Patiko vartotojams",
     "JsonEditProfile": "Redaguoti mano profilį",
     "JsonMedals": "Medaliai",
-    "JsonSponsorship": "Rėmimas",
+    "JsonSponsorship": "Rekomendacija",
     "JsonNotifications": "Pranešimus",
     "JsonContactUs": "Susisiekite su mumis",
     "JsonNews": "Naujiena",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Taurės ir apdovanojimai",
     "JsonTitleVipBadges": "Ženklelių priemoka",
     "JsonTitleVipBadgesAdvantages": "VIP ženklelių pranašumai",
-    "JsonTitleSponsorship": "VIP ženkleliai",
+    "JsonTitleSponsorship": "VIP rekomendacijos ženkleliai",
     "JsonGoldStar": "Auksinė žvaigždė",
     "JsonBuyGold": "Aukso pirkimas",
     "JsonEmeraldStar": "Smaragdinė žvaigždė",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Dalyvavimas veikloje",
       "JsonActivitiesOrganisation": "Veiklos organizavimas",
       "JsonActivitiesCoOrganisation": "Bendras veiklos organizavimas",
-      "JsonSponsorship": "Rėmimas"
+      "JsonSponsorship": "Rekomendacija"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Pakvieskite savo draugus gauti žvaigždutę ir gauti papildomų VIP privilegijųų",
@@ -1045,33 +1050,33 @@
       "JsonDiamondLevel": "Deimanto lygis"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Mano lygiai ir apdovanojimai",
-    "JsonSponsorshipText": "Remkite savo draugą, kad taptų VIP ir atrakintų išskirtines privilegijas!",
-    "JsonSponsorshipLeft": "liko rėmimų iki kito lygio",
-    "JsonGainPointsReward": "Gaukite taškų, kildami lygiais, ir padarykite savo renginį nepamirštamu",
-    "JsonBestSponsors": "Geriausių rėmėjų viršūnė",
-    "JsonHistorySuccess": "Sėkmės istorija",
-    "JsonMedalsButton": "Peržiūrėti visus medalius",
-    "JsonActiveRewards": "Kuo aktyvesni esate, tuo didesni jūsų sparnai auga!",
+      "JsonSponsorshipTitle": "Mano lygiai ir apdovanojimai",
+      "JsonSponsorshipText": "Rekomenduokite savo draugą, kad taptų VIP ir atrakintų išskirtines privilegijas!",
+      "JsonSponsorshipLeft": "liko rekomendacijų iki kito lygio",
+      "JsonGainPointsReward": "Gaukite taškų, kildami lygiais, ir padarykite savo renginį nepamirštamu",
+      "JsonBestSponsors": "Geriausi nukreipėjai",
+      "JsonHistorySuccess": "Sėkmės istorija",
+      "JsonMedalsButton": "Peržiūrėti visus medalius",
+      "JsonActiveRewards": "Kuo aktyvesni esate, tuo didesni jūsų sparnai auga!",
       "JsonGetForFree": "Gaukite nemokamai",
       "JsonVIPPack": "VIP paketai nukreipiant draugus",
-      "JsonSponsorCode": "Persiuntimo kodas:",
-      "JsonSponsorshipNumber": "Rėmimo skaičius",
+      "JsonSponsorCode": "Rekomendacijų kodas:",
+      "JsonSponsorshipNumber": "Rekomendacijų skaičius",
       "JsonShareSponsorCodeToFriend": "Pasidalykite savo persiuntimo kodu su draugu.",
       "JsonShareNow": "Dalintis dabar",
-      "JsonAccumulateSponsorship": "Kaupkite persiuntimus, kad gautumėte VIP paketą",
+      "JsonAccumulateSponsorship": "Kaupkite rekomendacijas, kad gautumėte VIP paketą",
       "JsonClickOnTheGift": "Spustelėkite dovaną, kad gautumėte atlygį.",
       "JsonRewards": "Atlygiai",
-      "Json10Sponsorship": "10 rėmėjų",
-      "Json20Sponsorship": "20 rėmėjų",
-      "Json50Sponsorship": "50 rėmėjų",
-      "Json100Sponsorship": "100 rėmėjų",
-      "JsonSponsorshipMissing": "Trūksta rėmimo",
-      "JsonGetVipPacks": "Gaukite VIP paketus nemokamai, remdami savo draugus",
-      "JsonSponsorshipCompleted": "Rėmimas baigtas",
+      "Json10Sponsorship": "10 rekomendacijų",
+      "Json20Sponsorship": "20 rekomendacijų",
+      "Json50Sponsorship": "50 rekomendacijų",
+      "Json100Sponsorship": "100 rekomendacijų",
+      "JsonSponsorshipMissing": "Trūksta rekomendacijos",
+      "JsonGetVipPacks": "Gaukite VIP paketus nemokamai, rekomenduodami savo draugus",
+      "JsonSponsorshipCompleted": "Rekomendacija baigta",
       "JsonVIPBoardExplanation": "VIP lentelės paaiškinimas",
       "JsonLevelUnlocked": "Puikiai, atrakinote šį lygį!",
-  "JsonPrivilegesLocked": "Privilegijos užrakintos"
+      "JsonPrivilegesLocked": "Privilegijos užrakintos"
     }
   },
   "JsonImagePickerModal": {

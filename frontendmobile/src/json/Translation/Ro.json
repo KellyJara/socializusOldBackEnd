@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Vă rugăm să introduceți o adresă de e-mail validă",
       "JsonEmailEmptyErrorMessage": "Adresă de e-mail este obligatorie",
       "JsonEmailResetPassword": "Va fi posibil să vă resetați parola după ce ați introdus adresa dvs. de email.",
-      "JsonEmailWithSponsorship": "Cu sponsorizare",
-      "JsonEmailWithOutSponsorship": "Fără sponsorizare",
+      "JsonEmailWithSponsorship": "Cu recomandare",
+      "JsonEmailWithOutSponsorship": "Fără recomandare",
       "JsonPresentation": "Organizați sau participați la activități",
       "JsonEmailNoSpaces": "Adresa de email nu trebuie să conțină spații.",
       "JsonEmail100Chars": "Emailul trebuie să aibă maximum 100 de caractere."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Sunt permise doar cifre"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Ai un număr de sponsorizare?",
-      "JsonSponsorshipInvalid": "Numărul de sponsorizare furnizat de tine este nevalid.",
-      "JsonSponsorshipError": "A apărut o eroare în timpul verificării numărului tău de sponsorizare.",
-      "JsonSponsorshipFlavorText": "Obțineți un număr de sponsorizare pentru beneficii exclusive!"
+      "JsonSponsorshipInformation": "Ai un cod de recomandare?",
+      "JsonSponsorshipInvalid": "Codul de recomandare introdus este invalid.",
+      "JsonSponsorshipError": "A apărut o eroare la verificarea codului de recomandare.",
+      "JsonSponsorshipFlavorText": "Obține un cod de recomandare pentru beneficii exclusive!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Știri",
     "JsonContactUs": "Contactează-ne",
     "JsonNotifications": "Notificări",
-    "JsonSponsorShip": "Sponsorizare",
+    "JsonSponsorShip": "Program de recomandări",
     "JsonUpdate": "Actualizat",
     "JsonQrCode": "Cod QR",
     "JsonTerms": "Termeni de utilizare",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Mulțumim pentru actualizare! 👍Totul e în regulă, poți continua.",
         "JsonPhone": "Avem nevoie de numărul tău pentru a crea o activitate.Adaugă-l în profilul tău secret ☎️",
         "JsonBirthDayCreateActivity": "Un pas rapid înainte de a continua: data ta de naștere 🎂Rămâne privată în mod implicit.",
-        "JsonAboutMePrompt": "Bravo pentru toate activitățile! 👏Ce zici de câteva cuvinte despre tine în „Despre mine”?"
+        "JsonAboutMePrompt": "Minunat cu toate aceste activități! 👏 Ce zici să spui puțin mai multe despre tine la „Despre mine”? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Este un pubcrawl sau un barathon?",
@@ -379,27 +379,31 @@
         "JsonMetroErrorMessage": "Trebuie să iei un metrou"
       },
       "JsonGeneralOptionsScreen": {
-        "JsonActivityTopic": "Subiectul activității",
-        "JsonUnlimitedAttendees": "Dorești un număr nelimitat de participanți?",
-        "JsonOnlyAppWithoutRestrictionForOrganizers": "(Singura aplicație fără restricții pentru organizatori)",
-        "JsonAttendeesLimitation": "Numărul maxim de participanți dorit (inclusiv tu)?",
-        "JsonTicketing": "Bilete",
-        "JsonBuyTicket": "Link pentru a cumpăra un bilet",
-        "JsonHowMuchFriends": "Câți participanți sunt deja cu mine?",
-        "JsonHelpOrganizers": "Ajutor pentru organizatori",
-        "JsonNotifyMyPreviousAttendees": "Notificarea participanților mei anteriori",
-        "JsonInviteMorePeople": "Invitați mai multe persoane",
-        "JsonCoOrganizerRequestAsk": "Solicitați co-organizatori",
-        "JsonCoOrganizerRequestChoose": "Alegeți cererea co-organizatorului:",
-        "JsonCoOrganizerReceivePrivateMessage": "Primiți un mesaj privat",
-        "JsonCoOrganizerComeEarly": "Ajungeți cu 5 minute mai devreme la activitate",
-        "JsonCoOrganizerMyOffer": "Vreau să ofer:",
-        "JsonCoOrganizerOfferDrink": "O băutură gratuită",
-        "JsonCoOrganizerOfferPass": "Un permis gratuit",
-        "JsonCoOrganizerOfferOtherGift": "Alte cadouri",
-        "JsonCoOrganizerOtherGiftName": "Ce vei oferi?",
-        "JsonCoOrganizerError": "Vă rugăm să selectați cel puțin o solicitare sau un cadou",
-        "JsonTicketingLinkErrorMessage": "Linkul de vânzare a biletelor trebuie să înceapă cu 'http://' sau 'https://'"
+        "JsonActivityTopic": "Tópico da atividade",
+        "JsonUnlimitedAttendees": "Desejas um número ilimitado de participantes?",
+        "JsonOnlyAppWithoutRestrictionForOrganizers": "(O único aplicativo sem restrições para organizadores)",
+        "JsonAttendeesLimitation": "Número máximo desejado de participantes (incluindo você)?",
+        "JsonTicketing": "Bilhetes",
+        "JsonBuyTicket": "Link para comprar um bilhete",
+        "JsonHowMuchFriends": "Quantos participantes já estão comigo?",
+        "JsonHelpOrganizers": "Ajuda para organizadores",
+        "JsonNotifyMyPreviousAttendees": "Notificar meus participantes anteriores",
+        "JsonInviteMorePeople": "Convide mais pessoas",
+        "JsonChooseCommunity": "Escolhe a tua comunidade",
+        "JsonCommunityPeopleIveMet": "Pessoas que conheci",
+        "JsonCommunityPeopleSpeakingLanguage": "Pessoas que falam a minha língua",
+        "JsonCommunityPeopleLoveTopics": "Pessoas que gostam dos meus tópicos",
+        "JsonCoOrganizerRequestAsk": "Solicitar coorganizadores",
+        "JsonCoOrganizerRequestChoose": "Escolha o pedido do coorganizador:",
+        "JsonCoOrganizerReceivePrivateMessage": "Receber uma mensagem privada",
+        "JsonCoOrganizerComeEarly": "Chegue 5 minutos mais cedo à atividade",
+        "JsonCoOrganizerMyOffer": "Quero oferecer:",
+        "JsonCoOrganizerOfferDrink": "Uma bebida grátis",
+        "JsonCoOrganizerOfferPass": "Um passe livre",
+        "JsonCoOrganizerOfferOtherGift": "Um presente ou um sorriso",
+        "JsonCoOrganizerOtherGiftName": "O que você vai oferecer?",
+        "JsonCoOrganizerError": "Por favor, selecione pelo menos um pedido ou presente",
+        "JsonTicketingLinkErrorMessage": "O link de venda de ingressos deve começar com 'http://' ou 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Alegeți un subiect:",
@@ -785,10 +789,10 @@
         "JsonFirstNameMissing": "Lipsește prenumele",
         "JsonFirstNameCannotContainSpecialCharacter": "Prenumele nu poate conține numere sau caractere speciale",
         "JsonNicknameMissing": "Lipsește porecla",
-        "JsonNickname15LetterMax": "Pseudonim max 15 litere",
+        "JsonNickname15LetterMax": "Porecla poate avea maximum 15 litere",
         "JsonNicknameAlreadyExist": "Porecla există deja",
         "JsonNicknameCannotContainSpecialCharacter": "Porecla nu poate conține caractere speciale",
-        "JsonCityMissing": "Oraș dispărut",
+        "JsonCityMissing": "Lipsește orașul",
         "JsonCityCannotContainSpecialCharacter": "Câmpul oraș nu poate conține numere sau caractere speciale",
         "JsonLastNameMissing": "Lipsește numele de familie",
         "JsonLastNameCannotContainSpecialCharacter": "Numele de familie nu poate conține numere sau caractere speciale",
@@ -796,7 +800,8 @@
         "JsonBirthFormat": "ZZ/LL/AAAA",
         "JsonBirthMustBeMajor": "Trebuie să aveți vârsta legală",
         "JsonEmailMissing": "E-mail lipsă",
-        "JsonEmailNotValid": "Vă rugăm să introduceți un e-mail valid"
+        "JsonEmailNotValid": "Vă rugăm să introduceți un e-mail valid",
+        "JsonDisponibleFeature": "Această funcționalitate nu este încă disponibilă"
       },
       "JsonMonth": {
         "JsonJanuary": "Ianuarie",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Utilizatori plăcuți",
     "JsonEditProfile": "Editează-mi profilul",
     "JsonMedals": "Medalii",
-    "JsonSponsorship": "Sponsorizare",
+    "JsonSponsorship": "Program de recomandări",
     "JsonNotifications": "Notificări",
     "JsonContactUs": "Contactează-ne",
     "JsonNews": "Știri",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Cupe și premii",
     "JsonTitleVipBadges": "Insigne VIP",
     "JsonTitleVipBadgesAdvantages": "Avantaje VIP Badges",
-    "JsonTitleSponsorship": "Sponsorizare",
+    "JsonTitleSponsorship": "Program de recomandări",
     "JsonGoldStar": "Steaua de aur",
     "JsonBuyGold": "Cumpărarea aurului",
     "JsonEmeraldStar": "Steaua de smarald",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Participarea la activități",
       "JsonActivitiesOrganisation": "Organizarea activităților",
       "JsonActivitiesCoOrganisation": "Co-organizarea activităților",
-      "JsonSponsorship": "Sponsorizări"
+      "JsonSponsorship": "Recomandare"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Invită-ți prietenii să obțină o stea și să obțină mai multe privilegii VIP.",
@@ -1045,33 +1050,35 @@
       "JsonDiamondLevel": "Nivel Diamant"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Nivelurile și Recompensele Mele",
-    "JsonSponsorshipText": "Sponsorizează-ți prietenul să devină VIP și deblochează avantaje exclusive!",
-    "JsonSponsorshipLeft": "sponsorizări rămase înainte de nivelul următor",
-    "JsonGainPointsReward": "Acumulează puncte, urcă niveluri și fă evenimentul tău de neuitat",
-    "JsonBestSponsors": "Topul celor mai buni sponsori",
-    "JsonHistorySuccess": "Istoricul succeselor",
-    "JsonMedalsButton": "Vezi toate medaliile",
-    "JsonActiveRewards": "Cu cât ești mai activ, cu atât aripile tale cresc mai mari!",
+      "JsonSponsorshipTitle": "Nivelurile și recompensele mele",
+      "JsonSponsorshipText": "Recomandă un prieten pentru a deveni VIP și deblochează beneficii exclusive!",
+      "JsonSponsorshipLeft": "recomandări rămase până la următorul nivel",
+      "JsonGainPointsReward": "Acumulează puncte, urcă niveluri și fă evenimentul tău de neuitat",
+      "JsonBestSponsors": "Topul celor mai buni referral",
+      "JsonHistorySuccess": "Istoricul succeselor",
+      "JsonMedalsButton": "Vezi toate medaliile",
+      "JsonActiveRewards": "Cu cât ești mai activ, cu atât aripile tale cresc mai mari!",
       "JsonGetForFree": "Ia-l gratuit",
       "JsonVIPPack": "Pachete VIP recomandându-vă prietenii",
-      "JsonSponsorCode": "Cod de recomandare:",
-      "JsonSponsorshipNumber": "Numărul de sponsorizări",
+      "JsonSponsorCode": "Cod de recomandări:",
+      "JsonSponsorshipNumber": "Număr de recomandări",
       "JsonShareSponsorCodeToFriend": "Împărtășește codul de recomandare cu un prieten.",
       "JsonShareNow": "Distribuie acum",
-      "JsonAccumulateSponsorship": "Acumulați recomandări pentru a obține un pachet VIP",
-      "JsonClickOnTheGift": "Faceți clic pe cadou pentru a obține recompensele.",
+      "JsonAccumulateSponsorship": "Adună recomandări pentru a primi un pachet VIP",
+      "JsonClickOnTheGift": "Fă clic pe cadou pentru a-ți primi recompensele.",
       "JsonRewards": "Recompense",
-      "Json10Sponsorship": "10 sponsorizări",
-      "Json20Sponsorship": "20 sponsorizări",
-      "Json50Sponsorship": "50 sponsorizări",
-      "Json100Sponsorship": "100 sponsorizări",
-      "JsonSponsorshipMissing": "Sponsorizări lipsă",
-      "JsonGetVipPacks": "Obțineți pachete VIP gratuit prin sponsorizarea prietenilor dvs.",
-      "JsonSponsorshipCompleted": "sponsorizări finalizate",
+
+      "Json10Sponsorship": "10 recomandări",
+      "Json20Sponsorship": "200 recomandări",
+      "Json50Sponsorship": "50 recomandări",
+      "Json100Sponsorship": "100 recomandări",
+
+      "JsonSponsorshipMissing": "Recomandare lipsă",
+      "JsonGetVipPacks": "Primește pachete VIP gratuite recomandând prietenii tăi",
+      "JsonSponsorshipCompleted": "Recomandare finalizată",
       "JsonVIPBoardExplanation": "Explicația tablei VIP",
       "JsonLevelUnlocked": "Felicitări, ai deblocat acest nivel!",
-  "JsonPrivilegesLocked": "Privilegii blocate"
+      "JsonPrivilegesLocked": "Privilegii blocate"
     }
   },
   "JsonImagePickerModal": {

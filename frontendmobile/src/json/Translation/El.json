@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Παρακαλώ εισάγετε μια έγκυρη διεύθυνση email",
       "JsonEmailEmptyErrorMessage": "Το email είναι υποχρεωτικό",
       "JsonEmailResetPassword": "Θα είναι δυνατό να επαναφέρετε τον κωδικό πρόσβασής σας αφού εισαγάγετε τη διεύθυνση email σας.",
-      "JsonEmailWithSponsorship": "Με χορηγία",
-      "JsonEmailWithOutSponsorship": "Χωρίς χορηγία",
+      "JsonEmailWithSponsorship": "Με κωδικό παραπομπής",
+      "JsonEmailWithOutSponsorship": "Χωρίς κωδικό παραπομπής",
       "JsonPresentation": "Οργάνωση δραστηριοτήτων ή συμμετοχή σε αυτές",
       "JsonEmailNoSpaces": "Το email δεν πρέπει να περιέχει κενά.",
       "JsonEmail100Chars": "Το email πρέπει να έχει έως 100 χαρακτήρες."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Μόνο αριθμοί επιτρέπονται"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Έχεις αριθμό χορηγού;",
-      "JsonSponsorshipInvalid": "Ο αριθμός χορηγού που έδωσες δεν είναι έγκυρος.",
-      "JsonSponsorshipError": "Παρουσιάστηκε σφάλμα κατά την επαλήθευση του αριθμού χορηγού σου.",
-      "JsonSponsorshipFlavorText": "Αποκτήστε έναν αριθμό παραπομπής για αποκλειστικά προνόμια!"
+      "JsonSponsorshipInformation": "Έχεις κωδικό παραπομπής;",
+      "JsonSponsorshipInvalid": "Ο κωδικός παραπομπής που έδωσες δεν είναι έγκυρος.",
+      "JsonSponsorshipError": "Παρουσιάστηκε σφάλμα κατά την επαλήθευση του κωδικού παραπομπής σου.",
+      "JsonSponsorshipFlavorText": "Απόκτησε έναν κωδικό παραπομπής για αποκλειστικά προνόμια!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Ειδήσεις",
     "JsonContactUs": "Επικοινωνήστε μαζί μας",
     "JsonNotifications": "Ειδοποιήσεις",
-    "JsonSponsorShip": "Αιγίδα",
+    "JsonSponsorShip": "Παραπομπή",
     "JsonUpdate": "Ενημέρωση",
     "JsonQrCode": "Κωδικός QR",
     "JsonTerms": "Όροι Χρήσης",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Ευχαριστούμε για την ενημέρωση! 👍Όλα είναι εντάξει, μπορείς να συνεχίσεις.",
         "JsonPhone": "Ο αριθμός σου είναι απαραίτητος για να δημιουργήσεις δραστηριότητα.Πρόσθεσέ τον στο μυστικό προφίλ σου ☎️",
         "JsonBirthDayCreateActivity": "Ένα γρήγορο βήμα πριν συνεχίσεις: τα γενέθλιά σου 🎂Είναι ιδιωτικά από προεπιλογή.",
-        "JsonAboutMePrompt": "Μπράβο για όλες αυτές τις δραστηριότητες! 👏Θες να προσθέσεις κάτι για εσένα στο «Σχετικά με εμένα»;"
+        "JsonAboutMePrompt": "Τέλεια με όλες αυτές τις δραστηριότητες! 👏 Τι θα έλεγες να μοιραστείς λίγο περισσότερα για σένα στο «Σχετικά με εμένα»; 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Είναι pubcrawl ή barathon;",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "Βοήθεια για τους διοργανωτές",
         "JsonNotifyMyPreviousAttendees": "Ειδοποίηση των προηγούμενων συμμετεχόντων μου",
         "JsonInviteMorePeople": "Προσκαλέστε περισσότερα άτομα",
+        "JsonChooseCommunity": "Επίλεξε την κοινότητά σου",
+        "JsonCommunityPeopleIveMet": "Άνθρωποι που έχω γνωρίσει",
+        "JsonCommunityPeopleSpeakingLanguage": "Άνθρωποι που μιλούν τη γλώσσα μου",
+        "JsonCommunityPeopleLoveTopics": "Άνθρωποι που αγαπούν τα θέματα μου",
         "JsonCoOrganizerRequestAsk": "Ζητήστε συνδιοργανωτές",
         "JsonCoOrganizerRequestChoose": "Επιλέξτε το αίτημα συνδιοργανωτή:",
         "JsonCoOrganizerReceivePrivateMessage": "Λήψη προσωπικού μηνύματος",
@@ -396,7 +400,7 @@
         "JsonCoOrganizerMyOffer": "Θέλω να προσφέρω:",
         "JsonCoOrganizerOfferDrink": "Ένα δωρεάν ποτό",
         "JsonCoOrganizerOfferPass": "Ένα δωρεάν πάσο",
-        "JsonCoOrganizerOfferOtherGift": "Άλλο δώρο",
+        "JsonCoOrganizerOfferOtherGift": "Ένα δώρο ή ένα χαμόγελο",
         "JsonCoOrganizerOtherGiftName": "Τι θα προσφέρετε;",
         "JsonCoOrganizerError": "Παρακαλώ επιλέξτε τουλάχιστον ένα αίτημα ή δώρο",
         "JsonTicketingLinkErrorMessage": "Ο σύνδεσμος πώλησης εισιτηρίων πρέπει να ξεκινά με «http://» ή «https://»"
@@ -785,18 +789,19 @@
         "JsonFirstNameMissing": "Λείπει το όνομα",
         "JsonFirstNameCannotContainSpecialCharacter": "Το όνομα δεν μπορεί να περιέχει αριθμούς ή ειδικούς χαρακτήρες",
         "JsonNicknameMissing": "Λείπει ψευδώνυμο",
-        "JsonNickname15LetterMax": "Ψευδώνυμο max 15 γράμματα",
+        "JsonNickname15LetterMax": "Το ψευδώνυμο μπορεί να έχει το πολύ 15 γράμματα",
         "JsonNicknameAlreadyExist": "Το ψευδώνυμο υπάρχει ήδη",
         "JsonNicknameCannotContainSpecialCharacter": "Το ψευδώνυμο δεν μπορεί να περιέχει ειδικούς χαρακτήρες",
-        "JsonCityMissing": "Πόλη που λείπει",
-        "JsonCityCannotContainSpecialCharacter": "Το πεδίο \"πόλη\" δεν μπορεί να περιέχει αριθμούς ή ειδικούς χαρακτήρες",
+        "JsonCityMissing": "Λείπει η πόλη",
+        "JsonCityCannotContainSpecialCharacter": "Το πεδίο «πόλη» δεν μπορεί να περιέχει αριθμούς ή ειδικούς χαρακτήρες",
         "JsonLastNameMissing": "Λείπει επώνυμο",
         "JsonLastNameCannotContainSpecialCharacter": "Το επώνυμο δεν μπορεί να περιέχει αριθμούς ή ειδικούς χαρακτήρες",
         "JsonPhoneNotValid": "Παρακαλώ εισάγετε έναν έγκυρο αριθμό.",
         "JsonBirthFormat": "ΗΗ/ΜΜ/ΕΕΕΕ",
-        "JsonBirthMustBeMajor": "Πρέπει να έχετε τη νόμιμη ηλικία",
+        "JsonBirthMustBeMajor": "Πρέπει να είστε ενήλικος",
         "JsonEmailMissing": "Λείπει email",
-        "JsonEmailNotValid": "Παρακαλώ εισάγετε ένα έγκυρο email"
+        "JsonEmailNotValid": "Παρακαλώ εισάγετε ένα έγκυρο email",
+        "JsonDisponibleFeature": "Αυτή η λειτουργία δεν είναι ακόμη διαθέσιμη."
       },
       "JsonMonth": {
         "JsonJanuary": "Ιανουάριος",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Χρήστες που σας αρέσουν",
     "JsonEditProfile": "Επεξεργασία του προφίλ μου",
     "JsonMedals": "Μετάλλια",
-    "JsonSponsorship": "Χορηγία",
+    "JsonSponsorship": "Παραπομπές",
     "JsonNotifications": "Ειδοποιήσεις",
     "JsonContactUs": "Επικοινωνήστε μαζί μας",
     "JsonNews": "Ειδήσεις",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Κύπελλα και βραβεία",
     "JsonTitleVipBadges": "Κονκάρδες VIP",
     "JsonTitleVipBadgesAdvantages": "Πλεονεκτήματα σημάτων VIP",
-    "JsonTitleSponsorship": "Χορηγία",
+    "JsonTitleSponsorship": "Παραπομπές",
     "JsonGoldStar": "Χρυσό αστέρι",
     "JsonBuyGold": "Αγοράζοντας χρυσό",
     "JsonEmeraldStar": "Σμαραγδένιο αστέρι",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Συμμετοχή σε δραστηριότητες",
       "JsonActivitiesOrganisation": "Οργάνωση δραστηριοτήτων",
       "JsonActivitiesCoOrganisation": "Συνδιοργάνωση δραστηριοτήτων",
-      "JsonSponsorship": "Χορηγίες"
+      "JsonSponsorship": "Παραπομπές"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Προσκαλέστε τους φίλους σας να αποκτήσουν ένα αστέρι και να απολαύσουν επιπλέον προνόμια VIP",
@@ -1046,17 +1051,17 @@
     },
     "JsonSponsorshipScreen": {
       "JsonSponsorshipTitle": "Τα Επίπεδα & οι Ανταμοιβές μου",
-      "JsonSponsorshipText": "Χορηγήστε τον φίλο σας για να γίνει VIP και να ξεκλειδώσετε αποκλειστικά προνόμια!",
-      "JsonSponsorshipLeft": "χορηγίες απομένουν πριν το επόμενο επίπεδο",
+      "JsonSponsorshipText": "Παραπέμψτε τον φίλο σας για να γίνει VIP και να ξεκλειδώσετε αποκλειστικά προνόμια!",
+      "JsonSponsorshipLeft": "παραπομπές απομένουν πριν το επόμενο επίπεδο",
       "JsonGainPointsReward": "Κερδίστε πόντους, ανεβείτε επίπεδα και κάντε την εκδήλωσή σας αξέχαστη",
-      "JsonBestSponsors": "Κορυφή των καλύτερων χορηγών",
+      "JsonBestSponsors": "Κορυφαίοι παραπέμποντες",
       "JsonHistorySuccess": "Ιστορικό επιτυχίας",
       "JsonMedalsButton": "Δείτε όλα τα μετάλλια",
       "JsonActiveRewards": "Όσο πιο ενεργοί είστε, τόσο μεγαλύτερα γίνονται τα φτερά σας!",
       "JsonGetForFree": "Αποκτήστε το δωρεάν",
       "JsonVIPPack": "VIP πακέτα συστήνοντας τους φίλους σας",
       "JsonSponsorCode": "Κωδικός παραπομπής:",
-      "JsonSponsorshipNumber": "Αριθμός χορηγιών",
+      "JsonSponsorshipNumber": "Αριθμός παραπομπές",
       "JsonShareSponsorCodeToFriend": "Μοιραστείτε τον κωδικό παραπομπής σας με έναν φίλο.",
       "JsonShareNow": "Μοιραστείτε το τώρα",
       "JsonAccumulateSponsorship": "Συγκεντρώστε παραπομπές για να λάβετε ένα πακέτο VIP",
@@ -1066,9 +1071,9 @@
       "Json20Sponsorship": "20 παραπομπές",
       "Json50Sponsorship": "50 παραπομπές",
       "Json100Sponsorship": "100 παραπομπές",
-      "JsonSponsorshipMissing": "Χορηγίες που λείπουν",
-      "JsonGetVipPacks": "Αποκτήστε δωρεάν πακέτα VIP χορηγώντας τους φίλους σας",
-      "JsonSponsorshipCompleted": "οι χορηγίες ολοκληρώθηκαν",
+      "JsonSponsorshipMissing": "Λείπουν παραπομπές",
+      "JsonGetVipPacks": "Αποκτήστε δωρεάν πακέτα VIP συστήνοντας τους φίλους σας",
+      "JsonSponsorshipCompleted": "Οι παραπομπές ολοκληρώθηκαν",
       "JsonDeleteActivity": "Διαγραφή Δραστηριότητας"
     }
   },

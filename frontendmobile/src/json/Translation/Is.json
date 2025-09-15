@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Vinsamlegast sláðu inn gilt netfang",
       "JsonEmailEmptyErrorMessage": "Netfang er nauðsynlegt",
       "JsonEmailResetPassword": "Það verður hægt að endursetja lykilorðið þitt eftir að þú hefur sláð inn netfangið þitt.",
-      "JsonEmailWithSponsorship": "Með kostun",
-      "JsonEmailWithOutSponsorship": "Án kostunar",
+      "JsonEmailWithSponsorship": "Með tilvísun",
+      "JsonEmailWithOutSponsorship": "Án tilvísunar",
       "JsonPresentation": "Skipuleggja eða taka þátt í starfsemi",
       "JsonEmailNoSpaces": "Netfang má ekki innihalda bil.",
       "JsonEmail100Chars": "Netfang má að hámarki vera 100 stafir."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Aðeins tölustafir eru leyfðir"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Áttu styrktarnúmer?",
-      "JsonSponsorshipInvalid": "Styrktarnúmerið sem þú gafst upp er ógilt.",
-      "JsonSponsorshipError": "Villa kom upp við að staðfesta styrktarnúmerið þitt.",
-      "JsonSponsorshipFlavorText": "Fáðu styrktarnúmer fyrir einkarétt!"
+      "JsonSponsorshipInformation": "Áttu tilvísunarnúmer?",
+      "JsonSponsorshipInvalid": "Tilvísunarnúmerið sem þú gafst upp er ógilt.",
+      "JsonSponsorshipError": "Villa kom upp við að staðfesta tilvísunarnúmerið þitt.",
+      "JsonSponsorshipFlavorText": "Fáðu tilvísunarnúmer fyrir einkaréttar ávinning!"
     }
   },
   "JsonCreateProfilePages": {
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Takk fyrir uppfærsluna! 👍Allt er klárt, þú getur haldið áfram.",
         "JsonPhone": "Símanúmerið þitt er nauðsynlegt til að búa til viðburð.Bættu því við leynilega prófílinn þinn ☎️",
         "JsonBirthDayCreateActivity": "Fljótlegt skref áður en þú heldur áfram: afmælisdagurinn þinn 🎂Hann er sjálfgefið einkamál.",
-        "JsonAboutMePrompt": "Frábær vinna með allar þessar athafnir! 👏Hvað með að bæta við einhverju um þig í „Um mig“?"
+        "JsonAboutMePrompt": "Frábært með öll þessi verkefni! 👏 Hvað segirðu um að segja aðeins meira um þig í „Um mig“? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Er það pubcrawl eða barathon?",
@@ -387,16 +387,20 @@
         "JsonBuyTicket": "Hlekkur til að kaupa miða",
         "JsonHowMuchFriends": "Hversu margir þátttakendur eru nú þegar með mér?",
         "JsonHelpOrganizers": "Hjálp fyrir skipuleggjendur",
-        "JsonNotifyMyPreviousAttendees": "Tilkynna fyrri þátttakendum",
+        "JsonNotifyMyPreviousAttendees": "Tilkynna fyrri þátttakendum mínum",
         "JsonInviteMorePeople": "Bjóddu fleirum",
+        "JsonChooseCommunity": "Veldu þitt samfélag",
+        "JsonCommunityPeopleIveMet": "Fólk sem ég hef hitt",
+        "JsonCommunityPeopleSpeakingLanguage": "Fólk sem talar tungumálið mitt",
+        "JsonCommunityPeopleLoveTopics": "Fólk sem hefur gaman af efnum mínum",
         "JsonCoOrganizerRequestAsk": "Beiðni um meðskipuleggjendur",
         "JsonCoOrganizerRequestChoose": "Veldu beiðni um meðskipuleggjanda:",
         "JsonCoOrganizerReceivePrivateMessage": "Taka á móti einkaskilaboðum",
-        "JsonCoOrganizerComeEarly": "Mættu 5 mínútum of snemma á athöfnina",
+        "JsonCoOrganizerComeEarly": "Mættu 5 mínútum fyrr í athöfnina",
         "JsonCoOrganizerMyOffer": "Ég vil bjóða:",
         "JsonCoOrganizerOfferDrink": "Ókeypis drykkur",
         "JsonCoOrganizerOfferPass": "Frípassi",
-        "JsonCoOrganizerOfferOtherGift": "Önnur gjöf",
+        "JsonCoOrganizerOfferOtherGift": "Gjaf eða bros",
         "JsonCoOrganizerOtherGiftName": "Hvað ætlarðu að bjóða?",
         "JsonCoOrganizerError": "Vinsamlegast veldu að minnsta kosti eina beiðni eða gjöf",
         "JsonTicketingLinkErrorMessage": "Miðasölutengillinn verður að byrja á 'http://' eða 'https://'"
@@ -785,18 +789,19 @@
         "JsonFirstNameMissing": "Fornafn vantar",
         "JsonFirstNameCannotContainSpecialCharacter": "Fornafnið má ekki innihalda tölustafi eða sérstafi",
         "JsonNicknameMissing": "Gælunafn vantar",
-        "JsonNickname15LetterMax": "Gælunafn max 15 stafir",
+        "JsonNickname15LetterMax": "Gælunafn má að hámarki vera 15 stafir",
         "JsonNicknameAlreadyExist": "Gælunafnið er þegar til",
         "JsonNicknameCannotContainSpecialCharacter": "Gælunafnið má ekki innihalda sérstafi",
-        "JsonCityMissing": "Týnd borg",
+        "JsonCityMissing": "Borg vantar",
         "JsonCityCannotContainSpecialCharacter": "Borgarsvæðið má ekki innihalda tölustafi eða sérstafi",
         "JsonLastNameMissing": "Eftirnafn vantar",
         "JsonLastNameCannotContainSpecialCharacter": "Eftirnafnið má ekki innihalda tölustafi eða sérstafi",
-        "JsonPhoneNotValid": "Færa skal inn gilda tölu.",
+        "JsonPhoneNotValid": "Sláðu inn gilt númer.",
         "JsonBirthFormat": "DD/MM/ÁÁÁÁ",
         "JsonBirthMustBeMajor": "Þú verður að vera lögráða",
-        "JsonEmailMissing": "Tölvupóst vantar",
-        "JsonEmailNotValid": "Vinsamlegast settu inn gilt tölvupóst"
+        "JsonEmailMissing": "Tölvupóstur vantar",
+        "JsonEmailNotValid": "Vinsamlegast settu inn giltan tölvupóst",
+        "JsonDisponibleFeature": "Þessi eiginleiki er ekki enn aðgengilegur."
       },
       "JsonMonth": {
         "JsonJanuary": "Janúar",
@@ -1047,9 +1052,9 @@
     "JsonSponsorshipScreen": {
       "JsonSponsorshipTitle": "Mín Stig og Verðlaun",
       "JsonSponsorshipText": "Styðjið vin ykkar til að verða VIP og opna einkaréttar fríðindi!",
-      "JsonSponsorshipLeft": "styrkir eftir fyrir næsta stig",
+      "JsonSponsorshipLeft": "kostanir eftir fyrir næsta stig",
       "JsonGainPointsReward": "Öðlast stig, klífið stig og gerið viðburðinn ykkar ógleymanlegan",
-      "JsonBestSponsors": "Efstu af bestu styrktaraðilunum",
+      "JsonBestSponsors": "Bestu tilvísanir",
       "JsonHistorySuccess": "Saga velgengni",
       "JsonMedalsButton": "Sjá öll verðlaun",
       "JsonActiveRewards": "Því virkari sem þú ert, því stærri verða vængirnir þínir!",
@@ -1068,7 +1073,7 @@
       "Json100Sponsorship": "100 tilvísanir",
       "JsonSponsorshipMissing": "Vantar kostun",
       "JsonGetVipPacks": "Fáðu VIP pakka ókeypis með því að styrkja vini þína",
-      "JsonSponsorshipCompleted": "styrktum lokið ",
+      "JsonSponsorshipCompleted": "styrktum lokið",
       "JsonVIPBoardExplanation": "Útskýring VIP borð",
       "JsonLevelUnlocked": "Frábært, þú hefur opnað þetta borð!",
       "JsonPrivilegesLocked": "Réttindi læst"

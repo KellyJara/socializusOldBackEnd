@@ -40,7 +40,10 @@ const ActivityDeleteModal: React.FC<ActivityDeleteModalProps> = ({ setModalVisib
           text={translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonConfirmButton} 
           txtCol="#ffffff" txtS={20} txtFW={'700'}
           w={113} h={35} bgC="#59C09B" br={11}
-          cb={deleteAct}
+         cb={() => {
+            deleteAct(); // Appelle ta fonction de suppression
+            setModalVisible(false); // Ferme la modale
+          }}
         />
       </View>
     </>

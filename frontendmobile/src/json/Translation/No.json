@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Skriv inn en gyldig e-postadresse",
       "JsonEmailEmptyErrorMessage": "E-post er påkrevd",
       "JsonEmailResetPassword": "Det vil være mulig å tilbakestille passordet ditt etter at du har skrevet inn e-postadressen din.",
-      "JsonEmailWithSponsorship": "Med sponsing",
-      "JsonEmailWithOutSponsorship": "Uten sponsing",
+      "JsonEmailWithSponsorship": "Med henvisning",
+      "JsonEmailWithOutSponsorship": "Uten henvisning",
       "JsonPresentation": "Organisere eller delta i aktiviteter",
       "JsonEmailNoSpaces": "E-postadressen må ikke inneholde mellomrom.",
       "JsonEmail100Chars": "E-postadressen må være på maks 100 tegn."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Bare tall er tillatt"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Har du et sponsornummer?",
-      "JsonSponsorshipInvalid": "Sponsornummeret du oppga er ugyldig.",
-      "JsonSponsorshipError": "Det oppsto en feil under verifiseringen av sponsornummeret ditt.",
-      "JsonSponsorshipFlavorText": "Få et sponsornummer for eksklusive fordeler!"
+      "JsonSponsorshipInformation": "Har du et henvisningsnummer?",
+      "JsonSponsorshipInvalid": "Henvisningsnummeret du oppga er ugyldig.",
+      "JsonSponsorshipError": "Det oppstod en feil under verifiseringen av henvisningsnummeret ditt.",
+      "JsonSponsorshipFlavorText": "Få et henvisningsnummer for eksklusive fordeler!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Nyheter",
     "JsonContactUs": "Kontakt oss",
     "JsonNotifications": "Varslinger",
-    "JsonSponsorShip": "Sponsorer",
+    "JsonSponsorShip": "Henvisningsprogram",
     "JsonUpdate": "Oppdatert",
     "JsonQrCode": "QR-kode",
     "JsonTerms": "Vilkår for bruk",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Takk for oppdateringen! 👍Alt er klart, du kan fortsette.",
         "JsonPhone": "Nummeret ditt er nødvendig for å opprette en aktivitet.Legg det til i din hemmelige profil ☎️",
         "JsonBirthDayCreateActivity": "Et raskt steg før du fortsetter: bursdagen din 🎂Den er privat som standard.",
-        "JsonAboutMePrompt": "Bra jobba med alle aktivitetene! 👏Hva med å skrive litt om deg selv under “Om meg”?"
+        "JsonAboutMePrompt": "Kult med alle disse aktivitetene! 👏 Hva med å dele litt mer om deg selv i «Om meg»? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Er det en pubcrawl eller en barathon?",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "Hjelp for arrangører",
         "JsonNotifyMyPreviousAttendees": "Varsle tidligere deltakere",
         "JsonInviteMorePeople": "Inviter flere personer",
+        "JsonChooseCommunity": "Velg ditt fellesskap",
+        "JsonCommunityPeopleIveMet": "Personer jeg har møtt",
+        "JsonCommunityPeopleSpeakingLanguage": "Personer som snakker språket mitt",
+        "JsonCommunityPeopleLoveTopics": "Personer som liker emnene mine",
         "JsonCoOrganizerRequestAsk": "Be om medarrangører",
         "JsonCoOrganizerRequestChoose": "Velg medarrangørforespørselen:",
         "JsonCoOrganizerReceivePrivateMessage": "Motta en privat melding",
@@ -396,7 +400,7 @@
         "JsonCoOrganizerMyOffer": "Jeg ønsker å tilby:",
         "JsonCoOrganizerOfferDrink": "En gratis drink",
         "JsonCoOrganizerOfferPass": "Et fripass",
-        "JsonCoOrganizerOfferOtherGift": "Annen gave",
+        "JsonCoOrganizerOfferOtherGift": "En gave eller et smil",
         "JsonCoOrganizerOtherGiftName": "Hva skal du tilby?",
         "JsonCoOrganizerError": "Velg minst én forespørsel eller gave",
         "JsonTicketingLinkErrorMessage": "Lenken for billettsalg må starte med 'http://' eller 'https://'"
@@ -785,18 +789,19 @@
         "JsonFirstNameMissing": "Mangler fornavn",
         "JsonFirstNameCannotContainSpecialCharacter": "Fornavnet kan ikke inneholde tall eller spesialtegn",
         "JsonNicknameMissing": "Mangler kallenavn",
-        "JsonNickname15LetterMax": "Kallenavn maks 15 bokstaver",
+        "JsonNickname15LetterMax": "Kallenavn kan maks ha 15 bokstaver",
         "JsonNicknameAlreadyExist": "Kallenavnet finnes allerede",
         "JsonNicknameCannotContainSpecialCharacter": "Kallenavnet kan ikke inneholde spesialtegn",
-        "JsonCityMissing": "Savner by",
-        "JsonCityCannotContainSpecialCharacter": "Poststed-feltet kan ikke inneholde tall eller spesialtegn",
+        "JsonCityMissing": "Mangler by",
+        "JsonCityCannotContainSpecialCharacter": "Byfeltet kan ikke inneholde tall eller spesialtegn",
         "JsonLastNameMissing": "Mangler etternavn",
         "JsonLastNameCannotContainSpecialCharacter": "Etternavnet kan ikke inneholde tall eller spesialtegn",
         "JsonPhoneNotValid": "Angi et gyldig nummer.",
         "JsonBirthFormat": "DD/MM/ÅÅÅÅ",
         "JsonBirthMustBeMajor": "Du må være myndig",
         "JsonEmailMissing": "Manglende e-post",
-        "JsonEmailNotValid": "Vennligst sett inn en gyldig e-post"
+        "JsonEmailNotValid": "Vennligst skriv inn en gyldig e-post",
+        "JsonDisponibleFeature": "Denne funksjonaliteten er foreløpig ikke tilgjengelig"
       },
       "JsonMonth": {
         "JsonJanuary": "Januar",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Likte brukere",
     "JsonEditProfile": "Redigere profilen min",
     "JsonMedals": "Medaljer",
-    "JsonSponsorship": "Sponsorer",
+    "JsonSponsorship": "Henvisningsprogram",
     "JsonNotifications": "Varslinger",
     "JsonContactUs": "Kontakt oss",
     "JsonNews": "Nyheter",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Cuper og priser",
     "JsonTitleVipBadges": "VIP-merker",
     "JsonTitleVipBadgesAdvantages": "VIP-merker-fordeler",
-    "JsonTitleSponsorship": "Sponsorer",
+    "JsonTitleSponsorship": "Henvisningsprogram",
     "JsonGoldStar": "Gullstjerne",
     "JsonBuyGold": "Kjøpe gull",
     "JsonEmeraldStar": "Smaragdstjerne",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Deltakelse i aktiviteter",
       "JsonActivitiesOrganisation": "Organisering av aktiviteter",
       "JsonActivitiesCoOrganisation": "Samorganisering av aktiviteter",
-      "JsonSponsorship": "Sponsing"
+      "JsonSponsorship": "Henvisningsprogram"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Inviter vennene dine til å få en stjerne og få flere VIP-privilegier.",
@@ -1045,33 +1050,33 @@
       "JsonDiamondLevel": "Diamantnivå"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Mine nivåer og belønninger",
-    "JsonSponsorshipText": "Sponsor din venn for å bli VIP og lås opp eksklusive fordeler!",
-    "JsonSponsorshipLeft": "sponsorater igjen før neste nivå",
-    "JsonGainPointsReward": "Få poeng, klatre nivåer og gjør arrangementet ditt uforglemmelig",
-    "JsonBestSponsors": "Toppen av de beste sponsorene",
-    "JsonHistorySuccess": "Historie om suksess",
-    "JsonMedalsButton": "Se alle medaljene",
-    "JsonActiveRewards": "Jo mer aktiv du er, jo større blir vingene dine!",
+      "JsonSponsorshipTitle": "Mine nivåer og belønninger",
+      "JsonSponsorshipText": "Henvis en venn for å bli VIP og lås opp eksklusive fordeler!",
+      "JsonSponsorshipLeft": "henvisninger igjen til neste nivå",
+      "JsonGainPointsReward": "Få poeng, klatre nivåer og gjør arrangementet ditt uforglemmelig",
+      "JsonBestSponsors": "Toppen av de beste henvisningen",
+      "JsonHistorySuccess": "Historie om suksess",
+      "JsonMedalsButton": "Se alle medaljene",
+      "JsonActiveRewards": "Jo mer aktiv du er, jo større blir vingene dine!",
       "JsonGetForFree": "Få det gratis",
       "JsonVIPPack": "VIP-pakker ved å verve vennene dine",
-      "JsonSponsorCode": "Henvisningskode:",
-      "JsonSponsorshipNumber": "Antall sponsing",
+      "JsonSponsorCode": "Henvisningerskode:",
+      "JsonSponsorshipNumber": "Antall henvisninger",
       "JsonShareSponsorCodeToFriend": "Del henvisningskoden din med en venn.",
       "JsonShareNow": "Del nå",
       "JsonAccumulateSponsorship": "Samle henvisninger for å få en VIP-pakke",
-      "JsonClickOnTheGift": "Klikk på gaven for å få belønningene dine.",
+      "JsonClickOnTheGift": "Klikk på gaven for å motta belønningene dine.",
       "JsonRewards": "Belønninger",
-      "Json10Sponsorship": "10 sponsinger",
-      "Json20Sponsorship": "20 sponsinger",
-      "Json50Sponsorship": "50 sponsinger",
-      "Json100Sponsorship": "100 sponsinger",
-      "JsonSponsorshipMissing": "Manglende sponsinger",
-      "JsonGetVipPacks": "Få VIP-pakker gratis ved å sponse vennene dine",
-      "JsonSponsorshipCompleted": "Sponsinger fullført",
+      "Json10Sponsorship": "10 henvisninger",
+      "Json20Sponsorship": "200 henvisninger",
+      "Json50Sponsorship": "50 henvisninger",
+      "Json100Sponsorship": "100 henvisninger",
+      "JsonSponsorshipMissing": "Manglende henvisning",
+      "JsonGetVipPacks": "Få gratis VIP-pakker ved å henvise vennene dine",
+      "JsonSponsorshipCompleted": "Henvisning fullført",
       "JsonVIPBoardExplanation": "Forklaring på VIP-tavlen",
       "JsonLevelUnlocked": "Bravo, du har låst opp dette nivået!",
-  "JsonPrivilegesLocked": "Rettigheter låst"
+      "JsonPrivilegesLocked": "Rettigheter låst"
     }
   },
   "JsonImagePickerModal": {

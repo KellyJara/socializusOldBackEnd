@@ -89,8 +89,9 @@
       "JsonEmailErrorMessage": "कृपया कोई मान्य ईमेल पता दर्ज करें",
       "JsonEmailEmptyErrorMessage": "ईमेल आवश्यक है",
       "JsonEmailResetPassword": "आपके ईमेल पते दर्ज करने के बाद आपका पासवर्ड रीसेट करना संभव होगा।",
-      "JsonEmailWithSponsorship": "प्रायोजन के साथ",
-      "JsonEmailWithOutSponsorship": "बिना प्रायोजन के",
+      "JsonEmailWithSponsorship": "रेफरल के साथ",
+      "JsonEmailWithOutSponsorship": "बिना रेफरल के",
+
       "JsonPresentation": "संगठित वा गतिविधिहरूमा भाग लिनुहोस्",
       "JsonEmailNoSpaces": "ईमेल में स्पेस नहीं होना चाहिए।",
       "JsonEmail100Chars": "ईमेल 100 अक्षरों या उससे कम का होना चाहिए।"
@@ -125,10 +126,10 @@
       "JsonOnlyNumbersAllowed": "केवल संख्याएँ मान्य हैं"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "क्या आपके पास प्रायोजन संख्या है?",
-      "JsonSponsorshipInvalid": "आपके द्वारा प्रदान की गई प्रायोजन संख्या अमान्य है।",
-      "JsonSponsorshipError": "आपकी प्रायोजन संख्या की पुष्टि करते समय एक त्रुटि हुई।",
-      "JsonSponsorshipFlavorText": "विशेष लाभ के लिए प्रायोजन संख्या प्राप्त करें!"
+      "JsonSponsorshipInformation": "क्या आपके पास रेफरल नंबर है?",
+      "JsonSponsorshipInvalid": "आपके द्वारा प्रदान किया गया रेफरल नंबर अमान्य है।",
+      "JsonSponsorshipError": "आपके रेफरल नंबर की पुष्टि करते समय त्रुटि हुई।",
+      "JsonSponsorshipFlavorText": "विशेष लाभों के लिए रेफरल नंबर प्राप्त करें!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +216,7 @@
     "JsonNews": "समाचार",
     "JsonContactUs": "हमसे संपर्क करें",
     "JsonNotifications": "सूचनाएँ",
-    "JsonSponsorShip": "प्रायोजकता",
+    "JsonSponsorShip": "रेफरल",
     "JsonUpdate": "अद्यतन",
     "JsonQrCode": "QR कोड",
     "JsonTerms": "उपयोग की शर्तें",
@@ -352,7 +353,7 @@
         "JsonUpdateDone": "अपडेट के लिए धन्यवाद! 👍सब कुछ ठीक है, आप जारी रख सकते हैं।",
         "JsonPhone": "कोई गतिविधि बनाने के लिए तुम्हारा नंबर ज़रूरी है।इसे अपनी गुप्त प्रोफ़ाइल में जोड़ो ☎️",
         "JsonBirthDayCreateActivity": "जारी रखने से पहले एक त्वरित चरण: तुम्हारी जन्मतिथि 🎂डिफ़ॉल्ट रूप से निजी रहती है।",
-        "JsonAboutMePrompt": "इतनी सारी गतिविधियों के लिए शाबाश! 👏क्या तुम “मेरे बारे में” में कुछ जोड़ना चाहोगे?"
+        "JsonAboutMePrompt":"इन सब गतिविधियों कमाल हैं! 👏 “मेरे बारे में” में अपने बारे में थोड़ा और बताओ तो? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "क्या यह एक पबक्रॉल या एक बारथॉन है?",
@@ -389,6 +390,10 @@
         "JsonHelpOrganizers": "आयोजकों के लिए मदद",
         "JsonNotifyMyPreviousAttendees": "मेरे पिछले सहभागियों को सूचित करें",
         "JsonInviteMorePeople": "अधिक लोगों को आमंत्रित करें",
+        "JsonChooseCommunity": "अपना समुदाय चुनें",
+        "JsonCommunityPeopleIveMet": "वे लोग जिनसे मैं मिला हूँ",
+        "JsonCommunityPeopleSpeakingLanguage": "वे लोग जो मेरी भाषा बोलते हैं",
+        "JsonCommunityPeopleLoveTopics": "वे लोग जिन्हें मेरे विषय पसंद हैं",
         "JsonCoOrganizerRequestAsk": "सह-आयोजकों से अनुरोध करें",
         "JsonCoOrganizerRequestChoose": "सह-आयोजक अनुरोध चुनें:",
         "JsonCoOrganizerReceivePrivateMessage": "एक निजी संदेश प्राप्त करें",
@@ -396,7 +401,7 @@
         "JsonCoOrganizerMyOffer": "मैं पेशकश करना चाहता हूं:",
         "JsonCoOrganizerOfferDrink": "एक मुफ्त पेय",
         "JsonCoOrganizerOfferPass": "एक नि: शुल्क पास",
-        "JsonCoOrganizerOfferOtherGift": "अन्य उपहार",
+        "JsonCoOrganizerOfferOtherGift": "एक उपहार या एक मुस्कान",
         "JsonCoOrganizerOtherGiftName": "आप क्या पेशकश करने जा रहे हैं?",
         "JsonCoOrganizerError": "कृपया कम से कम एक अनुरोध या उपहार चुनें",
         "JsonTicketingLinkErrorMessage": "टिकट बिक्री लिंक 'http://' या 'https://' से शुरू होना चाहिए।"
@@ -785,18 +790,19 @@
         "JsonFirstNameMissing": "प्रथम नाम गायब",
         "JsonFirstNameCannotContainSpecialCharacter": "पहले नाम में संख्याएँ या विशेष वर्ण नहीं हो सकते",
         "JsonNicknameMissing": "उपनाम गायब है",
-        "JsonNickname15LetterMax": "उपनाम अधिकतम 15 अक्षर",
+        "JsonNickname15LetterMax": "उपनाम अधिकतम 15 अक्षर हो सकता है",
         "JsonNicknameAlreadyExist": "उपनाम पहले से मौजूद है",
         "JsonNicknameCannotContainSpecialCharacter": "उपनाम में विशेष वर्ण नहीं हो सकते",
-        "JsonCityMissing": "लापता शहर",
+        "JsonCityMissing": "शहर गायब है",
         "JsonCityCannotContainSpecialCharacter": "शहर फ़ील्ड में संख्याएँ या विशेष वर्ण नहीं हो सकते",
         "JsonLastNameMissing": "अंतिम नाम गायब है",
         "JsonLastNameCannotContainSpecialCharacter": "अंतिम नाम में संख्याएँ या विशेष वर्ण नहीं हो सकते",
-        "JsonPhoneNotValid": "कृपया कोई मान्य संख्या दर्ज करें.",
+        "JsonPhoneNotValid": "कृपया एक मान्य संख्या दर्ज करें।",
         "JsonBirthFormat": "DD/MM/YYYY",
         "JsonBirthMustBeMajor": "आपकी कानूनी उम्र होनी चाहिए",
-        "JsonEmailMissing": "ईमेल गुम है",
-        "JsonEmailNotValid": "कृपया कोई मान्य ईमेल सम्मिलित करें"
+        "JsonEmailMissing": "ईमेल गायब है",
+        "JsonEmailNotValid": "कृपया एक मान्य ईमेल दर्ज करें",
+        "JsonDisponibleFeature": "यह सुविधा अभी उपलब्ध नहीं है"
       },
       "JsonMonth": {
         "JsonJanuary": "जनवरी ",
@@ -914,7 +920,7 @@
     "JsonLikedUsers": "पसंद किए गए यूजर्स",
     "JsonEditProfile": "मेरी प्रोफ़ाइल संपादित करें",
     "JsonMedals": "पदक",
-    "JsonSponsorship": "प्रायोजकता",
+    "JsonSponsorship": "रेफरल",
     "JsonNotifications": "सूचनाएँ",
     "JsonContactUs": "हमसे संपर्क करें",
     "JsonNews": "समाचार",
@@ -987,7 +993,7 @@
     "JsonTitleCupsAndAwards": "कप और पुरस्कार",
     "JsonTitleVipBadges": "वीआईपी बैज",
     "JsonTitleVipBadgesAdvantages": "वीआईपी बैज के फायदे",
-    "JsonTitleSponsorship": "प्रायोजकता",
+    "JsonTitleSponsorship": "रेफरल",
     "JsonGoldStar": "गोल्ड स्टार",
     "JsonBuyGold": "सोना खरीदना",
     "JsonEmeraldStar": "एमराल्ड स्टार",
@@ -1022,7 +1028,7 @@
       "JsonActivitiesParticipation": "गतिविधियों में भाग लेना",
       "JsonActivitiesOrganisation": "गतिविधियों का संगठन",
       "JsonActivitiesCoOrganisation": "गतिविधियों का सह-संगठन",
-      "JsonSponsorship": "प्रायोजकों"
+      "JsonSponsorship": "रेफरल"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "स्टार पाने और अतिरिक्त वीआईपी विशेषाधिकार प्राप्त करने के लिए अपने दोस्तों को आमंत्रित करें",
@@ -1045,18 +1051,18 @@
       "JsonDiamondLevel": "डायमंड लेवल"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "मेरे स्तर और पुरस्कार",
-    "JsonSponsorshipText": "अपने दोस्त को VIP बनने के लिए प्रायोजित करें और विशेष लाभ अनलॉक करें!",
-    "JsonSponsorshipLeft": "अगले स्तर से पहले शेष प्रायोजन",
-    "JsonGainPointsReward": "अंक प्राप्त करें, स्तरों पर चढ़ें और अपने कार्यक्रम को अविस्मरणीय बनाएं",
-    "JsonBestSponsors": "सर्वश्रेष्ठ प्रायोजकों में शीर्ष पर",
-    "JsonHistorySuccess": "सफलता का इतिहास",
-    "JsonMedalsButton": "सभी पदक देखें",
-    "JsonActiveRewards": "आप जितने अधिक सक्रिय होंगे, आपके पंख उतने ही बड़े होंगे!",
+      "JsonSponsorshipTitle": "मेरे स्तर और पुरस्कार",
+      "JsonSponsorshipText": "अपने दोस्त को VIP बनने के लिए रेफरल करें और विशेष लाभ अनलॉक करें!",
+      "JsonSponsorshipLeft": "अगले स्तर से पहले शेष रेफरल",
+      "JsonGainPointsReward": "अंक प्राप्त करें, स्तरों पर चढ़ें और अपने कार्यक्रम को अविस्मरणीय बनाएं",
+      "JsonBestSponsors": "सर्वश्रेष्ठ प्रायोजक",
+      "JsonHistorySuccess": "सफलता का इतिहास",
+      "JsonMedalsButton": "सभी पदक देखें",
+      "JsonActiveRewards": "आप जितने अधिक सक्रिय होंगे, आपके पंख उतने ही बड़े होंगे!",
       "JsonGetForFree": "इसे मुफ्त में प्राप्त करें",
       "JsonVIPPack": "अपने दोस्तों को संदर्भित करके वीआईपी पैक",
       "JsonSponsorCode": "रेफरल कोड:",
-      "JsonSponsorshipNumber": "प्रायोजकों की संख्या",
+      "JsonSponsorshipNumber": "रेफरल की संख्या",
       "JsonShareSponsorCodeToFriend": "किसी मित्र के साथ अपना रेफरल कोड साझा करें।",
       "JsonShareNow": "अभी साझा करें",
       "JsonAccumulateSponsorship": "वीआईपी पैक प्राप्त करने के लिए रेफरल जमा करें",
@@ -1066,12 +1072,13 @@
       "Json20Sponsorship": "20 रेफरल",
       "Json50Sponsorship": "50 रेफरल",
       "Json100Sponsorship": "100 रेफरल",
-      "JsonSponsorshipMissing": "प्रायोजन ों की कमी",
-      "JsonGetVipPacks": "अपने दोस्तों को प्रायोजित करके मुफ़्त में VIP पैक प्राप्त करें",
-      "JsonSponsorshipCompleted": "प्रायोजन पूरा हुआ",
+      "JsonSponsorshipMissing": "रेफरल की कमी",
+      "JsonGetVipPacks": "अपने दोस्तों को रेफरल करके मुफ़्त में VIP पैक प्राप्त करें",
+      "JsonSponsorshipCompleted": "रेफरल पूरा हुआ",
+
       "JsonVIPBoardExplanation": "VIP बोर्ड का स्पष्टीकरण",
       "JsonLevelUnlocked": "बहुत बढ़िया, आपने इस स्तर को अनलॉक कर दिया है!",
-  "JsonPrivilegesLocked": "विशेषाधिकार लॉक हैं"
+      "JsonPrivilegesLocked": "विशेषाधिकार लॉक हैं"
     }
   },
   "JsonImagePickerModal": {

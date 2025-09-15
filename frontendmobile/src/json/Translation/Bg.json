@@ -90,8 +90,8 @@
       "JsonEmailEmptyErrorMessage": "Имейлът е задължителен",
 
       "JsonEmailResetPassword": "Ще бъде възможно да нулирате паролата си след като въведете вашия имейл адрес.",
-      "JsonEmailWithSponsorship": "Със спонсорство",
-      "JsonEmailWithOutSponsorship": "Без спонсорство",
+      "JsonEmailWithSponsorship": "С реферал",
+      "JsonEmailWithOutSponsorship": "Без реферал",
       "JsonPresentation": "Организирайте или участвайте в дейности",
       "JsonEmailNoSpaces": "Имейлът не трябва да съдържа интервали.",
       "JsonEmail100Chars": "Имейлът трябва да е до 100 символа."
@@ -126,10 +126,10 @@
       "JsonOnlyNumbersAllowed": "Приемат се само числа"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Имаш ли номер на спонсор?",
-      "JsonSponsorshipInvalid": "Предоставеният от теб номер на спонсор е невалиден.",
-      "JsonSponsorshipError": "Възникна грешка при проверката на твоя номер на спонсор.",
-      "JsonSponsorshipFlavorText": "Вземете номер за спонсорство за изключителни предимства!"
+      "JsonSponsorshipInformation": "Имаш ли реферален код?",
+      "JsonSponsorshipInvalid": "Предоставеният от теб реферален код е невалиден.",
+      "JsonSponsorshipError": "Възникна грешка при проверката на твоя реферален код.",
+      "JsonSponsorshipFlavorText": "Вземи реферален код за изключителни предимства!"
     }
   },
   "JsonCreateProfilePages": {
@@ -216,7 +216,7 @@
     "JsonNews": "Новини",
     "JsonContactUs": "Свържете се с нас",
     "JsonNotifications": "Уведомления",
-    "JsonSponsorShip": "Спонсорство",
+    "JsonSponsorShip": "Реферал",
     "JsonUpdate": "Актуализира",
     "JsonQrCode": "QR код",
     "JsonTerms": "Условия за ползване",
@@ -353,7 +353,7 @@
         "JsonUpdateDone": "Благодаря за актуализацията! 👍Всичко е наред, можеш да продължиш.",
         "JsonPhone": "Нужен ни е твоят номер, за да създадеш дейност.Добави го в тайния си профил ☎️",
         "JsonBirthDayCreateActivity": "Бърза стъпка преди да продължиш: рождената ти дата 🎂По подразбиране остава поверителна.",
-        "JsonAboutMePrompt": "Браво за всички тези активности! 👏Искаш ли да добавиш нещо за себе си в „За мен“?"
+        "JsonAboutMePrompt": "Страхотни са всички тези дейности! 👏 Какво ще кажеш да споделиш малко повече за себе си в „За мен“? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Дали е кръчма или баратон?",
@@ -390,6 +390,10 @@
         "JsonHelpOrganizers": "Помощ за организаторите",
         "JsonNotifyMyPreviousAttendees": "Уведомяване на предишните ми участници",
         "JsonInviteMorePeople": "Поканете повече хора",
+        "JsonChooseCommunity": "Избери своята общност",
+        "JsonCommunityPeopleIveMet": "Хора, които съм срещал",
+        "JsonCommunityPeopleSpeakingLanguage": "Хора, които говорят моя език",
+        "JsonCommunityPeopleLoveTopics": "Хора, които обичат моите теми",
         "JsonCoOrganizerRequestAsk": "Заявка за съорганизатори",
         "JsonCoOrganizerRequestChoose": "Изберете искането на съорганизатора:",
         "JsonCoOrganizerReceivePrivateMessage": "Получаване на лично съобщение",
@@ -397,7 +401,7 @@
         "JsonCoOrganizerMyOffer": "Искам да предложа:",
         "JsonCoOrganizerOfferDrink": "Безплатна напитка",
         "JsonCoOrganizerOfferPass": "Безплатен пропуск",
-        "JsonCoOrganizerOfferOtherGift": "Друг подарък",
+        "JsonCoOrganizerOfferOtherGift": "Подарък или усмивка",
         "JsonCoOrganizerOtherGiftName": "Какво ще предложите?",
         "JsonCoOrganizerError": "Моля, изберете поне едно искане или подарък",
         "JsonTicketingLinkErrorMessage": "Връзката за продажба на билети трябва да започва с \"http://\" или \"https://\""
@@ -786,18 +790,19 @@
         "JsonFirstNameMissing": "Липсващо собствено име",
         "JsonFirstNameCannotContainSpecialCharacter": "Първото име не може да съдържа цифри или специални знаци",
         "JsonNicknameMissing": "Липсващ псевдоним",
-        "JsonNickname15LetterMax": "Псевдоним макс 15 букви",
+        "JsonNickname15LetterMax": "Псевдоним максимум 15 букви",
         "JsonNicknameAlreadyExist": "Псевдонимът вече съществува",
         "JsonNicknameCannotContainSpecialCharacter": "Псевдонимът не може да съдържа специални знаци",
-        "JsonCityMissing": "Липсващият град",
-        "JsonCityCannotContainSpecialCharacter": "Полето \"град\" не може да съдържа числа или специални знаци",
-        "JsonLastNameMissing": "Липсващо фамилно име",
+        "JsonCityMissing": "Липсва град",
+        "JsonCityCannotContainSpecialCharacter": "Полето „град“ не може да съдържа числа или специални знаци",
+        "JsonLastNameMissing": "Липсва фамилно име",
         "JsonLastNameCannotContainSpecialCharacter": "Фамилното име не може да съдържа цифри или специални знаци",
         "JsonPhoneNotValid": "Моля, въведете валиден номер.",
         "JsonBirthFormat": "ДД/ММ/ГГГГ",
         "JsonBirthMustBeMajor": "Трябва да сте навършили пълнолетие",
-        "JsonEmailMissing": "Липсващ имейл",
-        "JsonEmailNotValid": "Моля, въведете валиден имейл"
+        "JsonEmailMissing": "Липсва имейл",
+        "JsonEmailNotValid": "Моля, въведете валиден имейл",
+        "JsonDisponibleFeature": "Тази функция все още не е налична."
       },
       "JsonMonth": {
         "JsonJanuary": "януари",
@@ -915,7 +920,7 @@
     "JsonLikedUsers": "Харесвани потребители",
     "JsonEditProfile": "Редактиране на моя профил",
     "JsonMedals": "Медали",
-    "JsonSponsorship": "Спонсорство",
+    "JsonSponsorship": "Реферал",
     "JsonNotifications": "Уведомления",
     "JsonContactUs": "Свържете се с нас",
     "JsonNews": "Новини",
@@ -988,7 +993,7 @@
     "JsonTitleCupsAndAwards": "Купи и награди",
     "JsonTitleVipBadges": "VIP значки",
     "JsonTitleVipBadgesAdvantages": "Предимства на VIP значките",
-    "JsonTitleSponsorship": "Спонсорство",
+    "JsonTitleSponsorship": "Реферал",
     "JsonGoldStar": "Златна звезда",
     "JsonBuyGold": "Купуване на злато",
     "JsonEmeraldStar": "Изумрудена звезда",
@@ -1023,7 +1028,7 @@
       "JsonActivitiesParticipation": "Участие в дейности",
       "JsonActivitiesOrganisation": "Организация на дейностите",
       "JsonActivitiesCoOrganisation": "Съорганизация на дейностите",
-      "JsonSponsorship": "Спонсорства"
+      "JsonSponsorship": "Реферали"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Станете дарител и спечелете привилегии",
@@ -1045,34 +1050,34 @@
       "JsonEmeraldLevel": "Ниво на изумруд",
       "JsonDiamondLevel": " Диамантено ниво"
     },
-    "JsonSponsorshipScreen": {
-    "JsonSponsorshipTitle": "Моите нива и награди",
-    "JsonSponsorshipText": "Спонсорирайте свой приятел, за да стане VIP и да отключи ексклузивни предимства!",
-    "JsonSponsorshipLeft": "остават спонсорства преди следващото ниво",
-    "JsonGainPointsReward": "Печелете точки, изкачвайте нива и направете събитието си незабравимо",
-    "JsonBestSponsors": "Топ на най-добрите спонсори",
-    "JsonHistorySuccess": "История на успеха",
-    "JsonMedalsButton": "Вижте всички медали",
-    "JsonActiveRewards": "Колкото по-активни сте, толкова по-големи стават крилата ви!",
+    "JsonReferralScreen": {
+      "JsonReferralTitle": "Моите нива и награди",
+      "JsonReferralText": "Препоръчайте приятел, за да стане VIP и да отключи ексклузивни предимства!",
+      "JsonReferralLeft": "остават реферали преди следващото ниво",
+      "JsonGainPointsReward": "Печелете точки, изкачвайте нива и направете събитието си незабравимо",
+"JsonBestSponsors": "Най-добрите спонсори",
+      "JsonHistorySuccess": "История на успеха",
+      "JsonMedalsButton": "Вижте всички медали",
+      "JsonActiveRewards": "Колкото по-активни сте, толкова по-големи стават крилата ви!",
       "JsonGetForFree": "Вземете го безплатно",
       "JsonVIPPack": "VIP пакети, като препоръчате приятелите си",
       "JsonSponsorCode": "Код за препоръка:",
-      "JsonSponsorshipNumber": "Брой спонсорства",
+      "JsonSponsorshipNumber": "Брой реферали",
       "JsonShareSponsorCodeToFriend": "Споделете вашия код за препращане с приятел.",
       "JsonShareNow": "Сподели сега",
       "JsonAccumulateSponsorship": "Натрупайте реферали, за да получите VIP пакет",
       "JsonClickOnTheGift": "Кликнете върху подаръка, за да получите наградите си.",
       "JsonRewards": "Награди",
-      "Json10Sponsorship": "10 препратки",
+      "Json10Sponsorship": "10 реферали",
       "Json20Sponsorship": "20 реферали",
       "Json50Sponsorship": "50 реферали",
       "Json100Sponsorship": "100 реферали",
-      "JsonSponsorshipMissing": "Липсващи спонсорства",
-      "JsonGetVipPacks": "Получете VIP пакети безплатно, като спонсорирате приятелите си",
-      "JsonSponsorshipCompleted": "завършени спонсорства",
+      "JsonSponsorshipMissing": "Липсващи реферали",
+      "JsonGetVipPacks": "Получете VIP пакети безплатно, като препоръчате приятелите си",
+      "JsonSponsorshipCompleted": "завършени реферали",
       "JsonVIPBoardExplanation": "Обяснение на VIP дъска",
       "JsonLevelUnlocked": "Браво, отключи това ниво!",
-  "JsonPrivilegesLocked": "Привилегиите са заключени"
+      "JsonPrivilegesLocked": "Привилегиите са заключени"
     }
   },
   "JsonImagePickerModal": {

@@ -349,10 +349,10 @@
         "JsonDatePassedErrorMessage": "Vous ne pouvez pas créer une activité à une date passée",
         "JsonBirthDayPartcipateActivity": "C’est le moment d’ajouter ta date de naissance 🎂→ Direction ton profil secret pour continuer.",
         "JsonAboutMe": "Ton profil prend forme 🎉Ajoute une touche perso dans « À propos de moi » !",
-        "JsonUpdateDone": "Merci pour la mise à jour ! 👍C’est tout bon, tu peux continuer.",
+        "JsonUpdateDone": "Merci pour la mise à jour ! 👍 C’est tout bon, tu peux continuer.",
         "JsonPhone": "Ton numéro est requis pour créer une activité.Ajoute-le dans ton profil secret ☎️",
         "JsonBirthDayCreateActivity": "Une étape rapide avant la suite : ta date de naissance 🎂Elle reste privée par défaut.",
-        "JsonAboutMePrompt": "Encore bravo pour toutes ces activités ! 👏Un petit mot sur toi dans « À propos de moi » ?"
+        "JsonAboutMePrompt": "Top toutes ces activités ! 👏 Et si tu en disais un peu plus sur toi dans « À propos de moi » ? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Est ce un pubcrawl ou un barathon ?",
@@ -390,6 +390,10 @@
         "JsonHelpOrganizers": "Aide pour les organisateurs",
         "JsonNotifyMyPreviousAttendees": "Notifier mes participants précédents",
         "JsonInviteMorePeople": "Inviter plus de personnes",
+        "JsonChooseCommunity": "Choisis ta communauté",
+        "JsonCommunityPeopleIveMet": "Personnes que j'ai rencontrées",
+        "JsonCommunityPeopleSpeakingLanguage": "Personnes parlant ma langue",
+        "JsonCommunityPeopleLoveTopics": "Personnes qui aiment mes sujets",
         "JsonCoOrganizerRequestAsk": "Demander des co-organisateurs",
         "JsonCoOrganizerRequestChoose": "Choisis la demande de co-organisateur:",
         "JsonCoOrganizerReceivePrivateMessage": "Recevoir un message privé",
@@ -397,7 +401,7 @@
         "JsonCoOrganizerMyOffer": "Je veux offrir :",
         "JsonCoOrganizerOfferDrink": "Une boisson gratuite",
         "JsonCoOrganizerOfferPass": "Un pass gratuit",
-        "JsonCoOrganizerOfferOtherGift": "Autre cadeau",
+        "JsonCoOrganizerOfferOtherGift": "Un cadeau ou un sourire",
         "JsonCoOrganizerOtherGiftName": "Que vas-tu offrir ?",
         "JsonCoOrganizerError": "S'il vous plait sélectionner au moins une requête ou un cadeau",
         "JsonTicketingLinkErrorMessage": "Le lien de vente de billets doit commencer par 'http://' ou 'https://'"
@@ -806,7 +810,8 @@
         "JsonBirthFormat": "JJ/MM/AAAA",
         "JsonBirthMustBeMajor": "Tu doit être majeur",
         "JsonEmailMissing": "E-mail manquant",
-        "JsonEmailNotValid": "S'il te plaît, insère un e-mail valide"
+        "JsonEmailNotValid": "S'il te plaît, insère un e-mail valide",
+        "JsonDisponibleFeature": "Cette fonctionnalité n'est pas encore disponible."
       },
       "JsonMonth": {
         "JsonJanuary": "Janvier",

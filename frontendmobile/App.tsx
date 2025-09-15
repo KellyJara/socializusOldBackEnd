@@ -16,6 +16,7 @@ import {PersistGate} from 'redux-persist/integration/react';
 // AppMobile.js
 import {useState, useEffect} from 'react';
 import {
+  EventArg,
   NavigationContainer,
   NavigationProp,
   ParamListBase,
@@ -403,7 +404,7 @@ const AppContent = () => {
             name="Email"
             component={EmailScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Home');
             }}
           />
@@ -411,7 +412,7 @@ const AppContent = () => {
             name="Password"
             component={ExistingUserPasswordScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -419,7 +420,7 @@ const AppContent = () => {
             name="Sponsorship"
             component={Sponsorship}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -427,7 +428,7 @@ const AppContent = () => {
             name="NewUserPassword"
             component={NewUserPasswordScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -435,7 +436,7 @@ const AppContent = () => {
             name="ResetPassword"
             component={ResetPasswordScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -443,7 +444,7 @@ const AppContent = () => {
             name="VerifyEmailExistingUserScreen"
             component={VerifyEmailExistingUserScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -451,7 +452,7 @@ const AppContent = () => {
             name="VerifyEmail"
             component={VerifyEmailScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />
@@ -459,7 +460,7 @@ const AppContent = () => {
             name="CreateProfile"
             component={CreateProfileScreen}
             options={({navigation, route}) => {
-              navigation.addListener('focus', clearError);
+              navigation.addListener('focus', clearError  as (e: EventArg<'focus', false, undefined>) => void);
               return conditionalScreenOptions({navigation, route}, 'Email');
             }}
           />

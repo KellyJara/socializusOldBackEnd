@@ -42,7 +42,10 @@ const ActivityDeleteModal: React.FC<ActivityDeleteModalProps> = ({setModalVisibl
           h={35}
           bgC="#59C09B"
           br={11}
-          cb={deleteAct}
+          cb={() => {
+            deleteAct(); // Appelle ta fonction de suppression
+            setModalVisible(false); // Ferme la modale
+          }}
         />
       </View>
     </>

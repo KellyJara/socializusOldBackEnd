@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Voer een geldig e-mailadres in",
       "JsonEmailEmptyErrorMessage": "E-mail is verplicht",
       "JsonEmailResetPassword": "Het zal mogelijk zijn om je wachtwoord opnieuw in te stellen nadat je je e-mailadres hebt ingevoerd.",
-      "JsonEmailWithSponsorship": "Met sponsoring",
-      "JsonEmailWithOutSponsorship": "Zonder sponsoring",
+      "JsonEmailWithSponsorship": "Met referral",
+      "JsonEmailWithOutSponsorship": "Zonder referral",
       "JsonPresentation": "Organiseren of deelnemen aan activiteiten",
       "JsonEmailNoSpaces": "E-mailadres mag geen spaties bevatten.",
       "JsonEmail100Chars": "E-mailadres mag maximaal 100 tekens bevatten."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Alleen cijfers toegestaan"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Heb je een sponsornummer?",
-      "JsonSponsorshipInvalid": "Het sponsornummer dat je hebt opgegeven, is ongeldig.",
-      "JsonSponsorshipError": "Er is een fout opgetreden bij het verifiëren van je sponsornummer.",
-      "JsonSponsorshipFlavorText": "Ontvang een sponsornummer voor exclusieve voordelen!"
+      "JsonSponsorshipInformation": "Heb je een referralnummer?",
+      "JsonSponsorshipInvalid": "Het referralnummer dat je hebt opgegeven, is ongeldig.",
+      "JsonSponsorshipError": "Er is een fout opgetreden bij het verifiëren van je referralnummer.",
+      "JsonSponsorshipFlavorText": "Ontvang een referralnummer voor exclusieve voordelen!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Nieuws",
     "JsonContactUs": "Neem contact met ons op",
     "JsonNotifications": "Meldingen",
-    "JsonSponsorShip": "Beschermheerschap",
+    "JsonSponsorShip": "Referral",
     "JsonUpdate": "Bijgewerkt",
     "JsonQrCode": "QR-code",
     "JsonTerms": "Gebruiksvoorwaarden",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Bedankt voor je update! 👍Alles in orde – je kunt doorgaan.",
         "JsonPhone": "Je nummer is nodig om een activiteit aan te maken.Voeg het toe aan je geheime profiel ☎️",
         "JsonBirthDayCreateActivity": "Een snelle stap voor je verdergaat: je verjaardag 🎂Standaard blijft die privé.",
-        "JsonAboutMePrompt": "Goed bezig met al die activiteiten! 👏Misschien nog iets over jezelf bij “Over mij”?"
+        "JsonAboutMePrompt":"Top met al deze activiteiten! 👏 Wat dacht je ervan om wat meer over jezelf te vertellen in “Over mij”? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Is het een kroegentocht of een barathon?",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "Hulp voor organisatoren",
         "JsonNotifyMyPreviousAttendees": "Mijn vorige deelnemers op de hoogte stellen",
         "JsonInviteMorePeople": "Meer mensen uitnodigen",
+        "JsonChooseCommunity": "Kies je gemeenschap",
+        "JsonCommunityPeopleIveMet": "Mensen die ik heb ontmoet",
+        "JsonCommunityPeopleSpeakingLanguage": "Mensen die mijn taal spreken",
+        "JsonCommunityPeopleLoveTopics": "Mensen die van mijn onderwerpen houden",
         "JsonCoOrganizerRequestAsk": "Mede-organisatoren aanvragen",
         "JsonCoOrganizerRequestChoose": "Kies het verzoek tot medeorganisator:",
         "JsonCoOrganizerReceivePrivateMessage": "Ontvang een privébericht",
@@ -396,7 +400,7 @@
         "JsonCoOrganizerMyOffer": "Ik wil het volgende aanbieden:",
         "JsonCoOrganizerOfferDrink": "Een gratis drankje",
         "JsonCoOrganizerOfferPass": "Een gratis pas",
-        "JsonCoOrganizerOfferOtherGift": "Ander geschenk",
+        "JsonCoOrganizerOfferOtherGift": "Een cadeau of een glimlach",
         "JsonCoOrganizerOtherGiftName": "Wat ga je aanbieden?",
         "JsonCoOrganizerError": "Selecteer ten minste één verzoek of cadeau",
         "JsonTicketingLinkErrorMessage": "De ticketverkooplink moet beginnen met 'http://' of 'https://'"
@@ -785,18 +789,19 @@
         "JsonFirstNameMissing": "Ontbrekende voornaam",
         "JsonFirstNameCannotContainSpecialCharacter": "De voornaam mag geen cijfers of speciale tekens bevatten",
         "JsonNicknameMissing": "Ontbrekende bijnaam",
-        "JsonNickname15LetterMax": "Bijnaam max 15 letters",
+        "JsonNickname15LetterMax": "Bijnaam maximaal 15 letters",
         "JsonNicknameAlreadyExist": "De bijnaam bestaat al",
         "JsonNicknameCannotContainSpecialCharacter": "De bijnaam mag geen speciale tekens bevatten",
         "JsonCityMissing": "Ontbrekende stad",
-        "JsonCityCannotContainSpecialCharacter": "Het veld Plaats mag geen cijfers of speciale tekens bevatten",
+        "JsonCityCannotContainSpecialCharacter": "Het veld stad mag geen cijfers of speciale tekens bevatten",
         "JsonLastNameMissing": "Ontbrekende achternaam",
         "JsonLastNameCannotContainSpecialCharacter": "De achternaam mag geen cijfers of speciale tekens bevatten",
         "JsonPhoneNotValid": "Voer een geldig nummer in.",
         "JsonBirthFormat": "DD/MM/JJJJ",
         "JsonBirthMustBeMajor": "U moet meerderjarig zijn",
         "JsonEmailMissing": "Ontbrekende e-mail",
-        "JsonEmailNotValid": "Voer een geldig e-mailadres in"
+        "JsonEmailNotValid": "Voer een geldig e-mailadres in",
+        "JsonDisponibleFeature": "Deze functionaliteit is nog niet beschikbaar"
       },
       "JsonMaand": {
         "JsonJanuary": "Januari",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Gelikete gebruikers",
     "JsonEditProfile": "Mijn profiel bewerken",
     "JsonMedals": "Medailles",
-    "JsonSponsorship": "Beschermheerschap",
+    "JsonSponsorship": "Referral",
     "JsonNotifications": "Meldingen",
     "JsonContactUs": "Neem contact met ons op",
     "JsonNews": "Nieuws",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Bekers en prijzen",
     "JsonTitleVipBadges": "VIP-badges",
     "JsonTitleVipBadgesAdvantages": "VIP-badgesvoordelen",
-    "JsonTitleSponsorship": "Beschermheerschap",
+    "JsonTitleSponsorship": "Referral",
     "JsonGoldStar": "Gouden Ster",
     "JsonBuyGold": "Goud kopen",
     "JsonEmeraldStar": "Smaragdgroene ster",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Deelname aan activiteiten",
       "JsonActivitiesOrganisation": "Organisatie van activiteiten",
       "JsonActivitiesCoOrganisation": "Mede-organisatie van activiteiten",
-      "JsonSponsorship": "Sponsoring"
+      "JsonSponsorship": "Verwijzingsprogramma"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Nodig je vrienden uit om een ​​ster te krijgen en meer VIP-privileges te krijgen.",
@@ -1046,17 +1051,17 @@
     },
     "JsonSponsorshipScreen": {
       "JsonSponsorshipTitle": "Mijn Niveaus & Beloningen",
-      "JsonSponsorshipText": "Sponsor je vriend om VIP te worden en ontgrendel exclusieve voordelen!",
-      "JsonSponsorshipLeft": "sponsoringen over voor het volgende niveau",
+      "JsonSponsorshipText": "Verwijs je vriend om VIP te worden en ontgrendel exclusieve voordelen!",
+      "JsonSponsorshipLeft": "verwijzingen over voor het volgende niveau",
       "JsonGainPointsReward": "Verdien punten, klim in niveaus en maak je evenement onvergetelijk",
-      "JsonBestSponsors": "Top van de beste sponsors",
+      "JsonBestSponsors": "Top van de beste verwijzer",
       "JsonHistorySuccess": "Geschiedenis van succes",
       "JsonMedalsButton": "Bekijk alle medailles",
       "JsonActiveRewards": "Hoe actiever je bent, hoe groter je vleugels worden!",
       "JsonGetForFree": "Krijg het gratis",
       "JsonVIPPack": "VIP-pakketten door je vrienden door te verwijzen",
-      "JsonSponsorCode": "Verwijzingscode:",
-      "JsonSponsorshipNumber": "Aantal sponsoring",
+      "JsonSponsorCode": "Verwijzingenscode:",
+      "JsonSponsorshipNumber": "Aantal verwijzingen",
       "JsonShareSponsorCodeToFriend": "Deel je verwijzingscode met een vriend.",
       "JsonShareNow": "Deel nu",
       "JsonAccumulateSponsorship": "Verzamel verwijzingen om een VIP-pakket te krijgen",
@@ -1066,9 +1071,9 @@
       "Json20Sponsorship": "200 verwijzingen",
       "Json50Sponsorship": "50 verwijzingen",
       "Json100Sponsorship": "100 verwijzingen",
-      "JsonSponsorshipMissing": "Ontbrekende sponsoring",
-      "JsonGetVipPacks": "Ontvang gratis VIP-pakketten door uw vrienden te sponsoren",
-      "JsonSponsorshipCompleted": "sponsoring voltooid ",
+      "JsonSponsorshipMissing": "Ontbrekende verwijzing",
+      "JsonGetVipPacks": "Ontvang gratis VIP-pakketten door je vrienden door te verwijzen",
+      "JsonSponsorshipCompleted": "Referral voltooid",
       "JsonVIPBoardExplanation": "Uitleg van het VIP-bord",
       "JsonLevelUnlocked": "Goed gedaan, je hebt dit level ontgrendeld!",
       "JsonPrivilegesLocked": "Bevoegdheden vergrendeld"

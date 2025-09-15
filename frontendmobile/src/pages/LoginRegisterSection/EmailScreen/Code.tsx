@@ -41,10 +41,15 @@ const emailRegex = /^[\s\w.!#$%&'*+/=?^`{|}~-]+@\w+(\.\w+)+$/;
 //🇬🇧 List of blocked domains
 
 const blockedDomains = [
-  'mailinator.com',
-  ' ',
+ 'mailinator.com',
+  'mailinator.net',
+  'mailinator.org',
   '10minutemail.com',
   'guerrillamail.com',
+  'guerrillamail.net',
+  'guerrillamail.org',
+  'grr.la',
+  'sharklasers.com',
   'tempmail.com',
   'trashmail.com',
   'fakeinbox.com',
@@ -52,7 +57,40 @@ const blockedDomains = [
   'mohmal.com',
   'emailondeck.com',
   'internxt.com',
-  'youp.com',
+  'yopmail.com',
+  'yopmail.fr',
+  'yopmail.net',
+  'throwawaymail.com',
+  'temp-mail.org',
+  'temp-mail.io',
+  'dispostable.com',
+  'getnada.com',
+  'burnermail.io',
+  'mailnesia.com',
+  '33mail.com',
+  'anonbox.net',
+  'mytrashmail.com',
+  'mailcatch.com',
+  'koszmail.pl',
+  'spamgourmet.com',
+  'mailpoof.com',
+  'tempr.email',
+  'mail.tm',
+  'fakemail.net',
+  'mailgen.biz',
+  'harakirimail.com',
+  'inboxkitten.com',
+  'maildu.de',
+  'spambox.us',
+  'spamstack.net',
+  'byom.de',
+  'crazymailing.com',
+  'dodsi.com',
+  'junkmail.com',
+  'owlymail.com',
+  'simplemail.in',
+  'tmail.ws',
+  'zmail.org',
 ];
 
 //🇫🇷  Vérification du domaine
@@ -149,10 +187,7 @@ const EmailScreen = ({navigation}: EmailScreenProps) => {
 
     if (isDisposableEmail(domain)) {
       setIsEmailValid(false);
-      setError(
-        translations.JsonLoginRegisterPages.JsonEmailScreen
-          .JsonEmailErrorMessage,
-      );
+       setError(translations.JsonLoginRegisterPages.JsonEmailScreen.JsonEmailErrorMessage);
       return;
     }
 
@@ -162,7 +197,7 @@ const EmailScreen = ({navigation}: EmailScreenProps) => {
       .then(() => {
         if (!isDisposableEmail(domain)) {
           setIsEmailValid(true);
-        }
+        }setError(translations.JsonLoginRegisterPages.JsonEmailScreen.JsonEmailErrorMessage);
       })
       .catch(() => {
         setIsEmailValid(false);

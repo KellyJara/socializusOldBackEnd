@@ -56,7 +56,7 @@ export const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const {translations} = useSelector((state: RootState) => state.language);
 
-  const step = moreAboutYou ? 3 : 2;
+  const step = moreAboutYou ? 3 : 4;
   const t =
     translations.JsonActivityPages.JsonActivityManagement
       .JsonMainInformationScreen;
@@ -126,7 +126,6 @@ export const CompleteProfileScreen: React.FC<CompleteProfileScreenProps> = ({
           <View style={styles.innerContainer}>
             <ButtonNext
               handleNextStep={() => {
-                onClose();
                 navigation.navigate('EditProfile', {
                   currentStep: step,
                   userFriendId: userFriendId,

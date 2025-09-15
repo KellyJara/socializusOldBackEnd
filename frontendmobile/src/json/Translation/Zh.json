@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "只允许数字"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "你有赞助号码吗?",
-      "JsonSponsorshipInvalid": "你提供的赞助号码无效。",
-      "JsonSponsorshipError": "在验证你的赞助号码时发生错误。",
-      "JsonSponsorshipFlavorText": "获取赞助号码，享受专属福利！"
+      "JsonSponsorshipInformation": "你有推荐码吗？",
+      "JsonSponsorshipInvalid": "您输入的推荐码无效。",
+      "JsonSponsorshipError": "验证您的推荐码时发生错误。",
+      "JsonSponsorshipFlavorText": "获取推荐码，享受独家优惠！"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "最新消息",
     "JsonContactUs": "联系我们",
     "JsonNotifications": "通知",
-    "JsonSponsorShip": "邀请",
+    "JsonSponsorShip": "推荐",
     "JsonUpdate": "更新",
     "JsonQrCode": "二维码",
     "JsonTerms": "使用条款",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "感谢你的更新！ 👍一切就绪，可以继续了。",
         "JsonPhone": "创建活动需要你的电话号码。请将其添加到你的秘密档案中 ☎️",
         "JsonBirthDayCreateActivity": "在继续前的快速步骤：你的生日 🎂默认保持私人状态。",
-        "JsonAboutMePrompt": "做了这么多活动真棒！ 👏要不要在“关于我”里写点什么？"
+        "JsonAboutMePrompt": "所有这些活动真棒！👏 要不要在“关于我”里多写一点关于你自己的内容？😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "是酒吧爬行还是酒吧马拉松 ？",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "帮助组织者",
         "JsonNotifyMyPreviousAttendees": "通知我的往期参与者",
         "JsonInviteMorePeople": "邀请更多人",
+        "JsonChooseCommunity": "选择你的社区",
+        "JsonCommunityPeopleIveMet": "我遇到过的人",
+        "JsonCommunityPeopleSpeakingLanguage": "会说我的语言的人",
+        "JsonCommunityPeopleLoveTopics": "喜欢我主题的人",
         "JsonCoOrganizerRequestAsk": "申请成为共同组织者",
         "JsonCoOrganizerRequestChoose": "选择共同组织者的请求：",
         "JsonCoOrganizerReceivePrivateMessage": "接收私信",
@@ -396,10 +400,10 @@
         "JsonCoOrganizerMyOffer": "我想提供：",
         "JsonCoOrganizerOfferDrink": "免费饮料",
         "JsonCoOrganizerOfferPass": "免费通行证",
-        "JsonCoOrganizerOfferOtherGift": "其他礼品",
+        "JsonCoOrganizerOfferOtherGift": "一份礼物或一个微笑",
         "JsonCoOrganizerOtherGiftName": "你打算提供什么？",
         "JsonCoOrganizerError": "请至少选择一个请求或礼品",
-        "JsonTicketingLinkErrorMessage": "售票链接必须以 'http://'或'https://'开头"
+        "JsonTicketingLinkErrorMessage": "售票链接必须以 'http://' 或 'https://' 开头"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "选择一个主题：",
@@ -793,10 +797,11 @@
         "JsonLastNameMissing": "缺少姓氏",
         "JsonLastNameCannotContainSpecialCharacter": "姓氏不能包含数字或特殊字符",
         "JsonPhoneNotValid": "请输入一个有效的号码。",
-        "JsonBirthFormat": "日日/月月/年年年年",
+        "JsonBirthFormat": "日/月/年",
         "JsonBirthMustBeMajor": "你必须达到法定年龄",
         "JsonEmailMissing": "缺少电子邮件",
-        "JsonEmailNotValid": "请输入有效的电子邮件"
+        "JsonEmailNotValid": "请输入有效的电子邮件",
+        "JsonDisponibleFeature": "此功能尚不可用"
       },
       "JsonMonth": {
         "JsonJanuary": "一月",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "关注的用户",
     "JsonEditProfile": "编辑我的个人资料",
     "JsonMedals": "奖牌",
-    "JsonSponsorship": "邀请",
+    "JsonSponsorship": "推荐",
     "JsonNotifications": "通知",
     "JsonContactUs": "联系我们",
     "JsonNews": "新闻",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "参加活动",
       "JsonActivitiesOrganisation": "活动安排",
       "JsonActivitiesCoOrganisation": "共同组织活动",
-      "JsonSponsorship": "邀请"
+      "JsonSponsorship": "推荐"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "邀请好友获得星星，获得更多VIP特权。",
@@ -1045,33 +1050,33 @@
       "JsonDiamondLevel": "钻石级别"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "我的等级与奖励",
-    "JsonSponsorshipText": "赞助您的朋友成为VIP，解锁专属特权！",
-    "JsonSponsorshipLeft": "在下一等级之前剩余的赞助",
-    "JsonGainPointsReward": "获得积分，提升等级，让您的活动难忘",
-    "JsonBestSponsors": "最佳赞助商排行榜",
-    "JsonHistorySuccess": "成功历史",
-    "JsonMedalsButton": "查看所有奖牌",
-    "JsonActiveRewards": "您越活跃，您的翅膀就会长得越大！",
+      "JsonSponsorshipTitle": "我的等级和奖励",
+      "JsonSponsorshipText": "推荐朋友成为VIP，解锁专属福利！",
+      "JsonSponsorshipLeft": "距离下一级还差推荐数",
+      "JsonGainPointsReward": "获得积分，提升等级，让您的活动难忘",
+      "JsonBestSponsors": "最佳推荐排行榜",
+      "JsonHistorySuccess": "成功历史",
+      "JsonMedalsButton": "查看所有奖牌",
+      "JsonActiveRewards": "您越活跃，您的翅膀就会长得越大！",
       "JsonGetForFree": "免费获取",
       "JsonVIPPack": "通过推荐你的朋友获得 VIP 礼包",
       "JsonSponsorCode": "推荐代码：",
-      "JsonSponsorshipNumber": "邀请数量",
+      "JsonSponsorshipNumber": "推荐数量",
       "JsonShareSponsorCodeToFriend": "与朋友分享你的推荐代码。",
       "JsonShareNow": "立即分享",
-      "JsonAccumulateSponsorship": "累积邀请人数以获得VIP包",
-      "JsonClickOnTheGift": "点击礼物即可获得奖励。",
+      "JsonAccumulateSponsorship": "收集推荐，获得VIP礼包",
+      "JsonClickOnTheGift": "点击礼物以领取奖励。",
       "JsonRewards": "奖励",
-      "Json10Sponsorship": "10 次邀请",
-      "Json20Sponsorship": "20 次邀请",
-      "Json50Sponsorship": "50 次邀请",
-      "Json100Sponsorship": "100 次邀请",
-      "JsonSponsorshipMissing": "还需邀请",
-      "JsonGetVipPacks": "通过邀请好友免费获得 VIP 礼包",
-      "JsonSponsorshipCompleted": "邀请完成",
+      "Json10Sponsorship": "10 个推荐",
+      "Json20Sponsorship": "200 个推荐",
+      "Json50Sponsorship": "50 个推荐",
+      "Json100Sponsorship": "100 个推荐",
+      "JsonSponsorshipMissing": "缺少推荐",
+      "JsonGetVipPacks": "邀请好友，免费获得VIP礼包",
+      "JsonSponsorshipCompleted": "推荐完成",
       "JsonVIPBoardExplanation": "VIP 计划说明",
       "JsonLevelUnlocked": "幹得好，你已經解鎖了這個等級！",
-  "JsonPrivilegesLocked": "權限已鎖定"
+      "JsonPrivilegesLocked": "權限已鎖定"
     }
   },
   "JsonImagePickerModal": {

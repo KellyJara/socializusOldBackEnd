@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Ingrese un correo electrónico válido",
       "JsonEmailEmptyErrorMessage": "El correo electrónico es obligatorio",
       "JsonEmailResetPassword": "Será posible restablecer tu contraseña después de ingresar tu dirección de correo electrónico.",
-      "JsonEmailWithSponsorship": "Con patrocinio",
-      "JsonEmailWithOutSponsorship": "Sin patrocinio",
+      "JsonEmailWithSponsorship": "Con referido",
+      "JsonEmailWithOutSponsorship": "Sin referido",
       "JsonPresentation": "Organizar o participar en actividades.",
       "JsonEmailNoSpaces": "El correo electrónico no debe contener espacios.",
       "JsonEmail100Chars": "El correo electrónico debe tener 100 caracteres o menos."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Solo se permiten números"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "¿Tienes un número de patrocinio?",
-      "JsonSponsorshipInvalid": "El número de patrocinio que has proporcionado no es válido.",
-      "JsonSponsorshipError": "Se ha producido un error al verificar tu número de patrocinio.",
-      "JsonSponsorshipFlavorText": "Obtenga un número de patrocinio para obtener beneficios exclusivos!"
+      "JsonSponsorshipInformation": "¿Tienes un código de referido?",
+      "JsonSponsorshipInvalid": "El código de referido que has proporcionado no es válido.",
+      "JsonSponsorshipError": "Se ha producido un error al verificar tu código de referido.",
+      "JsonSponsorshipFlavorText": "¡Obtén un código de referido para beneficios exclusivos!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Noticia",
     "JsonContactUs": "Contáctenos",
     "JsonNotifications": "Notificaciones",
-    "JsonSponsorShip": "Patrocinio",
+    "JsonSponsorShip": "Referido",
     "JsonUpdate": "Actualizar",
     "JsonQrCode": "Código QR",
     "JsonTerms": "Términos de uso",
@@ -268,7 +268,7 @@
   },
   "JsonMembersScreen": {
     "JsonSearchMemberPlaceHolder": "Busca un miembro por su nombre aquí...",
-    "JsonTabFriendEmpty": "Todavía no has agregado amigos en la aplicación. Simplemente solicita los números de patrocinio a los participantes que conozcas e también agrega personas que realmente conoces. 😉 La aplicación te permite intercambiar mensajes privados con amigos... está en desarrollo... próximamente.",
+    "JsonTabFriendEmpty": "Todavía no has agregado amigos en la aplicación. Simplemente solicita los números de Referidos a los participantes que conozcas e también agrega personas que realmente conoces. 😉 La aplicación te permite intercambiar mensajes privados con amigos... está en desarrollo... próximamente.",
     "JsonTabNetworkEmpty": "Todavía no tienes una red en la aplicación porque no has participado en ninguna actividad 😥. Cuanto más socialices, más grande se hará tu red de amigos... 🎾🍿🧺🎦 🍹 Depende de ti socializar 🍻!",
     "JsonMemberMale": "Hombre",
     "JsonMemberFemale": "Mujer",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "¡Gracias por actualizar! 👍Todo listo, puedes continuar.",
         "JsonPhone": "Se necesita tu número para crear una actividad.Agrega tu número en tu perfil secreto ☎️",
         "JsonBirthDayCreateActivity": "Un paso rápido antes de seguir: tu fecha de nacimiento 🎂Se mantiene privada por defecto.",
-        "JsonAboutMePrompt": "¡Enhorabuena por todas esas actividades! 👏¿Te animas a poner algo sobre ti en «Sobre mí»?"
+        "JsonAboutMePrompt": "¡Genial con todas estas actividades! 👏 ¿Qué tal si cuentas un poco más sobre ti en «Sobre mí»? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "¿Es un pubcrawl o un baratón?",
@@ -389,6 +389,10 @@
         "JsonHelpOrganizers": "Ayuda para los organizadores",
         "JsonNotifyMyPreviousAttendees": "Notificar a mis participantes anteriores",
         "JsonInviteMorePeople": "Invitar a más personas",
+        "JsonChooseCommunity": "Elige tu comunidad",
+        "JsonCommunityPeopleIveMet": "Personas que he conocido",
+        "JsonCommunityPeopleSpeakingLanguage": "Personas que hablan mi idioma",
+        "JsonCommunityPeopleLoveTopics": "Personas que aman mis temas",
         "JsonCoOrganizerRequestAsk": "Solicitar coorganizadores",
         "JsonCoOrganizerRequestChoose": "Elige la solicitud de coorganizador:",
         "JsonCoOrganizerReceivePrivateMessage": "Recibir un mensaje privado",
@@ -396,7 +400,7 @@
         "JsonCoOrganizerMyOffer": "Quiero ofrecer:",
         "JsonCoOrganizerOfferDrink": "Una bebida gratis",
         "JsonCoOrganizerOfferPass": "Un pase gratis",
-        "JsonCoOrganizerOfferOtherGift": "Otro regalo",
+        "JsonCoOrganizerOfferOtherGift": "Un regalo o una sonrisa",
         "JsonCoOrganizerOtherGiftName": "¿Qué vas a ofrecer?",
         "JsonCoOrganizerError": "Por favor, selecciona al menos una solicitud o un regalo",
         "JsonTicketingLinkErrorMessage": "El enlace de venta de boletos debe comenzar con 'http://' o 'https://'"
@@ -743,7 +747,7 @@
         "JsonInfo": "Información",
         "JsonWarning": "Para agregar amigos, crear eventos y enviar mensajes privados, debes proporcionar información aquí",
         "JsonSecretInfoText": "Toda la información que proporcione aquí es estrictamente confidencial, nunca será visible públicamente en su perfil y solo se utilizará para fines de seguridad técnica o gestión interna.",
-        "JsonYourMembershipIs": "Tu número de patrocinio es:",
+        "JsonYourMembershipIs": "Tu número de Referidos es:",
         "JsonLastnameDescription": "El apellido es privado para todos",
         "JsonLastname": "Apellido",
         "JsonPhoneNumberDescription": "El número de teléfono es obligatorio para los organizadores",
@@ -757,9 +761,9 @@
         "JsonComingSoon": "PRÓXIMAMENTE",
         "JsonChooseMember": "Elige cómo los usuarios pueden agregarte como amigo:",
         "JsonPeopleCanAddYouIfTheyKnowYour": "Elige cómo los miembros pueden enviarte mensajes:",
-        "JsonMemberShip": "Número de Patrocinio",
+        "JsonMemberShip": "Número de Referidos",
         "JsonPrivateForEveryone": "Es privado para todos",
-        "JsonMemberShipPlaceHolder": "Puede compartir su número de patrocinio con las personas que conozca para recibir mensajes privados con ellas",
+        "JsonMemberShipPlaceHolder": "Puede compartir su número de Referidos con las personas que conozca para recibir mensajes privados con ellas",
         "JsonLastnamePlaceholder": "El apellido es privado para todos, pero también una forma de agregarte como amigo",
         "JsonPhoneNumberPlaceholder": "Tu teléfono es privado pero también una forma de agregarte como amigo",
         "JsonBirthdayPlaceholder": "Tu cumpleaños es privado pero una forma de agregarte como amigo",
@@ -791,7 +795,7 @@
         "JsonForSpecialOccasions": "En ocasiones especiales"
       },
       "JsonErrorMessage": {
-        "JsonAvatarImageMissing": "imagen faltante",
+        "JsonAvatarImageMissing": "Imagen faltante",
         "JsonFirstNameMissing": "Falta el nombre",
         "JsonFirstNameCannotContainSpecialCharacter": "El nombre no puede contener números o caracteres especiales",
         "JsonNicknameMissing": "Falta el apodo",
@@ -805,8 +809,9 @@
         "JsonPhoneNotValid": "Por favor, inserte un número válido",
         "JsonBirthFormat": "DD/MM/AAAA",
         "JsonBirthMustBeMajor": "Debes ser mayor de edad",
-        "JsonEmailMissing": "Correo electrónico faltante",
-        "JsonEmailNotValid": "Inserte un correo válido"
+        "JsonEmailMissing": "Falta el correo electrónico",
+        "JsonEmailNotValid": "Inserte un correo electrónico válido",
+        "JsonDisponibleFeature": "Esta función aún no está disponible."
       },
       "JsonMonth": {
         "JsonJanuary": "Enero",
@@ -830,7 +835,7 @@
     "JsonPopupEnterPhoneNumber": "Ingresa el número de teléfono de tu amigo para confirmar tu amistad",
     "JsonPopupEnterLastname": "Ingresa el apellido de tu amigo para confirmar tu amistad",
     "JsonPopupEnterBirthday": "Ingresa el cumpleaños de tu amigo para confirmar tu amistad",
-    "JsonPopupEnterMemberNumber": "Ingresa el número de patrocinio de tu amigo para confirmar tu amistad",
+    "JsonPopupEnterMemberNumber": "Ingresa el número de Referidos de tu amigo para confirmar tu amistad",
     "JsonPopupAlreadyFriend": "You are already friends.",
     "JsonPopupCongratulationsYouAreNowFriend": "¡Felicitaciones! Ahora eres amigo",
     "JsonPopupCongratulations": "¡Felicidades!",
@@ -838,7 +843,7 @@
     "JsonPopupError": "Se ha producido un error",
     "JsonPopupErrorImpossibleToAddFriendBadRequest": "No se puede agregar amigo: Solicitud incorrecta.",
     "JsonPopupErrorImpossibleToAddFriend": "No se puede agregar amigo.",
-    "JsonPopupMemberIdErrorNotARealFriend": "¡Ups! ¿Eres un verdadero amigo? Por favor, ingresa el número de patrocinio correcto de tu amigo para confirmar tu amistad",
+    "JsonPopupMemberIdErrorNotARealFriend": "¡Ups! ¿Eres un verdadero amigo? Por favor, ingresa el número de Referidos correcto de tu amigo para confirmar tu amistad",
     "JsonPopupLastNameErrorNotARealFriend": "¡Ups! ¿Eres un verdadero amigo? Por favor, ingresa el apellido correcto de tu amigo para confirmar tu amistad",
     "JsonPopupPhoneNumberErrorNotARealFriend": "¡Ups! ¿Eres un verdadero amigo? Por favor, ingresa el número de teléfono correcto de tu amigo para confirmar tu amistad",
     "JsonPopupBirthdayErrorNotARealFriend": "¡Ups! ¿Eres un verdadero amigo? Por favor, ingresa la fecha de nacimiento correcta de tu amigo para confirmar tu amistad",
@@ -848,7 +853,7 @@
     "JsonButtonEmail": "Email",
     "JsonButtonPhone": "Teléfono",
     "JsonButtonBirthday": "Fecha de nacimiento",
-    "JsonButtonMemberNumber": "Número de Patrocinio",
+    "JsonButtonMemberNumber": "Número de Referidos",
     "JsonButtonConfirm": "Confirmar"
   },
   "JsonAllTopics": {
@@ -880,7 +885,7 @@
   },
   "JsonInviteFriendsScreen": {
     "JsonInviteFriendReferralCode": "Invita a tus amigos usando tu código de referencia:",
-    "JsonInvitationFriendsMethods": "Elige tu método para enviar tu código de patrocinio:",
+    "JsonInvitationFriendsMethods": "Elige tu método para enviar tu código de Referidos:",
     "JsonNumberContactJoinedYourSocializusCercle": "{count} contactos se han unido a tu círculo Socializus hasta ahora",
     "JsonInvite": "Compartir de otra manera",
     "JsonInviteFacebook": "Compartir por Messenger",
@@ -915,24 +920,24 @@
     "JsonPaidActivities": "Actividades de pago"
   },
   "JsonErrorScreen": {
-    "JsonErrorMessage": "Siamo davvero spiacenti, ma c'è ancora un piccolo bug qui. 😊\nLo hai appena scoperto! 😃 Puoi aiutarci spiegando il problema nella chat disponibile per questo. L'applicazione è gratuita e si sta sviluppando lentamente con un'organizzazione no-profit. Ti ringraziamo per la tua pazienza e comprensione. Fai clic sul pulsante per passare al passo successivo. 👍",
-    "JsonNextButton": "Contattaci",
+    "JsonErrorMessage": "Lo sentimos mucho, pero todavía hay un pequeño error aquí. 😊¡Acabas de descubrirlo! 😃 Puedes ayudarnos explicando el problema en el chat disponible para ello. La aplicación es gratuita y está siendo desarrollada poco a poco por una organización sin ánimo de lucro. Te agradecemos tu paciencia y comprensión. Haz clic en el botón para pasar al siguiente paso. 👍",
+    "JsonNextButton": "Contáctanos",
     "JsonLogout": "Cerrar sesión"
   },
   "JsonSettingsScreen": {
-    "JsonBlockedUsers": "Utenti Bloccati",
-    "JsonLikedUsers": "Utenti Piaciuti",
-    "JsonEditProfile": "Modifica Profilo",
-    "JsonMedals": "Medaglie",
-    "JsonSponsorship": "Sponsorizzazione",
-    "JsonNotifications": "Notifiche",
-    "JsonContactUs": "Contattaci",
-    "JsonNews": "Novità",
-    "JsonDeleteMyAccount": "Elimina il mio account",
-    "JsonLegalNotice": "Note Legali",
-    "JsonPrivacyPolicy": "Politica sulla Privacy",
-    "JsonTermsOfSales": "Termini e Condizioni di Vendita",
-    "JsonMessages": "Messaggi",
+    "JsonBlockedUsers": "Usuarios bloqueados",
+    "JsonLikedUsers": "Usuarios favoritos",
+    "JsonEditProfile": "Editar perfil",
+    "JsonMedals": "Medallas",
+    "JsonSponsorship": "Referidos",
+    "JsonNotifications": "Notificaciones",
+    "JsonContactUs": "Contáctanos",
+    "JsonNews": "Novedades",
+    "JsonDeleteMyAccount": "Eliminar mi cuenta",
+    "JsonLegalNotice": "Aviso legal",
+    "JsonPrivacyPolicy": "Política de privacidad",
+    "JsonTermsOfSales": "Términos y condiciones de venta",
+    "JsonMessages": "Mensajes",
     "JsonError": "Error"
   },
   "JsonInProcessScreen": {
@@ -997,7 +1002,7 @@
     "JsonTitleCupsAndAwards": "Copas y premios",
     "JsonTitleVipBadges": "Insignias VIP",
     "JsonTitleVipBadgesAdvantages": "Ventajas de las Insignias VIP",
-    "JsonTitleSponsorship": "Patrocinio",
+    "JsonTitleSponsorship": "Referidos",
     "JsonGoldStar": "Estrella de Oro",
     "JsonBuyGold": "Comprar Oro",
     "JsonEmeraldStar": "Estrella de Esmeralda",
@@ -1032,7 +1037,7 @@
       "JsonActivitiesParticipation": "Participación en Actividades",
       "JsonActivitiesOrganisation": "Organización de Actividades",
       "JsonActivitiesCoOrganisation": "Co-organización de Actividades",
-      "JsonSponsorship": "Patrocinio"
+      "JsonSponsorship": "Referidos"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Invita a tus amigos a conseguir una estrella y obtener más privilegios VIP.",
@@ -1056,29 +1061,29 @@
     },
     "JsonSponsorshipScreen": {
       "JsonSponsorshipTitle": "Mis Niveles y Recompensas",
-      "JsonSponsorshipText": "¡Patrocina a tus amigos para que se conviertan en VIP y desbloquea beneficios exclusivos!",
-      "JsonSponsorshipLeft": "patrocinios restantes antes del siguiente nivel",
+      "JsonSponsorshipText": "¡Refiere a tus amigos para que se conviertan en VIP y desbloquea beneficios exclusivos!",
+      "JsonSponsorshipLeft": "referidos restantes antes del siguiente nivel",
       "JsonGainPointsReward": "Gana puntos, sube de nivel y haz tu evento inolvidable",
-      "JsonBestSponsors": "Top de los mejores patrocinadores",
+      "JsonBestSponsors": "Top de los mejores referidos",
       "JsonHistorySuccess": "Historial de éxitos",
       "JsonMedalsButton": "Ver todas las medallas",
       "JsonActiveRewards": "¡Cuanto más activo seas, más grandes crecerán tus alas!",
       "JsonGetForFree": "Obtén Gratis",
       "JsonVIPPack": "de paquetes VIP al patrocinar a tus amigos",
-      "JsonSponsorCode": "Código de Patrocinio:",
-      "JsonSponsorshipNumber": "Número de Patrocinios",
-      "JsonShareSponsorCodeToFriend": "Comparte tu código de patrocinio con un amigo.",
+      "JsonSponsorCode": "Código de Referidos:",
+      "JsonSponsorshipNumber": "Número de Referidos",
+      "JsonShareSponsorCodeToFriend": "Comparte tu código de Referidos con un amigo.",
       "JsonShareNow": "Compartir Ahora",
-      "JsonAccumulateSponsorship": "Acumula patrocinios para obtener un paquete VIP",
+      "JsonAccumulateSponsorship": "Acumula referidos para obtener un paquete VIP",
       "JsonClickOnTheGift": "Haz clic en el regalo para obtener tus recompensas.",
       "JsonRewards": "Recompensas",
-      "Json10Sponsorship": "10 patrocinios",
-      "Json20Sponsorship": "20 patrocinios",
-      "Json50Sponsorship": "50 patrocinios",
-      "Json100Sponsorship": "100 patrocinios",
-      "JsonSponsorshipMissing": "faltan patrocinios",
-      "JsonGetVipPacks": "Consigue packs VIP gratis apadrinando a tus amigos",
-      "JsonSponsorshipCompleted": "Patrocinios completados",
+      "Json10Sponsorship": "10 referidos",
+      "Json20Sponsorship": "20 referidos",
+      "Json50Sponsorship": "50 referidos",
+      "Json100Sponsorship": "100 referidos",
+      "JsonSponsorshipMissing": "Faltan referidos",
+      "JsonGetVipPacks": "Consigue packs VIP gratis invitando a tus amigos",
+      "JsonSponsorshipCompleted": "Referidos completados",
       "JsonVIPBoardExplanation": "Explicación de la Tabla VIP",
       "JsonLevelUnlocked": "Bien hecho, ¡has desbloqueado este nivel!",
       "JsonPrivilegesLocked": "Privilegios bloqueados"
@@ -1206,7 +1211,7 @@
     "JsonTitleMeetPeople": "Conoce personas con los mismos intereses",
     "JsonSubtitleMeetPeople": "Puedes seleccionar tus intereses y encontrar usuarios con los mismos intereses que tú al ver sus perfiles",
     "JsonTitleComingSoon": "Próximamente",
-    "JsonParagraphComingSoon": "Nuestro sistema de clasificación: invita a amigos, crea actividades o participa y ganarás medallas. De esta manera, siempre estamos seguros de tener solo cuentas reales en nuestra aplicación. Puedes comprar estrellas VIP para desbloquear todas las funciones, como una opción de citas, pero también puedes ganar estrellas VIP gratis con nuestra opción de patrocinio. Así que la aplicación también será un juego para ganar puntos y reseñas.",
+    "JsonParagraphComingSoon": "Nuestro sistema de clasificación: invita a amigos, crea actividades o participa y ganarás medallas. De esta manera, siempre estamos seguros de tener solo cuentas reales en nuestra aplicación. Puedes comprar estrellas VIP para desbloquear todas las funciones, como una opción de citas, pero también puedes ganar estrellas VIP gratis con nuestra opción de Referidos. Así que la aplicación también será un juego para ganar puntos y reseñas.",
     "JsonButtonDownloadTheAppNow": "Descarga la aplicación ahora",
     "JsonParagraphFooter": "Una aplicación móvil pero también una aplicación web si tu móvil ya no tiene espacio de almacenamiento. Siéntete libre de usar también la aplicación web.",
     "JsonButtonSocializusApp": "Aplicación Socializus"

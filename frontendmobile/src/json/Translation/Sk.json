@@ -89,8 +89,8 @@
       "JsonEmailErrorMessage": "Zadajte platnú e-mailovú adresu",
       "JsonEmailEmptyErrorMessage": "E-mail je povinný",
       "JsonEmailResetPassword": "Po zadaní e-mailovej adresy bude možné resetovať vaše heslo.",
-      "JsonEmailWithSponsorship": "So sponzorstvom",
-      "JsonEmailWithOutSponsorship": "Bez sponzorstva",
+      "JsonEmailWithSponsorship": "S odporúčaním",
+      "JsonEmailWithOutSponsorship": "Bez odporúčania",
       "JsonPresentation": "Organizujte alebo sa zúčastňujte na aktivitách",
       "JsonEmailNoSpaces": "Email nesmie obsahovať medzery.",
       "JsonEmail100Chars": "Email musí mať najviac 100 znakov."
@@ -125,10 +125,10 @@
       "JsonOnlyNumbersAllowed": "Povolené sú iba čísla"
     },
     "JsonSponsorshipCode": {
-      "JsonSponsorshipInformation": "Máš číslo sponzora?",
-      "JsonSponsorshipInvalid": "Číslo sponzora, ktoré si poskytol, je neplatné.",
-      "JsonSponsorshipError": "Pri overovaní tvojho čísla sponzora sa vyskytla chyba.",
-      "JsonSponsorshipFlavorText": "Získajte sponzorské číslo pre exkluzívne výhody!"
+      "JsonSponsorshipInformation": "Máte odporúčací kód?",
+      "JsonSponsorshipInvalid": "Zadaný odporúčací kód je neplatný.",
+      "JsonSponsorshipError": "Pri overovaní vášho odporúčacieho kódu sa vyskytla chyba.",
+      "JsonSponsorshipFlavorText": "Získajte odporúčací kód a získajte exkluzívne výhody!"
     }
   },
   "JsonCreateProfilePages": {
@@ -215,7 +215,7 @@
     "JsonNews": "Novinky",
     "JsonContactUs": "Napíšte nám",
     "JsonNotifications": "Oznámenia",
-    "JsonSponsorShip": "Sponzorstvo",
+    "JsonSponsorShip": "Odporúčanie",
     "JsonUpdate": "Aktualizovaný",
     "JsonQrCode": "QR kód",
     "JsonTerms": "Podmienky používania",
@@ -352,7 +352,7 @@
         "JsonUpdateDone": "Ďakujeme za aktualizáciu! 👍Všetko v poriadku, môžeš pokračovať.",
         "JsonPhone": "Tvoje číslo je potrebné na vytvorenie aktivity.Pridaj ho do svojho tajného profilu ☎️",
         "JsonBirthDayCreateActivity": "Rýchly krok pred pokračovaním: tvoje narodeniny 🎂Predvolene zostávajú súkromné",
-        "JsonAboutMePrompt": "Výborná práca so všetkými aktivitami! 👏Nechceš pridať niečo o sebe do sekcie „O mne“?"
+        "JsonAboutMePrompt": "Skvelé všetky tieto aktivity! 👏 Čo keby si napísal(a) trochu viac o sebe do „O mne“? 😊"
       },
       "JsonActivitiesWithStepScreen": {
         "JsonPubcrawlOrBarathon": "Je to pubcrawl alebo baratón?",
@@ -388,17 +388,21 @@
         "JsonHowMuchFriends": "Koľko účastníkov je už so mnou?",
         "JsonHelpOrganizers": "Pomoc pre organizátorov",
         "JsonNotifyMyPreviousAttendees": "Upozorniť mojich predchádzajúcich účastníkov",
-        "JsonInviteMorePeople": "Pozvanie ďalších ľudí",
-        "JsonCoOrganizerRequestAsk": "Vyžiadajte si spoluorganizátorov",
-        "JsonCoOrganizerRequestChoose": "Vyberte žiadosť spoluorganizátora:",
+        "JsonInviteMorePeople": "Pozvi ďalších ľudí",
+        "JsonChooseCommunity": "Vyber si svoju komunitu",
+        "JsonCommunityPeopleIveMet": "Ľudia, ktorých som stretol",
+        "JsonCommunityPeopleSpeakingLanguage": "Ľudia, ktorí hovoria mojím jazykom",
+        "JsonCommunityPeopleLoveTopics": "Ľudia, ktorým sa páčia moje témy",
+        "JsonCoOrganizerRequestAsk": "Vyžiadaj si spoluorganizátorov",
+        "JsonCoOrganizerRequestChoose": "Vyber žiadosť spoluorganizátora:",
         "JsonCoOrganizerReceivePrivateMessage": "Prijatie súkromnej správy",
-        "JsonCoOrganizerComeEarly": "Príďte na aktivitu o 5 minút skôr",
+        "JsonCoOrganizerComeEarly": "Príď na aktivitu o 5 minút skôr",
         "JsonCoOrganizerMyOffer": "Chcem ponúknuť:",
         "JsonCoOrganizerOfferDrink": "Nápoj zadarmo",
         "JsonCoOrganizerOfferPass": "Voľný lístok",
-        "JsonCoOrganizerOfferOtherGift": "Iný darček",
+        "JsonCoOrganizerOfferOtherGift": "Darček alebo úsmev",
         "JsonCoOrganizerOtherGiftName": "Čo ponúkate?",
-        "JsonCoOrganizerError": "Prosím, vyberte aspoň jeden požiadavok alebo darček",
+        "JsonCoOrganizerError": "Prosím, vyber aspoň jednu požiadavku alebo darček",
         "JsonTicketingLinkErrorMessage": "Odkaz na predaj vstupeniek musí začínať písmenami 'http://' alebo 'https://'"
       },
       "JsonChooseTopicScreen": {
@@ -785,7 +789,7 @@
         "JsonFirstNameMissing": "Chýbajúce krstné meno",
         "JsonFirstNameCannotContainSpecialCharacter": "Krstné meno nesmie obsahovať čísla ani špeciálne znaky",
         "JsonNicknameMissing": "Chýbajúca prezývka",
-        "JsonNickname15LetterMax": "Prezývka max 15 písmen",
+        "JsonNickname15LetterMax": "Prezývka môže mať maximálne 15 znakov",
         "JsonNicknameAlreadyExist": "Prezývka už existuje",
         "JsonNicknameCannotContainSpecialCharacter": "Prezývka nesmie obsahovať špeciálne znaky",
         "JsonCityMissing": "Chýbajúce mesto",
@@ -794,9 +798,10 @@
         "JsonLastNameCannotContainSpecialCharacter": "Priezvisko nesmie obsahovať čísla ani špeciálne znaky",
         "JsonPhoneNotValid": "Zadajte platné číslo.",
         "JsonBirthFormat": "DD/MM/RRRR",
-        "JsonBirthMustBeMajor": "Musíte mať plnoletosť",
+        "JsonBirthMustBeMajor": "Musíte byť plnoletí",
         "JsonEmailMissing": "Chýbajúci e-mail",
-        "JsonEmailNotValid": "Vložte platný e-mail"
+        "JsonEmailNotValid": "Vložte platný e-mail",
+        "JsonDisponibleFeature": "Táto funkcia zatiaľ nie je dostupná"
       },
       "JsonMonth": {
         "JsonJanuary": "Januára",
@@ -914,7 +919,7 @@
     "JsonLikedUsers": "Obľúbení používatelia",
     "JsonEditProfile": "Upraviť môj profil",
     "JsonMedals": "Medaily",
-    "JsonSponsorship": "Sponzorstvo",
+    "JsonSponsorship": "Odporúčanie",
     "JsonNotifications": "Oznámenia",
     "JsonContactUs": "Napíšte nám",
     "JsonNews": "Novinky",
@@ -987,7 +992,7 @@
     "JsonTitleCupsAndAwards": "Poháre a ocenenia",
     "JsonTitleVipBadges": "VIP odznaky",
     "JsonTitleVipBadgesAdvantages": "Výhody VIP odznakov",
-    "JsonTitleSponsorship": "Sponzorstvo",
+    "JsonTitleSponsorship": "Odporúčanie",
     "JsonGoldStar": "Zlatá hviezda",
     "JsonBuyGold": "Nákup zlata",
     "JsonEmeraldStar": "Smaragdová hviezda",
@@ -1022,7 +1027,7 @@
       "JsonActivitiesParticipation": "Účasť na aktivitách",
       "JsonActivitiesOrganisation": "Organizácia aktivít",
       "JsonActivitiesCoOrganisation": "Spoluorganizácia aktivít",
-      "JsonSponsorship": "Sponzorstvo"
+      "JsonSponsorship": "Odporúčanie"
     },
     "JsonVipBadgesScreen": {
       "JsonBecomeADonator": "Pozvite svojich priateľov, aby získali hviezdičku a získali viac VIP privilégií.",
@@ -1045,33 +1050,33 @@
       "JsonDiamondLevel": "Diamantová úroveň"
     },
     "JsonSponsorshipScreen": {
-        "JsonSponsorshipTitle": "Moje úrovne a odmeny",
-    "JsonSponsorshipText": "Sponzorujte svojho priateľa, aby sa stal VIP a odomknite exkluzívne výhody!",
-    "JsonSponsorshipLeft": "sponzorstvá zostávajúce pred ďalšou úrovňou",
-    "JsonGainPointsReward": "Získavajte body, stúpajte po úrovniach a urobte svoju udalosť nezabudnuteľnou",
-    "JsonBestSponsors": "Vrchol najlepších sponzorov",
-    "JsonHistorySuccess": "História úspechov",
-    "JsonMedalsButton": "Pozrieť všetky medaily",
-    "JsonActiveRewards": "Čím aktívnejší ste, tým väčšie sú vaše krídla!",
+      "JsonSponsorshipTitle": "Moje úrovne a odmeny",
+      "JsonSponsorshipText": "Odporučte priateľa, aby sa stal VIP a odomknite exkluzívne výhody!",
+      "JsonSponsorshipLeft": "odporúčaní do ďalšej úrovne",
+      "JsonGainPointsReward": "Získavajte body, stúpajte po úrovniach a urobte svoju udalosť nezabudnuteľnou",
+      "JsonBestSponsors": "Vrchol najlepších referral",
+      "JsonHistorySuccess": "História úspechov",
+      "JsonMedalsButton": "Pozrieť všetky medaily",
+      "JsonActiveRewards": "Čím aktívnejší ste, tým väčšie sú vaše krídla!",
       "JsonGetForFree": "Získajte ho zadarmo",
       "JsonVIPPack": "VIP balíčky odporúčaním vašich priateľov",
-      "JsonSponsorCode": "Referenčný kód:",
-      "JsonSponsorshipNumber": "Počet sponzorstiev",
+      "JsonSponsorCode": "Odporúčaní kód:",
+      "JsonSponsorshipNumber": "Počet odporúčaní",
       "JsonShareSponsorCodeToFriend": "Zdieľajte svoj odporúčací kód s priateľom.",
       "JsonShareNow": "Zdieľať teraz",
-      "JsonAccumulateSponsorship": "Zhromaždite odporúčania a získajte VIP balíček",
+      "JsonAccumulateSponsorship": "Zhromažďujte odporúčania a získajte VIP balíček",
       "JsonClickOnTheGift": "Kliknite na darček a získajte svoje odmeny.",
-      "JsonRewards": "Odmeny",
-      "Json10Sponsorship": "10 sponzoringov",
-      "Json20Sponsorship": "20 sponzoringov",
-      "Json50Sponsorship": "50 sponzoringov",
-      "Json100Sponsorship": "100 sponzoringov",
-      "JsonSponsorshipMissing": "Chýbajúce sponzorstvo",
-      "JsonGetVipPacks": "Získajte VIP balíčky zadarmo tým, že budete sponzorovať svojich priateľov",
-      "JsonSponsorshipCompleted": "sponzorstvá dokončené",
+      "JsonRewards": "Odmien",
+      "Json10Sponsorship": "10 odporúčaní",
+      "Json20Sponsorship": "200 odporúčaní",
+      "Json50Sponsorship": "50 odporúčaní",
+      "Json100Sponsorship": "100 odporúčaní",
+      "JsonSponsorshipMissing": "Chýbajúce odporúčanie",
+      "JsonGetVipPacks": "Získajte bezplatné VIP balíčky odporúčaním priateľov",
+      "JsonSponsorshipCompleted": "Odporúčanie dokončené",
       "JsonVIPBoardExplanation": "Vysvetlenie VIP tabule",
       "JsonLevelUnlocked": "Výborne, odomkol si túto úroveň!",
-  "JsonPrivilegesLocked": "Právomoci zamknuté"
+      "JsonPrivilegesLocked": "Právomoci zamknuté"
     }
   },
   "JsonImagePickerModal": {
