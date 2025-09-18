@@ -4,7 +4,6 @@
 // Import Modules
 import React, { useState, useRef, useEffect, Dispatch } from 'react';
 import { View, Text } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 // Import Components
 import TextInputCustomComponent from '../../../../../../components/GeneralSection/TextInputCustom/Code';
@@ -19,7 +18,6 @@ import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, {CurrentActivitySwitch} from '../../../../../../redux/Features/Activities/AtivitiesSlice';
 import IActivity from '../../../../../../types/Activity/IActivity';
 
-import { useActionBus } from '../../../../../../../src/contexts/CreateActivityStep1Context';
 
 // Import Styles
 import styles from "../Styles/Web";
@@ -28,18 +26,16 @@ type Props = CreateActivityLocationDesktopScreenProps & {
   setIsValidAddress: Dispatch<React.SetStateAction<boolean>>;
 };
 
-const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsError, setIsValidAddress }: Props) => {
-  const navigation = useNavigation();
+const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsValidAddress }: Props) => {
+
   const dispatch = useDispatch();
 
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
 
   const [onlineUrl, setOnlineUrl] = useState<UrlType>(currentActivity.infoLine ? { url: currentActivity.infoLine } : { url: '' });
-  const [conditionNeed, setConditionNeed] = useState<boolean>(false);
   const onlineUrlRef = useRef<UrlType>(onlineUrl);
 
-  const { register, unregister } = useActionBus();
 
   const allowedDomains = [
     "meet.google.com",
@@ -72,62 +68,33 @@ const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsErr
     const newUrl: UrlType = { url: text };
     setOnlineUrl(newUrl);
     onlineUrlRef.current = newUrl;
-    setConditionNeed(validateOnlineUrl(newUrl));
     if (validateOnlineUrl(newUrl)) {
       setIsValidAddress(true);
     } else {
       setIsValidAddress(false);
     }
+    setIsValidAddress(validateOnlineUrl(newUrl));
+    if (text.length>0){
+      setCurrentActivity({ ...currentActivity,
+        infoLine: text,
+        location: { address: '', latitude: 0, longitude: 0, postalCode: '' } as LocationType, googleUrl: '', myPosition: false,
+        metroStation: '', isShadowBanned: currentActivity.isShadowBanned ?? false,
+      } as IActivity);
+
+      setCurrentActivitySwitch({...currentActivitySwitch,
+        butLoc: 'Online', conditionNeedLoc: true,
+      });
+    }
   };
 
-  const showErrorInHeader = (errorMessage: string) => {
-    navigation.setOptions({
-      headerTitle: () => (
-        <Text style={{ fontSize: 20, color: 'white', fontWeight: 'bold', flexWrap: 'wrap', textAlign: 'center' }}>
-          {String(errorMessage)}
-        </Text>
-      ),
-      headerStyle: { backgroundColor: 'red' },
-      headerLeft: false,
-    });
-  };
+  useEffect(()=>{
+    if(!!currentActivity.infoLine === true) setIsValidAddress(true);
+  },[])
 
   const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
-  const saveCurrentActivity = () => {
-    setCurrentActivity({ ...currentActivity,
-      infoLine: onlineUrl.url,
-      location: { address: '', latitude: 0, longitude: 0, postalCode: '' } as LocationType, googleUrl: '', myPosition: false,
-      metroStation: '', isShadowBanned: currentActivity.isShadowBanned ?? false,
-    } as IActivity);
-
-    setCurrentActivitySwitch({...currentActivitySwitch,
-      butLoc: 'Online', conditionNeedLoc: true,
-    });
-  }
-
-  const handleNextStep = () => {
-    if (!validateOnlineUrl(onlineUrlRef.current)) {
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonOnlineUrlErrorMessage);
-      setIsError(true)
-      return;
-    }
-    setIsValidAddress(conditionNeed);
-    saveCurrentActivity();
-    setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
-  };
-
-  // Rendre handleNextStep valide par le parent
-  const latestRef = useRef<() => void>(() => null);
-  latestRef.current = handleNextStep;
-
-  useEffect(() => {
-    const id = 'CreateActivityOnlineDesktopScreen'; // même id que celui utilisé dans le parent
-    register(id, () => latestRef.current());
-    return () => unregister(id);
-  }, [register, unregister]);
 
 
   return (
@@ -149,15 +116,6 @@ const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsErr
         <SwitchBtn state={false} setState={() =>{setButLoc('My GPS Position')}} />
       </View>
       <Text style={styles.description}>(📍 {translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonAllowsGPS})</Text>
-
-{/*
-      <BottomWhiteNavigator
-        items={[
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonPreviousButton, onPress: handlePrevStep },
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: handleNextStep, disabled: !conditionNeed },
-        ]}
-      />
-*/}
 
     </View>
   );

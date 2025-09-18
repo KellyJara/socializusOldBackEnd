@@ -488,6 +488,11 @@
       "JsonPickPhotoFromLibrary": "लाइब्रेरी"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "एक पारंपरिक गतिविधि बनाएं",
+      "JsonManageInviteActivity": "प्रतिभागियों का प्रबंधन करें या और अधिक लोगों को आमंत्रित करें",
+      "JsonDescriptionTopicActivity": "गतिविधि विवरण और विषय",
+      "JsonDescriptionMeeting": "अपनी बैठक का वर्णन करें",
+      "JsonTextTopPicture": "अपने इवेंट को एक कवर फोटो के साथ कस्टमाइज करें, लेकिन यदि आवश्यक हो तो अपने विषय के आधार पर एक स्वचालित चित्रण का उपयोग करें",
       "JsonTitleActivity": "गतिविधि",
       "JsonSwipeDownForMoreInfos": "अधिक जानकारी के लिए नीचे स्क्रॉल करें",
       "JsonPoints": "अंक",

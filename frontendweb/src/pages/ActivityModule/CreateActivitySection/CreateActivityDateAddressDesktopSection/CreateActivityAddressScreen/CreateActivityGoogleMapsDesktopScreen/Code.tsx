@@ -4,7 +4,6 @@
 // Import Modules
 import React,{ useState, useRef, useEffect, Dispatch } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 // Import Components
 import AddressAutoPickerActivity from '../../../../../../components/PickerSection/AddressAutoAcitivitiesPicker/AddressAutoPickerActivity';
@@ -26,7 +25,6 @@ import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activities/AtivitiesSlice';
 import IActivity from '../../../../../../types/Activity/IActivity';
 
-import { useActionBus } from '../../../../../../../src/contexts/CreateActivityStep1Context';
 
 // Import Styles
 import styles from "../Styles/Web";
@@ -35,8 +33,8 @@ type Props = CreateActivityLocationDesktopScreenProps & {
   setIsValidAddress: Dispatch<React.SetStateAction<boolean>>;
 };
 
-const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, setIsValidAddress }: Props) => {
-  const navigation = useNavigation();
+const CreateActivityGoogleMapsDesktopScreen = ({ setHeaderTitle, setIsValidAddress }: Props) => {
+
   const dispatch = useDispatch();
 
   const { translations } = useSelector((state: RootState) => state.language);
@@ -60,7 +58,6 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
   const [myPositionGoogleUrl, setMyPositionGoogleUrl] = useState<UrlType>(googleUrl);
   const [positionIsLoading, setPositionIsLoading] = useState<boolean>(false);
   const selectedButtonRef = useRef<string>(currentActivitySwitch.butLoc);
-  const { register, unregister } = useActionBus();
 
   useEffect(() => {
     console.log(JSON.stringify(currentActivitySwitch,null,2));
@@ -84,10 +81,31 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
     setConditionNeed(false);
     if(gpsActif){
       initGoogleUrl();
+      setIsValidAddress(true);
     }else{
       setPositionIsLoading(true);
       initGPSPosition();
+      setIsValidAddress(true);
     }
+    
+    const location = {
+      address: '',
+      latitude: Coords.lat ?? 48.8738,
+      longitude: Coords.lng ?? 2.295,
+      postalCode: (postalCode as { postalCode: string }).postalCode || ""
+    } as LocationType;
+
+    setCurrentActivity({ ...currentActivity,
+      location, googleUrl: myPositionRef.current? myPositionGoogleUrl.url : googleUrl.url, myPosition: myPositionRef.current,
+      infoLine: '',
+      metroStation: switchMetroBtn ? metroStation : '',
+      isShadowBanned: currentActivity.isShadowBanned ?? false, 
+    } as IActivity);
+
+    setCurrentActivitySwitch({ ...currentActivitySwitch,
+      butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,
+    });
+    setIsValidAddress(conditionNeed);
   }
 
   const initGoogleUrl = () => {
@@ -120,76 +138,46 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
     const isValid = validateGoogleUrl(newUrl);
     setConditionNeed(isValid);
     setIsGoogleUrlResponseOnError(!isValid);
-  };
-
-  const handleMetroChange = (text: string) => {
-    const cleanedText = text.replace(/[^a-zA-ZÀ-ſ0-9'\-\s]/g, '');
-    setConditionNeed(cleanedText.length > 0)
-    setMetroStation(cleanedText);
-  };
-
-  const handleSwitchChange = (value: boolean) => {
-    setSwitchMetroBtn(value);
-    setConditionNeed(value ? metroStation.length > 0 : (myPositionRef.current || validateGoogleUrl(googleUrl)));
-  };
-
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
-  const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
-    dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
-
-  const saveCurrentActivity = () => {
     const location = {
       address: '',
       latitude: Coords.lat ?? 48.8738,
       longitude: Coords.lng ?? 2.295,
       postalCode: (postalCode as { postalCode: string }).postalCode || ""
     } as LocationType;
-
+    setIsValidAddress(!!newUrl);
     setCurrentActivity({ ...currentActivity,
-      location, googleUrl: myPositionRef.current? myPositionGoogleUrl.url : googleUrl.url, myPosition: myPositionRef.current,
-      metroStation: switchMetroBtn ? metroStation : '', infoLine: '',
+      location, googleUrl: myPositionRef.current? myPositionGoogleUrl.url : newUrl, myPosition: myPositionRef.current,
+      infoLine: '',
+      metroStation: switchMetroBtn ? metroStation : '',
       isShadowBanned: currentActivity.isShadowBanned ?? false, 
     } as IActivity);
 
     setCurrentActivitySwitch({ ...currentActivitySwitch,
       butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,
     });
-  }
-
-  const handleNextStep = () => {
-    if(positionIsLoading){
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonPositionLoadingError);
-      setIsError(true);
-      return;
-    }else if (!myPositionRef.current && !validateGoogleUrl(googleUrl)) {
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonOnlineErrorMessage);
-      setIsError(true);
-      return;
-    } else if (switchMetroBtn && metroStation.length === 0) {
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonMetroErrorMessage);
-      setIsError(true);
-      return;
-    }
-    setIsValidAddress(conditionNeed);
-    saveCurrentActivity();
-    setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
   };
 
-  useEffect(() => {
-    setIsValidAddress(conditionNeed);
-  }, [setIsValidAddress, conditionNeed]);
-
-  const showErrorInHeader = (errorMessage: string) => {
-    navigation.setOptions({
-      headerTitle: () => (
-        <Text style={{ fontSize: 20, color: 'white', fontWeight: 'bold', flexWrap: 'wrap', textAlign: 'center' }}>
-          {String(errorMessage)}
-        </Text>
-      ),
-      headerStyle: { backgroundColor: 'red' },
-      headerLeft: false,
-    });
+  const handleMetroChange = (text: string) => {
+    const cleanedText = text.replace(/[^a-zA-ZÀ-ſ0-9'\-\s]/g, '');
+    setConditionNeed(cleanedText.length > 0)
+    setMetroStation(cleanedText);
+    if(cleanedText.length>0) setIsValidAddress(true);else setIsValidAddress(false);
+    setCurrentActivity({ ...currentActivity, metroStation: cleanedText } as IActivity);
   };
+
+  const handleSwitchChange = (value: boolean) => {
+    setSwitchMetroBtn(value);
+    if(!value)setIsValidAddress(true);
+    setIsValidAddress(false);
+    setConditionNeed(value ? metroStation.length > 0 : (myPositionRef.current || validateGoogleUrl(googleUrl)));
+    setCurrentActivitySwitch({ ...currentActivitySwitch, switchMetroBtn: value });
+  };
+
+  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
+    dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
+
+
   const [dots, setDots] = useState('');
   useEffect(() => {
     const interval = setInterval(() => setDots(d => d.length < 3 ? d + '.' : ''), 500);
@@ -198,16 +186,10 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
     }
   }, [positionIsLoading]);
 
-      // Rendre 'handleNextStep()' déclenchable par le parent 
-  const latestValidationRef = useRef<() => void>(() => null);
-  latestValidationRef.current = handleNextStep;
+  useEffect(()=>{
+    if(!!currentActivity.googleUrl === true) setIsValidAddress(true);
+  },[])
 
-  useEffect(() => {
-    const id = 'CreateActivityGoogleMapsDeskstopScreen'; // même id que celui utilisé dans le parent
-    register(id, () => latestValidationRef.current());
-    return () => unregister(id);
-  }, [register, unregister]);
-  
 
   return (
     <View style={styles.container}>
@@ -273,17 +255,9 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
           <TextInputCustomComponent placeholderText="add your metro station" value={metroStation} handleTextChange={handleMetroChange} />
         </View>
       )}
-      {/*
-      <BottomWhiteNavigator
-        items={[
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonPreviousButton, onPress: handlePrevStep },
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: handleNextStep, disabled: !conditionNeed },
-        ]}
-      />
-      */}
 
     </View>
   );
 };
 
-export default CreateActivityGoogleMapsDeskstopScreen;
+export default CreateActivityGoogleMapsDesktopScreen;

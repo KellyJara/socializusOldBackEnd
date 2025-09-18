@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Bókasafn"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Búðu til hefðbundna athöfn",
+      "JsonManageInviteActivity": "Stjórna þátttakendum eða bjóða fleiri fólki",
+      "JsonDescriptionTopicActivity": "Lýsing á athöfn og efni",
+      "JsonDescriptionMeeting": "Lýstu fundi þínum",
+      "JsonTextTopPicture": "Sérsníddu viðburðinn þinn með fyrirsagnarmynd, en notaðu sjálfvirka myndskreytingu miðað við efnið ef þörf er á",
       "JsonTitleActivity": "Virkni",
       "JsonSwipeDownForMoreInfos": "Flettu niður til að fá frekari upplýsingar",
       "JsonPoints": "Punktar",

@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Knjižnica"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Kreirajte klasičnu aktivnost",
+      "JsonManageInviteActivity": "Upravljajte sudionicima ili pozovite više ljudi",
+      "JsonDescriptionTopicActivity": "Opis aktivnosti i teme",
+      "JsonDescriptionMeeting": "Opišite svoje sastanak",
+      "JsonTextTopPicture": "Prilagodite svoj događaj s naslovnom fotografijom, ali ako je potrebno, koristite automatsku ilustraciju temeljem vašeg tema",
       "JsonTitleActivity": "Aktivnost",
       "JsonSwipeDownForMoreInfos": "Pomaknite se prema dolje za više informacija",
       "JsonPoints": "Pts",

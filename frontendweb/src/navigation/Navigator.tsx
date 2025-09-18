@@ -528,7 +528,7 @@ const AppContent = () => {
                       navigation.addListener('focus', clearError);
                       return {
                         ...conditionalScreenOptions({navigation, route}, 'ProfileScreen'),
-                        //headerShown: width < 1080,
+                        headerShown: width < 1080,
                       };
                     }}
                   />

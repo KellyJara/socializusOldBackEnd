@@ -487,10 +487,15 @@
       "JsonPickPhotoFromLibrary": "ライブラリ"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "クラシックアクティビティを作成",
+      "JsonManageInviteActivity": "参加者を管理するか、もっと人を招待する",
+      "JsonDescriptionTopicActivity": "アクティビティの説明とトピック",
+      "JsonDescriptionMeeting": "ミーティングを説明する",
+      "JsonTextTopPicture": "カバー写真でイベントをカスタマイズしますが、必要に応じてあなたのテーマに基づく自動イラストを使用します",
       "JsonTitleActivity": "活動",
-      "JsonSwipeDownForMoreInfos": "より詳細を知るためにスクロールダウンする",
+      "JsonSwipeDownForMoreInfos": "詳細情報を見るためにスクロールダウン",
       "JsonPoints": "ポイント",
-      "JsonYearsOld": "月日",
+      "JsonYearsOld": "年月",
       "JsonDescription": "説明",
       "JsonAddress": "住所",
       "JsonChat": "議論",

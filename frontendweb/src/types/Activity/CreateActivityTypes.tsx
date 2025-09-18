@@ -4,6 +4,9 @@ export interface CreateClassicOrStepByStepActivityScreenProps {
 export interface CreateClassicOrStepByStepActivityDesktopScreenProps {
   onNextStep:(_sliderValue:number, _selectedQuestion:string)=>void, setHeaderTitle:(_title:string)=>void
 }
+export interface CreateActivityDateAddressScreenProps {
+  onNextStep:(_sliderValue:number, _selectedQuestion:string)=>void, setHeaderTitle:(_title:string)=>void
+}
 
 export interface CreateActivityVipOrUserWithAStarScreenProps {
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
@@ -12,8 +15,17 @@ export interface CreateActivityVipOrUserWithAStarScreenProps {
 export interface CreateActivityLocationSectionProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
 }
+export interface CreateActivityTopicDescriptionScreenProps{
+  onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+}
+export interface CreateActivityManageInviteScreenProps{
+  onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+}
 export interface CreateActivityInviteMorePeopleScreenProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+}
+export interface CreateActivityInviteScreenProps{
+  setHeaderTitle:(_title:string)=>void
 }
 
 export interface CreateActivityLocationDesktopSectionProps{
@@ -53,6 +65,11 @@ export interface CreateActivityTopicScreenProps{
 export interface CreateActivityManageParticipationScreenProps{
     onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
 }
+
+export interface CreateActivityManageScreenProps{
+    setHeaderTitle:(_title:string)=>void
+}
+
 export interface CreateActivityNumberParticipationScreenProps{
     setHeaderTitle:(_title:string)=>void
 }

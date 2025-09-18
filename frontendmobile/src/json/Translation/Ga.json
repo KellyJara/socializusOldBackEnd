@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Leabharlann"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Cruthaigh gníomhaíocht chlasaiceach",
+      "JsonManageInviteActivity": "Bainistigh rannpháirtithe nó cuireadh a thabhairt do dhaoine eile",
+      "JsonDescriptionTopicActivity": "Cur síos ar an ngníomhaíocht agus na topaicí",
+      "JsonDescriptionMeeting": "Cur síos a dhéanamh ar do chruinniú",
+      "JsonTextTopPicture": "Saincheap do imeacht le pictiúr clúdaigh, ach bain úsáid as íomhá uathoibríoch bunaithe ar do ábhar más gá",
       "JsonTitleActivity": "Gníomhaíocht",
       "JsonSwipeDownForMoreInfos": "Scrollaigh síos le haghaidh tuilleadh eolais",
       "JsonPoints": "PtsName",

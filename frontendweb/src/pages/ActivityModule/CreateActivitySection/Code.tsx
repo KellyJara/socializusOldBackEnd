@@ -1,17 +1,19 @@
 // Fr Cette page affiche un formulaire pour modifier une activité étape par étape (FrameFigma031)
 // En This component displays a form to edit an activity step by step (FrameFigma031)
 
-import {View, TouchableOpacity, StyleSheet, /*useWindowDimensions*/} from 'react-native';
-import React, {useState, useLayoutEffect, useEffect} from 'react';
+import {View, TouchableOpacity, StyleSheet, useWindowDimensions} from 'react-native';
+import React, {useState, useLayoutEffect, /*useEffect*/} from 'react';
 import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
 
 import CreateClassicOrStepByStepActivityScreen from './CreateClassicOrStepByStepActivityScreen/Code';
-//import CreateActivityDateAddressScreen from './CreateActivityDateAddressScreen/Code';
-// import CreateActivityLocationScreen from './CreateActivityLocationScreen/CreateActivityLocationScreen';
+import CreateActivityDateAddressScreen from './CreateActivityDateAddressScreen/Code';
+import CreateActivityManageInviteScreen from './CreateActivityManageInviteScreen/Code'
+//import CreateActivityLocationScreen from './CreateActivityLocationScreen/CreateActivityLocationScreen';
 import CreateActivityLocationSection from './CreateActivityLocationSection/Code';
 import CreateActivityCustomizingStepsScreen from './CreateActivityCustomizingStepsScreen/Code';
 import CreateActivityAddressOfStepsScreen from './CreateActivityAddressOfStepsScreen/Code';
 import CreateActivityManageParticipationScreen from './CreateActivityManageParticipationScreen/Code';
+import CreateActivityTopicDescriptionScreen from './CreateActivityTopicDescriptionScreen/Code';
 import CreateActivityTopicScreen from './CreateActivityTopicScreen/Code';
 import CreateActivityDescriptionScreen from './CreateActivityDescriptionScreen/Code';
 //import CreateActivityHelpForOrganizersScreen from './CreateActivityHelpForOrganizersScreen/Code';
@@ -24,21 +26,21 @@ import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
 import IActivity from '../../../types/Activity/IActivity';
-//import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
-//import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
+import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
+import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
 //import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
-//import {desktopStyles} from './Styles/StyleDesktop';
+import {desktopStyles} from './Styles/StyleDesktop';
 
 const CreateActivityScreen = () => {
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
-  // const {user}=useUser();
+  //const {users}= useUser();
   const {user} = useSelector((state: RootState) => state.user);
   const {setError} = useError();
 
   const {currentActivity, currentActivitySwitch} = useSelector((state: RootState) => state.activities);
   const [questionType, setQuestionType] = useState<string | null>(null);
   const [step, setStep] = useState(1);
-//  const [step2, setStep2] = useState(1);
+  const [step2, setStep2] = useState(1);
   const [sliderValue, setSliderValue] = useState<number>(0);
   const {translations} = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(translations.JsonActivityPages.JsonActivityManagement.JsonTitleCreateActivity);
@@ -47,8 +49,8 @@ const CreateActivityScreen = () => {
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
   const dispatch = useDispatch();
 
-//  const {width} = useWindowDimensions();
-//  const isMobile = width < 1080;
+  const {width} = useWindowDimensions();
+  const isMobile = width < 1080;
 
   const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
@@ -123,6 +125,41 @@ const CreateActivityScreen = () => {
   const defaultTitle = 'Create Activity';
 
   const onNextStep = async (sliderValue?: number, selectedQuestion?: string) => {
+    switch (step) {
+      case 1:
+        setStep2(1);
+        break;
+      case 2:
+        setStep2(1);
+        setStep2(prev => prev + 1);
+        break;
+      case 3:
+        if (useInviteMorePeople) {
+          setStep2(2);
+        } else {
+          setStep2(2);
+          setStep2(prev => prev + 1);
+        }
+        break;
+      case 4:
+        setStep2(2);
+        setStep2(prev => prev + 1);
+        break;
+      case 5:
+        setStep2(2);
+        break;
+      case 6:
+        setStep2(2);
+        break;
+      case 7:
+        setStep2(3);
+        break;
+      case 8:
+        setStep2(3);
+        break;
+      default:
+        setStep2(1);
+    }
     if (sliderValue) setSliderValue(sliderValue);
     if (step === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
@@ -130,38 +167,41 @@ const CreateActivityScreen = () => {
     }
     if (step < 9) {
       setStep(prevStep => prevStep + 1);
-/*      switch (step) {
-        case 1:
-          setStep2(1);
-          break;
-        case 2:
-          setStep2(1);
-          break;
-        case 3:
-          setStep2(2);
-          break;
-        case 4:
-          setStep2(2);
-          break;
-        case 5:
-          // Handle step 3 specific logic
-          break;
-        case 6:
-          // Handle step 3 specific logic
-          break;
-        case 7:
-          // Handle step 3 specific logic
-          break;
-        case 8:
-          // Handle step 3 specific logic
-          break;
-        default:
-          break;
-      }*/
     }
+
   };
 
   const onPrevStep = () => {
+    switch (step) {
+      case 1:
+        setStep2(1);
+        break;
+      case 2:
+        setStep2(1);
+        break;
+      case 3:
+        setStep2(2);
+        setStep2(prevStep => prevStep - 1)
+        break;
+      case 4:
+        setStep2(2);
+        break;
+      case 5:
+        setStep2(2);
+        break;
+      case 6:
+        setStep2(2);
+        break;
+      case 7:
+        setStep2(3);
+        setStep2(prevStep => prevStep - 1);
+        break;
+      case 8:
+        setStep2(3);
+        break;
+      default:
+        setStep2(1);
+    }
     if (step === 7 && user.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
@@ -177,37 +217,30 @@ const CreateActivityScreen = () => {
       else setHeaderTitle(defaultTitle);
       console.log('Going to step', step - 1);
       setStep(prevStep => prevStep - 1);
-/*      switch (step) {
-        case 1:
-          setStep2(1);
-          break;
-        case 2:
-          setStep2(1);
-          break;
-        case 3:
-          setStep2(2);
-          break;
-        case 4:
-          setStep2(2);
-          break;
-        case 5:
-          // Handle step 3 specific logic
-          break;
-        case 6:
-          // Handle step 3 specific logic
-          break;
-        case 7:
-          // Handle step 3 specific logic
-          break;
-        case 8:
-          // Handle step 3 specific logic
-          break;
-        default:
-          break;
-      }*/
     }
+
   };
-/*  const onNextStep2 = async (sliderValue?: number, selectedQuestion?: string) => {
+  const onNextStep2 = async (sliderValue?: number, selectedQuestion?: string) => {
+    switch (step2) {
+      case 1:
+        setStep(1);
+        setStep(prev => prev + 2 );
+        break;
+      case 2:
+        if (useInviteMorePeople) {
+          setStep(4);
+          setStep(prev => prev + 3 );
+        } else {
+          setStep(3);
+          setStep(prev => prev + 4 );
+        }
+        break;
+      case 3:
+        setStep(7);
+        break;
+      default:
+        setStep(1);
+    }
     if (sliderValue) setSliderValue(sliderValue);
     if (step2 === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
@@ -215,26 +248,36 @@ const CreateActivityScreen = () => {
     }
     if (step2 < 4) {
       setStep2(prevStep => prevStep + 1);
-      switch (step2) {
-        case 1:
-          setStep(1);
-          break;
-        case 2:
-          setStep(3);
-          break;
-        case 3:
-          // Handle step 3 specific logic
-          break;
-        case 4:
-          // Handle step 4 specific logic
-          break;
-        default:
-          break;
-      }
     }
+
   };
-*/
-  /*  const onPrevStep2 = () => {
+
+    const onPrevStep2 = () => {
+    switch(step2) {
+      case 1:
+        setStep(1);
+        break;
+      case 2:
+        if (useInviteMorePeople) {
+          setStep(4);
+          setStep(prevStep => prevStep - 2);
+        } else {
+          setStep(3);
+          setStep(prevStep => prevStep - 1);
+        }
+        break;
+      case 3:
+        if (useInviteMorePeople) {
+          setStep(7)
+          setStep(prevStep => prevStep - 3);
+        } else {
+          setStep(7)
+          setStep(prevStep => prevStep - 4);
+        }
+        break;
+      default:
+        setStep(1);
+    }
     if (step2 === 7 && user.roleApp === 'basicUser') {
       setStep2(2);
     } else {
@@ -247,32 +290,17 @@ const CreateActivityScreen = () => {
       else setHeaderTitle(defaultTitle);
       console.log('Going to step', step - 1);
       setStep2(prevStep => prevStep - 1);
-      switch(step2) {
-        case 1:
-          setStep(1);
-          break;
-        case 2:
-          setStep(3);
-          break;
-        case 3:
-          // Handle step 3 specific logic
-          break;
-        case 4:
-          // Handle step 4 specific logic
-          break;
-        default:
-          break;
-      }
     }
+
   };
-*/
-  useEffect(() => {
+
+/*  useEffect(() => {
     setCurrentActivity({} as IActivity);
     return () => {
       setCurrentActivity({} as IActivity);
     };
   }, []);
-
+*/
   useLayoutEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
@@ -364,44 +392,47 @@ const CreateActivityScreen = () => {
     }
   };
 
-/*  const renderStep2 = () => {
+  const renderStep2 = () => {
     switch (step2) {
       case 1:
         return (
-          <CreateActivityStep1Provider>
             <CreateActivityDateAddressScreen onNextStep={onNextStep2} setHeaderTitle={setHeaderTitle} />
-          </CreateActivityStep1Provider>
         );
       case 2:
-        return '';
+        return (
+            <CreateActivityManageInviteScreen onNextStep={onNextStep2} onPrevStep={onPrevStep2} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople} setUseInviteMorePeople={setUseInviteMorePeople}/>
+        );
       case 3:
-        return '';
-      default:
+        return  (<CreateActivityTopicDescriptionScreen onPrevStep={onPrevStep2} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle}/>);
+        default:
         return null;
     }
-  };*/
-/*
-<View style={styles.PContainer}>
-  {!isMobile ? (
-    <View style={desktopStyles.rowContainer}>
-      <View style={desktopStyles.drawerContainer}>
-        <DrawerWeb />
-      </View>
+  };
 
-      <View style={desktopStyles.rightContentContainer}>
-        <WhiteUpperTabBar />
+  
+  return (
+    <View style={styles.PContainer}>
+      {!isMobile ? (
+        <View style={desktopStyles.rowContainer}>
+          <View style={desktopStyles.drawerContainer}>
+            <DrawerWeb />
+          </View>
 
-        <View style={desktopStyles.desktopContainer}>{renderStep2()}</View>
-      </View>
+          <View style={{...desktopStyles.rightContentContainer, flexGrow: (step2 === 2) ? (useInviteMorePeople ? 2.1:2.6):1.5 }}>
+            <WhiteUpperTabBar />
+
+            <View style={desktopStyles.desktopContainer}>
+                {renderStep2()}
+            </View>
+          </View>
+        </View>
+      ) : (
+        renderStep()
+      )}
     </View>
-  ) : (
-    renderStep()
-  )}
-</View>
-*/
-  return <View style={styles.PContainer}>{renderStep()}</View>;
+  );
 };
-
+//<View style={styles.PContainer}>{renderStep()}</View>;
 const styles = StyleSheet.create({
   PContainer: {
     flex: 1,

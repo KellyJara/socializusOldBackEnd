@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "ספרייה"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "צור פעילות קלאסית",
+      "JsonManageInviteActivity": "נהל משתתפים או הזמן עוד אנשים",
+      "JsonDescriptionTopicActivity": "תיאור פעילות ונושאים",
+      "JsonDescriptionMeeting": "תאר את הפגישה שלך",
+      "JsonTextTopPicture": "התאם אישית את האירוע שלך עם תמונת כיסוי, אך השתמש בהדמיה אוטומטית בהתאם לנושא שלך אם יש צורך",
       "JsonTitleActivity": "פעילות",
       "JsonSwipeDownForMoreInfos": "גלול מטה לקבלת מידע נוסף",
       "JsonPoints": "נק'",

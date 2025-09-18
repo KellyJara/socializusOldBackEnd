@@ -10,36 +10,41 @@ import { RootState } from '../../../redux/Store';
 import { Vectors } from '../../../constants/Vectors';
 import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
 
-
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice, { CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
 
 
 // Import Styles
 import styles from "./Styles/Web";
 
 interface Props {
-  setIsCoOrga: Dispatch<SetStateAction<boolean>>;
+  setIsCoOrga?: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn14: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn15: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn16: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn17: Dispatch<SetStateAction<boolean>>;
   setSwitchBtn18: Dispatch<SetStateAction<boolean>>;
+  setSwitchBtn6?: Dispatch<SetStateAction<boolean>>;
   switchBtn14: boolean;
   switchBtn15: boolean;
   switchBtn16: boolean;
   switchBtn17: boolean;
   switchBtn18: boolean;
   createOrNo?: boolean;
+  saveSwitchLocal?: boolean
 }
 
 const AskCoOrganisers:React.FC<Props> = ({
-  setIsCoOrga,switchBtn14, switchBtn15, switchBtn16, switchBtn17, switchBtn18,
-  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18, createOrNo = true}) => {
+  setIsCoOrga,switchBtn14, switchBtn15, switchBtn16, switchBtn17, switchBtn18, saveSwitchLocal=false,
+  setSwitchBtn14, setSwitchBtn15, setSwitchBtn16, setSwitchBtn17, setSwitchBtn18, createOrNo = true, setSwitchBtn6}) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const { /*currentActivity,*/ currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
   const { currentActivity } = useSelector((state: RootState) => state.activities);
-  
+  const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
+    dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({
+        ...data,
+    }));
+  };
   
   useEffect(()=>{
     if (createOrNo === false) return;
@@ -47,10 +52,22 @@ const AskCoOrganisers:React.FC<Props> = ({
       (currentActivitySwitch.switchBtn18 === switchBtn18)) {
         return;
     }
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn14: true,
+        switchBtn15: true,
+        switchBtn16: false,
+        switchBtn17: false,
+        switchBtn18: true,
+      });
+    }
     setSwitchBtn14(true);
     setSwitchBtn15(true);
     setSwitchBtn18(true);
-    setIsCoOrga(true);
+    setSwitchBtn16(false);
+    setSwitchBtn17(false);
+    setIsCoOrga?.(true);
     dispatch(ActivitiesSlice.actions.setCurrentActivity({
         ...currentActivity,
         coOrganizerGifts: ['3'],
@@ -60,6 +77,12 @@ const AskCoOrganisers:React.FC<Props> = ({
 
   const handleSwitchPrivateMessage = (state: boolean) => {
     setSwitchBtn14(!state);
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn14: !state,
+      });
+    }
 
     const filterCoOrganizer = currentActivity.coOrganizerConditions || [];
     let updateValue;
@@ -77,6 +100,12 @@ const AskCoOrganisers:React.FC<Props> = ({
 
   }
   const handleSwitchComeEarly = (state:boolean) => {
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn15: !state,
+      });
+    }
     setSwitchBtn15(!state);
 
     const filterCoOrganizer = currentActivity.coOrganizerConditions || [];
@@ -94,6 +123,12 @@ const AskCoOrganisers:React.FC<Props> = ({
     }));
   }
   const handleSwitchOfferDrink = (state:boolean) => {
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn16: !state,
+      });
+    }
     setSwitchBtn16(!state);
 
     const filtercoOrganizerGifts = currentActivity.coOrganizerGifts || [];
@@ -111,6 +146,12 @@ const AskCoOrganisers:React.FC<Props> = ({
     }));
   }
   const handleSwitchOfferPass = (state: boolean) => {
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn17: !state,
+      });
+    }
     setSwitchBtn17(!state);
 
     const filtercoOrganizerGifts = currentActivity.coOrganizerGifts || [];
@@ -128,6 +169,12 @@ const AskCoOrganisers:React.FC<Props> = ({
     }));
   }
   const handleSwitchOfferOtherGift = (state: boolean) => {
+    if(saveSwitchLocal){
+      setCurrentActivitySwitch({
+        ...currentActivitySwitch,
+        switchBtn18: !state,
+      });
+    }
     setSwitchBtn18(!state);
 
     const filtercoOrganizerGifts = currentActivity.coOrganizerGifts || [];
@@ -152,7 +199,8 @@ const AskCoOrganisers:React.FC<Props> = ({
     }else {
       otherNumber = currentActivity.coOrganizerGifts?.length;
     }
-    setIsCoOrga(otherNumber ? (otherNumber + value) > 0 : value > 0);
+    setIsCoOrga?.(otherNumber ? (otherNumber + value) > 0 : value > 0);
+    setSwitchBtn6?.(otherNumber ? (otherNumber + value) > 0 : value > 0);
   }
 
   return (

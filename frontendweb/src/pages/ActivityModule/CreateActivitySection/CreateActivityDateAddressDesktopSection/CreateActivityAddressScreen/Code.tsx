@@ -15,15 +15,16 @@ import { RootState } from '../../../../../redux/Store';
 import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
 
 // Import Des Différentes Pages
-import CreateActivityAdresseScreen from './CreateActivityAdresseDesktopScreen/Code';
-import CreateActivityGoogleMapsScreen from './CreateActivityGoogleMapsDesktopScreen/Code';
-import CreateActivityOnlineScreen from './CreateActivityOnlineDesktopScreen/Code';
+import CreateActivityAdresseDesktopScreen from './CreateActivityAdresseDesktopScreen/Code';
+import CreateActivityGoogleMapsDesktopScreen from './CreateActivityGoogleMapsDesktopScreen/Code';
+import CreateActivityOnlineDesktopScreen from './CreateActivityOnlineDesktopScreen/Code';
 
 // Import Styles
 import styles from "./Styles/Web";
 
 type Props = CreateActivityLocationDesktopSectionProps & {
   setIsValidAddress: Dispatch<React.SetStateAction<boolean>>;
+  setWhoAddress?: Dispatch<React.SetStateAction<number>>;
 };
 
 const CreateActivityAddressScreen = (props: Props) => {
@@ -68,11 +69,11 @@ const CreateActivityAddressScreen = (props: Props) => {
 
       switch (selectedButtonRef.current) {
         case 'Address':
-          return <CreateActivityAdresseScreen {...screenProps} />;
+          return <CreateActivityAdresseDesktopScreen {...screenProps} />;
         case 'Online':
-          return <CreateActivityOnlineScreen {...screenProps} />;
+          return <CreateActivityOnlineDesktopScreen {...screenProps} />;
         default: // with link Url Ou My GPS Position
-          return <CreateActivityGoogleMapsScreen {...screenProps} />;
+          return <CreateActivityGoogleMapsDesktopScreen {...screenProps} />;
       }
   }
 

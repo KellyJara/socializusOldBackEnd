@@ -5,8 +5,6 @@
 // Import Modules
 import React, { useState, useRef, useEffect, Dispatch } from 'react';
 import { View, Text} from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-
 // Import Components
 import SwitchBtn from '../../../../../../components/ButtonSection/SwitchButton/Code';
 import TextInputCustomComponent from '../../../../../../components/GeneralSection/TextInputCustom/Code';
@@ -24,7 +22,6 @@ import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activities/AtivitiesSlice';
 import IActivity from '../../../../../../types/Activity/IActivity';
 
-import { useActionBus } from '../../../../../../../src/contexts/CreateActivityStep1Context';
 
 // Import Styles
 import styles from "../Styles/Web";
@@ -33,11 +30,10 @@ type Props = CreateActivityLocationDesktopScreenProps & {
   setIsValidAddress: Dispatch<React.SetStateAction<boolean>>;
 };
 
-const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsError, setIsValidAddress }: Props) => {
-  const navigation = useNavigation();
+const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsValidAddress }: Props) => {
+
   const dispatch = useDispatch();
 
-  const { register, unregister } = useActionBus();
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const { error } = useError();
@@ -85,6 +81,20 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsEr
     setIsNewAddress(true);
     const isAddressValid = formattedAddress.length > 0;
     conditionNeedRef.current = isAddressValid;
+    setIsValidAddress(false);
+    if(trimmedText.length > 0){
+      setIsValidAddress(true);
+      const location = {
+        address: trimmedText,
+        latitude: Coords.lat ?? 0,
+        longitude: Coords.lng ?? 0,
+        postalCode: (postalCode as { postalCode: string }).postalCode || "",
+      } as LocationType;
+      setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as IActivity);
+      setCurrentActivitySwitch({ ...currentActivitySwitch, butLoc: 'Address', conditionNeedLoc: true });
+    }else{
+      //
+    }
     setConditionNeed(isAddressValid);
   };
 
@@ -96,73 +106,22 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsEr
     conditionNeedRef.current = cleanedText.length > 0;
     metroStationRef.current = cleanedText;
     setMetroStation(cleanedText);
+    setCurrentActivity({ ...currentActivity, metroStation: text } as IActivity);
   };
 
   const handleSwitchChange = (value: boolean) => {
     setSwitchMetroBtn(value);
+    setCurrentActivitySwitch({ ...currentActivitySwitch, switchMetroBtn: value });
     conditionNeedRef.current = value ? metroStation.length > 0 : address.length > 0;
   };
-
-  const validateConditionNeed = (): boolean => {
-    if (!address) {
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonAddressErrorMessage);
-      setIsError(true);
-      return false;
-    }
-    if (switchMetroBtn && metroStation.length === 0) {
-      showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonStandardActivityChooseAddressScreen.JsonMetroErrorMessage);
-      setIsError(true);
-      return false;
-    }
-    return true;
-  };
-
-  useEffect(() => {
-    setIsValidAddress(conditionNeed);
-  }, [setIsValidAddress, conditionNeed]);
 
   const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
-  const saveCurrentActivity = () => {
-    const location = {
-      address,
-      latitude: Coords.lat ?? 0,
-      longitude: Coords.lng ?? 0,
-      postalCode: (postalCode as { postalCode: string }).postalCode || "",
-    } as LocationType;
-    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '', metroStation: switchMetroBtn ? metroStation : '' } as IActivity);
-    setCurrentActivitySwitch({ switchMetroBtn, butLoc: 'Address', conditionNeedLoc: true });
-  }
-
-  const handleNextStep = () => {
-    if (!validateConditionNeed()) return;
-    setIsValidAddress(true);
-    saveCurrentActivity();
-    setHeaderTitle(translations.JsonDrawerNavMenu.JsonManageParticipation);
-  };
-
-  const showErrorInHeader = (errorMessage: string) => {
-    navigation.setOptions({
-      headerTitle: () => (
-        <Text style={{ fontSize: 20, color: 'white', fontWeight: 'bold', flexWrap: 'wrap', textAlign: 'center' }}>{errorMessage}</Text>
-      ),
-      headerStyle: { backgroundColor: 'red' },
-      headerLeft: false,
-    });
-  };
-
-      // Rendre 'handleNextStep()' déclenchable par le parent 
-  const latestValidationRef = useRef<() => void>(() => null);
-  latestValidationRef.current = handleNextStep;
-
-  useEffect(() => {
-    const id = 'CreateActivityAdresseDesktopScreen'; // même id que celui utilisé dans le parent
-    register(id, () => latestValidationRef.current());
-    return () => unregister(id);
-  }, [register, unregister]);
-  
+  useEffect(()=>{
+    if(!!currentActivity.location === true) setIsValidAddress(true);
+  },[])
 
   return (
     <View style={styles.container}>
@@ -185,6 +144,19 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsEr
                   setAddress(formatted);
                   setQuery(formatted);
                   setConditionNeed(formatted.length > 0);
+                  if(formatted.length > 0){
+                    setIsValidAddress(true);
+                    const location = {
+                      address: formatted,
+                      latitude: Coords.lat ?? 0,
+                      longitude: Coords.lng ?? 0,
+                      postalCode: (postalCode as { postalCode: string }).postalCode || "",
+                    } as LocationType;
+                    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as IActivity);
+                    setCurrentActivitySwitch({ ...currentActivitySwitch, butLoc: 'Address', conditionNeedLoc: true });
+                  }else{
+                    //
+                  }
               }}
               // Ajout temporaire des props manquantes avec des valeurs neutres :
               googleUrl={{ url: '' }}
@@ -229,13 +201,6 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsEr
           <TextInputCustomComponent placeholderText="add your metro station" value={metroStation} handleTextChange={handleMetroChange} />
         </View>
       )}
-      {/*
-      <BottomWhiteNavigator
-        items={[
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonPreviousButton, onPress: handlePrevStep },
-          { label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton, onPress: handleNextStep, disabled: !conditionNeed },
-        ]}
-      />*/}
     </View>
   );
 };

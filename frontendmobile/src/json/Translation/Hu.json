@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Könyvtár"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Klasszikus aktivitás létrehozása",
+      "JsonManageInviteActivity": "Résztvevők kezelése vagy több ember meghívása",
+      "JsonDescriptionTopicActivity": "Aktivitás leírása és témák",
+      "JsonDescriptionMeeting": "Írja le a találkozóját",
+      "JsonTextTopPicture": "Testreszabhatja eseményét borítófotóval, de szükség esetén használjon automatikus illusztrációt a témája alapján",
       "JsonTitleActivity": "Tevékenység",
       "JsonSwipeDownForMoreInfos": "További információért görgessen le",
       "JsonPoints": "Pont",

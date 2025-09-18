@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Biblioteka"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Sukurti klasikinę veiklą",
+      "JsonManageInviteActivity": "Valdykite dalyvius arba pakvieskite daugiau žmonių",
+      "JsonDescriptionTopicActivity": "Veiklos aprašymas ir temos",
+      "JsonDescriptionMeeting": "Aprašykite savo susitikimą",
+      "JsonTextTopPicture": "Pritaikykite savo renginį su viršelio nuotrauka, tačiau jei reikia, naudokite automatinį iliustravimą pagal jūsų temą",
       "JsonTitleActivity": "Veikla",
       "JsonSwipeDownForMoreInfos": "Slinkite žemyn, kad gautumėte daugiau informacijos",
       "JsonPoints": "Taškai",

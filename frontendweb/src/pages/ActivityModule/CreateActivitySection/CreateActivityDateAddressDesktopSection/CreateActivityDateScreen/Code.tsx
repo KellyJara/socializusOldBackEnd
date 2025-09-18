@@ -1,8 +1,8 @@
 // 🇫🇷 Cette page affiche l'étape 1 pour modifier une activité(FrameFigma031)
 // 🇬🇧 This page displays the first step to Create an activity(FrameFigma031)
-import React, { useState, useRef, useEffect, Dispatch } from 'react';
+import React, { useState, useRef, useEffect, Dispatch, useMemo } from 'react';
 import { View, Text, Pressable, Modal, TouchableWithoutFeedback } from 'react-native';
-import { useNavigation, useFocusEffect  } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 // 🇫🇷 import components
 import SwitchBtn from '../../../../../components/ButtonSection/SwitchButton/Code';
@@ -28,7 +28,6 @@ import { userServices } from '../../../../../services/user/UserServices';
 import IUser from '../../../../../types/User/IUser';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import  SuccesModal  from "../../../../../components/ModalPopUpModule/ModalSection/SuccesModal/Code";
-import { useActionBus } from '../../../../../../src/contexts/CreateActivityStep1Context';
 
 
 // 🇫🇷 Importation des styles en fonction de la plateforme
@@ -48,41 +47,63 @@ const CreateActivityDateScreen = ({ setHeaderTitle, setIsValidDate }: Props) => 
   const [activities, setActivities] = useState<IActivity[]>([]);
   const [_activitiesOrganised, setActivitiesOrganised] = useState<IActivity[]>([]);
   const [userUpdate, setUserUpdate] = useState<IUser>();
-  const { register, unregister } = useActionBus();
-
-  const fetchActivities = async () => {
-    try {
-      const currentUserId = user?._id;
-      if (!currentUserId) {
-        console.error("User ID is null or undefined.");
-        return;
-      }
-
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
-
-      const activityData = await ActivityServices.getActivities(currentUserId,isAdmin);
-      if (!activityData) return;
-
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) =>
-        new Date(activity.date) >= new Date()
-      );
-
-      setActivities(upcoming);
-    } catch (error) {
-      if (error instanceof TypeError && error.message === 'Network request failed') {
-        console.error("Network request failed:", error);
-      } else {
-        console.error("Error fetching activities:", error);
-      }
-    }
-  };
-
   useEffect(() => {
-    fetchActivities();
-  }, []);
+    const fetchActivitiesData = async () => {
+      try {
+        const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser");
+        
+        // Récupérer les activités
+        const activityData = await ActivityServices.getActivities(user._id, isAdmin);
+        if (!activityData) return;
 
-     const [isAdded, setIsAdded] = useState(false);
-     const [showSuccesModal, setShowSuccesModal] = useState(false);
+        // Récupérer les activités organisées par l'utilisateur
+        const userOrganisedActivities = activityData.userOrganisedActivities;
+        setActivitiesOrganised(userOrganisedActivities);
+        const activityCount = userOrganisedActivities.length;
+        setActivityCount(activityCount);
+
+        // Récupérer les activités auxquelles l'utilisateur a assisté
+        const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) =>
+          new Date(activity.date) >= new Date()
+        );
+        setActivities(upcoming);
+
+        // Récupérer les informations utilisateur mises à jour
+        const userFetch = await userServices.getUserById(user._id);
+        if (!userFetch) throw new Error('User not found');
+        setUserUpdate(userFetch);
+
+        // Afficher le modal si le téléphone ou la date de naissance est manquant et que l'utilisateur a participé à 5 activités ou plus
+        console.log(`${activityCount} Nombre d'activités organisées par ${user.userName}`);
+        if (!user.phone || (!user.dateOfBirth && activityCount === 4)) {
+          toggleCompleteModal();
+        }
+
+        // Vérifier l'élément 'isAdded' dans AsyncStorage et effectuer des actions en fonction de la valeur
+        const value = await AsyncStorage.getItem('isAdded');
+        if (value === 'true') {
+          await AsyncStorage.setItem('isAdded', 'false');
+        } else {
+          console.log(value, 'User has not added this activity yet.');
+        }
+
+        // Vérifier certaines conditions spécifiques pour déclencher le modal
+        if (value !== 'true' && (activityCount === 9 || activityCount === 14 || activityCount === 19)) {
+          await AsyncStorage.setItem('action', JSON.stringify("createActivity"));
+          toggleCompleteModal();
+          return;
+        }
+
+      } catch (error) {
+        console.error("Erreur lors de la récupération des activités :", error);
+      }
+    };
+
+    fetchActivitiesData(); // Appeler la fonction fusionnée
+
+  }, [user]);  // Déclenche uniquement si `user` change
+
+    const [showSuccesModal, setShowSuccesModal] = useState(false);
 
       // 🇫🇷 Permet de vérifier si l'utilisateur a rempli la section « À propos de moi » dans l'écran de modification du profil.
     // 🇬🇧 Used to check if the user has completed the "About Me" section in the profile editing screen.
@@ -93,7 +114,6 @@ const CreateActivityDateScreen = ({ setHeaderTitle, setIsValidDate }: Props) => 
           const value = await AsyncStorage.getItem('isAdded');
           if (value === 'true') {
             setShowSuccesModal(true);
-            setIsAdded(true);
           }
         } catch (error) {
           console.error('Error reading isAdded from AsyncStorage:', error);
@@ -174,66 +194,13 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const [activityCount, setActivityCount] = useState(0);
 
   useEffect(() => {
-  const fetchActivities = async () => {
-    try {
-        const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
-
-        const activityData = await ActivityServices.getActivities(user._id, isAdmin);
-        if (!activityData) return;
-
-      const userActivities = activityData.userOrganisedActivities;
-      setActivitiesOrganised(userActivities);
-      const cpt = userActivities.length;
-      setActivityCount(cpt);
-
-       const userFetch = await userServices.getUserById(user._id);
-                      if (!userFetch) throw new Error('User not found');
-      
-                      setUserUpdate(userFetch);
-
-      // 🇫🇷 Affiche le modal si le téléphone n'est pas renseigné ou si la date de naissance n'est pas renseignée et que l'utilisateur participe à 5 activités ou plus.
-      // 🇬🇧 Show the modal if the phone is missing or if the birth date is missing and the user participates in 5 or more activities.
-      console.log(`${cpt} Nombre d'activités organisées par ${user.userName}`);
-      if (!user.phone || (!user.dateOfBirth && cpt === 4)) {
-        toggleCompleteModal();
-      }
-      const value = await AsyncStorage.getItem('isAdded');
-                    if (value === 'true') {
-                        setIsAdded(true);
-                         await AsyncStorage.setItem('isAdded', 'false');
-                  
-                    } else {
-                        console.log(value,'User has not added this activity yet.Laaaaaaaaaaaaaaaaaaaaaaaa');
-                    }
-
-      
-                if (value !== 'true' && ((cpt === 9 || cpt === 14 || cpt === 19))) {
-                    await AsyncStorage.setItem('action', JSON.stringify("createActivity"));
-
-                toggleCompleteModal();
-                return;
-                }
-
-     
-    } catch (error) {
-      console.error("Erreur lors de la récupération des activités :", error);
-    }
-  };
-
-  fetchActivities();
-}, [user]);
-
-
-
-
-  useEffect(() => {
     console.log("selectedDate",selectedDate);
   }, [selectedDate]);
 
   const handleQuestionPress = (option: string) => {
     setSelectedQuestion(option);
     setHeaderTitle(option);
-    setCurrentActivity({ ...currentActivity, createAtivityType: option } as IActivity);
+    setCurrentActivity({ ...currentActivity, createActivityType: option } as IActivity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement de l'option de la validation des participants
@@ -255,15 +222,21 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const handleDateChange = (date: Date) => {
     // 🇫🇷 Crée une nouvelle date pour le jour suivant
     // 🇬🇧 Creates a new date for the next day
+
     const nextDay = new Date(date);
     nextDay.setDate(nextDay.getDate() + 1);
   
   
     setSelectedDate(date);
-    
+    const activityDate = new Date(nextDay.toISOString()) 
+    activityDate.setHours(activityDate.getHours()-2);
+    //Message d'erreur à mettre
+    if(activityDate <= new Date()) {conditionNeedRef.current = false; setIsValidDate(false); return;}
+    setIsValidDate(true);
     // 🇫🇷 Mettre à jour l'état currentActivityDate
     // 🇬🇧 Update the currentActivityDate state
     setCurrentActivityDate({
+      ...currentActivityDate,
       date: nextDay.toISOString(),
       endTime: '', 
       selectedDate: date.toString(),
@@ -272,11 +245,15 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       _id: ''
     });
     console.log("current Date is", currentActivityDate);
-  
+    console.log('element user',user._id)
     // 🇫🇷 Mettre à jour l'état de currentActivity avec startTime basé sur la nouvelle date
     // 🇬🇧 Update the state of currentActivity with startTime based on the new date
     setCurrentActivity({
       ...currentActivity,
+      author: user._id,
+      attendees: [user._id],
+      createActivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
+      attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
       date: nextDay.toISOString(),
       startTime: { hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() }, // 🇫🇷 Si switchBtn est activé, on met à jour startTime, sinon on garde la valeur de startTime // 🇬🇧 If switchBtn is activated, we update startTime, otherwise we keep the value of startTime
     } as IActivity);
@@ -284,7 +261,8 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
     setStartTime({ hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() });
     
     conditionNeedRef.current = true;
-    resetHeader();
+    //if (!valideDate(nextDay.toISOString(), { hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() }, endTime)) conditionNeedRef.current = false;
+    //resetHeader();
   };
   
 
@@ -402,83 +380,44 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   
     // 🇫🇷 Fonction pour gérer la sélection de l'heure de fin
     // 🇬🇧 Function to handle end time selection
-    const handleEndTimeSelected = (time: { hour: number, minute: number }) => {
-      if (selectedDate) {
-        const newEndDate = new Date(selectedDate);
-    
-        // 🇫🇷 Si l'heure de fin est avant l'heure de départ, on ajoute 1 jour à la date de fin
-        // 🇬🇧 If the end time is before the start time, 1 day is added to the end date
-        if (time.hour < selectedDate.getHours() || (time.hour === selectedDate.getHours() && time.minute < selectedDate.getMinutes())) {
-          newEndDate.setDate(newEndDate.getDate() + 1);
-        }
-    
-        // 🇫🇷 Mise à jour de la date et de l'heure de fin
-        // 🇬🇧 Update end date and time
-        newEndDate.setHours(time.hour);
-        newEndDate.setMinutes(time.minute);
-    
-        // 🇫🇷 Mise à jour des états endDate et endTime
-        // 🇬🇧 Update of states of enDate and endTime
-        setEndDate(newEndDate); // 🇫🇷 Mettre à jour l'état endDate, 🇬🇧 Update state of endDate
-        setEndTime(time); // 🇫🇷 Mettre à jour l'état endTime avec l'heure sélectionnée, 🇬🇧 Update endTime with selected time
-    
-        // 🇫🇷 mise à jour de currentActivity 
-        setCurrentActivity({
-          ...currentActivity,
-          endDate: newEndDate.toISOString(), 
-          endTime: { hour: time.hour, minute: time.minute }, 
-        } as IActivity);
-    
-        conditionNeedRef.current = true;
-      }
-    };
-        
-    // 🇫🇷 Fonction pour gérer les erreurs
-    // 🇬🇧 Function to manage errors
-    function validateConditionNeed() {
-      // 🇫🇷 On convertit en minute pour pouvoir faire la comparaison entre l'heure de début et l'heure de fin
-      // 🇬🇧 We convert to minutes in order to make the comparison between startTime and endTime
-      const startTimeInMinutes = startTime.hour * 60 + startTime.minute;
-      const endTimeInMinutes = endTime.hour * 60 + endTime.minute;
-      if (!currentActivity.date) { // 🇫🇷 Test si date null, 🇬🇧 Test if date null
-        console.log('currentActivity.date null',currentActivity.date);
-        setIsError(true);
-        conditionNeedRef.current = false;
-        showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonDateErrorMessage)
-        return false;
-      } else if (currentActivitySwitch.switchBtn && endTime.hour === 0 && endTime.minute === 0) { // 🇫🇷 Test si endTime null, 🇬🇧 Test if endTime null
-        console.log('endTime null',endTime.hour === 0 && endTime.minute === 0);
-        setIsError(true);
-        conditionNeedRef.current = false;
-        showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonAddActivityEnd)
-        return false;
-      } else if (!valideDate(currentActivity.date, startTime, endTime)) {
-        setIsError(true);
-        conditionNeedRef.current = false;
-        showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonConflictOfActivityErrorMessage)
-        return false;
-      } else if (datePassed()) {
-        setIsError(true);
-        conditionNeedRef.current = false;
-        showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonDatePassedErrorMessage);
-        return false;
-      }else if (currentActivity?.endTime && endTimeInMinutes <= startTimeInMinutes) { // 🇫🇷 Test si l'heure de fin est supérieure à l'heure de début, 🇬🇧 Test if endTime is superior to startTime
-        setIsError(true);
-        setShowDateConfirmationModal(true);
-        if (endDateSuperiortoStartdate === false){
-          console.log('endDateSuperiortoStartdate === false');
-          return false;
-          }
-        else
-          return true;
-      }
-      
-      setIsError(false);
-      conditionNeedRef.current = true;
-      return true
-    };
+  const handleEndTimeSelected = (time: { hour: number; minute: number }) => {
+    // Besoin d’une date de base pour ancrer endDate
+    const dateStr = currentActivity?.date ?? '';
+    if (!selectedDate || !dateStr) {
+      setEndTime(time);
+      return;
+    }
 
-    const navigation = useNavigation();
+    // Construire la vraie endDate à partir de selectedDate
+    const newEndDate = new Date(selectedDate);
+
+    // Si l'heure de fin < heure de début (même jour), passer au lendemain
+    const startH = selectedDate.getHours();
+    const startM = selectedDate.getMinutes();
+    if (time.hour < startH || (time.hour === startH && time.minute < startM)) {
+      newEndDate.setDate(newEndDate.getDate() + 1);
+    }
+    newEndDate.setHours(time.hour, time.minute, 0, 0);
+
+    // MAJ des états (avec les valeurs calculées ci-dessus)
+    setEndDate(newEndDate);
+    setEndTime(time);
+    setCurrentActivity({
+      ...currentActivity,
+      endDate: newEndDate.toISOString(),
+      endTime: { hour: time.hour, minute: time.minute },
+    } as IActivity);
+
+    conditionNeedRef.current = true;
+
+    const needsEnd   = !!currentActivitySwitch?.switchBtn;
+    const startMin   = (startTime?.hour ?? 0) * 60 + (startTime?.minute ?? 0);
+    const endMin     = time.hour * 60 + time.minute;
+    // Ouvrir la modale si fin <= début et pas encore “confirmé lendemain”
+    if (needsEnd && endMin <= startMin && !endDateSuperiortoStartdate) {
+      setShowDateConfirmationModal(true);
+    }
+  };
 
   //🇫🇷 Permet de gérer l'affichage des erreurs
   const [isError, setIsError] = useState<boolean>(false);
@@ -490,70 +429,6 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           setIsError(false);
       }, 10);        
   };
-
-  const showErrorInHeader = (errorMessage: string) => {
-    navigation.setOptions({
-          headerTitle: () => (
-              <Text
-                style={{
-                  fontSize: 20, 
-                  color: 'white',
-                  fontWeight:'bold',
-                  flexWrap: 'wrap', 
-                  textAlign:'center',
-                }}
-              >
-                {errorMessage}
-              </Text>
-            ),
-        headerStyle: { backgroundColor: 'red' },
-        headerLeft: false,
-      });
-  };
-
-
-
-  // 🇫🇷 Si isValid est true on peut passer à l'étape d'après
-  // 🇬🇧 if isValid is true then we can go to the next step
-  const handleNextStep = () => {
-    console.log("current Activity",currentActivity);
-    console.log("current Activity date",currentActivity.date);
-    if (validateConditionNeed()) {
-      if (currentActivityDate.switchBtn === false) {
-        // 🇫🇷 Si le switch est désactivé
-        // 🇬🇧 if the switch is deactivated
-        const { endTime, ...rest } = currentActivity; // 🇫🇷 On enlève endTime de currentActivity, 🇬🇧 We remove endTime from currentActivity
-        setCurrentActivity({ ...rest } as IActivity);
-        const { endTime: endTime2, ...restDate } = currentActivityDate; // 🇫🇷 On enlève endTime de currentActivityDate, 🇬🇧 We remove endTime from currentActivityDate
-        setCurrentActivityDate({
-          ...restDate,
-          endTime: ''
-        });
-        console.log('current activity date after handling next step', currentActivityDate);
-      };
-      setCurrentActivity({
-        ...currentActivity,
-        author: user._id,
-        attendees: [user._id],
-        addressOnlyForAttendees : switchBtn1,
-        createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
-        attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
-      } as IActivity);
-      setCurrentActivitySwitch({
-        ...currentActivitySwitch,
-        switchBtn: switchBtn,
-        switchBtn1: switchBtn1,
-        switchBtn2: switchBtn2,
-        butLoc: currentActivitySwitch.butLoc ? currentActivitySwitch.butLoc : 'Address',
-      })
-      setIsError(false);
-      setHeaderTitle(`Activity ${currentActivitySwitch.butLoc ? currentActivitySwitch.butLoc : 'Address'}`);
-        ; // 🇫🇷 Passer à l'étape suivante, 🇬🇧 Go to the next step
-    } else {
-      return
-    }
-  };
-
   const openModal = () => {
     setShowModal(true);
     setTimeout(() => {
@@ -562,36 +437,41 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
     }, 1500);
   };
 
-  const validation = () => {
-    if (!conditionNeedRef.current || !currentActivity.date || !valideDate(currentActivity.date, startTime, endTime) || datePassed()){
-      // nothing for now
-    }else {
-      if (
-        !user.phone || 
-        (activityCount === 4 && !user.dateOfBirth) || (!isAdded && (activityCount === 9 || 
-        activityCount === 14 || 
-        activityCount === 19))
-      ){
-        toggleCompleteModal(); 
-      } else {
-        handleNextStep(); 
-      }
-    }
-  }
-
-    // Rendre 'validation()' déclenchable par le parent 
-  const latestValidationRef = useRef<() => void>(() => null);
-  latestValidationRef.current = validation;
-
-  useEffect(() => {
-    const id = 'CreateActivityDateScreen'; // même id que celui utilisé dans le parent
-    register(id, () => latestValidationRef.current());
-    return () => unregister(id);
-  }, [register, unregister]);
-  
   useEffect(()=>{
-    setIsValidDate(!(!conditionNeedRef.current || !currentActivity.date || !valideDate(currentActivity.date, startTime, endTime) || datePassed()));
-  },[conditionNeedRef.current, currentActivity.date, startTime, endTime, datePassed(), setIsValidDate])
+    if(!!currentActivity?.date === true) setIsValidDate(true);
+
+  },[])
+
+  const endTimeText = useMemo(() => {
+    const dateStr = currentActivity?.date;
+    if (!dateStr) return '';
+
+    if (!valideDate(dateStr, startTime, endTime)) {
+      return 'Date non valide';
+    }
+
+    const startMin = startTime.hour * 60 + startTime.minute;
+    const endMin   = endTime.hour   * 60 + endTime.minute;
+
+    // Si heure de fin requise et fin <= début sans confirmation "lendemain"
+    if (currentActivitySwitch?.switchBtn && endMin <= startMin && !endDateSuperiortoStartdate) {
+      return 'Date de fin inférieure à la date de début';
+    }
+
+    const h = currentActivity?.endTime?.hour;
+    const m = currentActivity?.endTime?.minute;
+    return (h != null && m != null)
+      ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`
+      : '___: __';
+  }, [
+    currentActivity?.date,
+    currentActivity?.endTime?.hour,
+    currentActivity?.endTime?.minute,
+    startTime.hour, startTime.minute,
+    endTime.hour, endTime.minute,
+    currentActivitySwitch?.switchBtn,
+    endDateSuperiortoStartdate,
+  ]);
 
   return (
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>
@@ -605,17 +485,31 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             </View>
           </Modal>
           : null}
-        {!!showDateConfirmationModal && (
+        {showDateConfirmationModal && (
         <ActivityDateConfirmationModal
             onClose={() => setShowDateConfirmationModal(false)}
             onConfirm={() => {
+              console.log('element user',user._id)
+              console.log('curent activity : ', currentActivity?.createActivityType)
               setendDateSuperiortoStartdate(true);
               // handleNextStep();
+              if (currentActivityDate.switchBtn === false) {
+                // 🇫🇷 Si le switch est désactivé
+                // 🇬🇧 if the switch is deactivated
+                const { endTime, ...rest } = currentActivity; // 🇫🇷 On enlève endTime de currentActivity, 🇬🇧 We remove endTime from currentActivity
+                setCurrentActivity({ ...rest } as IActivity);
+                const { endTime: endTime2, ...restDate } = currentActivityDate; // 🇫🇷 On enlève endTime de currentActivityDate, 🇬🇧 We remove endTime from currentActivityDate
+                setCurrentActivityDate({
+                  ...restDate,
+                  endTime: ''
+                });
+                console.log('current activity date after handling next step', currentActivityDate);
+              };
               setCurrentActivity({
                 ...currentActivity,
                 author: user._id,
                 attendees: [user._id],
-                createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
+                createActivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
                 attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
               } as IActivity);
               setCurrentActivitySwitch({
@@ -628,9 +522,11 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
               setIsError(false);
               setHeaderTitle(`Activity ${currentActivitySwitch.butLoc ? currentActivitySwitch.butLoc : 'Address'}`);
                 ; // 🇫🇷 Passer à l'étape suivante, 🇬🇧 Go to the next step
-                    } } visible={true}              
-            />
-            )}
+              setShowDateConfirmationModal(false);      
+            } } 
+            visible={showDateConfirmationModal}              
+          />
+          )}
         <View style={styles.content}>
           <View style={styles.textTitleOne}>
             <Text style={styles.textTitleOne}>
@@ -674,7 +570,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             <View style={styles.dateContainer}>
               <Pressable onPress={() => setIsTimePickerOpen(true)}>
                 <Text style={styles.textbtn}>
-                  <Text>{currentActivity?.endTime?.hour ? `${currentActivity?.endTime.hour}:${currentActivity?.endTime.minute}` : '___: __'}</Text>
+                  <Text>{endTimeText}</Text>
                 </Text>              
               </Pressable>
               <TimePicker
@@ -727,27 +623,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             </Pressable>
           </View>
         </View>
-        {/*<BottomWhiteNavigator 
-        items={[
-          {
-            label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton,
-            onPress: () => {
-              if (
-                  !user.phone || 
-                  (activityCount === 4 && !user.dateOfBirth) || (!isAdded && (activityCount === 9 || 
-                  activityCount === 14 || 
-                  activityCount === 19))
-                  
-                ){
-                toggleCompleteModal(); 
-              } else {
-                handleNextStep(); 
-              }
-            },
-            disabled: !conditionNeedRef.current || !title || !currentActivity.date || !valideDate(currentActivity.date, startTime, endTime) || datePassed()
-          },
-        ]}
-      />*/}
+
         {/* 🇫🇷 Ce modal s'affiche pour compléter le profil secret de l'utilisateur afin qu'il puisse créer une activité.
         🇬🇧 This modal appears to complete the user's secret profile so they can create an activity. */}
         <CompleteProfileScreen onClose={toggleCompleteModal} isVisible={showCompleteModal} userFriendId= {user._id} action="createActivity" phone={!user.phone} dateOfBirth={(userUpdate?.activities?.length ?? 0) === 4 && !userUpdate?.dateOfBirth} moreAboutYou={activityCount === 9 || activityCount === 14 || activityCount === 19} />  
