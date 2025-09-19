@@ -28,11 +28,19 @@ import {useError} from '../../../contexts/ErrorContext';
 import IActivity from '../../../types/Activity/IActivity';
 import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
+import { StackNavigationProp } from '@react-navigation/stack';
+import {LoggedInStackParamList} from '../../../navigation/Navigator';
 //import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
 import {desktopStyles} from './Styles/StyleDesktop';
 
-const CreateActivityScreen = () => {
-  const navigation = useNavigation<NavigationProp<ParamListBase>>();
+type MyScreenNavigationProp = StackNavigationProp<LoggedInStackParamList, 'Activity'>;
+interface Props {
+  // Define any props if needed CreateActivity
+  navigation: MyScreenNavigationProp;
+};
+
+const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
+  const navigations = useNavigation<NavigationProp<ParamListBase>>();
   //const {users}= useUser();
   const {user} = useSelector((state: RootState) => state.user);
   const {setError} = useError();
@@ -70,6 +78,11 @@ const CreateActivityScreen = () => {
         ...data,
       }),
     );
+  };
+
+  const navigateToCalendar = () => {
+    // Utilisation de `replace` après avoir effectué l'action
+    navigation.replace('CalendarResponsive');
   };
 
   const resetSteps = () => {
@@ -119,7 +132,7 @@ const CreateActivityScreen = () => {
     }); // Réinitialisez l'activité actuelle
     setError('');
     // Réinitialisez toutes les autres valeurs que vous devez réinitialiser
-    navigation.goBack(); // Retournez à l'écran d'accueil avec les activités
+    navigations.goBack(); // Retournez à l'écran d'accueil avec les activités
   };
 
   const defaultTitle = 'Create Activity';
@@ -302,7 +315,7 @@ const CreateActivityScreen = () => {
   }, []);
 */
   useLayoutEffect(() => {
-    navigation.setOptions({
+    navigations.setOptions({
       headerLeft: () => (
         <TouchableOpacity onPress={resetSteps} style={{marginLeft: 15}}>
           <Vectors.Exit />
@@ -313,7 +326,7 @@ const CreateActivityScreen = () => {
       headerTintColor: 'white',
       headerTitleStyle: {fontWeight: 'bold', fontSize: 20},
     });
-  }, [navigation, step, headerTitle]);
+  }, [navigations, step, headerTitle]);
 
   const renderStep = () => {
     switch (step) {
@@ -403,7 +416,7 @@ const CreateActivityScreen = () => {
             <CreateActivityManageInviteScreen onNextStep={onNextStep2} onPrevStep={onPrevStep2} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople} setUseInviteMorePeople={setUseInviteMorePeople}/>
         );
       case 3:
-        return  (<CreateActivityTopicDescriptionScreen onPrevStep={onPrevStep2} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle}/>);
+        return  (<CreateActivityTopicDescriptionScreen onPrevStep={onPrevStep2} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} navigateToCalendar={navigateToCalendar} />);
         default:
         return null;
     }

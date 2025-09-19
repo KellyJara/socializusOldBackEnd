@@ -12,7 +12,7 @@ import CreateActivityInviteScreen from '../CreateActivityManageInviteDesktopSect
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
 
 type Props = CreateActivityManageInviteScreenProps & {
-  setUseInviteMorePeople?: React.Dispatch<React.SetStateAction<boolean>>;
+  setUseInviteMorePeople? : React.Dispatch<React.SetStateAction<boolean>> ;
   useInviteMorePeople?: boolean;
 };
 
@@ -21,7 +21,7 @@ const CreateActivityManageInviteScreen = ({
   onPrevStep,
   setHeaderTitle,
   useInviteMorePeople = false,
-  setUseInviteMorePeople = ()=>null,
+  setUseInviteMorePeople = () => { '' },
 }: Props) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const [isValidTicket, setIsValidTicket] = useState<boolean>(true);
@@ -34,10 +34,10 @@ const CreateActivityManageInviteScreen = ({
       setIsHeaderTitle(true);
       setTitleManageInviteMore(translations.JsonActivityPages.JsonActivityManagement.JsonGeneralOptionsScreen.JsonTicketingLinkErrorMessage); 
       setInterval(() => {
-        // Logique à exécuter toutes les 10 secondes
+        // Logique à exécuter toutes les 7 secondes
         setTitleManageInviteMore(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);
         setIsHeaderTitle(false);
-      }, 7000); // 10000 ms = 7 secondes   
+      }, 7000); // 7000 ms = 7 secondes
       return;
     }
       onNextStep();

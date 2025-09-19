@@ -17,7 +17,6 @@ const Web = StyleSheet.create({
   bande:{
     width: '100%',
     height: 45,
-    backgroundColor: '#59C09B',
     justifyContent: 'center',
     alignItems: 'center'
   },

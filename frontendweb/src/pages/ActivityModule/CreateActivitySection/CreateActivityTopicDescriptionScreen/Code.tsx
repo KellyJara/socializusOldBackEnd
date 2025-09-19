@@ -7,7 +7,7 @@ import Web from './Styles/Web';
 import { useSelector, useDispatch } from 'react-redux';
 import {nanoid} from '@reduxjs/toolkit';
 
-import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
+//import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
 import { RootState } from '../../../../redux/Store';
 import { CreateActivityTopicDescriptionScreenProps } from '../../../../types/Activity/CreateActivityTypes';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
@@ -20,14 +20,21 @@ import IActivity from '../../../../types/Activity/IActivity';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activities/AtivitiesSlice';
 import IUser from '../../../../types/User/IUser';
 
-const CreateActivityTopicDescriptionScreen = ({ onPrevStep }: CreateActivityTopicDescriptionScreenProps) => {
+//navigateToCalendar
+type Props = CreateActivityTopicDescriptionScreenProps & {
+  navigateToCalendar: () => void;
+};
+
+const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }: Props) => {
 
   const { translations } = useSelector((state: RootState) => state.language);
   const [isDescription1, setIsDescription1] = useState<boolean>(false);
   const [isDescription2, setIsDescription2] = useState<boolean>(false);
   const [isTopic, setIsTopic] = useState<boolean>(false);
   const [isPhoto, setIsPhoto] = useState<boolean>(false);
-  const navigation = useNavigation<NavigationProp<ParamListBase>>();
+  const [isHeaderTitle, setIsHeaderTitle] = useState<boolean>(false);
+  const [titleDescriptionTopic, setTitleDescriptionTopic] = useState<string>(translations.JsonActivityPages.JsonActivityScreen.JsonDescriptionTopicActivity);
+  //const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const {currentActivity} = useSelector((state: RootState) => state.activities);
   const {user} = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
@@ -177,7 +184,7 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep }: CreateActivityTopi
           _id: '',
           repeatEvent: false,
         });
-        navigation.goBack();
+        navigateToCalendar();
       } else {
         console.error('Échec de la sauvegarde de l activité sur le serveur:');
       }
@@ -188,15 +195,51 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep }: CreateActivityTopi
     }
   };
   const handleNextStep = async () => {
-    if (isPhoto && isTopic && isDescription2 && isDescription1){
-      if (!activityImage){
-        //
-      } else {
-        await saveActivity();
-      }
-    }else{
-      //
+    if(!isDescription1){
+      setIsHeaderTitle(true);
+      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonDescriptionErrorMessage); 
+      setInterval(() => {
+        // Logique à exécuter toutes les 7 secondes
+        setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);
+        setIsHeaderTitle(false);
+      }, 7000); // 7000 ms = 7 secondes
+      return;
     }
+    if(!isDescription2){
+      setIsHeaderTitle(true);
+      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonDescriptionErrorMessage); 
+      setInterval(() => {
+        // Logique à exécuter toutes les 7 secondes
+        setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);
+        setIsHeaderTitle(false);
+      }, 7000); // 7000 ms = 7 secondes
+      return;
+    }
+    if(!isTopic){
+      setIsHeaderTitle(true);
+      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonChooseTopicScreen.JsonTopicErrorMessage); 
+      setInterval(() => {
+        // Logique à exécuter toutes les 10 secondes
+        setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);
+        setIsHeaderTitle(false);
+      }, 10000); // 10000 ms = 10 secondes
+      return;
+    }
+    if(!isPhoto){
+      setIsHeaderTitle(true);
+      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonImageErrorMessage); 
+      setInterval(() => {
+        // Logique à exécuter toutes les 7 secondes
+        setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);
+        setIsHeaderTitle(false);
+      }, 7000); // 7000 ms = 7 secondes
+      return;
+    }
+    if (!activityImage){
+      return;
+    }
+
+    await saveActivity();
   }
   const handlePrevStep = () => {
     onPrevStep();
@@ -205,9 +248,9 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep }: CreateActivityTopi
   return (
     <View style={Web.container}>
       <View style={Web.titleContainer}>        
-        <View style={Web.bande}>
+        <View style={{...Web.bande, backgroundColor: isHeaderTitle ? 'red' : '#59C09B'}}>
           <Text style={Web.bandeTitle}>
-            {translations.JsonActivityPages.JsonActivityScreen.JsonDescriptionTopicActivity}
+            {titleDescriptionTopic}
           </Text>
         </View>
       </View>
