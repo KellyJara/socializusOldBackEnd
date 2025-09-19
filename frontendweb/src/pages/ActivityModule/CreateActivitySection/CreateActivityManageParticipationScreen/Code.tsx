@@ -169,12 +169,6 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
       coOrganizerConditions: '',
       coOrganizerGifts: '',
     } as unknown as Activity);
-=======
->>>>>>> Stashed changes
-      coOrganizerConditions: [],
-      coOrganizerGifts: [],
-    } as unknown as IActivity);
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
     if(state){
       return;
     }

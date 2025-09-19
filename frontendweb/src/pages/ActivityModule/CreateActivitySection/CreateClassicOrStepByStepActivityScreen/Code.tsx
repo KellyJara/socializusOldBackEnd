@@ -235,15 +235,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const handleQuestionPress = (option: string) => {
     setSelectedQuestion(option);
     setHeaderTitle(option);
-<<<<<<< Updated upstream
-    setCurrentActivity({ ...currentActivity, createActivityType: option } as IActivity);
-=======
-<<<<<<< HEAD
     setCurrentActivity({ ...currentActivity, createAtivityType: option } as Activity);
-=======
-    setCurrentActivity({ ...currentActivity, createActivityType: option } as IActivity);
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
->>>>>>> Stashed changes
   };
 
   // 🇫🇷 Fonction pour gérer le changement de l'option de la validation des participants
@@ -613,11 +605,6 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
                 ...currentActivity,
                 author: user?._id,
                 title: title,
-<<<<<<< Updated upstream
-                attendees: [user._id],
-                createActivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
-=======
-<<<<<<< HEAD
                 attendees: [user?._id],
                 createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
 =======

@@ -25,9 +25,6 @@ import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
 import {Activity} from '../../../redux/Features/Activity/activityTypes';
 //import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 //import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
@@ -233,8 +230,10 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
       default:
         setStep2(1);
     }
-    if (step === 7 && user.roleApp === 'basicUser') {
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
+  };
+
+  const onPrevStep = () => {
+    if (step === 7 && user.basicInfo.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
       } else {
@@ -331,12 +330,6 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
 */
   useEffect(() => {
     setCurrentActivity({} as Activity);
-=======
->>>>>>> Stashed changes
-
-/*  useEffect(() => {
-    setCurrentActivity({} as IActivity);
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
     return () => {
       setCurrentActivity({} as Activity);
     };
