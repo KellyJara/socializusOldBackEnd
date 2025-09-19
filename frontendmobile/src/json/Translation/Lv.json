@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Bibliotēka"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Izveidot klasisku aktivitāti",
+      "JsonManageInviteActivity": "Pārvaldīt dalībniekus vai uzaicināt vairāk cilvēku",
+      "JsonDescriptionTopicActivity": "Aktivitātes apraksts un tēmas",
+      "JsonDescriptionMeeting": "Aprakstiet savu sapulci",
+      "JsonTextTopPicture": "Pielāgojiet savu pasākumu ar vāka foto, bet, ja nepieciešams, izmantojiet automātisku ilustrāciju, pamatojoties uz jūsu tēmu",
       "JsonTitleActivity": "Aktivitāte",
       "JsonSwipeDownForMoreInfos": "Ritiniet uz leju, lai iegūtu papildinformāciju",
       "JsonPoints": "Pts",

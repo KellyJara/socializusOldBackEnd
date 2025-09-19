@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Bibliotecă"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Creează o activitate clasică",
+      "JsonManageInviteActivity": "Gestionați participanții sau invitați mai mulți oameni",
+      "JsonDescriptionTopicActivity": "Descrierea activității și subiectele",
+      "JsonDescriptionMeeting": "Descrieți întâlnirea dumneavoastră",
+      "JsonTextTopPicture": "Personalizați evenimentul cu o fotografie de copertă, dar utilizați o ilustrație automată pe baza subiectului dumneavoastră, dacă este necesar",
       "JsonTitleActivity": "Activitate",
       "JsonSwipeDownForMoreInfos": "Derulați în jos pentru mai multe informații",
       "JsonPoints": "Pct.",

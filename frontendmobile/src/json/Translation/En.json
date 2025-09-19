@@ -488,6 +488,11 @@
       "JsonPickPhotoFromLibrary": "Library"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Create a classic activity",
+      "JsonManageInviteActivity": "Manage Attendees or invite more people",
+      "JsonDescriptionTopicActivity": "Activity Description and Topics",
+      "JsonDescriptionMeeting": "Describe your meeting",
+      "JsonTextTopPicture": "Customize your event with a cover photo, but use an automatic illustration based on your subject if necessary.",
       "JsonTitleActivity": "Activity",
       "JsonSwipeDownForMoreInfos": "Swipe down for more infos",
       "JsonPoints": "pts",

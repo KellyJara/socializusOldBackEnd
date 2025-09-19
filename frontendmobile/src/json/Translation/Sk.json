@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Knižnica"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Vytvoriť klasickú aktivitu",
+      "JsonManageInviteActivity": "Spravovať účastníkov alebo pozvať viac ľudí",
+      "JsonDescriptionTopicActivity": "Popis aktivity a témy",
+      "JsonDescriptionMeeting": "Popíšte svoju schôdzku",
+      "JsonTextTopPicture": "Prispôsobte svoju udalosť pomocou titulnej fotografie, ale v prípade potreby použite automatickú ilustráciu na základe vašej témy",
       "JsonTitleActivity": "Aktivita",
       "JsonSwipeDownForMoreInfos": "Posuňte zobrazenie nadol pre viac informácií",
       "JsonPoints": "Bodov",

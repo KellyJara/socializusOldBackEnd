@@ -7,8 +7,8 @@ import { StyleSheet } from 'react-native';
 const Web = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: 'column',
     justifyContent: 'flex-start',
+    width: 1100
   },
   titleContainer: {
     width: '100%',
@@ -17,12 +17,14 @@ const Web = StyleSheet.create({
   bande:{
     width: '100%',
     height: 45,
-    backgroundColor: '#59C09B',
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   bandeTitle:{
-    textAlign: 'center',
-    fontSize: 19,
+    fontWeight: 'bold',
+    fontSize: 25,
     color: '#FFF',
+    marginRight: 150
   },
   titleActivity: {
     width: '50%',

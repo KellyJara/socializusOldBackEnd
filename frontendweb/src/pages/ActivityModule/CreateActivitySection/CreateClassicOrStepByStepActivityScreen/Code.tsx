@@ -235,7 +235,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const handleQuestionPress = (option: string) => {
     setSelectedQuestion(option);
     setHeaderTitle(option);
-    setCurrentActivity({ ...currentActivity, createAtivityType: option } as IActivity);
+    setCurrentActivity({ ...currentActivity, createActivityType: option } as IActivity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement de l'option de la validation des participants
@@ -548,14 +548,13 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         });
         console.log('current activity date after handling next step', currentActivityDate);
       };
-
       setCurrentActivity({
         ...currentActivity,
         author: user._id,
         title: title,
         attendees: [user._id],
         addressOnlyForAttendees : switchBtn1,
-        createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
+        createActivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
         attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
       } as IActivity);
       setCurrentActivitySwitch({
@@ -607,7 +606,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
                 author: user._id,
                 title: title,
                 attendees: [user._id],
-                createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
+                createActivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
                 attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
               } as IActivity);
               setCurrentActivitySwitch({

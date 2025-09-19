@@ -49,8 +49,6 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   const [buyTicketsLink, setBuyTicketsLink] = useState('');
 
   const [switchBtnUnlimitted, setSwitchBtnUnlimitted] = useState(currentActivitySwitch.switchBtnUnlimitted || false);
-  //const [switchBtn3, setSwitchBtn3] = useState(currentActivitySwitch.switchBtn3 || false);
-  //const [switchBtn4, setSwitchBtn4] = useState(currentActivitySwitch.switchBtn4 || false);
   const [switchBtn5, setSwitchBtn5] = useState(currentActivitySwitch.switchBtn5 || false);
   const [switchBtn6, setSwitchBtn6] = useState(currentActivitySwitch.switchBtn6 || false);
   const [switchBtn14, setSwitchBtn14] = useState(currentActivitySwitch.switchBtn14 || false);
@@ -75,14 +73,17 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     if(!ticketing){
         setBuyTicketsLink('');
     }
-  });
+  },[ticketing]);
 
   useEffect(() => {
-    setCurrentActivity({
-      ...currentActivity,
-      attendeeLimit : 20,
-    } as IActivity);
-  },[]);
+    const patch: Partial<IActivity> = {};
+    if (currentActivity.attendeeLimit == null) patch.attendeeLimit = 20;
+    if (currentActivity.friendsNumber == null) patch.friendsNumber = 0;
+    if (Object.keys(patch).length) {
+      setCurrentActivity({ ...currentActivity, ...patch } as IActivity);
+    }
+  }, []);
+
 
   //Fonction pour gerer l'état du switch price
   const handleSwitchPrice = (state: boolean) => {
@@ -148,8 +149,8 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       requestCoOrga: !state,
-      coOrganizerConditions: '',
-      coOrganizerGifts: '',
+      coOrganizerConditions: [],
+      coOrganizerGifts: [],
     } as unknown as IActivity);
     if(state){
       return;

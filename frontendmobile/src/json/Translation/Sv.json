@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Bibliotek"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Skapa en klassisk aktivitet",
+      "JsonManageInviteActivity": "Hantera deltagare eller bjud in fler personer",
+      "JsonDescriptionTopicActivity": "Aktivitetsbeskrivning och ämnen",
+      "JsonDescriptionMeeting": "Beskriv ditt möte",
+      "JsonTextTopPicture": "Anpassa ditt evenemang med ett omslagsfoto, men använd en automatisk illustration baserat på ditt ämne om det behövs",
       "JsonTitleActivity": "Aktivitet",
       "JsonSwipeDownForMoreInfos": "Scrolla ner för mer information",
       "JsonPoints": "Pts",

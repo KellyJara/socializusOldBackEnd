@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Бібліотека"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Створити класичну активність",
+      "JsonManageInviteActivity": "Управляти учасниками або запросити більше людей",
+      "JsonDescriptionTopicActivity": "Опис активності та теми",
+      "JsonDescriptionMeeting": "Опишіть вашу зустріч",
+      "JsonTextTopPicture": "Налаштуйте вашу подію з обкладинкою, але використовуйте автоматичну ілюстрацію на основі вашої теми, якщо це необхідно",
       "JsonTitleActivity": "Діяльність",
       "JsonSwipeDownForMoreInfos": "Прокрутіть униз, щоб дізнатися більше",
       "JsonPoints": "Очок",

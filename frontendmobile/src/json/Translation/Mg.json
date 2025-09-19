@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "Trano fitahirizana"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "Mamorona hetsika klasika",
+      "JsonManageInviteActivity": "Mitantana ny mpandray anjara na manasa olona hafa",
+      "JsonDescriptionTopicActivity": "Famaritana ny hetsika sy ny lohahevitra",
+      "JsonDescriptionMeeting": "Asehoy ny fivoriana",
+      "JsonTextTopPicture": "Amboary ny hetsika amin'ny sarina ambony, fa raha ilaina dia ampiasao sary manokana mifototra amin'ny lohahevitrao",
       "JsonTitleActivity": "Asa atao",
       "JsonSwipeDownForMoreInfos": "Midina raha mila fanazavana fanampiny",
       "JsonPoints": "Pts",

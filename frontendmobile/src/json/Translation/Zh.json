@@ -487,6 +487,11 @@
       "JsonPickPhotoFromLibrary": "相册"
     },
     "JsonActivityScreen": {
+      "JsonClassicActivity": "创建经典活动",
+      "JsonManageInviteActivity": "管理参与者或邀请更多人",
+      "JsonDescriptionTopicActivity": "活动描述和主题",
+      "JsonDescriptionMeeting": "描述您的会议",
+      "JsonTextTopPicture": "用封面照片自定义您的活动，但如果需要，可以根据您的主题使用自动插图",
       "JsonTitleActivity": "活动",
       "JsonSwipeDownForMoreInfos": "向下滑动查看更多信息",
       "JsonPoints": "积分",
