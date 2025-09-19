@@ -16,16 +16,16 @@ import StylesWeb from "../NextActivitiesBoard/Styles/Web";
 
 // 🇫🇷 Importation des types et des outils Redux
 // 🇬🇧 Import types and Redux tools
-import { User } from '../../../../../types/Profile/PublicProfile/MyProfileType'
+import {User} from '../../../../../redux/featuresNew/Users/userTypes';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/featuresNew/Activity/activityTypes';
 
 // 🇫🇷 Définition des props du composant
 // 🇬🇧 Define the component props
 interface InterventionsDernieresProps {
   users: User[];
-  userActivities: IActivity[];
+  userActivities: Activity[];
 }
 
 // 🇫🇷 Récupère les bons styles selon la plateforme utilisée
@@ -46,10 +46,10 @@ const InterventionsDernieres = ({ users, userActivities }: InterventionsDerniere
   // 🇫🇷 On filtre les activités passées et on associe chaque activité à son organisateur
   // 🇬🇧 Filter past activities and associate each one with its organizer
   const activitiesWithOrganizers = userActivities
-    .filter((activity) => new Date(activity.date) < new Date())
+    .filter((activity) => new Date(activity.schedule.date) < new Date())
     .map(activity => {
-      const organizer = users.find(user => user._id === activity.author);
-      const organizerName = organizer ? organizer.firstName : "Unknown";
+      const organizer = users.find(user => user._id === activity.basicInfo.author);
+      const organizerName = organizer ? organizer.profile.firstName : "Unknown";
       return { ...activity, organizerName };
     });
 
@@ -192,9 +192,9 @@ const InterventionsDernieres = ({ users, userActivities }: InterventionsDerniere
               }}
             >
               <Text style={styles.greenBold}>
-                {activity.title.length > 17
-                  ? activity.title.substring(0, 17) + '...'
-                  : activity.title}
+                {activity.basicInfo.title.length > 17
+                  ? activity.basicInfo.title.substring(0, 17) + '...'
+                  : activity.basicInfo.title}
               </Text>
               <Text style={styles.fleche}>{'>'}</Text>
             </View>
@@ -202,7 +202,7 @@ const InterventionsDernieres = ({ users, userActivities }: InterventionsDerniere
             {/* 🇫🇷 Nombre de participants / limite */}
             {/* 🇬🇧 Number of attendees / limit */}
             <Text style={{ ...styles.column, width: 100 }}>
-              {activity.attendees?.length}/{activity.attendeeLimit}
+              {activity.social.attendees?.length}/{activity.restrictions.attendeeLimit}
             </Text>
 
             {/* 🇫🇷 Nom de l'organisateur */}

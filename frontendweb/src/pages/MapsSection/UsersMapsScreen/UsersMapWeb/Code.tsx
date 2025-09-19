@@ -18,7 +18,7 @@ import { RootState } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
 
 // Import des types
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 declare global {
   interface Window {
@@ -39,15 +39,15 @@ declare global {
 
 const MapsWebUser = () => {
   const { translations } = useSelector((state: RootState) => state.language);
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const screenWidth = Dimensions.get('window').width;
   const mapRef = useRef<HTMLDivElement>(null);
   const [scriptLoaded, setScriptLoaded] = useState(false);
-  const locationType = user.locationType || 'null';
+  const locationType = user?.profile.locationType || 'null';
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
 
-  const initialPosition = user.location?.coordinates
-    ? { lat: user.location.coordinates[1], lng: user.location.coordinates[0] }
+  const initialPosition = user?.profile.location?.coordinates
+    ? { lat: user.profile.location.coordinates[1], lng: user.profile.location.coordinates[0] }
     : { lat: 48.8566, lng: 2.3522 }; // Position par defaut a Paris
 
   useEffect(() => {
@@ -86,7 +86,7 @@ const MapsWebUser = () => {
               coordinates: [currentPosition.lng, currentPosition.lat]
             }
           };
-          await userServices.updateUser(user._id, {$set: updatedLocation});
+          await userServices.updateUser(user?._id, {$set: updatedLocation});
         } else {
           // mise a jour de la position avec un decalage aleatoire si le type de localisation est enregistrer comme approximatif
           const updatedLocation: object = {
@@ -98,7 +98,7 @@ const MapsWebUser = () => {
               ]
             }
           };
-          await userServices.updateUser(user._id, {$set: updatedLocation});
+          await userServices.updateUser(user?._id, {$set: updatedLocation});
         }
         createMap(position, true);
       },
@@ -216,19 +216,19 @@ const MapsWebUser = () => {
 
     const markers: google.maps.Marker[] = [];
 
-    allUsers
+    users
       .filter(u =>
-        u._id !== user._id // on affiche pas l'utilisateur actuel (il est affiché séparement)
-        && !u.blockList?.includes(user._id) // on affiche pas un utilisateur si l'utilisateur actuel s'est fait bloqué par lui
-        && u.location?.coordinates // Si il n'a pas de coordonnée (pour les anciens comptes, les nouveaux on toujours une coordonné lors de la création)
-        && (u.locationType === "approximate" || u.locationType === "exact") // comme les coordonnée (approximate par default)
+        u._id !== user?._id // on affiche pas l'utilisateur actuel (il est affiché séparement)
+        && !u.blockList?.includes(user?._id) // on affiche pas un utilisateur si l'utilisateur actuel s'est fait bloqué par lui
+        && u.profile.location?.coordinates // Si il n'a pas de coordonnée (pour les anciens comptes, les nouveaux on toujours une coordonné lors de la création)
+        && (u.profile.locationType === "approximate" || u.profile.locationType === "exact") // comme les coordonnée (approximate par default)
       )
-      .forEach((userItem: IUser) => {
-        const [lng, lat] = userItem.location?.coordinates as number[];
+      .forEach((userItem: User) => {
+        const [lng, lat] = userItem.profile.location?.coordinates as number[];
           const userPosition = { lat, lng };
           
           // ajuste la position avec un decalage si l'utilisateur n'est pas ami avec l'utilisateur actuel
-          if(!user.friends?.includes(userItem._id)){
+          if(!user?.social.friends?.includes(userItem._id)){
             const { latOffset, lngOffset } = getOffsetFromId(userItem._id);
             userPosition.lat += latOffset;
             userPosition.lng += lngOffset;
@@ -240,12 +240,12 @@ const MapsWebUser = () => {
             map: map,
 
             icon: {
-              url: createUserIcon(userItem.profileImage || ""),
+              url: createUserIcon(userItem.profile.mainProfileImageUrl || ""),
               scaledSize: new window.google.maps.Size(40, 40),
               origin: new window.google.maps.Point(0, 0),
               anchor: new window.google.maps.Point(20, 20),
             },
-            title: userItem.userName,
+            title: userItem.basicInfo.pseudo,
           });
 
           marker.addListener("click", () => {

@@ -10,13 +10,13 @@ import ActivityDetailsAddressBannerComponent from '../../../../components/Banner
 import ActivityDetailsAdressMap from '../../../../components/ActivitySection/ActivityDetailsAdressMap/Code';
 import Vectors from '../../../../constants/Vectors';
 import SeeMoreButton from '../../../../components/ButtonSection/SeeMoreButton/Code';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 import activityParticpate from '../../../../services/activities/ActivityParticpate';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 import {ParticipantsServices} from '../../../../services/activities/ParticipantsServices';
 import {userServices, updateUserPointsActivity} from '../../../../services/user/UserServices';
-import IActivity from '../../../../types/Activity/IActivity';
-import IUser from '../../../../types/User/IUser';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import MyModal from '../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/MyModal';
 import ActivityAddressModal from '../../../../components/ModalPopUpModule/ModalSection/ActivityAdressModal/Code';
 import ActivityDetailsDescriptionScreen from '../ActivityDetailsScreens/ActivityDetailsDescriptionScreen/Code';
@@ -35,13 +35,13 @@ const ActivityDetailsResponsive: React.FC = () => {
   const isMobile = width <= 425;
   const isTablet = width <= 768 && !isMobile;
   const {translations} = useSelector((state: RootState) => state.language);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
   if (activityView._id === undefined) navigation.navigate('CalendarResponsive');
 
-  const [activity, setActivity] = useState<IActivity | null>(null);
+  const [activity, setActivity] = useState<Activity | null>(null);
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -56,17 +56,17 @@ const ActivityDetailsResponsive: React.FC = () => {
   const [_showSuccesModal, setShowSuccesModal] = useState(false);
   const route = useRoute();
   const {showErrorInHeader} = route.params as {showErrorInHeader: (_message: string) => void};
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState<boolean>(true);
   const dispatch = useDispatch();
   const activityLocation = activityView.location ? activityView.location : undefined;
   const [_isScriptMapLoad, setIsScriptMapLoad] = useState(false);
   const [_activityCount, setActivityCount] = useState(0);
-  const [_userUpdate, setUserUpdate] = useState<IUser>();
+  const [_userUpdate, setUserUpdate] = useState<User>();
   const {newActivity, setNewActivity} = useActivityUpdate();
   const [showSeeMoreHowToFindUsModal, setShowSeeMoreHowToFindUsModal] = useState(false);
   const [showSeeMoreDescriptionModal, setShowSeeMoreDescriptionModal] = useState(false);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
 
   const authorUser = participants.find(p => p._id === activityView.author);
 
@@ -84,14 +84,14 @@ const ActivityDetailsResponsive: React.FC = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -100,8 +100,8 @@ const ActivityDetailsResponsive: React.FC = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -119,11 +119,11 @@ const ActivityDetailsResponsive: React.FC = () => {
         return;
       }
 
-      const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+      const isAdmin = user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) => new Date(activity.date) >= new Date());
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) => new Date(activity.date) >= new Date());
 
       setActivities(upcoming);
     } catch (error) {
@@ -142,7 +142,7 @@ const ActivityDetailsResponsive: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    setActivityCount(user.activities?.length ?? 0);
+    setActivityCount(user?.media.activities?.length ?? 0);
   }, [activity?._id]);
 
   useEffect(() => {
@@ -174,9 +174,9 @@ const ActivityDetailsResponsive: React.FC = () => {
   // 🇫🇷 Récupération des activitées de l'utilisateur (qui ne sont pas passé) pour ensuite voir si il y'a des conflits avec la nouvelle activité
   const userActivities = activities
     .map(event => {
-      const date = new Date(event.date);
-      const startTime = event.startTime || {hour: null, minute: null};
-      const endTime = event.endTime || {hour: null, minute: null};
+      const date = new Date(event.schedule.date);
+      const startTime = event.schedule.startTime || {hour: null, minute: null};
+      const endTime = event.schedule.endTime || {hour: null, minute: null};
       // 🇫🇷 On ne récupére que les données dont on a besoin
       return {
         date: date,
@@ -245,7 +245,7 @@ const ActivityDetailsResponsive: React.FC = () => {
   const validateContition = () => {
     if (activitiesLoading) {
       return false;
-    } else if (activityView.attendees?.includes(user._id) || valideDate()) {
+    } else if (activityView.attendees?.includes(user?._id) || valideDate()) {
       return true;
     }
     showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonConflictOfActivityErrorMessage);
@@ -255,8 +255,8 @@ const ActivityDetailsResponsive: React.FC = () => {
   // 🇫🇷 Méthode pour faire participer un utilisateur à une activité, mettre à jour ses points et lui demander de compléter son profil si nécessaire.
   // 🇬🇧 Method to register a user’s participation in an activity, update their points,and prompt them to complete their profile if required.
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -267,7 +267,7 @@ const ActivityDetailsResponsive: React.FC = () => {
         setIsAdded(true);
         await AsyncStorage.setItem('isAdded', 'false');
       }
-      const userFetch = await userServices.getUserById(user._id);
+      const userFetch = await userServices.getUserById(user?._id);
       if (!userFetch) throw new Error('User not found');
 
       setUserUpdate(userFetch);
@@ -310,7 +310,7 @@ const ActivityDetailsResponsive: React.FC = () => {
       else navigation.navigate('Online');
 
       if (!updatedActivity.attendeesValidation) {
-        await updateUserPointsActivity(user._id, 'Add');
+        await updateUserPointsActivity(user?._id, 'Add');
       }
     } catch (error) {
       console.error('Error participating in activity:', error);

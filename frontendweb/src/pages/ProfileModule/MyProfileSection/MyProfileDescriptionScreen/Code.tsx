@@ -9,7 +9,7 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 import {userServices} from '../../../../services/user/UserServices';
 import {MainRootStackParamsList} from '../../../../types/Navigation/RootStackTypes';
@@ -24,8 +24,8 @@ import ProfileMedal from '../../../../components/ProfileSection/ProfileMedal/Cod
 interface PublicProfileDescriptionScreenProps {
   userId: string;
   status: boolean;
-  user: IUser;
-  profileOwner: IUser;
+  user: User;
+  profileOwner: User;
 }
 
 import StyleDesktop from './Styles/StyleDesktop';
@@ -40,19 +40,19 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
   console.log('user', user);
   const {translations} = useSelector((state: RootState) => state.language);
   const [_userIsLiked, setUserIsLiked] = useState<boolean>(false);
-  const [userPoints, setUserPoints] = useState<number>(profileOwner.appPoints || 0);
+  const [userPoints, setUserPoints] = useState<number>(profileOwner.basicInfo.appPoints || 0);
   console.log('profileOwner', profileOwner);
   const {width} = useWindowDimensions();
   const isMobile = width <= 768;
   const styles = getStyles(isMobile);
-  const [appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+  const [appPoints, setAppPoints] = useState<number>(user?.basicInfo.appPoints ?? 0);
 
   // FR : Met à jour le state `appPoints` chaque fois que les points de l'utilisateur changent dans le store Redux.
   // EN : Updates the `appPoints` state whenever the user's points change in the Redux store.
 
   useEffect(() => {
-    setAppPoints(user.appPoints ?? 0);
-  }, [user.appPoints]);
+    setAppPoints(user?.basicInfo.appPoints ?? 0);
+  }, [user?.basicInfo.appPoints]);
   const navigation = useNavigation<NativeStackNavigationProp<MainRootStackParamsList>>();
 
   // 🇫🇷 Lors du chargement du composant, on enregistre la visite du profil et on met à jour les points du profil visité
@@ -60,7 +60,7 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        await userServices.addVisiteProfile(user._id, profileOwner._id);
+        await userServices.addVisiteProfile(user?._id, profileOwner._id);
 
         const responseData = await userServices.getUserById(profileOwner._id);
         setUserPoints(responseData.appPoints ?? 0);
@@ -92,7 +92,7 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
     });
 
     return unsubscribe;
-  }, [navigation, profileOwner._id, user._id]);
+  }, [navigation, profileOwner._id, user?._id]);
 
   /**
    * 🇫🇷 Effet qui s'exécute lorsque `profileOwner` change. Il affiche dans la console un message indiquant que `profileOwner` a changé,
@@ -148,7 +148,7 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
     return age;
   };
 
-  const adressArray = profileOwner?.city?.split(',');
+  const adressArray = profileOwner?.profile.city?.split(',');
 
   return isMobile ? (
     <>
@@ -156,13 +156,13 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
         <View style={styles.cupIcon}>
           <ProfileMedal
             role={
-              profileOwner?.rolePremium === 'diamondStarUser'
+              profileOwner?.preferences.rolePremium === 'diamondStarUser'
                 ? 'diamondStarUser'
-                : profileOwner?.rolePremium === 'emeraldStarUser'
+                : profileOwner?.preferences.rolePremium === 'emeraldStarUser'
                 ? 'emeraldStarUser'
-                : profileOwner?.rolePremium === 'rubyStarUser'
+                : profileOwner?.preferences.rolePremium === 'rubyStarUser'
                 ? 'rubyStarUser'
-                : profileOwner?.rolePremium === 'goldStarUser'
+                : profileOwner?.preferences.rolePremium === 'goldStarUser'
                 ? 'goldStarUser'
                 : 'noStarUser'
             }
@@ -183,11 +183,11 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
       <View style={styles.separator} />
       <View style={styles.infosContainer2}>
         <Text style={styles.userName} numberOfLines={1}>
-          {profileOwner?.userName}
+          {profileOwner?.basicInfo.pseudo}
         </Text>
-        {profileOwner?.useMyAge && profileOwner?.dateOfBirth && (
+        {profileOwner?.preferences.useMyAge && profileOwner?.profile.dateOfBirth && (
           <Text style={styles.info2Text}>
-            {calculYears(profileOwner?.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+            {calculYears(profileOwner?.profile.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
           </Text>
         )}
         <View style={styles.infosCityRow}>
@@ -209,10 +209,10 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
     <>
       <View style={styles.container}>
         <View style={styles.infosContainer2}>
-          <Text style={styles.userName}>{profileOwner?.userName}</Text>
-          {profileOwner?.useMyAge ? (
+          <Text style={styles.userName}>{profileOwner?.basicInfo.pseudo}</Text>
+          {profileOwner?.preferences.useMyAge ? (
             <Text style={styles.info2Text}>
-              {calculYears(profileOwner?.dateOfBirth || '')} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+              {calculYears(profileOwner?.profile.dateOfBirth || '')} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
             </Text>
           ) : null}
           <View style={styles.infosCityRow}>
@@ -247,8 +247,8 @@ const MyProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDescrip
           </View>
         </View>
         <View style={styles.infosContainer}>
-          {profileOwner && profileOwner?.about ? (
-            <Text>{profileOwner?.about}</Text>
+          {profileOwner && profileOwner?.profile.about ? (
+            <Text>{profileOwner?.profile.about}</Text>
           ) : (
             <Text>{translations.JsonProfilePages.JsonMyProfileScreen.JsonNoUserAbout}</Text>
           )}

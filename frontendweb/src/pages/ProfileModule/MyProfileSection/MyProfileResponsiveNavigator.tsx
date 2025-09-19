@@ -1,23 +1,19 @@
 import React, { useState} from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
-import { ProfileOwner, User } from '../../../types/Profile/MyProfile/MyProfileType';
-import WhiteUpperTabBar  from '../../../navigation/TopNavigator/Code';
-
-import MyProfileInfoScreen from './MyProfileInfoScreen/Code';
+import {User} from '../../../redux/Features/Users/userTypes'
 import MyProfileActivitiesScreen from './MyProfileActivitiesScreen/Code';
 import MyProfileNetworkScreen from './MyProfileNetworkScreen/Code';
-import MyProfileDescriptionScreen from './MyProfileDescriptionScreen/Code';
 import MyProfileFavoriteScreen from './MyProfileFavoriteScreen/Code';
 
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
   interface MyProfileResponsiveNavigatorProps {
-    profileOwner: ProfileOwner;
-    allUsers: User[];
-    userActivities: IActivity[];
+    profileOwner: User;
+    users: User[];
+    userActivities: Activity[];
   }
 
- const MyProfileResponsiveNavigator = ({allUsers, profileOwner, userActivities }:MyProfileResponsiveNavigatorProps) => {
+ const MyProfileResponsiveNavigator = ({users, profileOwner, userActivities }:MyProfileResponsiveNavigatorProps) => {
      return (
          <View style={styles.container}>
            {/* Menu fixe ou bandeau haut */}
@@ -25,12 +21,12 @@ import IActivity from '../../../types/Activity/IActivity';
            <View style={styles.contentContainer}>
              <MyProfileActivitiesScreen
                profileOwner={profileOwner}
-               allUsers={allUsers}
+               users={users}
                userActivities={userActivities}
              />
              <MyProfileNetworkScreen
                 profileOwner={profileOwner}
-                allUsers={allUsers}
+                users={users}
                 userActivities={userActivities}
               />
              <MyProfileFavoriteScreen profileOwner={profileOwner} />

@@ -5,7 +5,7 @@ import React from 'react';
 import {View, Text, useWindowDimensions} from 'react-native';
 import countriesListCircleFlags from '../../../../components/GeneralSection/LanguagesFlags/LanguagesFlags.tsx';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
-import {ProfileOwner} from '../../../../types/Profile/PublicProfile/MyProfileType.tsx';
+import {User} from '../../../../redux/Features/Users/userTypes.ts'
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 
@@ -17,7 +17,7 @@ const getStyles = () => {
 };
 
 interface PublicProfileInfoScreenProps {
-  profileOwner: ProfileOwner;
+  profileOwner: User;
 }
 
 const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) => {
@@ -25,7 +25,7 @@ const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) =
   const {width} = useWindowDimensions();
   const isMobile = width <= 768;
   const {translations} = useSelector((state: RootState) => state.language);
-  const LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.nativeLanguage);
+  const LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.preferences.nativeLanguage);
 
   const mapLanguagesToFlags = (Languages?: string[]) => {
     return Languages?.map(language => {
@@ -33,7 +33,7 @@ const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) =
       return flag?.FlagComponent;
     });
   };
-  const languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.spokenLanguage);
+  const languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.preferences.spokenLanguage);
 
   const _userActivityVectors = activitiesIcon.filter(icon => {
     return profileOwner?.activitiesTopic?.some(topic => Number(topic) === Number(icon.id));
@@ -74,15 +74,15 @@ const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) =
     <View style={styles.container}>
       {isMobile ? (
         <View style={styles.infoContainer}>
-          {profileOwner && profileOwner?.about ? (
-            <Text style={styles.aboutDescription}>{profileOwner?.about}</Text>
+          {profileOwner && profileOwner?.profile.about ? (
+            <Text style={styles.aboutDescription}>{profileOwner?.profile.about}</Text>
           ) : (
             <Text>{translations.JsonProfilePages.JsonMyProfileScreen.JsonNoUserAbout}</Text>
           )}
         </View>
       ): null}
       <View style={styles.languagesContainer}>
-        {profileOwner?.nativeLanguage && LanguageFlagNative ? (
+        {profileOwner?.preferences.nativeLanguage && LanguageFlagNative ? (
           <View style={styles.individualEntry}>
             <Text style={styles.langTitle}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonNativeLanguage}: </Text>
             <LanguageFlagNative.FlagComponent width={20} height={20} style={styles.flags} />
@@ -91,7 +91,7 @@ const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) =
           <View />
         )}
 
-        {profileOwner?.spokenLanguage && profileOwner?.spokenLanguage.length > 0 ? (
+        {profileOwner?.preferences.spokenLanguage && profileOwner?.preferences.spokenLanguage.length > 0 ? (
           <View style={styles.individualEntry}>
             <Text style={styles.langTitle}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonSpokenLanguage}: </Text>
             {languageFlagsSpoken ? (
@@ -106,39 +106,39 @@ const PublicProfileInfoScreen = ({profileOwner}: PublicProfileInfoScreenProps) =
       </View>
       <View style={[styles.detailsContainer, styles.pad20]}>
         <View>
-          {profileOwner?.children !== "Don't Display" && (
+          {profileOwner?.preferences.children !== "Don't Display" && (
             <View style={styles.individualEntry}>
               <Text style={styles.bold}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonChildren}: </Text>
-              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.children ?? '')}</Text>
+              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.preferences.children ?? '')}</Text>
             </View>
           )}
 
-          {profileOwner?.studies !== '' && (
+          {profileOwner?.profile.studies !== '' && (
             <View style={styles.individualEntry}>
               <Text style={styles.bold}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonStudies}: </Text>
-              <Text>{profileOwner?.studies}</Text>
+              <Text>{profileOwner?.profile.studies}</Text>
             </View>
           )}
 
-          {profileOwner?.university !== '' && (
+          {profileOwner?.profile.university !== '' && (
             <View style={styles.individualEntry}>
               <Text style={styles.bold}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonUniversity}: </Text>
-              <Text>{profileOwner?.university}</Text>
+              <Text>{profileOwner?.profile.university}</Text>
             </View>
           )}
         </View>
         <View>
-          {profileOwner?.alcohol !== "Don't Display" && (
+          {profileOwner?.preferences.alcohol !== "Don't Display" && (
             <View style={styles.individualEntry}>
               <Text style={styles.bold}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonAlcohol}: </Text>
-              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.alcohol ?? '')}</Text>
+              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.preferences.alcohol ?? '')}</Text>
             </View>
           )}
 
-          {profileOwner?.tobacco !== "Don't Display" && (
+          {profileOwner?.preferences.tobacco !== "Don't Display" && (
             <View style={styles.individualEntry}>
               <Text style={styles.bold}>{translations.JsonProfilePages.JsonMyProfileScreen.JsonTobacco}: </Text>
-              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.tobacco ?? '')}</Text>
+              <Text>{hardTextToTranslationForProfileInformation(profileOwner?.preferences.tobacco ?? '')}</Text>
             </View>
           )}
         </View>

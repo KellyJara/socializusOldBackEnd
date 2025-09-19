@@ -20,11 +20,11 @@ import ActivityDetailsDescriptionComponent from '../../../../../components/Activ
 import Vectors from '../../../../../constants/Vectors';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 import {ActivityServices} from '../../../../../services/activities/ActivityServices';
 import {userServices} from '../../../../../services/user/UserServices';
 import {ParticipantsServices} from '../../../../../services/activities/ParticipantsServices';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 import SeeMoreButton from '../../../../../components/ButtonSection/SeeMoreButton/Code';
 import MyModal from '../../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/MyModal';
 
@@ -44,7 +44,7 @@ const ActivityDetailsOnlineScreen = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     setIsLoading(true);
     dispatch(
       ActivitiesSlice.actions.setActivityView({
@@ -54,14 +54,14 @@ const ActivityDetailsOnlineScreen = () => {
     setIsLoading(false);
   };
 
-  const joinActivity = async (activity: IActivity, userId: string) => {
-    const activityJoin = {...activity, attendees: [...(activity?.attendees ?? []), userId]};
-    const userJoin = {...user, activities: user.activities ? [...user.activities, activity._id] : [activity._id], status: 'online'};
+  const joinActivity = async (activity: Activity, userId: string) => {
+    const activityJoin = {...activity, attendees: [...(activity?.social.attendees ?? []), userId]};
+    const userJoin = {...user, activities: user?.media.activities ? [...user.media.activities, activity._id] : [activity._id], status: 'online'};
     try {
       await ActivityServices.updateActivity(activity._id, activityJoin);
       // await ActivityServices.joinActivity(activity._id, userId,  inWaitingList=false);
-      await userServices.updateUser(user._id, userJoin);
-      setActivityView({...activity, attendees: [...(activity.attendees ?? []), user._id]}); // mets à jour le contexte
+      await userServices.updateUser(user?._id, userJoin);
+      setActivityView({...activity, attendees: [...(activity.social.attendees ?? []), user?._id]}); // mets à jour le contexte
       if (activity.infoLine === '') navigation.navigate('Address');
       else navigation.navigate('Online');
     } catch (error) {
@@ -69,27 +69,27 @@ const ActivityDetailsOnlineScreen = () => {
     }
   };
 
-  const leaveActivity = async (activity: IActivity, userId: string) => {
-    const ActivityLeave = {...activity, attendees: activity?.attendees?.filter((id: string) => id !== userId)};
-    const userLeave = {...user, status: 'online', activities: user.activities ? user.activities.filter((id: string) => id !== activity._id) : []};
+  const leaveActivity = async (activity: Activity, userId: string) => {
+    const ActivityLeave = {...activity, attendees: activity?.social.attendees?.filter((id: string) => id !== userId)};
+    const userLeave = {...user, status: 'online', activities: user?.media.activities ? user.media.activities.filter((id: string) => id !== activity._id) : []};
     try {
       await ActivityServices.updateActivity(activity._id, ActivityLeave);
       // await ActivityServices.leaveActivity(activity._id, userId, inWaitingList=false);
-      await userServices.updateUser(user._id, userLeave);
+      await userServices.updateUser(user?._id, userLeave);
       navigation.navigate('Activities');
     } catch (error) {
       console.log('Error leaving activity', error);
     }
   };
 
-  const handleParticipateAction = async (activity: IActivity) => {
+  const handleParticipateAction = async (activity: Activity) => {
     try {
-      if (ParticipantsServices.isUserParticipate(activity, user._id)) {
-        await leaveActivity(activity, user._id);
+      if (ParticipantsServices.isUserParticipate(activity, user?._id)) {
+        await leaveActivity(activity, user?._id);
         navigation.navigate('Activities');
       } else {
-        await joinActivity(activity, user._id);
-        setActivityView({...activity, attendees: [...(activity?.attendees ?? []), user._id]}); // mets à jour le contexte
+        await joinActivity(activity, user?._id);
+        setActivityView({...activity, attendees: [...(activity?.social.attendees ?? []), user?._id]}); // mets à jour le contexte
         if (activity.infoLine === '') navigation.navigate('Address');
         else navigation.navigate('Online');
       }
@@ -124,7 +124,7 @@ const ActivityDetailsOnlineScreen = () => {
                     address={activityView.location.address}
                     postal={activityView.location.postalCode}
                     infoLine={activityView.infoLine}
-                    participate={activityView.attendees?.includes(user._id)}
+                    participate={activityView.attendees?.includes(user?._id)}
                   />
 
                   <ActivityDetailsAuthorComponent />
@@ -139,7 +139,7 @@ const ActivityDetailsOnlineScreen = () => {
                     }}
                     cbLeave={() => alert('Leave')}
                     cbInvite={() => alert('Invite')}
-                    id={user._id}
+                    id={user?._id}
                     act={activityView}
                   />
                 </View>
@@ -151,7 +151,7 @@ const ActivityDetailsOnlineScreen = () => {
                 </View>
                 <View style={stylesMobile.bottom}>
                   <View style={stylesMobile.containerButtonBottom}>
-                    <ActivityDetailsButtonsBottomComponent id={user._id} />
+                    <ActivityDetailsButtonsBottomComponent id={user?._id} />
                   </View>
                 </View>
               </Animated.ScrollView>
@@ -172,7 +172,7 @@ const ActivityDetailsOnlineScreen = () => {
                     address={activityView.location?.address}
                     postal={activityView.location?.postalCode}
                     infoLine={activityView.infoLine}
-                    participate={activityView.attendees?.includes(user._id)}
+                    participate={activityView.attendees?.includes(user?._id)}
                   />
                 </View>
               </View>

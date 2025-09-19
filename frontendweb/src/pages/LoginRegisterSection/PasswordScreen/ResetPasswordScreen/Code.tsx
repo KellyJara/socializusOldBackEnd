@@ -14,10 +14,10 @@ import {useError} from '../../../../contexts/ErrorContext';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {nanoid} from '@reduxjs/toolkit';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import {setToken} from '../../../../services/Axios/AxiosService';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 // Import Styles
 import StylesWeb from './Styles/Web';
@@ -36,10 +36,10 @@ const ResetExistingUserPasswordScreen = ({navigation}: ResetExistingUserPassword
   const [password, setPassword] = useState('');
   const [email, setEmail] = useState('');
   const dispatch = useDispatch();
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.updateUser({id: nanoid(), value: loginData}));
   };
-  const login = (token: string, userData: IUser) => {
+  const login = (token: string, userData: User) => {
     dispatch(
       AuthSlice.actions.login({
         id: nanoid(),
@@ -54,7 +54,7 @@ const ResetExistingUserPasswordScreen = ({navigation}: ResetExistingUserPassword
           userToken: '',
           authToken: '',
           loginTimestamp: '',
-          role: userData?.role ?? '', // Add role property, fallback to empty string if not present
+          role: userData?.basicInfo.roleApp ?? '', // Add role property, fallback to empty string if not present
         },
       }),
     );

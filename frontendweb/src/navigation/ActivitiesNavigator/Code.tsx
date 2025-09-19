@@ -11,7 +11,7 @@ import MyActivitiesScreen from '../../pages/CalendarSection/MyActivitiesScreen/M
 import ActivitiesScreen from '../../pages/CalendarSection/ActivitesListScreen/Code';
 import MyActivitiesDisplayBanner from '../../components/BannerSection/MyActivitiesDisplayBanner/Code';
 import {ActivityServices} from '../../../src/services/activities/ActivityServices';
-import IActivity from '../../types/Activity/IActivity';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
 import {formatDate} from '../../../src/utils/Functions/functions';
 import MyActivityCard from '../../../src/components/CardSection/MyActivityCard/Code';
 
@@ -94,16 +94,16 @@ const ActivitiesNavbar: React.FC = () => {
 
     const [activeTab, setActiveTab] = useState(tabLabels[0]);
     const [isDisplayBannerVisible, _setIsDisplayBannerVisible] = useState(true);
-    const [_allActivities, setAllActivities] = useState<IActivity[]>([]);
-    const [attendedActivities, setAttendedActivities] = useState<IActivity[]>([]);
-    const [organisedActivities, setOrganisedActivities] = useState<IActivity[]>([]);
-    const [likedActivities] = useState<IActivity[]>([]);
+    const [_allActivities, setAllActivities] = useState<Activity[]>([]);
+    const [attendedActivities, setAttendedActivities] = useState<Activity[]>([]);
+    const [organisedActivities, setOrganisedActivities] = useState<Activity[]>([]);
+    const [likedActivities] = useState<Activity[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
       const fetchActivities = async () => {
         setLoading(true);
-        const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+        const isAdmin = user.basicInfo.roleApp=== 'admin' || user.basicInfo.roleApp=== 'moderatorUser';
         const result = await ActivityServices.getActivities(user._id, isAdmin);
         if (result && typeof result === 'object' && Array.isArray(result.userAttendedActivities)) {
           setAllActivities(result.activities);
@@ -125,9 +125,9 @@ const ActivitiesNavbar: React.FC = () => {
     const getActivitiesForTab = () => {
       switch (activeTab) {
         case translations.JsonTopNav.JsonMyActivitiesThirdLineUpcoming:
-          return attendedActivities.filter(act => new Date(act.date) >= new Date());
+          return attendedActivities.filter(act => new Date(act.schedule.date) >= new Date());
         case translations.JsonTopNav.JsonMyActivitiesThirdLinePast:
-          return attendedActivities.filter(act => new Date(act.date) < new Date());
+          return attendedActivities.filter(act => new Date(act.schedule.date) < new Date());
         case translations.JsonTopNav.JsonMyActivitiesThirdLineLiked:
           return likedActivities;
         case translations.JsonTopNav.JsonMyActivitiesThirdLineOrganized:
@@ -154,8 +154,8 @@ const ActivitiesNavbar: React.FC = () => {
 
     const activities = getActivitiesForTab();
 
-    const groupedActivities = activities.reduce((groups: Record<string, IActivity[]>, activity) => {
-      const dateKey = activity.date.split('T')[0];
+    const groupedActivities = activities.reduce((groups: Record<string, Activity[]>, activity) => {
+      const dateKey = activity.schedule.date.split('T')[0];
       if (!groups[dateKey]) {
         groups[dateKey] = [];
       }
@@ -196,7 +196,7 @@ const ActivitiesNavbar: React.FC = () => {
             {groupedActivitiesArray.map(([date, activitiesForDate]) => (
               <View key={date}>
                 <Text style={styles.DisplayDate}>{formatDate(date)}</Text>
-                {activitiesForDate.map((activity: IActivity) => (
+                {activitiesForDate.map((activity: Activity) => (
                   <MyActivityCard key={activity._id} activity={activity} userId={user._id ?? ''} />
                 ))}
               </View>

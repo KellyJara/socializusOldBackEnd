@@ -1,36 +1,36 @@
 import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import NetworkUserCard from '../../../../components/CardSection/UserCardBasic/Code';
-import { ProfileOwner, User } from '../../../../types/Profile/PublicProfile/MyProfileType'
+import {  User } from '../../../../redux/Features/Users/userTypes'
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 // Import Styles
 import StylesWeb from "./Styles/Web";
 
 interface PublicProfileNetworkScreenProps {
-    profileOwner: ProfileOwner;
-    allUsers: User[];
-    userActivities: IActivity[];
+    profileOwner: User;
+    users: User[];
+    userActivities: Activity[];
 }
 
 const getStyles = () => {
     return StylesWeb;
 };
 
-const PublicProfileNetworkScreenProps = ({ profileOwner, allUsers, userActivities }: PublicProfileNetworkScreenProps) => {
+const PublicProfileNetworkScreenProps = ({ profileOwner, users, userActivities }: PublicProfileNetworkScreenProps) => {
 
     const styles = getStyles();
     const {translations}=useSelector((state: RootState)=>state.language);
 
     const userHasMet = userActivities?.flatMap((activity) => {
         // Trouver les rencontres depuis les listes attendees
-        const attendees = activity.attendees?.filter((attendee) => attendee !== profileOwner?._id);
+        const attendees = activity.social.attendees?.filter((attendee) => attendee !== profileOwner?._id);
         // Enlever les doublons dans la liste userHasMet
         const uniqueUserHasMet = [...new Set(attendees)];
         return uniqueUserHasMet;
     });
-    const filteredNetwork = allUsers?.filter((user) => userHasMet.includes(user._id) || profileOwner?.friends.includes(user._id));
+    const filteredNetwork = users?.filter((user) => userHasMet.includes(user._id) || profileOwner?.friends.includes(user._id));
     const userNetwork = filteredNetwork?.map((user) => ({
         user: user,
         hasMet: userHasMet.includes(user._id),

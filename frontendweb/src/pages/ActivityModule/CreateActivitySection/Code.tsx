@@ -25,11 +25,23 @@ import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+//import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
+//import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
+=======
+>>>>>>> Stashed changes
 import IActivity from '../../../types/Activity/IActivity';
 import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
 import { StackNavigationProp } from '@react-navigation/stack';
 import {LoggedInStackParamList} from '../../../navigation/Navigator';
+<<<<<<< Updated upstream
+=======
+>>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
+>>>>>>> Stashed changes
 //import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
 import {desktopStyles} from './Styles/StyleDesktop';
 
@@ -52,15 +64,15 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   const {translations} = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(translations.JsonActivityPages.JsonActivityManagement.JsonTitleCreateActivity);
-  const [_roleApp, _setRoleApp] = useState<string | null>(user.roleApp ?? null);
-  const [_rolePremium, _setRolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [_roleApp, _setRoleApp] = useState<string | null>(user.basicInfo.roleApp?? null);
+  const [_rolePremium, _setRolePremium] = useState<string | null>(user.preferences.rolePremium?? null);
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
   const dispatch = useDispatch();
 
   const {width} = useWindowDimensions();
   const isMobile = width < 1080;
 
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
   };
 
@@ -89,7 +101,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
     setStep(1);
 //    setStep2(1);
     setQuestionType(null);
-    setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
+    setCurrentActivity({} as Activity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
       date: '',
       endTime: '',
@@ -185,6 +197,12 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const onPrevStep = () => {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+    if (step === 7 && user.basicInfo.roleApp === 'basicUser') {
+=======
+>>>>>>> Stashed changes
     switch (step) {
       case 1:
         setStep2(1);
@@ -216,6 +234,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         setStep2(1);
     }
     if (step === 7 && user.roleApp === 'basicUser') {
+>>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
       if (useInviteMorePeople) {
         setStep(4);
       } else {
@@ -306,11 +325,20 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
     }
 
   };
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+*/
+  useEffect(() => {
+    setCurrentActivity({} as Activity);
+=======
+>>>>>>> Stashed changes
 
 /*  useEffect(() => {
     setCurrentActivity({} as IActivity);
+>>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
     return () => {
-      setCurrentActivity({} as IActivity);
+      setCurrentActivity({} as Activity);
     };
   }, []);
 */
@@ -365,12 +393,12 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (user.rolePremium !== 'noStarUser' || user.roleApp === 'ambassadorUser' || user.roleApp === 'adminUser') {
+        if (user?.preferences.rolePremium !== 'diamondStarUser' || user.basicInfo.roleApp === 'ambassadorUser' ||user.basicInfo.roleApp === 'admin') {
           return (
-            console.log('user.rolePremium', user.rolePremium),
+            console.log('user.preferences.rolePremium', user?.preferences.rolePremium),
             (
               <CreateActivityPremiumFeaturesScreen
-                rolePremium={user.rolePremium ?? null}
+                rolePremium={user?.preferences.rolePremium?? null}
                 onPrevStep={onPrevStep}
                 onNextStep={onNextStep}
                 setHeaderTitle={setHeaderTitle}
@@ -382,7 +410,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         }
         break;
       case 6:
-        if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+        if (user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'ambassadorUser') {
           return <CreateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

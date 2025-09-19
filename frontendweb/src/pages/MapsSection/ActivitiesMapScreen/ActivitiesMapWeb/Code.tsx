@@ -12,16 +12,16 @@ import type { Cluster } from "@googlemaps/markerclusterer";
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 
 // Import redux et services
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Users/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { authorServices } from '../../../../services/activities/auhorServices';
 
 // Import types
 import {CoordsType} from "../../../../types/Activity/LocationsTypes";
-import IActivity from "../../../../types/Activity/IActivity";
+import {Activity} from "../../../../redux/Features/Activity/activityTypes";
 import {MapsComponentProps} from "../../../../types/Activity/MapsProps";
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 // Import Hostname
 import { hostname } from '../../../../../hostName/hostName';
@@ -64,13 +64,13 @@ const MapsWebActivities = ({ users: _users }: MapsComponentProps) => {
     dispatch(ActivitiesSlice.actions.setActivityTopicTitle(data));
   };
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setActivityView({
       ...data,
     }))
   };
 
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(ActivitiesSlice.actions.setAuthor({
       ...data,
       _id: data._id
@@ -140,9 +140,9 @@ const MapsWebActivities = ({ users: _users }: MapsComponentProps) => {
     }
   }
 
-  const handleActivityPress = async (activity : IActivity) => { // Redirige vers la page de l'acitivité en paramètres
+  const handleActivityPress = async (activity : Activity) => { // Redirige vers la page de l'acitivité en paramètres
     setActivityView({ ...activity});
-    await getActAuthor(activity.author)
+    await getActAuthor(activity.basicInfo.author)
     setActivityTopicTitle(activitiesIcon[activity.topic]?.activityTitle);
     navigation.navigate('Activity', { activityId: activity._id });  
   };
@@ -228,7 +228,7 @@ const MapsWebActivities = ({ users: _users }: MapsComponentProps) => {
     const markers: google.maps.Marker[] = []; // Tableau de markers contenant les activitées
 
     // On ajoute les activitées dans le marker
-    activities.forEach((activity: IActivity) => {
+    activities.forEach((activity: Activity) => {
       const { date, location } = activity;
 
       if (new Date(date) < new Date()) return; // si l'activité est passé
@@ -245,7 +245,7 @@ const MapsWebActivities = ({ users: _users }: MapsComponentProps) => {
             url: iconUrl.toString(),
             scaledSize: new window.google.maps.Size(50, 50),
           },
-          title: `${activity.title} - ${activity.attendees?.length} ${translations.JsonActivityPages.JsonActivityScreen.JsonParticipants}`,
+          title: `${activity.basicInfo.title} - ${activity.social.attendees?.length} ${translations.JsonActivityPages.JsonActivityScreen.JsonParticipants}`,
         });
 
         // Ajout d'un événement au click qui permet de rediriger l'utilisateur vers l'activité

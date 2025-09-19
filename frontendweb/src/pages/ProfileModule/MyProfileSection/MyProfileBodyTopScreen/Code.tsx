@@ -6,7 +6,7 @@ import {View, ImageBackground, Text, TouchableOpacity, useWindowDimensions} from
 import {Vectors} from '../../../../constants/Vectors';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 // FR : Importation des fichiers de styles spécifiques pour chaque plateforme (Web)
 // EN : Importing platform-specific style files (Web)
@@ -16,9 +16,9 @@ import StyleMobile from './Styles/StyleMobile';
 
 interface MyProfileTopScreenProps {
   userId?: string;
-  user: IUser;
+  user: User;
   status: boolean;
-  profileOwner: IUser;
+  profileOwner: User;
   navigation: {
     navigate: (_screen: string, _params: object) => void;
   };
@@ -43,7 +43,7 @@ const MyProfileTopScreen = ({profileOwner, navigation}: MyProfileTopScreenProps)
   return (
     <>
       <View style={styles.container}>
-        <ImageBackground source={{uri: profileOwner?.profileImage}} style={styles.profileImage}>
+        <ImageBackground source={{uri: profileOwner?.profile.mainProfileImageUrl}} style={styles.profileImage}>
           <TouchableOpacity onPress={() => navigation.navigate('EditProfile', {userData: user})} style={styles.editButton}>
             <Vectors.ProfilesEdit />
             <Text style={[styles.editButtonText, !isMobile ? {fontSize: 10 * (width / 1024)} : {}]}>

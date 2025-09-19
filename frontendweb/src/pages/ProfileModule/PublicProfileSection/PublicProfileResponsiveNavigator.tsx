@@ -1,23 +1,19 @@
-import React, { useState} from 'react';
-import { View, Pressable, StyleSheet, Text } from 'react-native';
-import { ProfileOwner, User } from '../../../types/Profile/PublicProfile/MyProfileType';
-import WhiteUpperTabBar  from '../../../navigation/TopNavigator/Code';
-
-import PublicProfileInfoScreen from './PublicProfileInfoScreen/Code';
+import React from 'react';
+import { View, StyleSheet} from 'react-native';
+import {User} from '../../../redux/Features/Users/userTypes'
 import PublicProfileActivitiesScreen from './PublicProfileActivitiesScreen/Code';
 import PublicProfileNetworkScreen from './PublicProfileNetworkScreen/Code';
-import PublicProfileDescriptionScreen from './PublicProfileDescriptionScreen/Code';
 import PublicProfileFavoriteScreen from './PublicProfileFavoriteScreen/Code';
 
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
   interface PublicProfileResponsiveNavigatorProps {
-    profileOwner: ProfileOwner;
-    allUsers: User[];
-    userActivities: IActivity[];
+    profileOwner: User;
+    users: User[];
+    userActivities: Activity[];
   }
 
- const PublicProfileResponsiveNavigator = ({allUsers, profileOwner, userActivities }:PublicProfileResponsiveNavigatorProps) => {
+ const PublicProfileResponsiveNavigator = ({users, profileOwner, userActivities }:PublicProfileResponsiveNavigatorProps) => {
      return (
          <View style={styles.container}>
            {/* Menu fixe ou bandeau haut */}
@@ -25,12 +21,12 @@ import IActivity from '../../../types/Activity/IActivity';
            <View style={styles.contentContainer}>
              <PublicProfileActivitiesScreen
                profileOwner={profileOwner}
-               allUsers={allUsers}
+               users={users}
                userActivities={userActivities}
              />
              <PublicProfileNetworkScreen
                 profileOwner={profileOwner}
-                allUsers={allUsers}
+                users={users}
                 userActivities={userActivities}
               />
              <PublicProfileFavoriteScreen profileOwner={profileOwner} />

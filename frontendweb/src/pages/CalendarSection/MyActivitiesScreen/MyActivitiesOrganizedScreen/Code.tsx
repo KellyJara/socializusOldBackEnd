@@ -5,7 +5,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {formatDate, compareActivities, ActivitiesWithDate, activity} from '../../../../utils/Functions/functions';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 
 // import styles
@@ -19,7 +19,7 @@ const styles = getStyles();
 const OrganizedScreen = ({route}: {route: {params: {setIsDisplayBannerVisible: (_value: boolean) => void}}}) => {
   const {translations} = useSelector((state: RootState) => state.language);
   const {user} = useSelector((state: RootState) => state.user);
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const {setIsDisplayBannerVisible} = route.params;
   const scrollY = useRef(new Animated.Value(0)).current;
 
@@ -48,7 +48,7 @@ const OrganizedScreen = ({route}: {route: {params: {setIsDisplayBannerVisible: (
 
   const fetchActivities = async () => {
     try {
-      const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+      const isAdmin = user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'moderatorUser';
       const result = await ActivityServices.getActivities(user._id, isAdmin);
       if (result && result.userOrganisedActivities) {
         setActivities(result.userOrganisedActivities);
@@ -81,8 +81,8 @@ const OrganizedScreen = ({route}: {route: {params: {setIsDisplayBannerVisible: (
           Array.from(groupedActivities).map(([date, activities]) => (
             <View key={date}>
               <Text style={styles.DisplayDate}>{formatDate(date)}</Text>
-              {activities.map((activity: IActivity) => (
-                <View key={activity._id.toString() ?? activity.date.toString()}>
+              {activities.map((activity: Activity) => (
+                <View key={activity._id.toString() ?? activity.schedule.date.toString()}>
                   <MyActivityCard activity={activity} userId={user._id} />
                 </View>
               ))}

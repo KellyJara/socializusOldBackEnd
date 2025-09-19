@@ -16,9 +16,9 @@ import ProgressBar from '../../../../components/ProgressBarSection/Code';
 import { CreateActivityManageParticipationScreenProps } from '../../../../types/Activity/CreateActivityTypes';
 import { RootState } from '../../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
-import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activity/activitySlice';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import styles from "./Styles/Web";
@@ -33,7 +33,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   const navigation = useNavigation();
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const [isCoOrga, setIsCoOrga] = useState<boolean>(true);
@@ -66,7 +66,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
       ...currentActivity,
       attendeeLimit : state ? 20 : 1000000,
       switchBtnUnlimitted: !state,
-    } as IActivity);
+    } as Activity);
   };
 
   useEffect(() => {
@@ -76,6 +76,16 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   },[ticketing]);
 
   useEffect(() => {
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+    setCurrentActivity({
+      ...currentActivity,
+      attendeeLimit : 20,
+    } as Activity);
+  },[]);
+=======
+>>>>>>> Stashed changes
     const patch: Partial<IActivity> = {};
     if (currentActivity.attendeeLimit == null) patch.attendeeLimit = 20;
     if (currentActivity.friendsNumber == null) patch.friendsNumber = 0;
@@ -84,6 +94,10 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     }
   }, []);
 
+<<<<<<< Updated upstream
+=======
+>>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
+>>>>>>> Stashed changes
 
   //Fonction pour gerer l'état du switch price
   const handleSwitchPrice = (state: boolean) => {
@@ -91,7 +105,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       hasPrice: !state,
-    } as IActivity);
+    } as Activity);
     if(!state && buyTicketsLink===''){
       return;
     }
@@ -105,7 +119,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       buyTicketsLink: text,
-    } as IActivity);
+    } as Activity);
   };
 
 
@@ -117,7 +131,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
         ...currentActivity,
         friendsNumber: null,
         notifyPreviousAttendees: false,
-      } as unknown as IActivity);
+      } as unknown as Activity);
       setCurrentActivitySwitch({
         ...currentActivitySwitch,
         switchBtn7: false,
@@ -135,7 +149,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       inviteMore: !state,
-    } as IActivity);
+    } as Activity);
     if(state){
       return;
     }
@@ -149,9 +163,18 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       requestCoOrga: !state,
+<<<<<<< Updated upstream
+=======
+<<<<<<< HEAD
+      coOrganizerConditions: '',
+      coOrganizerGifts: '',
+    } as unknown as Activity);
+=======
+>>>>>>> Stashed changes
       coOrganizerConditions: [],
       coOrganizerGifts: [],
     } as unknown as IActivity);
+>>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
     if(state){
       return;
     }
@@ -165,7 +188,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       attendeeLimit: value,
-    } as IActivity);
+    } as Activity);
   };
 
   //Fonction pour le slider du nombre d'invité
@@ -174,7 +197,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
     setCurrentActivity({
       ...currentActivity,
       friendsNumber: value,
-    } as unknown as IActivity);
+    } as unknown as Activity);
   };
 
   //Permet de gérer l'affichage des erreurs
@@ -244,7 +267,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
         ...currentActivity,
         buyTicketsLink: '',
         hasPrice: false,
-      } as IActivity);
+      } as Activity);
     }
 
     console.log("activity {"+JSON.stringify(currentActivity,null,2)+"}");
@@ -256,13 +279,13 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
         setCurrentActivity({
           ...currentActivity,
           coOrganizerConditions: '',
-        } as unknown as IActivity)
+        } as unknown as Activity)
       }
       if (!currentActivity.coOrganizerGifts?.length || currentActivity.coOrganizerGifts[0] === '') {
         setCurrentActivity({
           ...currentActivity,
           coOrganizerGifts: '',
-        }as unknown as IActivity)
+        }as unknown as Activity)
       }
       if ((!currentActivity?.coOrganizerConditions?.length || currentActivity.coOrganizerConditions[0] === '') && (!currentActivity.coOrganizerGifts?.length || currentActivity.coOrganizerGifts[0] === '')) {
         console.log("switchBtn6 activé et les deux tableaux sont vides");
@@ -312,7 +335,7 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
 
     setCurrentActivity({
       ...currentActivity,
-    } as unknown as IActivity)
+    } as unknown as Activity)
     setCurrentActivitySwitch({
       ...currentActivitySwitch,
       switchBtnUnlimitted: switchBtnUnlimitted,

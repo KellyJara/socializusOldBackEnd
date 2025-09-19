@@ -14,12 +14,13 @@ import { useError } from '../../../../contexts/ErrorContext';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../../../../redux/Store';
 import { nanoid } from '@reduxjs/toolkit';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { userServices } from '../../../../services/user/UserServices';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import { syncUserWithChatService } from '../../../../services/ChatIntegrationService';
-import IUser, { LoginResponse } from '../../../../types/User/IUser';
+import { LoginResponse } from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes'
 
 // Import Styles
 import StylesWeb from "./Styles/Web";
@@ -42,25 +43,25 @@ const ExistingUserPasswordScreen = ({ navigation }: ExistingUserPasswordScreenPr
   const [email, setEmail] = useState<string>('');
   const dispatch = useDispatch<AppDispatch>();
 
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: loginData }));
   };
 
-  const login = (token: string, userData: IUser) => {
+  const login = (token: string, userData: User) => {
     dispatch(AuthSlice.actions.login({
       id: nanoid(),
       value: {
         isAuthenticated: true,
         user: userData,
         userId: userData._id,
-        profileImage: userData.profileImage || '',
-        userName: userData.userName || '',
+        profileImage: userData.profile.mainProfileImageUrl || '',
+        userName: userData.basicInfo.pseudo || '',
         userToken: token,
         authToken: token,
         loginTimestamp: new Date().getTime().toString(),
         token,
         userData,
-        role: userData.roleApp || 'USER',
+        role: userData.basicInfo.roleApp || 'USER',
       }
     }));
     setToken(token);

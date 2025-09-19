@@ -11,9 +11,8 @@ import MembersScreen from '../../pages/MembersSection/MembersScreen/Code';
 import NetworkScreen from '../../pages/MembersSection/NetworkScreen/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../redux/Store';
-import IActivity from '../../types/Activity/IActivity';
-import { ProfileOwner } from '../../types/Profile/MyProfile/MyProfileType';
-import IUser from '../../types/User/IUser';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
+import {User} from '../../redux/Features/Users/userTypes';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -74,10 +73,10 @@ const MembersNavigator = () => {
   const [subFilter, setSubFilter] = useState('');
   const [searchValue, setSearchValue] = useState('');
   const [isScrolling, setIsScrolling] = useState(false);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
-  const [userActivities, _setUserActivities] = useState<IActivity[]>([]);
+  const {user, users} = useSelector((state: RootState) => state.user);
+  const [userActivities, _setUserActivities] = useState<Activity[]>([]);
   const userID = user._id;
-  const profileOwner: ProfileOwner | IUser = userID === user?._id ? user : allUsers.find((u: {_id: string}) => u._id === userID) || user;
+  const profileOwner: User = userID === user?._id ? user : users.find((u: {_id: string}) => u._id === userID) || user;
 
   const headerAnim = useRef(new Animated.Value(0)).current;
   const scrollOffset = useRef(0);
@@ -167,7 +166,7 @@ const MembersNavigator = () => {
 
   const FriendsListScreenWrapper = () => {
     const isFocused = useIsFocused();
-    if (isFocused) return <FriendListScreen allUsers={allUsers} />;
+    if (isFocused) return <FriendListScreen users={users} />;
   };
 
   const NetworkHelper = () => {
@@ -196,7 +195,7 @@ const MembersNavigator = () => {
       return (
         <View>
           <NetworkHelper />
-          <NetworkScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} handleScrolling={handleScrolling} />;
+          <NetworkScreen profileOwner={profileOwner} users={users} userActivities={userActivities} handleScrolling={handleScrolling} />;
         </View>
       );
   };

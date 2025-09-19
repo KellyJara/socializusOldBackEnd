@@ -8,7 +8,7 @@ import {useSelector, useDispatch} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import {nanoid} from '@reduxjs/toolkit';
 import {userServices} from '../../../services/user/UserServices';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 interface MembersScreenProps {
   searchValue: string;
   subFilter: string;
@@ -16,7 +16,7 @@ interface MembersScreenProps {
 }
 
 const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, handleScrolling}) => {
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
 
   const {width} = useWindowDimensions();
   const isMobile = width <= 480;
@@ -25,12 +25,12 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
   const dispatch = useDispatch();
   const getAllUsers = userServices;
 
-  const filteredUsers = allUsers.filter((user: {_id: string; userName: string; sexe: string; accountType?: 'personal' | 'professional'}) => {
+  const filteredUsers = users.filter((user: {_id: string; userName: string; sexe: string; accountType?: 'personal' | 'professional'}) => {
     if (actualUser?._id === user._id) return false;
     if (actualUser?.usersBlockedMe?.includes(user._id)) return false;
 
-    const userName = user.userName ? user.userName.toLowerCase() : '';
-    const userSexe = user.sexe ? user.sexe.toLowerCase() : '';
+    const userName = user.basicInfo.pseudo ? user.basicInfo.pseudo.toLowerCase() : '';
+    const userSexe = user.sexe ? user.profile.sexe.toLowerCase() : '';
     const userAccountType = user.accountType ? user.accountType.toLowerCase() : '';
 
     const cleanedSearchText = searchValue.trimStart().replace(/\s+/g, ' ').toLowerCase();
@@ -47,7 +47,7 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
 
   useEffect(() => {
     const fetchUsersIfEmpty = async () => {
-      if (!allUsers.length) {
+      if (!users.length) {
         // Only fetch if allUsers is empty
         console.log('Fetching all users from MembersScreen...');
         const all = await userServices.getAllUsers();
@@ -58,11 +58,11 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
     };
 
     fetchUsersIfEmpty();
-  }, [allUsers.length, dispatch, getAllUsers]);
+  }, [users.length, dispatch, getAllUsers]);
 
   return (
     <>
-      {allUsers.length === 0 && <ActivityIndicator size="large" />}
+      {users.length === 0 && <ActivityIndicator size="large" />}
       <FlatList
         showsHorizontalScrollIndicator={true}
         data={filteredUsers}
@@ -73,9 +73,9 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
           <UserCard
             userCard={{
               ...item,
-              profileImage: item.profileImage || 'defaultProfileImage.jpg',
-              appPoints: item.appPoints || 0,
-              rolePremium: item.rolePremium,
+              profileImage: item.profile.mainProfileImageUrl || 'defaultProfileImage.jpg',
+              appPoints: item.basicInfo.appPoints || 0,
+              rolePremium: item.preferences.rolePremium,
             }}
           />
         )}

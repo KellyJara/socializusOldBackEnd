@@ -1,5 +1,5 @@
 import { GoogleMapsApiServices } from '../../services/googleMapsApi/GoogleMapsApiServices';
-import IActivity from '../../types/Activity/IActivity';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
 import { CoordsType, UrlType } from '../../types/Activity/LocationsTypes';
 import { GoogleMapsAddressComponent } from '../../types/GoogleApi/MapsApi/GoogleMapApiTypes';
 import { getCurrentLocation } from '../Location/LocationService';
@@ -14,7 +14,7 @@ export const getMyPosition = async (
     setPostalCode: (_postalCode: { postalCode: string }) => void,
     setMyPositionGoogleUrl: (_url: UrlType) => void,
     myPositionRef: React.RefObject<boolean>,
-    _currentActivity: Partial<IActivity>,
+    _currentActivity: Partial<Activity>,
     _Coords: CoordsType
 ) => {
     /** my code */

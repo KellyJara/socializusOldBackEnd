@@ -11,14 +11,14 @@ import {Vectors} from '../../../../../constants/Vectors';
 import StylesWeb from '../NextActivitiesBoard/Styles/Web';
 
 // Define types for your props and other data structures
-import {User} from '../../../../../types/Profile/MyProfile/MyProfileType';
+import {User} from '../../../../../redux/Features/Users/userTypes';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 
 interface InterventionsDernieresProps {
   users: User[];
-  userActivities: IActivity[];
+  userActivities: Activity[];
 }
 
 const getStyles = () => {
@@ -32,10 +32,10 @@ const InterventionsDernieres = ({users, userActivities}: InterventionsDernieresP
 
   // Map Activities to Organisers
   const activitiesWithOrganizers = userActivities
-    .filter(activity => new Date(activity.date).getTime() >= new Date().getTime())
+    .filter(activity => new Date(activity.schedule.date).getTime() >= new Date().getTime())
     .map(activity => {
-      const organizer = users.find(user => user._id === activity.author);
-      const organizerName = organizer ? organizer.firstName : 'Unknown';
+      const organizer = users.find(user => user._id === activity.basicInfo.author);
+      const organizerName = organizer ? organizer.profile.firstName : 'Unknown';
       return {...activity, organizerName};
     });
 
@@ -148,7 +148,7 @@ const InterventionsDernieres = ({users, userActivities}: InterventionsDernieresP
               backgroundColor: index % 2 === 0 ? '#fff' : '#f2f2f2',
               marginHorizontal: '2%',
             }}>
-            <Text style={{...styles.column, width: 100}}>{convertFormatDate(activity.date)}</Text>
+            <Text style={{...styles.column, width: 100}}>{convertFormatDate(activity.schedule.date)}</Text>
             <View
               style={{
                 ...styles.column,
@@ -159,12 +159,12 @@ const InterventionsDernieres = ({users, userActivities}: InterventionsDernieresP
               }}>
               <Text style={styles.greenBold}>
                 {/* afficher max 17 lettres  */}
-                {activity.title.length > 17 ? activity.title.substring(0, 17) + '...' : activity.title}
+                {activity.basicInfo.title.length > 17 ? activity.basicInfo.title.substring(0, 17) + '...' : activity.basicInfo.title}
               </Text>
               <Text style={styles.fleche}>{'>'}</Text>
             </View>
             <Text style={{...styles.column, width: 100}}>
-              {activity.attendees?.length}/{activity.attendeeLimit}
+              {activity.social.attendees?.length}/{activity.restrictions.attendeeLimit}
             </Text>
             <Text
               style={{

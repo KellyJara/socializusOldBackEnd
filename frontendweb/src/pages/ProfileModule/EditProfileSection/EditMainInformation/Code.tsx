@@ -15,9 +15,9 @@ import {RootState} from '../../../../redux/Store';
 import LanguageSlice from '../../../../redux/Features/Language/LanguagesSlice';
 import {nanoid} from '@reduxjs/toolkit';
 import {userServices} from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import AccountTypeSelector from '../../../../components/ButtonSection/AccountTypeSelector/Code';
 import LanguageSelector from '../../../../components/ProfileSection/LanguageSelector/Code';
 
@@ -102,7 +102,7 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
     useMyLastName: false,
   });
   const [isImageSelected, setIsImageSelected] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<SelectedImageType | null>({imageUrl: user.profileImage});
+  const [selectedImage, setSelectedImage] = useState<SelectedImageType | null>({imageUrl: user?.profile.mainProfileImageUrl});
   const [cropperModalVisible, setCropperModalVisible] = useState(false);
   const [validationErrors, setValidationErrors] = useState<{[key: string]: string}>({});
   const [usernameSuggestions, setUsernameSuggestions] = useState<string[]>([]);
@@ -162,22 +162,22 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
       const storedDataStep2 = await AsyncStorage.getItem('profileData2'); // Charger les données de la deuxième étape
 
       const initialFormData: FormData = {
-        profileImage: user.profileImage || '',
-        accountType: user.accountType || 'personal',
-        firstName: user.firstName || '',
-        lastname: user.lastName || '',
-        userName: user.userName || '',
-        city: user.city || '',
-        nativeLanguage: user.nativeLanguage || '',
-        appDisplayLanguages: user.appDisplayLanguages || user.nativeLanguage || '',
-        lastName: user.lastName || '',
-        phone: user.phone || '',
-        dateOfBirth: user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '',
-        email: user.email || '',
-        useMyPhone: user.useMyPhone || false,
-        useMyLastName: user.useMyLastName || false,
-        useMyBirthday: user.useMyBirthday || false,
-        useMyAge: user.useMyAge || false,
+        profileImage: user?.profile.mainProfileImageUrl || '',
+        accountType: user?.profile.accountType || 'personal',
+        firstName: user?.profile.firstName || '',
+        lastname: user?.profile.lastName || '',
+        userName: user?.basicInfo.pseudo || '',
+        city: user?.profile.city || '',
+        nativeLanguage: user?.preferences.nativeLanguage || '',
+        appDisplayLanguages: user?.preferences.appDisplayLanguages || user?.preferences.nativeLanguage || '',
+        lastName: user?.profile.lastName || '',
+        phone: user?.profile.phone || '',
+        dateOfBirth: user?.profile.dateOfBirth ? new Date(user.profile.dateOfBirth).toISOString().split('T')[0] : '',
+        email: user?.basicInfo.email || '',
+        useMyPhone: user?.preferences.useMyPhone || false,
+        useMyLastName: user?.preferences.useMyLastName || false,
+        useMyBirthday: user?.preferences.useMyBirthday || false,
+        useMyAge: user?.preferences.useMyAge || false,
       };
 
       let currentFormData = {...initialFormData};
@@ -343,22 +343,22 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
     const storedDataStep2 = await AsyncStorage.getItem('profileData2');
 
     const initialFormDataFromUser: FormData = {// Create a complete initialFormData object from user data
-      profileImage: user.profileImage || '',
-      accountType: user.accountType === 'personal' || user.accountType === 'professional' ? user.accountType : 'personal',
-      firstName: user.firstName || '',
-            lastname: user.lastName || '',
-      userName: user.userName || '',
-      city: user.city || '',
-      nativeLanguage: user.nativeLanguage || '',
-      appDisplayLanguages: user.appDisplayLanguages || user.nativeLanguage || '',
-      lastName: user.lastName || '', // Include from secret
-      phone: user.phone || '', // Include from secret
-      dateOfBirth: user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '', // Include from secret
-      email: user.email || '', // Include from secret
-      useMyPhone: user.useMyPhone || false, // Include from secret
-      useMyLastName: user.useMyLastName || false, // Include from secret
-      useMyBirthday: user.useMyBirthday || false, // Include from secret
-      useMyAge: user.useMyAge || false, // Include from secret
+      profileImage: user?.profile.mainProfileImageUrl || '',
+      accountType: user?.profile.accountType === 'personal' || user?.profile.accountType === 'professional' ? user.profile.accountType : 'personal',
+      firstName: user?.profile.firstName || '',
+      lastname: user?.profile.lastName|| '',
+      userName: user?.basicInfo.pseudo || '',
+      city: user?.profile.city || '',
+      nativeLanguage: user?.preferences.nativeLanguage || '',
+      appDisplayLanguages: user?.preferences.appDisplayLanguages || user?.preferences.nativeLanguage || '',
+      lastName: user?.profile.lastName || '', // Include from secret
+      phone: user?.profile.phone || '', // Include from secret
+      dateOfBirth: user?.profile.dateOfBirth ? new Date(user.profile.dateOfBirth).toISOString().split('T')[0] : '', // Include from secret
+      email: user?.basicInfo.email || '', // Include from secret
+      useMyPhone: user?.preferences.useMyPhone || false, // Include from secret
+      useMyLastName: user?.preferences.useMyLastName || false, // Include from secret
+      useMyBirthday: user?.preferences.useMyBirthday || false, // Include from secret
+      useMyAge: user?.preferences.useMyAge || false, // Include from secret
     };
 
     let currentLoadedData = {...initialFormDataFromUser}; // Start with full user data
@@ -593,13 +593,13 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
         console.error('Error during verification process:', error);
         setError(error instanceof Error ? error.message : 'An unknown error occurred');
       }
-      navigation.navigate('MyProfileScreen', {userData: user, userId: user._id});
+      navigation.navigate('MyProfileScreen', {userData: user, userId: user?._id});
       return;
     }
     setIsLoading(true);
     try {
-      const updated = await updateUser(user._id, formData); // Update user information without profile image
-      const submitData: Partial<IUser> = {
+      const updated = await updateUser(user?._id, formData); // Update user information without profile image
+      const submitData: Partial<User> = {
         ...formData,
         accountType: formData.accountType === 'personal' || formData.accountType === 'professional' ? formData.accountType : undefined,
       };
@@ -608,10 +608,10 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
 
       if (profileImageFile) { // Update profile image separately if an image is selected
         const image = profileImageFile;
-        await updateUserProfileImage(user._id, image);
+        await updateUserProfileImage(user?._id, image);
       }
   
-      getUserById(user._id); // Refresh user information
+      getUserById(user?._id); // Refresh user information
 
       // Change app language
       changeLanguage({id: nanoid(), value: formData.appDisplayLanguages});
@@ -623,7 +623,7 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
         console.error('Error during verification process:', error);
         setError(error instanceof Error ? error.message : 'An unknown error occurred');
       }
-      navigation.navigate('MyProfileScreen', {userData: user, userId: user._id}); // Navigate back to profile screen
+      navigation.navigate('MyProfileScreen', {userData: user, userId: user?._id}); // Navigate back to profile screen
     } catch (error) {
       console.error('Error during verification process:', error);
       setError(error instanceof Error ? error.message : 'An unknown error occurred');
@@ -750,7 +750,7 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
 
               <View style={styles.inputContainer}>
                 <AddressAutoPicker
-                  selectedAddress={user?.city}
+                  selectedAddress={user?.profile.city}
                   setSelectedAddress={(text: string) => handleInputChange('city', text)}
                   placeholder={translations.JsonProfilePages.JsonEditProfileScreen.JsonStep1.JsonActivityAroundYourCity}
                 />
@@ -797,7 +797,7 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
 
               <View style={styles.label}>
                 <Text style={styles.labelText}>{translations.JsonProfilePages.JsonEditProfileScreen.JsonStep2.JsonYourMembershipIs}</Text>
-                <Text style={styles.memberId}> {splitMemberId(user?.memberId)} </Text>
+                <Text style={styles.memberId}> {splitMemberId(user?.basicInfo.memberId)} </Text>
               </View>
             </View>
           </View>

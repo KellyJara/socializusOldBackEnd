@@ -8,7 +8,7 @@ import StarRating from '../../components/ProfileSection/Rating/StarRating/Code';
 import StarRatingAverage from '../../components/ProfileSection/Rating/StarRatingAverage/Code';
 import ProfileMedal from '../../components/ProfileSection/ProfileMedal/Code';
 import CustomDatePicker from '../../components/PickerSection/DatePicker/Code';
-import IActivity from '../../types/Activity/IActivity';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import StylesWeb from "./Styles/Web";
@@ -65,7 +65,7 @@ const InProcess = () => {
     });
 
     const [_selectedDate, setSelectedDate] = useState(new Date());  // État pour stocker la date sélectionnée
-    const [currentActivity, setCurrentActivity] = useState<IActivity>({} as IActivity);  // Activité actuelle
+    const [currentActivity, setCurrentActivity] = useState<Activity>({} as Activity);  // Activité actuelle
   
     // Fonction pour gérer le changement de la date
     const handleDateChange = (date: Date) => {

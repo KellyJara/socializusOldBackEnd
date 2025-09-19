@@ -6,14 +6,13 @@ import {View, Text, useWindowDimensions} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Vectors} from '../../../../constants/Vectors';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
-import {User} from '../../../../types/Profile/PublicProfile/MyProfileType';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {CompleteProfileScreen} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code';
 import {OnlyFriendsChatModal} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/OnlyFriendsCanChatModal';
-import IUser from '../../../../types/User/IUser';
 
 import MyModal from '../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/MyModal';
 import ShadowBanModal from '../../../../components/ModalPopUpModule/ModalSection/ShadowBanModal/Code';
@@ -22,7 +21,6 @@ import {MainRootStackParamsList} from '../../../../types/Navigation/RootStackTyp
 import UnBanModal from '../../../../components/ModalPopUpModule/ModalSection/UnbanModal/Code';
 import UserDeleteModal from '../../../../components/ModalPopUpModule/ModalSection/UserDeleteModal/Code';
 import OrganizerRating from '../../../../components/ProfileSection/Rating/OrganizerRate/OrganizerRating';
-import PublicProfileResponsiveBottoms from '../PublicProfileResponsiveBottoms/Code';
 
 //Fr Interface des propriétés utilisées pour l'affichage du haut du profil public d'un utilisateur. Contient l'identifiant utilisateur, son statut en ligne, les données de l'utilisateur connecté,
 // le propriétaire du profil affiché, ainsi qu'un indicateur de complétion du profil.
@@ -32,7 +30,7 @@ import PublicProfileResponsiveBottoms from '../PublicProfileResponsiveBottoms/Co
 interface PublicProfileDescriptionScreenProps {
   userId: string;
   status: boolean;
-  user: IUser;
+  user: User;
   profileOwner: User;
 }
 
@@ -73,8 +71,8 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
   const toggleModal = () => setShowModal(!showModal);
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const toggleOnlyFriendsChatModal = () => setShowOnlyFriendsChatModal(!showOnlyFriendsChatModal);
-  const [userPoints, setUserPoints] = useState<number>(profileOwner.appPoints || 0);
-  const [_appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+  const [userPoints, setUserPoints] = useState<number>(profileOwner.basicInfo.appPoints || 0);
+  const [_appPoints, setAppPoints] = useState<number>(user?.basicInfo.appPoints ?? 0);
   console.log('profileOwner', profileOwner);
   const {width} = useWindowDimensions();
   const isMobile = width <= 768;
@@ -89,7 +87,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        await userServices.addVisiteProfile(user._id, profileOwner._id);
+        await userServices.addVisiteProfile(user?._id, profileOwner._id);
 
         const responseData = await userServices.getUserById(profileOwner._id);
         setUserPoints(responseData.appPoints ?? 0);
@@ -102,8 +100,8 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
   }, [userId]);
 
   useEffect(() => {
-    setAppPoints(user.appPoints ?? 0);
-  }, [user.appPoints]);
+    setAppPoints(user?.basicInfo.appPoints ?? 0);
+  }, [user?.basicInfo.appPoints]);
 
   // 🇫🇷 Fonction pour récupérer l'état du "like" lorsque l'écran devient actif
   // 🇬🇧 Function to retrieve the "like" status when the screen becomes active
@@ -125,7 +123,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
     });
 
     return unsubscribe;
-  }, [navigation, profileOwner._id, user._id]);
+  }, [navigation, profileOwner._id, user?._id]);
 
   /**
    * 🇫🇷 Effet qui s'exécute lorsque `profileOwner` change. Il affiche dans la console un message indiquant que `profileOwner` a changé,
@@ -192,7 +190,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
   // 🇫🇷 Cette fonction vérifie si le profil est complet.
   // 🇬🇧 This function checks if the profile is complete
   function _completeProfile(): boolean {
-    return !!user.useMyBirthday || !!user.useMyPhone || !!user.useMyLastName;
+    return !! user?.preferences.useMyBirthday || !!user?.preferences.useMyPhone || !!user?.preferences.useMyLastName;
   }
 
   // 🇫🇷 Fonction pour shadow ban un utilisateur
@@ -207,7 +205,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
       // navigation.navigate('ProfileScreen');
-      console.log('user shadow ?', profileOwner.isShadowBanned);
+      console.log('user shadow ?', profileOwner.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -221,7 +219,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
       setUnbanModalVisible(false);
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwner.isShadowBanned);
+      console.log('user shadow ?', profileOwner.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -237,7 +235,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
     }
   };
 
-  const adressArray = profileOwner?.city?.split(',');
+  const adressArray = profileOwner?.profile.city?.split(',');
 
   return (
     <>
@@ -262,11 +260,11 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
           <View style={styles.separator} />
           <View style={styles.infosContainer2}>
             <Text style={styles.userName} numberOfLines={1}>
-              {profileOwner?.userName}
+              {profileOwner?.basicInfo.pseudo}
             </Text>
-            {profileOwner?.useMyAge && profileOwner?.dateOfBirth && (
+            {profileOwner?.preferences.useMyAge && profileOwner?.profile.dateOfBirth && (
               <Text style={styles.info2Text}>
-                {calculYears(profileOwner?.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+                {calculYears(profileOwner?.profile.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
               </Text>
             )}
             
@@ -288,10 +286,10 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
       ) : (
         <View style={styles.container}>
           <View style={styles.infosContainer2}>
-            <Text style={styles.userName}>{profileOwner?.userName}</Text>
-            {profileOwner?.useMyAge ? (
+            <Text style={styles.userName}>{profileOwner?.basicInfo.pseudo}</Text>
+            {profileOwner?.preferences.useMyAge ? (
               <Text style={styles.info2Text}>
-                {calculYears(profileOwner?.dateOfBirth || '')} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+                {calculYears(profileOwner?.profile.dateOfBirth || '')} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
               </Text>
             ) : null}
             <View style={styles.infosCityRow}>
@@ -327,8 +325,8 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
             </View>
           </View>
           <View style={styles.infosContainer}>
-            {profileOwner && profileOwner?.about ? (
-              <Text>{profileOwner?.about}</Text>
+            {profileOwner && profileOwner?.profile.about ? (
+              <Text>{profileOwner?.profile.about}</Text>
             ) : (
               <Text>{translations.JsonProfilePages.JsonMyProfileScreen.JsonNoUserAbout}</Text>
             )}

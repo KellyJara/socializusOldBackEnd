@@ -9,8 +9,8 @@ import {useSelector, useDispatch} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
 
 import TextInputCustomComponent from '../../../../../components/GeneralSection/TextInputCustom/Code';
-import IActivity from '../../../../../types/Activity/IActivity';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 import { useActionBus } from '../../../../../../src/contexts/CreateActivityStep1Context';
 
 const CreateActivityTitleScreen = ({setIsValidTitle}: {setIsValidTitle: Dispatch<React.SetStateAction<boolean>>}) => {
@@ -20,7 +20,7 @@ const CreateActivityTitleScreen = ({setIsValidTitle}: {setIsValidTitle: Dispatch
   const dispatch = useDispatch();
   const { register, unregister } = useActionBus();
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
 
   const handleActivityTitleChange = (text: string) => {
     const trimmedText = text.slice(0, 60);
@@ -40,7 +40,7 @@ const CreateActivityTitleScreen = ({setIsValidTitle}: {setIsValidTitle: Dispatch
       setCurrentActivity({
         ...currentActivity,
         title: title,
-      } as IActivity);
+      } as Activity);
     }
   }
 

@@ -9,8 +9,8 @@ import ParticipantCard from '../../CardSection/ParticpantsCard/Code';
 import {authorServices} from '../../../services/activities/auhorServices';
 
 import Vectors from '../../../constants/Vectors';
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from '../../../types/User/IUser';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
@@ -21,9 +21,9 @@ import styles from './Styles/Web';
 
 interface ActivityDetailsParticipantsDisplayProps {
   title: string;
-  activity: IActivity;
-  data: Array<IUser>;
-  groupeData: Array<IUser>;
+  activity: Activity;
+  data: Array<User>;
+  groupeData: Array<User>;
   setter: (_value: boolean) => void;
   getter: () => boolean;
   isUserAuthor: boolean;
@@ -57,7 +57,7 @@ const ActivityDetailsParticipantsDisplay = ({
       {!hideTitle && (
         <View style={styles.titleAttendees}>
           <Text>
-            {title} - ({data && data.length > 0 ? (data[0].firstName ? data.length : 0) : 0})
+            {title} - ({data && data.length > 0 ? (data[0].profile.firstName ? data.length : 0) : 0})
           </Text>
 
           <View style={[styles.arrowDown, getter() === true && {transform: [{rotate: '90deg'}]}]}>
@@ -84,16 +84,16 @@ const ActivityDetailsParticipantsDisplay = ({
           renderItem={({item: rowItems}) => (
             <View style={styles.row}>
               {Array.isArray(rowItems) ? (
-                rowItems.map((item: IUser) =>
-                  item?.firstName ? (
+                rowItems.map((item: User) =>
+                  item?.profile.firstName ? (
                     <ParticipantCard
                       key={item._id}
                       participant={{
                         ...item,
-                        profileImage: item.profileImage || '',
-                        appPoints: item.appPoints ?? 0,
+                        profileImage: item.profile.profileImages || '',
+                        appPoints: item.basicInfo.appPoints ?? 0,
                       }}
-                      isAuthor={authorServices.isAuthor(activity.author, item._id)}
+                      isAuthor={authorServices.isAuthor(activity.basicInfo.author, item._id)}
                       isUserAuthor={isUserAuthor}
                       type={type}
                       friendsNumber={friendsNumber}
@@ -102,7 +102,7 @@ const ActivityDetailsParticipantsDisplay = ({
                     />
                   ) : (
                     <Text key={item._id}>
-                      {item.firstName} {item.lastName}
+                      {item.profile.firstName} {item.profile.lastName}
                     </Text>
                   ),
                 )

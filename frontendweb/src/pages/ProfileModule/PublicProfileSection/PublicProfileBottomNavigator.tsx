@@ -1,26 +1,25 @@
 import React, { useState} from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
-import { ProfileOwner, User } from '../../../types/Profile/PublicProfile/MyProfileType';
 import PublicProfileInfoScreen from './PublicProfileInfoScreen/Code';
 import PublicProfileActivitiesScreen from './PublicProfileActivitiesScreen/Code';
 import PublicProfileNetworkScreen from './PublicProfileNetworkScreen/Code';
 import PublicProfileFavoriteScreen from './PublicProfileFavoriteScreen/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from 'src/types/User/IUser';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../redux/Features/Users/userTypes';
 import PublicProfileResponsiveBottoms from './PublicProfileResponsiveBottoms/Code';
 
   interface PublicProfileBottomNavigatorProps {
     userId: string;
-    profileOwner: ProfileOwner;
+    profileOwner: User;
     initialProfileOwner: User;
-    allUsers: User[];
-    userActivities: IActivity[];
-    user: IUser;
+    users: User[];
+    userActivities: Activity[];
+    user: User;
     status: boolean;
   }
-const PublicProfileBottomNavigator = ({allUsers, profileOwner, userActivities, userId, user, status }:PublicProfileBottomNavigatorProps) => {
+const PublicProfileBottomNavigator = ({users, profileOwner, userActivities, userId, user, status }:PublicProfileBottomNavigatorProps) => {
     const [screen, setScreen] = useState('Info');
   const {translations}=useSelector((state: RootState)=>state.language);
 
@@ -38,9 +37,9 @@ const PublicProfileBottomNavigator = ({allUsers, profileOwner, userActivities, u
             </View>
             );
         case 'Activities':
-            return <PublicProfileActivitiesScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities}/>;
+            return <PublicProfileActivitiesScreen profileOwner={profileOwner} users={users} userActivities={userActivities}/>;
         case 'Network':
-            return <PublicProfileNetworkScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
+            return <PublicProfileNetworkScreen profileOwner={profileOwner} users={users} userActivities={userActivities} />;
         default:
             return <PublicProfileInfoScreen profileOwner={profileOwner} />;
     }

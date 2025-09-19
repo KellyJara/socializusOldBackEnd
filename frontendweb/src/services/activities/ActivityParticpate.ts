@@ -3,26 +3,26 @@
 import { ParticipantsServices } from './ParticipantsServices'
 import { ActivityServices } from './ActivityServices'
 import { userServices } from '../user/UserServices'
-import IActivity from '../../types/Activity/IActivity';
-import IUser from '../../types/User/IUser';
+import {Activity} from '../../redux/featuresNew/Activity/activityTypes';
+import {User} from '../../redux/featuresNew/Users/userTypes';
 
-const joinActivity = async (activity: IActivity, user: IUser, navigation: { navigate: (_route: string)=> void }, setActivityView:(_activity: IActivity) => void   ) => {
+const joinActivity = async (activity: Activity, user: User, navigation: { navigate: (_route: string)=> void }, setActivityView:(_activity: Activity) => void   ) => {
     const userId = user._id;
-    const activityJoin = { ...activity, attendees: [...activity?.attendees??[], userId] }
-    const userJoin = { ...user, activities: [...user?.activities ?? [], activity._id], status: 'online' }
+    const activityJoin = { ...activity, attendees: [...activity?.social.attendees??[], userId] }
+    const userJoin = { ...user, activities: [...user?.media.activities ?? [], activity._id], status: 'online' }
     try {
         await ActivityServices.updateActivity(activity._id, activityJoin);
         await userServices.updateUser(user._id, userJoin);
-        setActivityView({ ...activity, attendees: [...activity?.attendees ?? [], user._id] });// mets à jour le contexte
+        setActivityView({ ...activity, attendees: [...activity?.social.attendees ?? [], user._id] });// mets à jour le contexte
     } catch (error) {
         console.log('Error joining activity', error);
     }
 }
 
-const leaveActivity = async (activity: IActivity, user: IUser ) => {
+const leaveActivity = async (activity: Activity, user:  User ) => {
     const userId = user._id;
-    const ActivityLeave = { ...activity, attendees: activity.attendees?.filter((id: string) => id !== userId),coOrganizers: activity.coOrganizers?.filter((id: string) => id !== userId)}
-    const userLeave = { ...user, status: 'online', activities: user.activities?.filter((id: string) => id !== activity._id) }
+    const ActivityLeave = { ...activity, attendees: activity.social.attendees?.filter((id: string) => id !== userId),coOrganizers: activity.social.coOrganizers?.filter((id: string) => id !== userId)}
+    const userLeave = { ...user, status: 'online', activities: user.media.activities?.filter((id: string) => id !== activity._id) }
     try {
         await ActivityServices.updateActivity(activity._id, ActivityLeave);
         await userServices.updateUser(user._id, userLeave);
@@ -31,7 +31,7 @@ const leaveActivity = async (activity: IActivity, user: IUser ) => {
     }
 }
 
-const activityParticpate = async (activityView: IActivity, setActivityView: (_data: IActivity) => void, navigation: { navigate: () => void; }, user: IUser, setModalWaitingListVisible: (_visible: boolean) => void) => {
+const activityParticpate = async (activityView: Activity, setActivityView: (_data: Activity) => void, navigation: { navigate: () => void; }, user: User, setModalWaitingListVisible: (_visible: boolean) => void) => {
     const response = await ActivityServices.getActivity(activityView._id);
     const activity = response.data;
     if (ParticipantsServices.isUserParticipate(activity, user._id)) {
@@ -50,10 +50,10 @@ const activityParticpate = async (activityView: IActivity, setActivityView: (_da
 }
 
 export const deleteActivityParticipate = async (
-    activityView: IActivity,
-    setActivityView: (_data: IActivity) => void,
+    activityView: Activity,
+    setActivityView: (_data: Activity) => void,
     navigation: { navigate: () => void },
-    user: IUser
+    user: User
   ) => {
     try {
       const response = await ActivityServices.getActivity(activityView._id);

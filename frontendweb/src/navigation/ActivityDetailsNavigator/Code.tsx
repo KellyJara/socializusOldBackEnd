@@ -34,13 +34,13 @@ import activityParticpate from '../../services/activities/ActivityParticpate';
 import {useActivityModal} from '../../contexts/ActivityModalContext';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../redux/Store';
-import ActivitiesSlice from '../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../redux/Features/Activity/activitySlice';
 import ChatModal from '../../components/ModalPopUpModule/ModalSection/ChatModal/Code';
 import {useError} from '../../contexts/ErrorContext';
 import {useActivityUpdate} from '../../contexts/ActivityUpdateContext';
 
-import IActivity from '../../types/Activity/IActivity';
-import IUser from '../../types/User/IUser';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
+import {User} from '../../redux/Features/Users/userTypes';
 
 // Import Styles
 import styles from './Styles/Web';
@@ -217,11 +217,11 @@ const   ActivityDetailsTabNavigator = () => {
   const [modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
   const dispatch = useDispatch();
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setActivityView({...data}));
   };
 
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState<boolean>(true);
 
   const fetchActivities = async () => {
@@ -232,12 +232,12 @@ const   ActivityDetailsTabNavigator = () => {
         return;
       }
 
-      const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+      const isAdmin = user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
 
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) => new Date(activity.date) >= new Date());
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) => new Date(activity.date) >= new Date());
 
       setActivities(upcoming);
     } catch (error) {
@@ -263,9 +263,9 @@ const   ActivityDetailsTabNavigator = () => {
   // 🇫🇷 Récupération des activitées de l'utilisateur (qui ne sont pas passé) pour ensuite voir si il y'a des conflits avec la nouvelle activité
   const userActivities = activities
     .map(event => {
-      const date = new Date(event.date);
-      const startTime = event.startTime || {hour: null, minute: null};
-      const endTime = event.endTime || {hour: null, minute: null};
+      const date = new Date(event.schedule.date);
+      const startTime = event.schedule.startTime || {hour: null, minute: null};
+      const endTime = event.schedule.endTime || {hour: null, minute: null};
       // 🇫🇷 On ne récupére que les données dont on a besoin
       return {
         date: date,
@@ -334,7 +334,7 @@ const   ActivityDetailsTabNavigator = () => {
   const validateContition = () => {
     if (activitiesLoading) {
       return true;
-    } else if (activityView.attendees?.includes(user._id) || valideDate()) {
+    } else if (activityView.attendees?.includes(user?._id) || valideDate()) {
       return true;
     }
     showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonConflictOfActivityErrorMessage);
@@ -342,12 +342,12 @@ const   ActivityDetailsTabNavigator = () => {
   };
 
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: (_data: IActivity) => void,
+    activityView: Activity,
+    setActivityView: (_data: Activity) => void,
     navigation: Omit<NavigationProp<ReactNavigation.RootParamList>, 'getState'> & {
       getState(): NavigationState | undefined;
     },
-    user: IUser,
+    user: User,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: {(_value: React.SetStateAction<boolean>): void},
   ) => {
@@ -360,9 +360,9 @@ const   ActivityDetailsTabNavigator = () => {
   };
 
   const action = (
-    activityView: IActivity,
+    activityView: Activity,
     user: {_id: string},
-    setActivityView: (_data: IActivity) => void,
+    setActivityView: (_data: Activity) => void,
     setModalWaitingListVisible: {(_value: React.SetStateAction<boolean>): void},
   ) => {
     if (!ParticipantsServices.isUserInWaitingList(activityView, user._id)) {

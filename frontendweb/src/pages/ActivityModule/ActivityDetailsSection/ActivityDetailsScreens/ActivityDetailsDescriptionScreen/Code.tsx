@@ -43,11 +43,11 @@ import ActivityWaitingListModal from '../../../../../components/ModalPopUpModule
 import Vectors from '../../../../../constants/Vectors';
 import {userServices} from '../../../../../services/user/UserServices';
 import {RootState} from '../../../../../redux/Store';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 
 // import Types
-import IActivity from '../../../../../types/Activity/IActivity';
-import IUser from '../../../../../types/User/IUser';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../../../redux/Features/Users/userTypes';
 
 // Import Styles
 import stylesMobile from './Styles/StyleMobile';
@@ -132,7 +132,7 @@ const CustomTabBar: React.FC<MaterialTopTabBarProps> = ({state, descriptors, nav
   );
 };
 
-const groupItems = (data: string[] | Array<IUser>, itemsPerRow: number) => {
+const groupItems = (data: string[] | Array<User>, itemsPerRow: number) => {
   const groupedItems = [];
   for (let i = 0; i < data.length; i += itemsPerRow) {
     groupedItems.push(data.slice(i, i + itemsPerRow));
@@ -144,9 +144,9 @@ const groupItems = (data: string[] | Array<IUser>, itemsPerRow: number) => {
 // EN Show the attendees list with filters applied
 const AttendeesListWrapper = () => {
   const {translations} = useSelector((state: RootState) => state.language);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
   const {width} = useWindowDimensions();
   const isMobile = width <= 480;
   const isTablet = width <= 768 && !isMobile;
@@ -167,14 +167,14 @@ const AttendeesListWrapper = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -183,8 +183,8 @@ const AttendeesListWrapper = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -201,10 +201,10 @@ const AttendeesListWrapper = () => {
         title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendees}
         activity={activityView}
         data={participants}
-        groupeData={groupedParticipants as unknown as IUser[]}
+        groupeData={groupedParticipants as unknown as User[]}
         setter={setShowAttendees}
         getter={() => showAttendees}
-        isUserAuthor={user._id === activityView.author}
+        isUserAuthor={user?._id === activityView.author}
         type="attendees"
         friendsNumber={activityView.friendsNumber ?? 0}
         minAge={minAge}
@@ -220,10 +220,10 @@ const WaitingListWrapper = () => {
   const isMobile = width <= 480;
   const isTablet = width <= 768 && !isMobile;
   const {translations} = useSelector((state: RootState) => state.language);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
-  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
+  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, users);
 
   const [showAttendees, setShowAttendees] = useState(true);
   const authorUser = participants.find(p => p._id === activityView.author);
@@ -242,14 +242,14 @@ const WaitingListWrapper = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -258,8 +258,8 @@ const WaitingListWrapper = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -276,10 +276,10 @@ const WaitingListWrapper = () => {
         title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendees}
         activity={activityView}
         data={waitingList}
-        groupeData={groupedWaitingList as unknown as IUser[]}
+        groupeData={groupedWaitingList as unknown as User[]}
         setter={setShowAttendees}
         getter={() => showAttendees}
-        isUserAuthor={user._id === activityView.author}
+        isUserAuthor={user?._id === activityView.author}
         type="waitingList"
         friendsNumber={activityView.friendsNumber ?? 0}
         minAge={minAge}
@@ -295,9 +295,9 @@ const CoOrganizersWaitingListWrapper = () => {
   const isMobile = width <= 480;
   const isTablet = width <= 768 && !isMobile;
   const {translations} = useSelector((state: RootState) => state.language);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
   const [showAttendees, setShowAttendees] = useState(true);
   const authorUser = participants.find(p => p._id === activityView.author);
 
@@ -315,14 +315,14 @@ const CoOrganizersWaitingListWrapper = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -331,8 +331,8 @@ const CoOrganizersWaitingListWrapper = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -341,7 +341,7 @@ const CoOrganizersWaitingListWrapper = () => {
       }
     });
   }
-  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, allUsers);
+  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, users);
 
   const groupedCoOrganizersWaitingList = groupItems(CoOrganizersWaitingList, isTablet ? Math.floor(width / 130) : ((width - 300) * 0.65) / 130);
 
@@ -351,10 +351,10 @@ const CoOrganizersWaitingListWrapper = () => {
         title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendees}
         activity={activityView}
         data={CoOrganizersWaitingList}
-        groupeData={groupedCoOrganizersWaitingList as unknown as IUser[]}
+        groupeData={groupedCoOrganizersWaitingList as unknown as User[]}
         setter={setShowAttendees}
         getter={() => showAttendees}
-        isUserAuthor={user._id === activityView.author}
+        isUserAuthor={user?._id === activityView.author}
         type="coOrganizersWaitingList"
         friendsNumber={activityView.friendsNumber ?? 0}
         minAge={minAge}
@@ -370,10 +370,10 @@ const UnapprovedListWrapper = () => {
   const isMobile = width <= 480;
   const isTablet = width <= 768 && !isMobile;
   const {translations} = useSelector((state: RootState) => state.language);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
-  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
+  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, users);
   const [showAttendees, setShowAttendees] = useState(true);
   const authorUser = participants.find(p => p._id === activityView.author);
 
@@ -391,14 +391,14 @@ const UnapprovedListWrapper = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -407,8 +407,8 @@ const UnapprovedListWrapper = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -427,10 +427,10 @@ const UnapprovedListWrapper = () => {
         title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendees}
         activity={activityView}
         data={unApprovedParticipants}
-        groupeData={groupedUnApprovedParticipants as unknown as IUser[]}
+        groupeData={groupedUnApprovedParticipants as unknown as User[]}
         setter={setShowAttendees}
         getter={() => showAttendees}
-        isUserAuthor={user._id === activityView.author}
+        isUserAuthor={user?._id === activityView.author}
         type="unapprovedList"
         friendsNumber={activityView.friendsNumber ?? 0}
         minAge={minAge}
@@ -446,12 +446,12 @@ const UnapprovedListWrapper = () => {
 // EN Code responsible of displaying the attendees list of the activity
 const ParticipantsTab = () => {
   const {translations} = useSelector((state: RootState) => state.language);
-  const {allUsers} = useSelector((state: RootState) => state.user);
+  const {users} = useSelector((state: RootState) => state.user);
   const activityView = useSelector((state: RootState) => state.activities.activityView);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
-  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, allUsers);
-  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, allUsers);
-  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
+  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, users);
+  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, users);
+  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, users);
 
   return (
     <ListTab.Navigator
@@ -497,12 +497,12 @@ const ActivityDetailsDescriptionScreen = () => {
   const isMobile = width <= 480;
   const isTablet = width <= 768 && !isMobile;
   const {translations} = useSelector((state: RootState) => state.language);
-  const [activity, setActivity] = useState<IActivity | null>(null);
+  const [activity, setActivity] = useState<Activity | null>(null);
   const {activityView} = useSelector((state: RootState) => state.activities);
   const {user} = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -510,7 +510,7 @@ const ActivityDetailsDescriptionScreen = () => {
     );
   };
 
-  const setActivityViewClone = (data: IActivity) => {
+  const setActivityViewClone = (data: Activity) => {
     // Clonage profond pour forcer le changement
     const clonedData = JSON.parse(JSON.stringify(data));
     dispatch(ActivitiesSlice.actions.setActivityView(clonedData));
@@ -522,16 +522,16 @@ const ActivityDetailsDescriptionScreen = () => {
   const [showSuccesModal, setShowSuccesModal] = useState(false);
   const route = useRoute();
   const {showErrorInHeader} = route.params as {showErrorInHeader: (_message: string) => void};
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState<boolean>(true);
   const [activityCount, setActivityCount] = useState(0);
-  const [userUpdate, setUserUpdate] = useState<IUser>();
+  const [userUpdate, setUserUpdate] = useState<User>();
   const {newActivity, setNewActivity} = useActivityUpdate();
   const startTimeHour = activityView.startTime ? activityView.startTime.hour : 0;
   const startTimeMinute = activityView.startTime ? activityView.startTime.minute : 0;
   const activityImage = activityView.activityImage ? activityView.activityImage : undefined;
   const [showSeeMoreModal, setShowSeeMoreModal] = useState(false);
-  const langage = user.appDisplayLanguages !== undefined ? user.appDisplayLanguages : navigator.language;
+  const langage = user?.preferences.appDisplayLanguages !== undefined ? user?.preferences.appDisplayLanguages : navigator.language;
   const activityDateString = toPascalCase(
     new Date(activityView.date).toLocaleDateString(`${langage.toLowerCase()}`, {
       dateStyle: 'full',
@@ -547,11 +547,11 @@ const ActivityDetailsDescriptionScreen = () => {
         return;
       }
 
-      const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+      const isAdmin = user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) => new Date(activity.date) >= new Date());
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) => new Date(activity.date) >= new Date());
 
       setActivities(upcoming);
     } catch (error) {
@@ -570,7 +570,7 @@ const ActivityDetailsDescriptionScreen = () => {
   }, []);
 
   useEffect(() => {
-    setActivityCount(user.activities?.length ?? 0);
+    setActivityCount(user?.media.activities?.length ?? 0);
   }, [activity?._id]);
 
   useEffect(() => {
@@ -603,8 +603,8 @@ const ActivityDetailsDescriptionScreen = () => {
   const userActivities = activities
     .map(event => {
       const date = new Date(event.date);
-      const startTime = event.startTime || {hour: null, minute: null};
-      const endTime = event.endTime || {hour: null, minute: null};
+      const startTime = event.schedule.startTime || {hour: null, minute: null};
+      const endTime = event.schedule.endTime || {hour: null, minute: null};
       // 🇫🇷 On ne récupére que les données dont on a besoin
       return {
         date: date,
@@ -673,7 +673,7 @@ const ActivityDetailsDescriptionScreen = () => {
   const validateContition = () => {
     if (activitiesLoading) {
       return false;
-    } else if (activityView.attendees?.includes(user._id) || valideDate()) {
+    } else if (activityView.attendees?.includes(user?._id) || valideDate()) {
       return true;
     }
     showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonConflictOfActivityErrorMessage);
@@ -682,8 +682,8 @@ const ActivityDetailsDescriptionScreen = () => {
   // 🇫🇷 Méthode pour faire participer un utilisateur à une activité, mettre à jour ses points et lui demander de compléter son profil si nécessaire.
   // 🇬🇧 Method to register a user’s participation in an activity, update their points,and prompt them to complete their profile if required.
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -694,7 +694,7 @@ const ActivityDetailsDescriptionScreen = () => {
         setIsAdded(true);
         await AsyncStorage.setItem('isAdded', 'false');
       }
-      const userFetch = await userServices.getUserById(user._id);
+      const userFetch = await userServices.getUserById(user?._id);
       if (!userFetch) throw new Error('User not found');
 
       setUserUpdate(userFetch);
@@ -737,7 +737,7 @@ const ActivityDetailsDescriptionScreen = () => {
       else navigation.navigate('Online');
 
       if (!updatedActivity.attendeesValidation) {
-        await updateUserPointsActivity(user._id, 'Add');
+        await updateUserPointsActivity(user?._id, 'Add');
       }
     } catch (error) {
       console.error('Error participating in activity:', error);
@@ -747,13 +747,13 @@ const ActivityDetailsDescriptionScreen = () => {
   // 🇫🇷 Méthode pour faire quitter un utilisateur à une activité et mettre à jour ses points.
   // 🇬🇧 Method to make a user leave an activity and update their points.
   const handleDeleteParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
   ) => {
     try {
       const activityCopie = activityView;
-      const userFetch = await userServices.getUserById(user._id);
+      const userFetch = await userServices.getUserById(user?._id);
       if (userFetch) {
         await deleteActivityParticipate(activityView, setActivityView, navigation, userFetch, setModalWaitingListVisible);
       }
@@ -762,10 +762,10 @@ const ActivityDetailsDescriptionScreen = () => {
       const activityData = activity.data;
 
       if (activityData) {
-        if (activityCopie.coOrganizers?.includes(user._id)) {
-          await updateUserPointsActivity(user._id, 'DeleteCoOrga');
+        if (activityCopie.social.coOrganizers?.includes(user?._id)) {
+          await updateUserPointsActivity(user?._id, 'DeleteCoOrga');
         } else {
-          await updateUserPointsActivity(user._id, 'Delete');
+          await updateUserPointsActivity(user?._id, 'Delete');
         }
       }
 
@@ -780,9 +780,9 @@ const ActivityDetailsDescriptionScreen = () => {
   };
 
   const action = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
-    user: IUser,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
+    user: User,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
     if (!ParticipantsServices.isUserInWaitingList(activityView, user._id)) {
@@ -804,8 +804,8 @@ const ActivityDetailsDescriptionScreen = () => {
 
   let widthButtons = 30;
   if (activityView.requestCoOrga) widthButtons = 50;
-  if (activityView.coOrganizers?.includes(user._id)) widthButtons = 70;
-  if (user._id === activityView.author) widthButtons = 25;
+  if (activityView.coOrganizers?.includes(user?._id)) widthButtons = 70;
+  if (user?._id === activityView.author) widthButtons = 25;
 
   return (
     <>
@@ -841,7 +841,7 @@ const ActivityDetailsDescriptionScreen = () => {
             ) : null}
             <ActivityDetailsButtonTopComponent
               act={activityView}
-              id={user._id}
+              id={user?._id}
               cbParticipate={() => {
                 handleParticipate(activityView, () => setActivityView, navigation, modalWaitingListVisible, setModalWaitingListVisible);
               }}
@@ -861,7 +861,7 @@ const ActivityDetailsDescriptionScreen = () => {
           </View>
           {/* </ScrollView> */}
           <View style={stylesMobile.bottom}>
-            <ActivityDetailsButtonsBottomComponent id={user._id} disabled={activityView.isPassed} />
+            <ActivityDetailsButtonsBottomComponent id={user?._id} disabled={activityView.isPassed} />
           </View>
         </ScrollView>
       ) : (
@@ -916,7 +916,7 @@ const ActivityDetailsDescriptionScreen = () => {
                   <View style={stylesTablet.buttonsRow}>
                     <ActivityDetailsButtonTopComponent
                       act={activityView}
-                      id={user._id}
+                      id={user?._id}
                       cbParticipate={() => {
                         handleParticipate(activityView, () => setActivityView, navigation, modalWaitingListVisible, setModalWaitingListVisible);
                       }}
@@ -932,7 +932,7 @@ const ActivityDetailsDescriptionScreen = () => {
                       scale={isTablet ? 0.75 : 1}
                     />
                     <ActivityDetailsButtonsBottomComponent
-                      id={user._id}
+                      id={user?._id}
                       disabled={activityView.isPassed}
                       style={activityView ? { flexDirection: 'row' , marginLeft:2, gap:2} : {width: `${100 - widthButtons}%`, flexDirection: 'row',marginLeft: 25, gap:2}}
                       scale={isTablet ? 0.75 : 1}
@@ -950,10 +950,10 @@ const ActivityDetailsDescriptionScreen = () => {
       <CompleteProfileScreen
         onClose={toggleCompleteModal}
         isVisible={showCompleteModal}
-        userFriendId={user._id}
+        userFriendId={user?._id}
         action="participateActivity"
         activityId={activityView?._id}
-        dateOfBirth={(userUpdate?.activities?.length ?? 0) === 4 && !userUpdate?.dateOfBirth}
+        dateOfBirth={(userUpdate?.media.activities?.length ?? 0) === 4 && !userUpdate?.profile.dateOfBirth}
         moreAboutYou={activityCount === 9 || activityCount === 14 || activityCount === 19}
       />
 

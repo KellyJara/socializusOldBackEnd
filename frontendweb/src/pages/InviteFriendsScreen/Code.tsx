@@ -103,7 +103,7 @@ const InviteFriends = ({ route }: InviteFriendsProps) => {
     }
   };
 
-  const inviteLink = `${translations.JsonInviteFriendsScreen.JsonInvitationMessage}${user?.memberId}`;
+  const inviteLink = `${translations.JsonInviteFriendsScreen.JsonInvitationMessage}${user?.basicInfo.memberId}`;
   const encodedLink = encodeURIComponent(inviteLink);
 
   type SupportedPlatform = 'WhatsApp' | 'Messenger' | 'SMS' | 'Other';
@@ -197,7 +197,7 @@ const InviteFriends = ({ route }: InviteFriendsProps) => {
                     {translations.JsonInviteFriendsScreen.JsonInviteFriendReferralCode}
                   </Text>
                   <Text style={styles.inviteCode}>
-                    ⭐{' '}{user?.memberId ? user.memberId : ''} ⭐
+                    ⭐{' '}{user?.basicInfo.memberId ? user.basicInfo.memberId : ''} ⭐
                   </Text>
                 </View>
 
@@ -233,7 +233,7 @@ const InviteFriends = ({ route }: InviteFriendsProps) => {
                 {translations.JsonInviteFriendsScreen.JsonInviteFriendReferralCode}
               </Text>
               <Text style={styles.inviteCode}>
-                ⭐{' '}{user?.memberId ? user.memberId : ''} ⭐
+                ⭐{' '}{user?.basicInfo.memberId ? user.basicInfo.memberId : ''} ⭐
               </Text>
             </View>
 

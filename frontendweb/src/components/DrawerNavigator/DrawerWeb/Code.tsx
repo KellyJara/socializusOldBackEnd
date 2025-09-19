@@ -73,7 +73,7 @@ import StyleTablet from './Styles/StyleTablet';
 // FR : Importation de useDispatch pour dispatcher des actions Redux, et importation du slice utilisateur pour accéder aux actions liées à l'utilisateur
 // EN : Importing useDispatch to dispatch Redux actions, and importing the user slice to access user-related actions
 import {useDispatch} from 'react-redux';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 
 // FR : Importation du service utilisateur pour effectuer des requêtes liées aux utilisateurs (API, base de données, etc.)
 // EN : Importing the user service to perform user-related requests (API, database, etc.)
@@ -93,7 +93,7 @@ const DrawerWeb: React.FC = () => {
   // EN : Declaration of constants to fetch user data, translations, manage the drawer, handle navigation, and dispatch Redux actions
 
   const {user} = useSelector((state: RootState) => state.user);
-  const [appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+  const [appPoints, setAppPoints] = useState<number>(user.basicInfo.appPoints ?? 0);
   const {translations} = useSelector((state: RootState) => state.language);
   const {isOpen, toggleDrawer} = useWebDrawer();
   console.log('[DrawerWeb] isOpen:', isOpen);
@@ -237,21 +237,21 @@ const DrawerWeb: React.FC = () => {
       <ScrollView style={styles.drawerContainer}>
         <View style={styles.drawerHeader}>
           <Pressable onPress={() => navigateToScreen('MyProfileScreen')}>
-            {user.profileImage ? <Image source={{uri: user.profileImage}} style={styles.profileImage} /> : <Vectors.ProfilesNoGender />}
+            {user.profile.mainProfileImageUrl ? <Image source={{uri: user.profile.mainProfileImageUrl}} style={styles.profileImage} /> : <Vectors.ProfilesNoGender />}
           </Pressable>
           <View style={styles.userInfosContainer}>
             <View style={styles.userNameContainer}>
-              <Text style={user.sexe === 'Male' ? styles.userNameMale : styles.userNameFemale} numberOfLines={1}>
-                {user.userName}
+              <Text style={user.profile.sexe === 'Male' ? styles.userNameMale : styles.userNameFemale} numberOfLines={1}>
+                {user.basicInfo.pseudo}
               </Text>
             </View>
             <View style={styles.trophyContainer}>
               {/* {🇬🇧 Display of the user's points}  {🇫🇷 Affichage des points de l'utilisateur}*/}
               <ProfileMedal
-                role={user.rolePremium}
-                noOfSponsorships={user.sponsoredUsers?.length || 0}
+                role={user.preferences.rolePremium}
+                noOfSponsorships={user.social.sponsoredUsers?.length || 0}
                 points={appPoints}
-                isAmbassador={user.roleApp ? user.roleApp === 'ambassadorUser' : false}
+                isAmbassador={user.basicInfo.roleApp ? user.basicInfo.roleApp === 'ambassadorUser' : false}
                 size={40}
               />
               <Text style={styles.textPoint}>

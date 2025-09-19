@@ -24,9 +24,9 @@ import { nanoid } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
-import IUser from '../../../../types/User/IUser';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
+import {User} from '../../../../redux/Features/Users/userTypes';
 // Import Styles
 import StylesWeb from './Styles/Web';
 
@@ -46,7 +46,7 @@ interface userLocationType {
 type UserDataType = {
   _id: string;
   email: string;
-  user: IUser;
+  user: User;
   userId: string;
   profileImage: string;
   userName: string;
@@ -69,7 +69,7 @@ const Step4Screen = () => {
   const { user: _user } = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch<AppDispatch>();
 
-  const setUser = (user: IUser) => {
+  const setUser = (user: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: user }));
   };
 
@@ -88,7 +88,7 @@ const Step4Screen = () => {
           loginTimestamp: new Date().getTime().toString(),
           token,
           userData: userData.user,
-          role: userData.user.roleApp || 'USER',
+          role: userData.user.basicInfo.roleApp || 'USER',
         },
       })
     );
@@ -210,7 +210,7 @@ const Step4Screen = () => {
         // Perform login with received token and user data
         let user = responseData.user;
         // Fetch full user data if roleApp is missing
-        if (!user.roleApp) {
+        if (!user.basicInfo.roleApp) {
           user = await userServices.getUserById(user._id);
         }
         login(responseData.token, {
@@ -218,7 +218,7 @@ const Step4Screen = () => {
           email: user.email,
           userName: user.userName,
           profileImage: user.profileImage,
-          user: {} as IUser,
+          user: {} as User,
           userId: user._id,
           userToken: responseData.token,
           authToken: responseData.token,

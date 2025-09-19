@@ -13,7 +13,8 @@ import { Vectors } from '../../../../../constants/Vectors';
 import StylesWeb from "./Styles/Web";
 
 // Define types for your props and other data structures
-import { User, Activity } from '../../../../../types/Profile/MyProfile/MyProfileType'
+import { Activity } from '../../../../../redux/Features/Activity/activityTypes'
+import {User} from '../../../../../redux/Features/Users/userTypes'
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
 
@@ -39,10 +40,10 @@ const ActivitiesBoard = ({ users, userActivities }: ActivitiesProchainesProps) =
   // activity.filter(function(item){return new Date(activity.date)>new Date()})
 
   const activitiesWithOrganizers = userActivities
-    .filter((activity) => new Date(activity.date) > new Date())
+    .filter((activity) => new Date(activity.schedule.date) > new Date())
     .map(activity => {
-      const organizer = users.find(user => user._id === activity.author);
-      const organizerName = organizer ? organizer.firstName : "Unknown";
+      const organizer = users.find(user => user._id === activity.basicInfo.author);
+      const organizerName = organizer ? organizer.profile.firstName : "Unknown";
       return { ...activity, organizerName };
     });
   console.log(activitiesWithOrganizers.length)
@@ -164,7 +165,7 @@ const ActivitiesBoard = ({ users, userActivities }: ActivitiesProchainesProps) =
             }}
           >
             <Text style={{ ...styles.column, width: 100 }}>
-              {convertFormatDate(activity.date)}
+              {convertFormatDate(activity.schedule.date)}
             </Text>
             <View
               style={{
@@ -177,14 +178,14 @@ const ActivitiesBoard = ({ users, userActivities }: ActivitiesProchainesProps) =
             >
               <Text style={styles.greenBold}>
                 {/* afficher max 17 lettres  */}
-                {activity.title.length > 17
-                  ? activity.title.substring(0, 17) + '...'
-                  : activity.title}
+                {activity.basicInfo.title.length > 17
+                  ? activity.basicInfo.title.substring(0, 17) + '...'
+                  : activity.basicInfo.title}
               </Text>
               <Text style={styles.fleche}>{'>'}</Text>
             </View>
             <Text style={{ ...styles.column, width: 100 }}>
-              {activity.attendees.length}/{activity.attendeeLimit}
+              {activity.social.attendees.length}/{activity.restrictions.attendeeLimit}
             </Text>
             <Text
               style={{

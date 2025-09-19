@@ -14,14 +14,14 @@ import { Vectors } from '../../../../../constants/Vectors';
 import StylesWeb from "./Styles/Web";
 
 // Define types for your props and other data structures
-import { User } from '../../../../../types/Profile/PublicProfile/MyProfileType';
+import { User } from '../../../../../redux/Features/Users/userTypes';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 
 interface ActivitiesProchainesProps {
   users: User[];
-  userActivities: IActivity[];
+  userActivities: Activity[];
 }
 
 // 🇫🇷 Applique les styles selon la plateforme (web)
@@ -40,10 +40,10 @@ const ActivitiesProchaines = ({ users, userActivities }: ActivitiesProchainesPro
   // 🇫🇷 Filtrer les activités futures et leur associer un organisateur
   // 🇬🇧 Filter upcoming activities and associate them with their organizer
   const activitiesWithOrganizers = userActivities
-    .filter((activity) => new Date(activity.date) > new Date())
+    .filter((activity) => new Date(activity.schedule.date) > new Date())
     .map(activity => {
-      const organizer = users.find(user => user._id === activity.author);
-      const organizerName = organizer ? organizer.firstName : "Unknown";
+      const organizer = users.find(user => user._id === activity.basicInfo.author);
+      const organizerName = organizer ? organizer.profile.firstName : "Unknown";
       return { ...activity, organizerName };
     });
 
@@ -153,7 +153,7 @@ const ActivitiesProchaines = ({ users, userActivities }: ActivitiesProchainesPro
             {/* 🇫🇷 Date de l’activité
                 🇬🇧 Activity date */}
             <Text style={{ ...styles.column, width: 100 }}>
-              {convertFormatDate(activity.date)}
+              {convertFormatDate(activity.schedule.date)}
             </Text>
 
             {/* 🇫🇷 Titre de l’activité (tronqué si trop long)
@@ -167,9 +167,9 @@ const ActivitiesProchaines = ({ users, userActivities }: ActivitiesProchainesPro
               justifyContent: "space-between",
             }}>
               <Text style={styles.greenBold}>
-                {activity.title.length > 17
-                  ? activity.title.substring(0, 17) + '...'
-                  : activity.title}
+                {activity.basicInfo.title.length > 17
+                  ? activity.basicInfo.title.substring(0, 17) + '...'
+                  : activity.basicInfo.title}
               </Text>
               <Text style={styles.fleche}>{'>'}</Text>
             </View>
@@ -177,7 +177,7 @@ const ActivitiesProchaines = ({ users, userActivities }: ActivitiesProchainesPro
             {/* 🇫🇷 Nombre de participants
                 🇬🇧 Number of participants */}
             <Text style={{ ...styles.column, width: 100 }}>
-              {activity.attendees?.length}/{activity.attendeeLimit}
+              {activity.social.attendees?.length}/{activity.restrictions.attendeeLimit}
             </Text>
 
             {/* 🇫🇷 Nom de l’organisateur

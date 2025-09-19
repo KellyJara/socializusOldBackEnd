@@ -11,16 +11,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import { CreateActivityInviteMorePeopleScreenProps } from '../../../../types/Activity/CreateActivityTypes';
 import styles from './Styles/Mobile';
 import SwitchBtn from '../../../../components/ButtonSection/SwitchButton/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import Modal from '../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/Code';
-import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activity/activitySlice';
 import SliderComponent from '../../../../components/GeneralSection/Slider/SliderComponent';
 import { useNavigation } from '@react-navigation/native';
 
 const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeaderTitle}:CreateActivityInviteMorePeopleScreenProps) => {
 
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
@@ -105,7 +105,7 @@ const CreateActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeader
     setCurrentActivity({
       ...currentActivity,
       notifyPreviousAttendees: !state
-    } as IActivity);
+    } as Activity);
   };
 
   const handleSwitchAroundMe = () => {

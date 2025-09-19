@@ -3,7 +3,7 @@ import {Text, Pressable, useWindowDimensions} from 'react-native';
 import {Vectors} from '../../../constants/Vectors';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // Assume StylesWeb is imported or defined similarly to the original file
 import StyleDesktop from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleDesktop'
@@ -11,7 +11,7 @@ import StyleMobile from '../../../pages/ProfileModule/PublicProfileSection/Publi
 
 interface UserChatButtonProps {
   userId: string; // The ID of the user whose profile is being viewed
-  profileOwnerState: IUser; // The profile owner object (IUser or similar)
+  profileOwnerState: User; // The profile owner object (User or similar)
   toggleChatModal: () => void;
   toggleOnlyFriendsChatModal: () => void;
   friendsWithUser: () => boolean;
@@ -38,10 +38,10 @@ const UserChatButton = ({
 
 
     if (!friendsWithUser()) {
-      if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+      if (user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp=== 'ambassadorUser') {
         return true;
       }
-      switch (user.rolePremium) {
+      switch (user?.preferences.rolePremium) {
         case 'diamondStarUser':
           if (count < 4) return true;
           break;

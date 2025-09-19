@@ -17,8 +17,8 @@ import EditActivityAmbassadorFeaturesScreen from './EditActivityAmbassadorFeatur
 import Vectors from '../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../types/Activity/IActivity';
+import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activity/activitySlice';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 //import EditActivityLocationScreen from './EditActivityLocationScreen/Code';
 import EditActivityLocationSection from './EditActivityLocationSection/Code';
 
@@ -29,7 +29,7 @@ const EditActivityScreen = () => {
 
   const { currentActivity, currentActivitySwitch  } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data }));
   };
 
@@ -51,8 +51,8 @@ const EditActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   // const { translations } = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp, _setRoleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium, _setRolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [roleApp, _setRoleApp] = useState<string | null>(user?.basicInfo.roleApp ?? null);
+  const [rolePremium, _setRolePremium] = useState<string | null>(user?.preferences.rolePremium ?? null);
   const [_locationActif, _setLocationActif] = useState<string>(currentActivitySwitch.butLoc)
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
@@ -60,7 +60,7 @@ const EditActivityScreen = () => {
   const resetSteps = () => {
     // setStep(1);
     setQuestionType(null);
-    setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
+    setCurrentActivity({} as Activity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
       date: '',
       endTime: '',
@@ -117,7 +117,7 @@ const EditActivityScreen = () => {
   const defaultTitle = 'Edit Activity'
   
   const onPrevStep = () => {
-    if (step === 7 && user.roleApp === 'basicUser') {
+    if (step === 7 && user.basicInfo.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
       } else {

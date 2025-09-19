@@ -19,8 +19,8 @@ import activityParticpate from '../../../../../services/activities/ActivityParti
 import {ActivityServices} from '../../../../../services/activities/ActivityServices';
 import {userServices, updateUserPointsActivity} from '../../../../../services/user/UserServices';
 
-import IUser from '../../../../../types/User/IUser';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {User} from '../../../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 import MyModal from '../../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/MyModal';
 import ChatModal from '../../../../../components/ModalPopUpModule/ModalSection/ChatModal/Code';
 import ActivityAddressModal from '../../../../../components/ModalPopUpModule/ModalSection/ActivityAdressModal/Code';
@@ -31,7 +31,7 @@ import {useActivityModal} from '../../../../../contexts/ActivityModalContext';
 import {useActivityUpdate} from '../../../../../contexts/ActivityUpdateContext';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 
 // Import Styles
 import styles from './Styles/Web';
@@ -43,14 +43,14 @@ const ActivityDetailsChatScreen = () => {
   const isMobile = width <= 480;
   const {translations} = useSelector((state: RootState) => state.language);
   const {activityView} = useSelector((state: RootState) => state.activities);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
-  const [_userUpdate, setUserUpdate] = useState<IUser>();
+  const {user, users} = useSelector((state: RootState) => state.user);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
+  const [_userUpdate, setUserUpdate] = useState<User>();
   const [modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
   const [_activityCount, setActivityCount] = useState(0);
   const {activityModalOpen, setActivityModalOpen} = useActivityModal();
-  const [activities, _setActivities] = useState<IActivity[]>([]);
+  const [activities, _setActivities] = useState<Activity[]>([]);
   const route = useRoute();
   const [activitiesLoading, _setActivitiesLoading] = useState<boolean>(true);
   const {showErrorInHeader} = route.params as {showErrorInHeader: (_message: string) => void};
@@ -59,7 +59,7 @@ const ActivityDetailsChatScreen = () => {
   const {setNewActivity} = useActivityUpdate();
   const dispatch = useDispatch();
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -71,8 +71,8 @@ const ActivityDetailsChatScreen = () => {
 
   //TODO: Implementer les fonctions, variables et objets suivant qui étaient en "undefined".
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -142,8 +142,8 @@ const ActivityDetailsChatScreen = () => {
   const userActivities = activities
     .map(event => {
       const date = new Date(event.date);
-      const startTime = event.startTime || {hour: null, minute: null};
-      const endTime = event.endTime || {hour: null, minute: null};
+      const startTime = event.schedule.startTime || {hour: null, minute: null};
+      const endTime = event.schedule.endTime || {hour: null, minute: null};
       // 🇫🇷 On ne récupére que les données dont on a besoin
       return {
         date: date,
@@ -220,9 +220,9 @@ const ActivityDetailsChatScreen = () => {
   };
 
   const action = (
-    activityView: IActivity,
+    activityView: Activity,
     user: {_id: string},
-    setActivityView: (_data: IActivity) => void,
+    setActivityView: (_data: Activity) => void,
     setModalWaitingListVisible: {(_value: React.SetStateAction<boolean>): void},
   ) => {
     if (!ParticipantsServices.isUserInWaitingList(activityView, user._id)) {

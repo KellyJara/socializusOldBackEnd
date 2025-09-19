@@ -6,7 +6,7 @@ import {View, Text, useWindowDimensions} from 'react-native';
 import countriesListCircleFlags from '../../../../components/GeneralSection/LanguagesFlags/LanguagesFlags.tsx';
 import HorizontalScrollWrapper from '../../../../components/ProfileSection/HorizontalScrollWrapper/Code.tsx';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
-import {ProfileOwner} from '../../../../types/Profile/PublicProfile/MyProfileType.tsx';
+import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 
@@ -19,13 +19,13 @@ const getStyles = () => {
 };
 
 interface MyProfileFavoriteScreenProps {
-  profileOwner: ProfileOwner;
+  profileOwner: User;
 }
 
 const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) => {
   const styles = getStyles();
   const {translations} = useSelector((state: RootState) => state.language);
-  const _LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.nativeLanguage);
+  const _LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.preferences.nativeLanguage);
   const { width } = useWindowDimensions();
   const isMobile = width < 468;
   const mapLanguagesToFlags = (Languages?: string[]) => {
@@ -34,7 +34,7 @@ const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) =
       return flag?.FlagComponent;
     });
   };
-  const _languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.spokenLanguage);
+  const _languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.preferences.spokenLanguage);
 
   const userActivityVectors = activitiesIcon.filter(icon => {
     return profileOwner?.activitiesTopic?.some(topic => Number(topic) === Number(icon.id));

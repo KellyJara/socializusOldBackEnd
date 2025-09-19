@@ -2,7 +2,7 @@ export interface BasicInfo {
   pseudo: string;
   email: string;
   memberId: string;
-  roleApp: 'admin' | 'ambassadorUser' | 'basicUser';
+  roleApp: 'admin' | 'ambassadorUser' | 'basicUser'| 'moderatorUser';
   status: 'online' | 'offline';
   appPoints: number;
   isShadowBanned: boolean;
@@ -42,6 +42,7 @@ export interface Preferences {
   nativeLanguage?: string;
   appDisplayLanguages?: string;
   hobbies?: string[];
+  rolePremium?: 'diamondStarUser' | 'emeraldStarUser' | 'rubyStarUser' | 'goldStarUser'; 
 }
 
 export interface Social {
@@ -68,7 +69,7 @@ export interface User {
 }
 
 export interface UserState {
-  user: User | null;
+  user: User;
   users: User[];
   loading: boolean;
   error: string | null;
