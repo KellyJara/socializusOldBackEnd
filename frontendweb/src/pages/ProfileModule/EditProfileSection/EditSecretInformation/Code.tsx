@@ -63,7 +63,7 @@ const MIN_AGE = 18;
 const EditProfileStep2Screen = ({ onPrevStep,  onNextStep }: EditProfileStep2ScreenProps) => {
   const styles = getStyles();
 
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const { updateUser, getUserByFilter } = userServices;
   const { translations } = useSelector((state: RootState) => state.language);
   const { error, setError } = useError();
@@ -84,8 +84,8 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
    */
 
   const fetchUser = () => {
-    getUserByFilter(allUsers, user._id);
-    console.log(user._id);
+    getUserByFilter(users, user?._id);
+    console.log(user?._id);
   };
 
   const [formData, setFormData] = useState<FormData>({
@@ -127,14 +127,14 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
       const storedData = await AsyncStorage.getItem('profileData2');
 
       const initialFormData: FormData = {
-        lastName: user.lastName || '',
-        phone: user.phone || '',
-        dateOfBirth: user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '',
-        email: user.email || '',
-        useMyPhone: user.useMyPhone || false,
-        useMyLastName: user.useMyLastName || false,
-        useMyBirthday: user.useMyBirthday || false,
-        useMyAge: user.useMyAge || false,
+        lastName: user?.profile.lastName || '',
+        phone: user?.profile.phone || '',
+        dateOfBirth: user?.profile.dateOfBirth ? new Date(user.profile.dateOfBirth).toISOString().split('T')[0] : '',
+        email: user?.basicInfo.email || '',
+        useMyPhone:  user?.preferences.useMyPhone || false,
+        useMyLastName: user?.preferences.useMyLastName || false,
+        useMyBirthday: user?.preferences.useMyBirthday || false,
+        useMyAge: user?.preferences.useMyAge || false,
       };
 
       if (storedData) {
@@ -154,9 +154,9 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
         setFormData(initialFormData);
         setFormDataBefore(initialFormData);
         setIsSelected({
-          phone: user.useMyPhone || false,
-          lastName: user.useMyLastName || false,
-          birthday: user.useMyBirthday || false,
+          phone:  user.preferences.useMyPhone|| false,
+          lastName: user.preferences.useMyLastName || false,
+          birthday: user.preferences.useMyBirthday || false,
           email: true,
           memberNumber: true,
         });
@@ -164,7 +164,7 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
     };
 
     // 🇫🇷 Charger le pays du numéro de téléphone s'il existe
-      const cleanedInput = (user.phone || '').replace(/\s+/g, '');
+      const cleanedInput = (user?.profile.phone || '').replace(/\s+/g, '');
     
       // 🇫🇷 1. Vérifier si un indicatif de pays est détecté
       // 🇬🇧 1. Check if a country code is detected
@@ -347,13 +347,13 @@ const handleSaveDateOfBirth = (date: string) => {
 
     // Logique de retour basée sur l'action initiale ou un retour simple
     const userFriend = userFriendId ? await userServices.getUserById(userFriendId) : null;
-    const isOnline = userFriend?._id === user._id ? 'online' : userFriend?.status === 'online';
+    const isOnline = userFriend?._id === user?._id ? 'online' : userFriend?.status === 'online';
 
     if (action === "createActivity") {
         navigation.navigate('CreateActivity'); // Remplace 'Activity' par votre page précédente logique
     } else if (action === "participateActivity") {
         navigation.navigate('Activity', { activityId: activityId }); // Remplace 'Activity' par votre page précédente logique
-    } else if (action === "addFriend" && userFriend?._id !== user._id) {
+    } else if (action === "addFriend" && userFriend?._id !== user?._id) {
         navigation.navigate('ProfileScreen', {
             userId: userFriend?._id,
             status: isOnline,
@@ -386,7 +386,7 @@ const handleSaveDateOfBirth = (date: string) => {
 
     // AUCUN if (!isChanged) ici, car c'est géré par le bouton maintenant
     setIsLoading(true);
-    const userFetch = await userServices.getUserById(user._id);
+    const userFetch = await userServices.getUserById(user?._id);
     if (!userFetch) throw new Error('User not found');
       const updatedUserData = {
       ...userFetch,
@@ -394,7 +394,7 @@ const handleSaveDateOfBirth = (date: string) => {
     }; 
 
   try {
-  const updated = await updateUser(user._id, updatedUserData);
+  const updated = await updateUser(user?._id, updatedUserData);
   if (updated) dispatch(UserSlice.actions.updateUserProperties({ id: nanoid(), value: updatedUserData }));
     await AsyncStorage.removeItem('profileData1');
     await AsyncStorage.removeItem('profileData2');
@@ -406,14 +406,14 @@ const handleSaveDateOfBirth = (date: string) => {
   // La logique de redirection est la même que celle de handleGoBack mais pour le cas "Save"
   const userFriend = userFriendId ? await userServices.getUserById(userFriendId) : null;
 
-  const isOnline = userFriend?._id === user._id ? 'online' : userFriend?.status === 'online';
+  const isOnline = userFriend?._id === user?._id ? 'online' : userFriend?.status === 'online';
   if (action === "createActivity") { // Utilisation directe de 'action'
     await AsyncStorage.setItem('isAdded', 'true');
     navigation.navigate('CreateActivity');
   }else if (action === "participateActivity"){ // Utilisation directe de 'action'
     await AsyncStorage.setItem('isAdded', 'true');
     navigation.navigate('Activity', { activityId: activityId }); // Utilisation directe de 'activityId'
-  }else if (action === "addFriend" && userFriend?._id !== user._id ){ // Utilisation directe de 'action'
+  }else if (action === "addFriend" && userFriend?._id !== user?._id ){ // Utilisation directe de 'action'
     navigation.navigate('ProfileScreen', {
   userId: userFriend?._id,
   status: isOnline,
@@ -443,19 +443,19 @@ const handleSaveDateOfBirth = (date: string) => {
     // Ajoutez ici la logique de redirection pour le bouton "Cancel"
     // (qui est actuellement dans le `if (!isChanged)` de `handleSubmit`)
     const userFriend = userFriendId ? await userServices.getUserById(userFriendId) : null;
-    const isOnline = userFriend?._id === user._id ? 'online' : userFriend?.status === 'online';
+    const isOnline = userFriend?._id === user?._id ? 'online' : userFriend?.status === 'online';
 
     if (action === "createActivity") {
         navigation.navigate('CreateActivity');
     } else if (action === "participateActivity") {
         navigation.navigate('Activity', { activityId: activityId });
-    } else if (action === "addFriend" && userFriend?._id !== user._id) {
+    } else if (action === "addFriend" && userFriend?._id !== user?._id) {
         navigation.navigate('ProfileScreen', {
             userId: userFriend?._id,
             status: isOnline,
         });
     } else {
-        navigation.navigate('MyProfileScreen', { userId: user._id });
+        navigation.navigate('MyProfileScreen', { userId: user?._id });
     }
 };
 
@@ -515,7 +515,7 @@ const handleSaveDateOfBirth = (date: string) => {
 
         <View style={styles.label}>
           <Text style={styles.labelText}>{translations.JsonProfilePages.JsonEditProfileScreen.JsonStep2.JsonYourMembershipIs}</Text>
-          <Text style={styles.memberId}> {splitMemberId(user?.memberId)} </Text>
+          <Text style={styles.memberId}> {splitMemberId(user?.basicInfo.memberId)} </Text>
         </View>
 
         <View style={styles.elementContainer}>

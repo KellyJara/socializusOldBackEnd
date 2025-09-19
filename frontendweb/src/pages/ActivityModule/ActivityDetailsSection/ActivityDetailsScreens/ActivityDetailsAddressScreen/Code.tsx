@@ -24,11 +24,11 @@ import ActivityDetailsAddressBannerComponent from '../../../../../components/Ban
 import MetroOrPostalDisplayComponent from '../../../../../components/ActivitySection/ActivityDetailsMetroOrPostalDisplay/Code';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
-import IActivity from '../../../../../types/Activity/IActivity';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {userServices} from '../../../../../services/user/UserServices';
-import IUser from '../../../../../types/User/IUser';
+import {User} from '../../../../../redux/Features/Users/userTypes';
 import activityParticpate from '../../../../../services/activities/ActivityParticpate';
 import deleteActivityParticipate from '../../../../../services/activities/ActivityParticpate';
 // import services
@@ -56,18 +56,18 @@ const ActivityDetailsAddressScreen = () => {
   const [_isScriptMapLoad, setIsScriptMapLoad] = useState(false);
 
   const [_isAdded, setIsAdded] = useState(false);
-  const [userUpdate, setUserUpdate] = useState<IUser>();
+  const [userUpdate, setUserUpdate] = useState<User>();
   const [activityCount, setActivityCount] = useState(0);
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
-  const [activity, setActivity] = useState<IActivity | null>(null);
+  const [activity, setActivity] = useState<Activity | null>(null);
   const [showSuccesModal, setShowSuccesModal] = useState(false);
   const [showSeeMoreHowToFindUsModal, setShowSeeMoreHowToFindUsModal] = useState(false);
   const {newActivity, setNewActivity} = useActivityUpdate();
 
   const [modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
   const dispatch = useDispatch();
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -102,8 +102,8 @@ const ActivityDetailsAddressScreen = () => {
   // 🇬🇧 Method to register a user’s participation in an activity, update their points,and prompt them to complete their profile if required.
 
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -166,8 +166,8 @@ const ActivityDetailsAddressScreen = () => {
   // 🇫🇷 Méthode pour faire quitter un utilisateur à une activité et mettre à jour ses points.
   // 🇬🇧 Method to make a user leave an activity and update their points.
   const handleDeleteParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
   ) => {
     try {
@@ -181,7 +181,7 @@ const ActivityDetailsAddressScreen = () => {
       const activityData = activity.data;
 
       if (activityData) {
-        if (activityCopie.coOrganizers?.includes(user._id)) {
+        if (activityCopie.social.coOrganizers?.includes(user._id)) {
           await updateUserPointsActivity(user._id, 'DeleteCoOrga');
         } else {
           await updateUserPointsActivity(user._id, 'Delete');
@@ -291,7 +291,7 @@ const ActivityDetailsAddressScreen = () => {
         userFriendId={user._id}
         action="participateActivity"
         activityId={activityView?._id}
-        dateOfBirth={(userUpdate?.activities?.length ?? 0) === 4 && !userUpdate?.dateOfBirth}
+        dateOfBirth={(userUpdate?.media.activities?.length ?? 0) === 4 && !userUpdate?.profile.dateOfBirth}
         moreAboutYou={activityCount === 9 || activityCount === 14 || activityCount === 19}
       />
 

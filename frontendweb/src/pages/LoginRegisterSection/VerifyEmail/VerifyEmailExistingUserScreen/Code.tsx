@@ -15,7 +15,7 @@ import UserSlice from '../../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { userServices } from '../../../../services/user/UserServices';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import { syncUserWithChatService } from '../../../../services/ChatIntegrationService';
 // Import Styles
@@ -40,10 +40,10 @@ const VerifyEmailExistingUserScreen = ({ navigation }: VerifyEmailExistingUserSc
     AsyncStorage.getItem("newPassword").then(password => password ? setNewPassword(password) : console.log("⚠️ newPassword param is missing in storage"))
   });
   const dispatch = useDispatch();
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: loginData }));
   };
-  const login = async (token: string, userData: IUser) => {
+  const login = async (token: string, userData: User) => {
     dispatch(
       AuthSlice.actions.login({
         id: nanoid(),

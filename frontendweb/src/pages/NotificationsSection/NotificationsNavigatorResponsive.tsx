@@ -78,7 +78,7 @@ const CustomTabBar: React.FC<CustomTabBarProps> = ({ state, descriptors, navigat
 };
 
 const TabNavigator = () => {
-  const { user, allUsers: _allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users: _users } = useSelector((state: RootState) => state.user);
   const { translations } = useSelector((state: RootState) => state.language);
   const { width } = useWindowDimensions(); // Get window dimensions
   const isMobile = width <= 468; // Determine if it's a mobile device

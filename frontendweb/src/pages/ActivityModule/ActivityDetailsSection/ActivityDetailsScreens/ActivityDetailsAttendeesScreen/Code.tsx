@@ -19,11 +19,11 @@ import {CoOrganizerServices} from '../../../../../services/activities/CoOrganize
 import {authorServices} from '../../../../../services/activities/auhorServices';
 import {RootState} from '../../../../../redux/Store';
 import {userServices} from '../../../../../services/user/UserServices';
-import IUser from '../../../../../types/User/IUser';
+import {User} from '../../../../../redux/Features/Users/userTypes';
 import {ActivityServices} from '../../../../../services/activities/ActivityServices';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 import {useDispatch, useSelector} from 'react-redux';
-import ActivitiesSlice from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../../redux/Features/Activity/activitySlice';
 import deleteActivityParticipate from '../../../../../services/activities/ActivityParticpate';
 import {updateUserPointsActivity} from '../../../../../services/user/UserServices';
 
@@ -35,18 +35,18 @@ const ActivityDetailsParticipantsScreen = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const {translations} = useSelector((state: RootState) => state.language);
   const {activityView} = useSelector((state: RootState) => state.activities);
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const [showAttendees, setShowAttendees] = useState(true);
   const [showWaitingList, setShowWaitingList] = useState(false);
   const [showCoOrganizersWaitingList, setShowCoOrganizersWaitingList] = useState(false);
   const [showUnApprovedParticipants, setShowUnApprovedParticipants] = useState(false);
   const dispatch = useDispatch();
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setActivityView({...data}));
   };
   const [_modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
 
-  const groupItems = (data: string[] | Array<IUser>, itemsPerRow: number) => {
+  const groupItems = (data: string[] | Array<User>, itemsPerRow: number) => {
     const groupedItems = [];
     for (let i = 0; i < data.length; i += itemsPerRow) {
       groupedItems.push(data.slice(i, i + itemsPerRow));
@@ -55,15 +55,15 @@ const ActivityDetailsParticipantsScreen = () => {
   };
 
   const isAutor = authorServices.isAuthor(activityView.author, user._id);
-  const participants = ParticipantsServices.getParticipants(activityView, allUsers);
+  const participants = ParticipantsServices.getParticipants(activityView, users);
   const groupedParticipants = groupItems(participants, 3);
-  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, allUsers);
+  const waitingList = ParticipantsServices.getParticipantwaitingList(activityView, users);
   const groupedWaitingList = groupItems(waitingList, 3);
   const [orgaFirstName, setOrgaFirstName] = useState<string | undefined>(undefined);
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    if (user.roleApp === 'adminUser') {
+    if (user.basicInfo.roleApp === 'admin') {
       setIsAdmin(true);
     } else {
       setIsAdmin(false);
@@ -85,11 +85,11 @@ const ActivityDetailsParticipantsScreen = () => {
     }
   }, [activityView.author]);
 
-  const CoOrganizers = ParticipantsServices.getCoOrganizers(activityView, allUsers);
+  const CoOrganizers = ParticipantsServices.getCoOrganizers(activityView, users);
   const _groupedCoOrganizers = groupItems(CoOrganizers, 3);
-  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, allUsers);
+  const CoOrganizersWaitingList = ParticipantsServices.getCoOrganizersWaitingList(activityView, users);
   const groupedCoOrganizersWaitingList = groupItems(CoOrganizersWaitingList, 3);
-  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, allUsers);
+  const unApprovedParticipants = ParticipantsServices.getUnApprovedParticipants(activityView, users);
   const groupedUnApprovedParticipants = groupItems(unApprovedParticipants, 3);
   // 🔍 Trouver l'auteur parmi les participants pour définir minAge et maxAge dynamiquement
   const authorUser = participants.find(p => p._id === activityView.author);
@@ -107,14 +107,14 @@ const ActivityDetailsParticipantsScreen = () => {
 
   let authorAge: number | null = null;
 
-  if (authorUser?.dateOfBirth) {
-    authorAge = getAgeFromDOB(authorUser.dateOfBirth);
+  if (authorUser?.profile.dateOfBirth) {
+    authorAge = getAgeFromDOB(authorUser.profile.dateOfBirth);
     minAge = Math.max(18, authorAge - 10);
     maxAge = authorAge + 10;
   } else {
-    const firstWithAge = participants.find(p => p.dateOfBirth);
-    if (firstWithAge?.dateOfBirth) {
-      const fallbackAge = getAgeFromDOB(firstWithAge.dateOfBirth);
+    const firstWithAge = participants.find(p => p.profile.dateOfBirth);
+    if (firstWithAge?.profile.dateOfBirth) {
+      const fallbackAge = getAgeFromDOB(firstWithAge.profile.dateOfBirth);
       minAge = Math.max(18, fallbackAge - 10);
       maxAge = fallbackAge + 10;
       authorAge = fallbackAge;
@@ -123,8 +123,8 @@ const ActivityDetailsParticipantsScreen = () => {
 
   if (authorAge !== null) {
     participants.forEach(participant => {
-      if (participant._id !== authorUser?._id && participant.dateOfBirth) {
-        const age = getAgeFromDOB(participant.dateOfBirth);
+      if (participant._id !== authorUser?._id && participant.profile.dateOfBirth) {
+        const age = getAgeFromDOB(participant.profile.dateOfBirth);
         if (age < authorAge) {
           minAge = Math.min(minAge, Math.max(18, age));
         } else if (age > authorAge) {
@@ -264,7 +264,7 @@ const ActivityDetailsParticipantsScreen = () => {
                 title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendees}
                 activity={activityView}
                 data={participants}
-                groupeData={groupedParticipants as unknown as IUser[]}
+                groupeData={groupedParticipants as unknown as User[]}
                 setter={setShowAttendees}
                 getter={() => showAttendees}
                 isUserAuthor={isAutor}
@@ -286,7 +286,7 @@ const ActivityDetailsParticipantsScreen = () => {
                     title={translations.ParticipantsUser.JsonCoOrganiserWaitingList}
                     activity={activityView}
                     data={CoOrganizersWaitingList}
-                    groupeData={groupedCoOrganizersWaitingList as unknown as IUser[]}
+                    groupeData={groupedCoOrganizersWaitingList as unknown as User[]}
                     setter={setShowCoOrganizersWaitingList}
                     getter={() => showCoOrganizersWaitingList}
                     isUserAuthor={isAutor}
@@ -298,7 +298,7 @@ const ActivityDetailsParticipantsScreen = () => {
                 title={translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonWaitingList}
                 activity={activityView}
                 data={waitingList}
-                groupeData={groupedWaitingList as unknown as IUser[]}
+                groupeData={groupedWaitingList as unknown as User[]}
                 setter={setShowWaitingList}
                 getter={() => showWaitingList}
                 isUserAuthor={isAutor}
@@ -311,7 +311,7 @@ const ActivityDetailsParticipantsScreen = () => {
                   title={translations.ParticipantsUser.JsonUnApproved}
                   activity={activityView}
                   data={unApprovedParticipants}
-                  groupeData={groupedUnApprovedParticipants as unknown as IUser[]}
+                  groupeData={groupedUnApprovedParticipants as unknown as User[]}
                   setter={setShowUnApprovedParticipants}
                   getter={() => showUnApprovedParticipants}
                   isUserAuthor={isAutor}

@@ -1,10 +1,10 @@
 import React from 'react';
 import InputScreen from '../../../GeneralSection/InputScreen/Code';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 interface EmailInputScreenProps {
     icon?: React.ReactNode;
-    currentUser: IUser;
+    currentUser: User;
     onClose: () => void;
 }
 

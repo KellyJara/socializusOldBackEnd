@@ -1,6 +1,6 @@
 import Axios, { setToken } from "../Axios/AxiosService";
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import IUser from "../../types/User/IUser";
+import {User} from '../../redux/Features/Users/userTypes';
 
 const getUsers = () => {
   return Axios.get('/users');
@@ -52,8 +52,8 @@ const getUserById = async (otherUserId: string) => {
   }
 };
 
-const getUserByFilter = async (allUsers: IUser[], uId: string) => {
-  return allUsers.find(user => user._id === uId);
+const getUserByFilter = async (users: User[], uId: string) => {
+  return users.find(user => user._id === uId);
 };
 
 const addUser = async (data: FormData) => {

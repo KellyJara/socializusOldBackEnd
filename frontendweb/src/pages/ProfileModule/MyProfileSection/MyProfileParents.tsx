@@ -13,9 +13,8 @@ import {RootState} from '../../../redux/Store';
 // import { createStackNavigator, StackNavigationOptions } from '@react-navigation/stack';
 // import EditProfileScreen from '../../ProfileModule/EditProfileSection/EditProfileNavigator';
 // import Vectors from '../../../constants/Vectors';
-import {ProfileOwner, User} from '../../../types/Profile/MyProfile/MyProfileType';
-import IUser from '../../../types/User/IUser';
-import IActivity from '../../../types/Activity/IActivity';
+import {User} from '../../../redux/Features/Users/userTypes'
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import {desktopStyles} from './StyleLarge';
 import {smallStyles} from './StyleSmall';
 import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
@@ -37,9 +36,9 @@ type ProfileParentProps = {
 
 const MyProfileParent = ({navigation}: ProfileParentProps) => {
   // Utiliser le contexte pour accéder aux données de l'utilisateur
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const {activities} = useSelector((state: RootState) => state.activities);
-  const [userActivities, setUserActivities] = useState<IActivity[]>([]);
+  const [userActivities, setUserActivities] = useState<Activity[]>([]);
   const {width} = useWindowDimensions();
   const {isOpen, toggleDrawer} = useWebDrawer();
   const isMobile = width <= 480;
@@ -51,18 +50,18 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
   // Utiliser le contexte pour accéder aux données de l'utilisateur
   // const userID = route.params.userId
   // const status = route.params.status
-  const userID = user._id;
-  const _status = user.status;
-  const profileOwner: IUser | undefined = userID === user?._id ? user : allUsers.find((u: {_id: string}) => u._id === userID); // Charger les détails de l'utilisateur au montage du composant
+  const userID = user?._id;
+  const _status = user?.basicInfo.status;
+  const profileOwner: User = userID === user?._id ? user : users.find((u: {_id: string}) => u._id === userID); // Charger les détails de l'utilisateur au montage du composant
 
   useEffect(() => {
     // User is organising
-    const userOrganisedActivities = activities.filter((activity: IActivity) => activity.author === user._id);
+    const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user?._id);
     // User is Attending
-    const userAttendedActivities = activities.filter((activity: IActivity) => activity.attendees?.includes(user._id));
+    const userAttendedActivities = activities.filter((activity: Activity) => activity.social.attendees?.includes(user?._id));
     setUserActivities([...userOrganisedActivities, ...userAttendedActivities]);
     console.log(userActivities);
-  }, [user._id]);
+  }, [user?._id]);
 
   // Retourner l'interface utilisateur
   return (
@@ -88,22 +87,22 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
                     userId={userID}
                     user={user}
                     profileOwner={user}
-                    status={Boolean(user.status)}
+                    status={Boolean(user?.basicInfo.status)}
                     navigation={navigation !== undefined ? navigation : useNavigation()}
                   />
                 </View>
                 <View style={desktopStyles.rightContainer}>
                   <View style={desktopStyles.contentContainerDescription}>
                     <View style={desktopStyles.leftContainerDescription}>
-                      <MyProfileDescriptionScreen userId={userID} user={user} profileOwner={user} status={Boolean(user.status)} />
+                      <MyProfileDescriptionScreen userId={userID} user={user} profileOwner={user} status={Boolean(user?.basicInfo.status)} />
                     </View>
                     <View style={desktopStyles.rightContainerDescription}>
-                      <MyProfileInfoScreen profileOwner={profileOwner as ProfileOwner} />
+                      <MyProfileInfoScreen profileOwner={profileOwner as User} />
                     </View>
                   </View>
                   <MyProfileResponsiveNavigator
-                    allUsers={allUsers.map(u => u as User)}
-                    profileOwner={profileOwner as ProfileOwner}
+                    users={users.map(u => u as User)}
+                    profileOwner={profileOwner as User}
                     userActivities={userActivities}
                   />
                 </View>
@@ -116,13 +115,13 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
           {/* Version mobile */}
           {profileOwner && profileOwner._id && (
             <>
-              <MyProfileTopScreen userId={userID} user={user} profileOwner={profileOwner as IUser} navigation={navigation!} status={Boolean(user.status)} />
-              <MyProfileDescriptionScreen userId={userID} status={Boolean(user.status)} user={user} profileOwner={profileOwner} />
+              <MyProfileTopScreen userId={userID} user={user} profileOwner={profileOwner as User} navigation={navigation!} status={Boolean(user?.basicInfo.status)} />
+              <MyProfileDescriptionScreen userId={userID} status={Boolean(user?.basicInfo.status)} user={user} profileOwner={profileOwner} />
             </>
           )}
           <MyProfileBottomNavigator
-            allUsers={allUsers.map(user => ({...user, role: user.role ?? ''})) as User[]}
-            profileOwner={profileOwner as ProfileOwner}
+            users={users.map(user => ({...user, role: user.basicInfo.roleApp ?? ''})) as User[]}
+            profileOwner={profileOwner as User}
             userActivities={userActivities}
           />
          

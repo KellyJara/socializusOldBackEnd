@@ -12,7 +12,7 @@ import {smallStyles} from './StyleSmall'; // Import des smallStyles pour mobile
 import {ActivityServices} from '../../../../src/services/activities/ActivityServices';
 import MyActivityCard from '../../../../src/components/CardSection/MyActivityCard/Code';
 import MyActivitiesDisplayBanner from '../../../components/BannerSection/MyActivitiesDisplayBanner/Code';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import {formatDate} from '../../../../src/utils/Functions/functions';
 import WhiteUpperNavigator from '../../../navigation/TopTabNavigator/Code';
 import { ParamListBase, RouteProp, useRoute } from '@react-navigation/native';
@@ -39,15 +39,15 @@ const CalendarResponsive: React.FC = () => {
 
     const [activeTab, setActiveTab] = useState(tabLabels[0]);
     const [isDisplayBannerVisible, _setIsDisplayBannerVisible] = useState(true);
-    const [allActivities, setAllActivities] = useState<IActivity[]>([]);
-    const [organisedActivities, setOrganisedActivities] = useState<IActivity[]>([]);
-    const [likedActivities] = useState<IActivity[]>([]);
+    const [allActivities, setAllActivities] = useState<Activity[]>([]);
+    const [organisedActivities, setOrganisedActivities] = useState<Activity[]>([]);
+    const [likedActivities] = useState<Activity[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
       const fetchActivities = async () => {
         setLoading(true);
-        const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+        const isAdmin = user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
         const result = await ActivityServices.getActivities(user._id, isAdmin);
 
         if (result && typeof result === 'object' && Array.isArray(result.userAttendedActivities)) {
@@ -68,9 +68,9 @@ const CalendarResponsive: React.FC = () => {
     const getActivitiesForTab = () => {
       switch (activeTab) {
         case translations.JsonTopNav.JsonMyActivitiesThirdLineUpcoming:
-          return allActivities.filter(act => new Date(act.date) >= new Date());
+          return allActivities.filter(act => new Date(act.schedule.date) >= new Date());
         case translations.JsonTopNav.JsonMyActivitiesThirdLinePast:
-          return allActivities.filter(act => new Date(act.date) < new Date());
+          return allActivities.filter(act => new Date(act.schedule.date) < new Date());
         case translations.JsonTopNav.JsonMyActivitiesThirdLineLiked:
           return likedActivities;
         case translations.JsonTopNav.JsonMyActivitiesThirdLineOrganized:
@@ -97,8 +97,8 @@ const CalendarResponsive: React.FC = () => {
 
     const activities = getActivitiesForTab();
 
-    const groupedActivities = activities.reduce((groups: Record<string, IActivity[]>, activity) => {
-      const dateKey = activity.date.split('T')[0];
+    const groupedActivities = activities.reduce((groups: Record<string, Activity[]>, activity) => {
+      const dateKey = activity.schedule.date.split('T')[0];
       if (!groups[dateKey]) {
         groups[dateKey] = [];
       }
@@ -139,7 +139,7 @@ const CalendarResponsive: React.FC = () => {
             {groupedActivitiesArray.map(([date, activitiesForDate]) => (
               <View key={date}>
                 <Text style={largeStyles.DisplayDate}>{formatDate(date)}</Text>
-                {activitiesForDate.map((activity: IActivity) => (
+                {activitiesForDate.map((activity: Activity) => (
                   <MyActivityCard key={activity._id} activity={activity} userId={user._id ?? ''} />
                 ))}
               </View>

@@ -15,16 +15,16 @@ import {activitiesIcon} from '../../../constants/VectorsOnOff/ActivityListIcon';
 import {authorServices} from '../../../services/activities/auhorServices';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {useDispatch, useSelector} from 'react-redux';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import {RootState} from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from '../../../types/User/IUser';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles
 import styles from './Styles/Web';
 
 interface ActivityCardProps {
-  activity: IActivity;
+  activity: Activity;
   userId: string;
 }
 const ActivityCard = ({activity, userId}: ActivityCardProps) => {
@@ -33,7 +33,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   const {translations} = useSelector((state: RootState) => state.language);
 
   const dispatch = useDispatch();
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(
       ActivitiesSlice.actions.setAuthor({
         ...data,
@@ -42,7 +42,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
     );
   };
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -55,7 +55,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   };
 
   // const [isUserParticpate, setIsUserParticpate] = useState<boolean>(false);
-  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+  const [authorDetails, setAuthorDetails] = useState<User | null>(null);
 
   const getActAuthor = async (authorID: string) => {
     try {
@@ -70,11 +70,11 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   const userStatus = {
     // Retourne boolean si l'utilisateur est participant ou dans la liste d'attente pour modifier le style de la carte
     participant:
-      (activity?.attendees?.length ? activity.attendees.includes(userId) : false) ||
-      (activity?.coOrganizers?.length ? activity.coOrganizers.includes(userId) : false),
+      (activity?.social.attendees?.length ? activity.social.attendees.includes(userId) : false) ||
+      (activity?.social.coOrganizers?.length ? activity.social.coOrganizers.includes(userId) : false),
     inWaitingList:
-      (activity?.waitingList?.length ? activity.waitingList.includes(userId) : false) ||
-      (activity?.coOrganizerRequests?.length ? activity.coOrganizerRequests.includes(userId) : false),
+      (activity?.social.waitingList?.length ? activity.social.waitingList.includes(userId) : false) ||
+      (activity?.social.coOrganizerRequests?.length ? activity.social.coOrganizerRequests.includes(userId) : false),
   };
 
   // logique des données contexts et navigation vers details de l activité
@@ -99,14 +99,14 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
 
   useEffect(() => {
     console.log('useEffectAuthor');
-    getActAuthor(activity.author);
+    getActAuthor(activity.basicInfo.author);
   }, []);
 
 
   useEffect(() => {
-    if (activity.date) {
+    if (activity.schedule.date) {
       // Convertir la chaîne de caractères en objet Date
-      const dateObject = new Date(activity.date);
+      const dateObject = new Date(activity.schedule.date);
 
       // Vérifier si la conversion a réussi
       if (!isNaN(dateObject.getTime())) {
@@ -132,13 +132,13 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
     }
   }, [activity]);
 
-  const isAuthorShadowBanned = authorDetails?.isShadowBanned ?? false;
-  const isAuthor = activity.author === userId;
+  const isAuthorShadowBanned = authorDetails?.basicInfo.isShadowBanned ?? false;
+  const isAuthor = activity.basicInfo.author === userId;
 
   const getPins = () => {
     return activity.infoLine ? (
       <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
-    ) : activity.metroStation ? (
+    ) : activity.location.metroStation ? (
       <Vectors.Metro style={styles.NotificationsVectors} />
     ) : (
       <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
@@ -167,13 +167,13 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
               styles.activityCard,
               userStatus.participant && styles.activityCardParticipant,
               userStatus.inWaitingList && styles.activityCardWaitingList,
-              (activity.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedCard,
+              (activity.basicInfo.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedCard,
             ]}
             onPress={() => displayActivityDetails(activity._id)}>
             <View style={styles.leftSide}>
               <View style={styles.activityImage}>
                 <View style={styles.imageContainer}>
-                  <Image source={{uri: typeof activity.activityImage === 'string' ? activity.activityImage : ''}} style={styles.activityImageOne} />
+                  <Image source={{uri: typeof activity.features.mainActivityImageUrl === 'string' ? activity.features.mainActivityImageUrl : ''}} style={styles.activityImageOne} />
                 </View>
                 <View
                   style={[
@@ -198,12 +198,12 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
             <View style={styles.rightSide}>
               <View style={styles.centerItemUp}>
                 <View style={styles.activityTitleContainer}>
-                  <Text style={[styles.activityTitle, (activity.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedText]}>
-                    {activity.title}
+                  <Text style={[styles.activityTitle, (activity.basicInfo.isShadowBanned || isAuthorShadowBanned) && !isAuthor && styles.shadowBannedText]}>
+                    {activity.basicInfo.title}
                   </Text>
                 </View>
                 <View style={styles.authorImageView}>
-                  {authorDetails ? <Image source={{uri: authorDetails.profileImage}} style={styles.authorImage} /> : null}
+                  {authorDetails ? <Image source={{uri: authorDetails.profile.mainProfileImageUrl}} style={styles.authorImage} /> : null}
                 </View>
               </View>
               <View style={styles.centerItem}>
@@ -213,8 +213,8 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                       <Vectors.NavbarMembersBottom style={styles.NotificationsVectors} />
                     </View>
                     <Text style={styles.textParticipants}>
-                      {`${activity.attendees?.length ?? 1}${
-                        activity.attendeeLimit === 1000000 || !activity.attendeeLimit ? '' : '/' + activity.attendeeLimit
+                      {`${activity.social.attendees?.length ?? 1}${
+                        activity.restrictions.attendeeLimit === 1000000 || !activity.restrictions.attendeeLimit ? '' : '/' + activity.attendeeLimit
                       }`}
                     </Text>
                   </View>
@@ -225,7 +225,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                 </View>
                 <View style={styles.timeContainer}>
                   <Text style={styles.activityTime}>{formattedStartTime}</Text>
-                  {activity.endTime && <Text style={styles.activityTime}>{formattedEndTime}</Text>}
+                  {activity.schedule.endTime && <Text style={styles.activityTime}>{formattedEndTime}</Text>}
                 </View>
               </View>
             </View>

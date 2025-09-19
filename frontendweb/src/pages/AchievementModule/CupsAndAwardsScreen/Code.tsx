@@ -60,7 +60,7 @@ const CupsAndAwardsScreen = () => {
   // 🇬🇧 Navigation for screen change
   const _navigation: NavigationProp<ParamListBase> = useNavigation();
   const { user } = useSelector((state: RootState) => state.user);
-  const [appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+  const [appPoints, setAppPoints] = useState<number>(user.basicInfo.appPoints ?? 0);
    const [_sponsorshipCount, setSponsorshipCount] = useState<number>(15);
 
       useEffect(() => {
@@ -210,7 +210,7 @@ const CupsAndAwardsScreen = () => {
         <View style={styles.medalsDisplayContainer}>
           <View style={styles.mainMedalContainer}>
             <RewardMedal
-            role={user.rolePremium}
+            role={user.preferences.rolePremium}
             points={appPoints}
             size={180}
             showAdjacentLevels={true} // Affiche Ruby à gauche, Diamond à droite

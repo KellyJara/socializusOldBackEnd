@@ -14,7 +14,7 @@ import { useSelector } from 'react-redux';
 import { ActivityServices } from '../../../services/activities/ActivityServices';
 import { RootState } from '../../../redux/Store';
 //import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 //import ProfileMedal from '../../../components/ProfileSection/ProfileMedal/Code';
 import MyButtonPress from '../../../components/ButtonSection/PressButton/Code';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -64,20 +64,20 @@ const NotificationsInteractionRateAuthorScreen = () => {
 
   const fetchActivities = async () => {
     try {
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser");
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser");
       const result = await ActivityServices.getActivities(user._id, isAdmin);
       if (!result) return;
 
-      const pastOrganised = (result.userOrganisedActivities || []).filter((a: IActivity) => new Date(a.date) < new Date());
-      const pastParticipated = (result.userAttendedActivities || []).filter((a: IActivity) => new Date(a.date) < new Date());
+      const pastOrganised = (result.userOrganisedActivities || []).filter((a: Activity) => new Date(a.schedule.date) < new Date());
+      const pastParticipated = (result.userAttendedActivities || []).filter((a: Activity) => new Date(a.schedule.date) < new Date());
 
       const allPast = [...pastOrganised, ...pastParticipated];
-      const sorted = allPast.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      const sorted = allPast.sort((a, b) => new Date(b.schedule.date).getTime() - new Date(a.schedule.date).getTime());
 
 
       if (sorted.length > 0) {
         const latest = sorted[0];
-        const _isOrganizer = result.userOrganisedActivities.some((act: IActivity) => act._id === latest._id);
+        const _isOrganizer = result.userOrganisedActivities.some((act: Activity) => act._id === latest._id);
       }
     } catch (error) {
       console.error("Erreur lors de la récupération des activités:", error);
@@ -105,7 +105,7 @@ const NotificationsInteractionRateAuthorScreen = () => {
         <View style={{ alignItems: 'center' }}>
         {/* Image */}
         <Image
-          source={{ uri: user.profileImage }}
+          source={{ uri: user.profile.mainProfileImageUrl }}
           style={styles.profileImage}
           resizeMode="cover"
         />

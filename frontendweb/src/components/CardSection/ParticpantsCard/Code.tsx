@@ -10,8 +10,8 @@ import {NavigationProp, useNavigation} from '@react-navigation/native';
 import OnlineStatus from '../../GeneralSection/NotificationBulles/OnlineStatus';
 import { ParticipantsServices } from '../../../services/activities/ParticipantsServices';
 import { RootState } from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import { updateActivity } from '../../../services/activities/ActivityServices';
 import { updateUserPointsActivity, userServices } from '../../../services/user/UserServices';
 import { useDispatch, useSelector } from "react-redux";
@@ -33,7 +33,7 @@ import MyModal from '../../ModalPopUpModule/ModalSection/ActivityDetailsModal/My
 
 interface Participant {
     _id: string;
-    profileImage: string;
+    profileImage: string [];
     status: string;
     sexe: string;
     firstName: string;
@@ -62,7 +62,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
     const dispatch = useDispatch();
     const { translations } = useSelector((state: RootState) => state.language);
     const t = translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen
-    const setActivityView = (data: IActivity) => {
+    const setActivityView = (data: Activity) => {
         dispatch(ActivitiesSlice.actions.setActivityView({...data}))
     };
     const { user } = useSelector((state: RootState) => state.user);
@@ -76,7 +76,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
 
 
        useEffect(() => {
-        if(user.roleApp === 'adminUser'){
+        if(user?.basicInfo.roleApp === 'admin'){
           setIsAdmin(true);
         } else{
           setIsAdmin(false);
@@ -176,7 +176,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
             updateUserPointsActivity(participant._id , "Add");
         } 
        else if (actionModal === "Delete") {
-        if(activityView.author === user._id || isAdmin){
+        if(activityView.author === user?._id || isAdmin){
           ParticipantsServices.leaveWaitingList(activityView, participant._id, setActivityView, setModalWaitingListVisible, true);
         } else{
           ParticipantsServices.leaveWaitingList(activityView, participant._id, setActivityView, setModalWaitingListVisible , false);
@@ -207,7 +207,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
             setActivityView(updatedActivity);
             updateActivity(activityView._id, updatedActivity);
 
-            if(activityCopie.attendees?.includes(user._id)){
+            if(activityCopie.attendees?.includes(user?._id)){
               updateUserPointsActivity(participant._id , "Add");
             }else {
               updateUserPointsActivity(participant._id , "AddOrganisateur");
@@ -216,7 +216,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
         } 
        else if (actionModal === "Delete") {
 
-         if(activityView.author === user._id || isAdmin){
+         if(activityView.author === user?._id || isAdmin){
           ParticipantsServices.leaveCoOrganisateurWaitingList(activityView, participant._id, setActivityView, true);
         } else{
           ParticipantsServices.leaveCoOrganisateurWaitingList(activityView, participant._id, setActivityView, false);
@@ -225,7 +225,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
       } 
       else if (actionModal === "DeleteCoOrga") {
 
-         if(activityView.author === user._id || isAdmin){
+         if(activityView.author === user?._id || isAdmin){
           ParticipantsServices.leaveCoOrganisateurWaitingList(activityView, participant._id, setActivityView, true);
         } else{
           ParticipantsServices.leaveCoOrganisateurWaitingList(activityView, participant._id, setActivityView, false);

@@ -12,10 +12,10 @@ import Vectors from '../../../../constants/Vectors';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {userServices} from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import {nanoid} from '@reduxjs/toolkit';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 
 import StyleDesktop from './Styles/StyleDesktop';
@@ -42,7 +42,7 @@ type EditProfileStep3ScreenRouteParams = {
 };
 
 const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
-  const {user, allUsers} = useSelector((state: RootState) => state.user);
+  const {user, users} = useSelector((state: RootState) => state.user);
   const {updateUser, getUserByFilter} = userServices;
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const [isChanged, setIsChanged] = useState<boolean>(false);
@@ -65,7 +65,7 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
   // const [storedAction, setStoredAction] = useState<string>('');
   // const [storedActivityId, setStoredActivityId] = useState<string>('');
   const [isOnline, setIsOnline] = useState<string | boolean>('');
-  const [userFriend, setUserFriend] = useState<IUser>();
+  const [userFriend, setUserFriend] = useState<User>();
 
   const [showModal, setShowModal] = useState(false);
 
@@ -100,7 +100,7 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
         setUserFriendId(parsed.userFriendId);
         const userFriendData = await userServices.getUserById(parsed.userFriendId);
         setUserFriend(userFriendData);
-        const userFriendIsOnline = userFriend?.status === 'online';
+        const userFriendIsOnline = userFriend?.basicInfo.status === 'online';
         setIsOnline(userFriendIsOnline);
       }
 
@@ -108,27 +108,27 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
         const parsedData: FormData = JSON.parse(storedData);
         setFormData(parsedData);
         const initialFormData: FormData = {
-          about: user?.about || '',
+          about: user?.profile.about || '',
           activitiesTopic: user?.activitiesTopic ? [...user.activitiesTopic] : [],
-          spokenLanguage: user?.spokenLanguage ? [...user.spokenLanguage] : [],
-          studies: user?.studies || '',
-          university: user?.university || '',
-          children: user?.children || "Don't Display",
-          tobacco: user?.tobacco || "Don't Display",
-          alcohol: user?.alcohol || "Don't Display",
+          spokenLanguage: user?.preferences.spokenLanguage ? [...user.preferences.spokenLanguage] : [],
+          studies: user?.profile.studies || '',
+          university: user?.profile.university || '',
+          children: user?.preferences.children || "Don't Display",
+          tobacco: user?.preferences.tobacco || "Don't Display",
+          alcohol: user?.preferences.alcohol || "Don't Display",
         };
         setFormDataBefore(initialFormData);
         setIsChanged(JSON.stringify(parsedData) !== JSON.stringify(initialFormData));
       } else if (user) {
         const initialData: FormData = {
-          about: user?.about || '',
+          about: user?.profile.about || '',
           activitiesTopic: user?.activitiesTopic ? [...user.activitiesTopic] : [],
-          spokenLanguage: user?.spokenLanguage ? [...user.spokenLanguage] : [],
-          studies: user?.studies || '',
-          university: user?.university || '',
-          children: user?.children || "Don't Display",
-          tobacco: user?.tobacco || "Don't Display",
-          alcohol: user?.alcohol || "Don't Display",
+          spokenLanguage: user?.preferences.spokenLanguage ? [...user.preferences.spokenLanguage] : [],
+          studies: user?.profile. studies || '',
+          university: user?.profile.university || '',
+          children: user?.preferences.children || "Don't Display",
+          tobacco: user?.preferences.tobacco || "Don't Display",
+          alcohol: user?.preferences.alcohol || "Don't Display",
         };
         setFormData(initialData);
         setFormDataBefore(initialData);
@@ -219,19 +219,19 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
           navigation.navigate('Activity', {activityId: activityId});
         } else {
           console.warn('Missing activityId for participateActivity action after save.');
-          navigation.navigate('MyProfileScreen', {userId: user._id}); // Fallback
+          navigation.navigate('MyProfileScreen', {userId: user?._id}); // Fallback
         }
-      } else if (userFriendId && userFriendId !== user._id) {
+      } else if (userFriendId && userFriendId !== user?._id) {
         navigation.navigate('ProfileScreen', {
           userId: userFriendId,
           status: isOnline,
         });
       } else {
-        navigation.navigate('MyProfileScreen', {userId: user._id});
+        navigation.navigate('MyProfileScreen', {userId: user?._id});
       }
       return;
     }
-    const submitData: Partial<IUser> = {
+    const submitData: Partial<User> = {
       ...formData,
       activitiesTopic: formData.activitiesTopic,
       children: formData.children === 'Yes' || formData.children === 'No' || formData.children === "Don't Display" ? formData.children : undefined,
@@ -252,12 +252,12 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
     };
 
     try {
-      const updated = await updateUser(user._id, submitData);
+      const updated = await updateUser(user?._id, submitData);
       if (updated) dispatch(UserSlice.actions.updateUserProperties({id: nanoid(), value: submitData}));
       await AsyncStorage.removeItem('profileData1');
       await AsyncStorage.removeItem('profileData2');
       await AsyncStorage.removeItem('profileData3');
-      getUserByFilter(allUsers, user._id);
+      getUserByFilter(users, user?._id);
 
       // 🇫🇷 Bouton "Save" — gère l'enregistrement et la redirection après la sauvegarde.
       // 🇬🇧 "Save" button — handles saving and redirects after completion.
@@ -272,15 +272,15 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
           navigation.navigate('Activity', {activityId: activityId});
         } else {
           console.warn('Missing activityId for participateActivity action after save.');
-          navigation.navigate('MyProfileScreen', {userId: user._id});
+          navigation.navigate('MyProfileScreen', {userId: user?._id});
         }
-      } else if (userFriendId && userFriendId !== user._id) {
+      } else if (userFriendId && userFriendId !== user?._id) {
         navigation.navigate('ProfileScreen', {
           userId: userFriendId,
           status: isOnline,
         });
       } else {
-        navigation.navigate('MyProfileScreen', {userId: user._id});
+        navigation.navigate('MyProfileScreen', {userId: user?._id});
       }
     } catch (error) {
       console.error('Error updating user:', error);
@@ -302,13 +302,13 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
 
     // Logique de retour basée sur l'action initiale ou un retour simple
     const userFriend = userFriendId ? await userServices.getUserById(userFriendId) : null;
-    const isOnline = userFriend?._id === user._id ? 'online' : userFriend?.status === 'online';
+    const isOnline = userFriend?._id === user?._id ? 'online' : userFriend?.status === 'online';
 
     if (action === 'createActivity') {
       navigation.navigate('CreateActivity'); // Remplace 'Activity' par votre page précédente logique
     } else if (action === 'participateActivity') {
       navigation.navigate('Activity', {activityId: activityId}); // Remplace 'Activity' par votre page précédente logique
-    } else if (action === 'addFriend' && userFriend?._id !== user._id) {
+    } else if (action === 'addFriend' && userFriend?._id !== user?._id) {
       navigation.navigate('ProfileScreen', {
         userId: userFriend?._id,
         status: isOnline,

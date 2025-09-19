@@ -20,7 +20,7 @@ import OnlineStatus from '../../GeneralSection/NotificationBulles/OnlineStatus';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
 import { userServices } from '../../../services/user/UserServices';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
 
 // Import Styles
@@ -44,7 +44,7 @@ const ActivityDetailsScrollBarParticipants: React.FC = () => {
     const { translations } = useSelector((state: RootState) => state.language);
 
     const navigation = useNavigation<ProfileScreenNavigationProp>();
-    const { allUsers } = useSelector((state: RootState) => state.user);
+    const { users } = useSelector((state: RootState) => state.user);
     const { getAllUsers } = userServices;
     // const { activityView } = useActivity();
     const { activityView } = useSelector((state: RootState) => state.activities);
@@ -66,7 +66,7 @@ const ActivityDetailsScrollBarParticipants: React.FC = () => {
         if (all) dispatch(UserSlice.actions.setAllUsers({ id: nanoid(), value: all }));
     }
 
-    const participants = ParticipantsServices.getParticipants(activityView, allUsers);
+    const participants = ParticipantsServices.getParticipants(activityView, users);
 
     // Ensure that participants is an array of Participant objects
     const validParticipants: Participant[] = Array.isArray(participants) && participants.every(participant => typeof participant === 'object')

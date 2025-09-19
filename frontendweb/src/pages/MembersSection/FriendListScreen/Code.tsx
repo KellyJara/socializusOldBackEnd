@@ -6,17 +6,17 @@ import {FlatList, ActivityIndicator} from 'react-native';
 import UserCard from '../../../components/CardSection/UserCardFriend/Code';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 interface FriendListScreenProps {
-  allUsers: IUser[];
+  users: User[];
 }
 
 // FR Interface pour les props du composant FriendListScreen
 // EN Interface for the props of the FriendListScreen component
-const FriendListScreen = ({allUsers}: FriendListScreenProps) => {
+const FriendListScreen = ({users}: FriendListScreenProps) => {
   const {translations} = useSelector((state: RootState) => state.language);
-  const [users, setUsers] = useState<IUser[]>([]);
+  const [usersfriend, setUsersfriend] = useState<User[]>([]);
   const [userFriendsListIsEmpty, setUserFriendsListIsEmpty] = useState(false);
   const [loading, setLoading] = useState(true);
   const {user} = useSelector((state: RootState) => state.user);
@@ -25,8 +25,8 @@ const FriendListScreen = ({allUsers}: FriendListScreenProps) => {
     const fetchUsers = async () => {
       try {
         const userFriends = user?.friends || [];
-        const userFriendsList = allUsers.filter((user: {_id: string}) => userFriends.includes(user._id));
-        setUsers(userFriendsList);
+        const userFriendsList = users.filter((user: {_id: string}) => userFriends.includes(user._id));
+        setUsersfriend(userFriendsList);
         setUserFriendsListIsEmpty(userFriendsList.length === 0);
       } catch (error) {
         console.error('Failed to fetch or process users:', error);
@@ -38,7 +38,7 @@ const FriendListScreen = ({allUsers}: FriendListScreenProps) => {
     fetchUsers();
     return () => {
       console.log('FriendListScreen cleanup');
-      setUsers([]);
+      setUsersfriend([]);
     };
   }, []);
 
@@ -53,7 +53,7 @@ const FriendListScreen = ({allUsers}: FriendListScreenProps) => {
       ) : (
         <FlatList
           showsHorizontalScrollIndicator={false}
-          data={users}
+          data={usersfriend}
           renderItem={({item}) => <UserCard user={item} />}
           keyExtractor={item => item._id.toString()}
         />

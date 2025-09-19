@@ -40,7 +40,7 @@ const UserCardHorizontal: React.FC<UserCardHorizontalProps> = ({ user, prop1, pr
                 ) : null}
                 <View>
                     <Text>
-                        {user.firstName} {user.lastName}
+                        {user.profile.firstName} {user.profile.lastName}
                     </Text>
                     <Text>{user.email}</Text>
                 </View>

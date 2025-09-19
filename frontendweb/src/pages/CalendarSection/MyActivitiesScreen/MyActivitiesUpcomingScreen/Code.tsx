@@ -11,7 +11,7 @@ import MyActivityCard from '../../../../components/CardSection/MyActivityCard/Co
 import { formatDate, ActivitiesWithDate } from '../../../../utils/Functions/functions';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 
 // import styles
@@ -25,7 +25,7 @@ const styles = getStyles();
 const UpcomingScreen = ({ route }: { route: { params: { setIsDisplayBannerVisible: (_value: boolean) => void } } }) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const { user } = useSelector((state: RootState) => state.user);
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const { setIsDisplayBannerVisible } = route.params;
   const scrollY = useRef(new Animated.Value(0)).current;
@@ -39,13 +39,13 @@ const UpcomingScreen = ({ route }: { route: { params: { setIsDisplayBannerVisibl
       }
 
       setUserId(currentUserId);
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
 
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) =>
-        new Date(activity.date) >= new Date()
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) =>
+        new Date(activity.schedule.date) >= new Date()
       );
 
       setActivities(upcoming);
@@ -85,9 +85,9 @@ const UpcomingScreen = ({ route }: { route: { params: { setIsDisplayBannerVisibl
     );
 
     sortedGroupedActivities.forEach(([_, acts]) => {
-      acts.sort((a: IActivity, b: IActivity) => {
-        const t1 = a.startTime.hour * 60 + a.startTime.minute;
-        const t2 = b.startTime.hour * 60 + b.startTime.minute;
+      acts.sort((a: Activity, b: Activity) => {
+        const t1 = a.schedule.startTime.hour * 60 + a.schedule.startTime.minute;
+        const t2 = b.schedule.startTime.hour * 60 + b.schedule.startTime.minute;
         return t1 - t2;
       });
     });
@@ -108,8 +108,8 @@ const UpcomingScreen = ({ route }: { route: { params: { setIsDisplayBannerVisibl
           Array.from(groupedActivities.entries()).map(([date, activities]) => (
             <View key={date} data-date={date}>
               <Text style={styles.DisplayDate}>{formatDate(date)}</Text>
-              {activities.map((activity: IActivity) => (
-                <View key={activity._id.toString() ?? activity.date.toString()}>
+              {activities.map((activity: Activity) => (
+                <View key={activity._id.toString() ?? activity.schedule.date.toString()}>
                   <MyActivityCard activity={activity} userId={userId ?? ''} />
                 </View>
               ))}

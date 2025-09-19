@@ -15,10 +15,11 @@ import { useError } from '../../../contexts/ErrorContext';
 import { userServices } from '../../../services/user/UserServices';
 import { TranslationObject } from '../../../redux/Features/Language/TranslationsType';
 import { nanoid } from '@reduxjs/toolkit';
-import AuthSlice from '../../../redux/Features/Auth/AuthSlice';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import AuthSlice from '../../../redux/Features/Auth/authSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import { setToken } from '../../../services/Axios/AxiosService';
-import IUser, { LoginResponse } from '../../../types/User/IUser';
+import { LoginResponse } from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes'
 import { hostname } from '../../../../hostName/hostName';
 import SponsorshipSwitch from '../../../components/ButtonSection/SponsorshipSwitchButton/Code';
 import { syncUserWithChatService } from '../../../services/ChatIntegrationService';
@@ -117,11 +118,11 @@ const LoginResgisterResponsive = () => {
   const [isPasswordVisible] = useState<boolean>(false);
   const dispatch = useDispatch();
 
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: loginData }));
   };
 
-  const login = (token: string, userData: IUser) => {
+  const login = (token: string, userData: User) => {
     dispatch(
       AuthSlice.actions.login({
         id: nanoid(),

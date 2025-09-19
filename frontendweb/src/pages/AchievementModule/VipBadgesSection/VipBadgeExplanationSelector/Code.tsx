@@ -62,7 +62,7 @@ const VipBadges = () => {
   // 🇬🇧 Navigation for screen change
   //const navigation: NavigationProp<ParamListBase> = useNavigation();
   const { user } = useSelector((state: RootState) => state.user);
-  const [appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+  const [appPoints, setAppPoints] = useState<number>(user.basicInfo.appPoints ?? 0);
    const [_sponsorshipCount, setSponsorshipCount] = useState<number>(15);
 
       useEffect(() => {
@@ -174,8 +174,8 @@ const VipBadges = () => {
   // En : This function copies the member ID to the clipboard and temporarily shows a state indicating the copy was successful.
         const handleCopyText = async () => {
           try {
-             Clipboard.setString(user.memberId);
-            console.log(Clipboard, user.memberId);
+             Clipboard.setString(user?.memberId);
+            console.log(Clipboard, user?.memberId);
             setCopied(true);
             
             setTimeout(() => setCopied(false), 10000);
@@ -219,7 +219,7 @@ const VipBadges = () => {
                 <View style={styles.medalsDisplayContainer}>
                   <View style={styles.mainMedalContainer}>
                     <RewardMedal
-                      role={user.rolePremium}
+                      role={user.preferences.rolePremium}
                       points={appPoints}
                       size={180}
                       showAdjacentLevels={true}
@@ -390,7 +390,7 @@ const VipBadges = () => {
             <View style={styles.medalsDisplayContainer}>
               <View style={styles.mainMedalContainer}>
                 <RewardMedal
-                  role={user.rolePremium}
+                  role={user?.preferences.rolePremium}
                   points={appPoints}
                   size={180}
                   showAdjacentLevels={true}

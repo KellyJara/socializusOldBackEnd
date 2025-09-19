@@ -17,7 +17,7 @@ import Vectors from '../../../../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, {CurrentActivitySwitch} from '../../../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../../redux/Features/Activity/activityTypes';
 
 import { useActionBus } from '../../../../../../../src/contexts/CreateActivityStep1Context';
 
@@ -92,7 +92,7 @@ const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsErr
     });
   };
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -101,7 +101,7 @@ const CreateActivityOnlineDesktopScreen = ({ setHeaderTitle, setButLoc, setIsErr
       infoLine: onlineUrl.url,
       location: { address: '', latitude: 0, longitude: 0, postalCode: '' } as LocationType, googleUrl: '', myPosition: false,
       metroStation: '', isShadowBanned: currentActivity.isShadowBanned ?? false,
-    } as IActivity);
+    } as Activity);
 
     setCurrentActivitySwitch({...currentActivitySwitch,
       butLoc: 'Online', conditionNeedLoc: true,

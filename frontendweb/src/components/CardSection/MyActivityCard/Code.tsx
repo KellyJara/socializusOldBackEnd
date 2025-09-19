@@ -16,27 +16,27 @@ import {authorServices} from '../../../services/activities/auhorServices';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {RootState} from '../../../redux/Store';
 import {useDispatch, useSelector} from 'react-redux';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
-import IUser from '../../../types/User/IUser';
-import IActivity from '../../../types/Activity/IActivity';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
+import {User} from '../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 // import styless
 import styles from './Styles/Web';
 
-const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string}) => {
+const MyActivityCard = ({activity, userId}: {activity: Activity; userId: string}) => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
-  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+  const [authorDetails, setAuthorDetails] = useState<User | null>(null);
   const {translations} = useSelector((state: RootState) => state.language);
   const dispatch = useDispatch();
 
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(
       ActivitiesSlice.actions.setAuthor({
         ...data,
       }),
     );
   };
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -54,15 +54,15 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
   };
 
   useEffect(() => {
-    getActAuthor(activity.author);
+    getActAuthor(activity.basicInfo.author);
     return () => {
       setAuthorDetails(null);
     };
-  }, [activity.author]);
+  }, [activity.basicInfo.author]);
 
   const userStatus = {
-    participant: activity?.attendees?.length ? activity.attendees.includes(userId) : false,
-    inWaitingList: activity?.waitingList?.length ? activity.waitingList.includes(userId) : false,
+    participant: activity?.social.attendees?.length ? activity.social.attendees.includes(userId) : false,
+    inWaitingList: activity?.social.waitingList?.length ? activity.social.waitingList.includes(userId) : false,
   };
 
   const displayActivityDetails = async () => {
@@ -71,7 +71,7 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
     }
     const response = await ActivityServices.getActivity(activity._id);
     const act = response.data;
-    if (new Date(activity.date).getTime() > new Date().getTime()) setActivityView(activity);
+    if (new Date(activity.schedule.date).getTime() > new Date().getTime()) setActivityView(activity);
     else setActivityView({...act, isPassed: true
       });
     navigation.navigate('Activity', {activityId: activity._id});
@@ -93,7 +93,7 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
   const getPins = () => {
     return activity.infoLine ? (
       <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
-    ) : activity.metroStation ? (
+    ) : activity.location.metroStation ? (
       <Vectors.Metro style={styles.NotificationsVectors} />
     ) : (
       <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
@@ -124,12 +124,12 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
       <View style={styles.rightSide}>
         <View style={styles.iconContainer}>
           <View style={styles.circle}>
-            <Text style={[styles.circleText, {fontSize: (activity?.price ?? 0) > 0 ? 10 : 4}]}>{(activity?.price ?? 0) > 0 ? '$' : 'GRATUIT'}</Text>
+            <Text style={[styles.circleText, {fontSize: (activity?.restrictions.price ?? 0) > 0 ? 10 : 4}]}>{(activity?.restrictions.price ?? 0) > 0 ? '$' : 'GRATUIT'}</Text>
           </View>
         </View>
         <View style={styles.centerItemUp}>
           <View style={styles.activityTitleContainer}>
-            <Text style={styles.activityTitle}>★ {formatString(activity.title)} ★</Text>
+            <Text style={styles.activityTitle}>★ {formatString(activity.basicInfo.title)} ★</Text>
           </View>
           <View style={styles.authorImageView}>
             {authorDetails ? <Image source={{uri: authorDetails.profileImage}} style={styles.authorImage} /> : null}
@@ -151,7 +151,7 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
                   ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonAttendeeCard
                   : userStatus.inWaitingList
                   ? translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonWaitingList
-                  : activitiesIcon[activity.topic]?.activityTitle ||
+                  : activitiesIcon[activity.features.topic]?.activityTitle ||
                     translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen.JsonTitleActivity}
               </Text>
             </View>
@@ -162,11 +162,11 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
                 <Vectors.NavbarMembersBottom style={styles.NotificationsVectors} />
               </View>
               <Text style={styles.textParticipants}>
-                {activity.attendeeLimit != null
-                  ? activity.attendeeLimit === 1000000
-                    ? activity.attendees?.length ?? 0
-                    : `${activity.attendees?.length ?? 0}/${activity.attendeeLimit}`
-                  : activity.attendees?.length ?? 0}
+                {activity.restrictions.attendeeLimit != null
+                  ? activity.restrictions.attendeeLimit === 1000000
+                    ? activity.social.attendees?.length ?? 0
+                    : `${activity.social.attendees?.length ?? 0}/${activity.restrictions.attendeeLimit}`
+                  : activity.social.attendees?.length ?? 0}
               </Text>
             </View>
             <View style={[styles.bottomItemCenter, {marginLeft: 20}]}>
@@ -176,13 +176,13 @@ const MyActivityCard = ({activity, userId}: {activity: IActivity; userId: string
           </View>
           <View style={styles.timeContainer}>
             <Text style={styles.activityTime}>
-              {activity.startTime?.hour}:{activity.startTime.minute > 9 ? activity.startTime?.minute : `0${activity.startTime?.minute}`}
+              {activity.schedule.startTime?.hour}:{activity.schedule.startTime.minute > 9 ? activity.schedule.startTime?.minute : `0${activity.schedule.startTime?.minute}`}
             </Text>
-            {activity.endTime && (
+            {activity.schedule.endTime && (
               <>
                 <Text style={styles.activityTime}> - </Text>
                 <Text style={styles.activityTime}>
-                  {activity.endTime?.hour}:{activity.endTime.minute > 9 ? activity.endTime?.minute : `0${activity.endTime?.minute}`}
+                  {activity.schedule.endTime?.hour}:{activity.schedule.endTime.minute > 9 ? activity.schedule.endTime?.minute : `0${activity.schedule.endTime?.minute}`}
                 </Text>
               </>
             )}

@@ -9,8 +9,8 @@ import PhonePicker from '../../PickerSection/PhonePicker/Code';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import {userServices} from '../../../services/user/UserServices';
-import IUser from '../../../types/User/IUser';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import {User} from '../../../redux/Features/Users/userTypes';;
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import CustomDatePicker from '../../PickerSection/DateWheelPicker/Code';
 import {useNavigation, NavigationProp, ParamListBase} from '@react-navigation/native';
 import {countries as COUNTRY_CODES} from 'country-codes-flags-phone-codes';
@@ -20,7 +20,7 @@ import styles from './Styles/Web';
 
 interface InputScreenProps {
   icon: ReactNode;
-  currentUser: IUser;
+  currentUser: User;
   onClose: () => void;
   placeholder: string;
   validationKey: string;
@@ -42,7 +42,7 @@ const InputScreen: React.FC<InputScreenProps> = ({icon, currentUser, onClose, pl
   const [country, setCountry] = useState<string>('FR'); // Default country code
 
   const [isOnline, setIsOnline] = useState<string | boolean>('');
-  const [userFriend, setUserFriend] = useState<IUser>();
+  const [userFriend, setUserFriend] = useState<User>();
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
   const phoneRegexDialCode = /^\+\d{2,4}[1-9]\d{8}$/; // ex : +33612345678
@@ -181,7 +181,7 @@ const InputScreen: React.FC<InputScreenProps> = ({icon, currentUser, onClose, pl
         //  🇬🇧 Adds points to a user when they are added as a friend
         const userFriendData = await userServices.getUserById(currentUser._id);
         setUserFriend(userFriendData);
-        const userFriendIsOnline = user._id === user._id ? 'online' : userFriend?.status === 'online';
+        const userFriendIsOnline = user?._id === user?._id ? 'online' : userFriend?.basicInfo.status === 'online';
         setIsOnline(userFriendIsOnline);
 
         navigation.navigate('ProfileScreen', {userId: currentUser._id, status: isOnline});
@@ -189,11 +189,11 @@ const InputScreen: React.FC<InputScreenProps> = ({icon, currentUser, onClose, pl
         // 🇫🇷 Mettre à jour l'état local de l'utilisateur
         // 🇬🇧 Update User Local State
         if (success) {
-          const updatedUser = await userServices.getUserById(user._id);
+          const updatedUser = await userServices.getUserById(user?._id);
           dispatch(
             UserSlice.actions.updateUser({
               value: updatedUser,
-              id: user._id,
+              id: user?._id,
             }),
           );
         }

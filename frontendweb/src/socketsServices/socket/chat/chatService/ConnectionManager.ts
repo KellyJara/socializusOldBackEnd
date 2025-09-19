@@ -36,8 +36,8 @@ export class ConnectionManager {
           await this.connection.initialize(
             user._id,
             decoded.sub,
-            user.firstName,
-            user.lastName,
+            user.profile.firstName,
+            user.profile.lastName,
             user.role
           );
           console.log('ConnectionManager: Recovered user credentials from AsyncStorage');

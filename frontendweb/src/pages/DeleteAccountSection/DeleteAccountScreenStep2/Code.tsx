@@ -6,8 +6,8 @@ import React from 'react'; // No need for {} around React if you're not using sp
 import { userServices } from '../../../services/user/UserServices';
 import { RootState } from '../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
-import UserSlice from '../../../redux/Features/User/UserSlice';
-import AuthSlice from '../../../redux/Features/Auth/AuthSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
+import AuthSlice from '../../../redux/Features/Auth/authSlice';
 import { useNavigation, NavigationProp, ParamListBase } from '@react-navigation/native';
 
 interface RouteParams {

@@ -5,10 +5,10 @@ import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/na
 import {nanoid} from '@reduxjs/toolkit';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 import {userServices} from '../../../../services/user/UserServices';
 import {setToken} from '../../../../services/Axios/AxiosService';
@@ -35,7 +35,7 @@ import styleTablet from './Styles/StyleTablet';
 type UserDataType = {
   _id: string;
   email: string;
-  user: IUser;
+  user: User;
   userId: string;
   profileImage: string;
   userName: string;
@@ -88,7 +88,7 @@ const CreateProfileResponsive = () => {
   const [usernameSuggestions, setUsernameSuggestions] = useState<string[]>([]);
   const dispatch = useDispatch();
 
-  const setUser = (user: IUser) => {
+  const setUser = (user: User) => {
     dispatch(UserSlice.actions.setUser({id: nanoid(), value: user}));
   };
 
@@ -107,7 +107,7 @@ const CreateProfileResponsive = () => {
           userToken: token,
           authToken: token,
           loginTimestamp: new Date().getTime().toString(),
-          role: userData.user?.roleApp || 'basicUser',
+          role: userData.user?.basicInfo.roleApp || 'basicUser',
         },
       }),
     );

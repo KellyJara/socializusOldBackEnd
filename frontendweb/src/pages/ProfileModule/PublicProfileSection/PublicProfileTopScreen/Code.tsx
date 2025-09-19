@@ -4,14 +4,13 @@ import {Vectors} from '../../../../constants/Vectors';
 import ProfileMedal from '../../../../components/ProfileSection/ProfileMedal/Code';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 import ChatModal from '../../../../components/ModalPopUpModule/ModalSection/ChatModal/Code';
-import {User} from '../../../../types/Profile/PublicProfile/MyProfileType';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {CompleteProfileScreen} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code';
 import {OnlyFriendsChatModal} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/OnlyFriendsCanChatModal';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import StyleMobile from './Styles/StyleMobile';
 import StyleDesktop from './Styles/StyleDesktop';
 
@@ -30,7 +29,7 @@ import UserChatButton from '../../../../components/ButtonSection/UserChatButton/
 interface PublicProfileTopScreenProps {
   userId: string;
   status: boolean;
-  user: IUser;
+  user: User;
   initialProfileOwner: User;
 }
 
@@ -57,7 +56,7 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
   const toggleModal = () => setShowModal(!showModal);
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const toggleOnlyFriendsChatModal = () => setShowOnlyFriendsChatModal(!showOnlyFriendsChatModal);
-  const [userPoints, setUserPoints] = useState<number>(profileOwnerState.appPoints || 0); // Use profileOwnerState
+  const [userPoints, setUserPoints] = useState<number>(profileOwnerState.basicInfo.appPoints || 0); // Use profileOwnerState
   const styles = getStyles(width);
   const [shadowBanModalVisible, setShadowBanModalVisible] = useState(false);
   const [unbanModalVisible, setUnbanModalVisible] = useState(false);
@@ -110,11 +109,11 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
   }
 
   function friendsWithUser(): boolean {
-    return profileOwnerState?.friends?.includes(user._id) ?? false;
+    return profileOwnerState?.friends?.includes(user?._id) ?? false;
   }
 
   function completeProfile(): boolean {
-    return !!user.useMyBirthday || !!user.useMyPhone || !!user.useMyLastName;
+    return !!user?.preferences.useMyBirthday || !!user?.preferences.useMyPhone || !!user?.preferences.useMyLastName;
   }
 
   async function getTodayContactedUsers(): Promise<number> {
@@ -132,10 +131,10 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
     console.log('count', count);
 
     if (!friendsWithUser()) {
-      if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+      if (user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'ambassadorUser') {
         return true;
       }
-      switch (user.rolePremium) {
+      switch (user?.preferences.rolePremium) {
         case 'diamondStarUser':
           if (count < 4) return true;
           break;
@@ -165,7 +164,7 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
       fetchProfileOwner();
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwnerState.isShadowBanned);
+      console.log('user shadow ?', profileOwnerState.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -191,7 +190,7 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
       fetchProfileOwner();
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwnerState.isShadowBanned);
+      console.log('user shadow ?', profileOwnerState.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -223,9 +222,9 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
       <CompleteProfileScreen onClose={toggleCompleteModal} isVisible={showCompleteModal} userFriendId={profileOwnerState._id} action="addFriend" />
       <OnlyFriendsChatModal onClose={toggleOnlyFriendsChatModal} isVisible={showOnlyFriendsChatModal} />
       <View style={styles.container}>
-        <ImageBackground source={{uri: profileOwnerState?.profileImage}} style={styles.profileImage}>
-          {user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
-            profileOwnerState?.isShadowBanned ? (
+        <ImageBackground source={{uri: profileOwnerState?.profile.mainProfileImageUrl}} style={styles.profileImage}>
+          {user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'moderatorUser' ? (
+            profileOwnerState?.basicInfo.isShadowBanned ? (
               <MyButtonPress
                 text={'Unban'}
                 txtCol="black"
@@ -253,7 +252,7 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
               />
             )
           ) : null}
-          {user.roleApp === 'adminUser' ? (
+          {user?.basicInfo.roleApp === 'admin' ? (
             <MyButtonPress
               text={translations.JsonAlert.JsonAlertDelete}
               txtCol="white"
@@ -273,13 +272,13 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
             <View style={styles.cupIcon}>
               <ProfileMedal
                 role={
-                  profileOwnerState?.rolePremium === 'diamondStarUser'
+                  profileOwnerState?.preferences.rolePremium === 'diamondStarUser'
                     ? 'diamondStarUser'
-                    : profileOwnerState?.rolePremium === 'emeraldStarUser'
+                    : profileOwnerState?.preferences.rolePremium === 'emeraldStarUser'
                     ? 'emeraldStarUser'
-                    : profileOwnerState?.rolePremium === 'rubyStarUser'
+                    : profileOwnerState?.preferences.rolePremium === 'rubyStarUser'
                     ? 'rubyStarUser'
-                    : profileOwnerState?.rolePremium === 'goldStarUser'
+                    : profileOwnerState?.preferences.rolePremium === 'goldStarUser'
                     ? 'goldStarUser'
                     : 'noStarUser'
                 }
@@ -307,11 +306,11 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
                   activityId={''}
                   isVisible={showChatModal}
                   closeModal={() => toggleChatModal()}
-                  participants={[user._id, profileOwnerState._id]}
+                  participants={[user?._id, profileOwnerState._id]}
                 />
               )}
               <BlockUnblockButton 
-                currentUserId={user._id} 
+                currentUserId={user?._id} 
                 profileOwnerId={profileOwnerState._id} 
                 onToggle={fetchProfileOwner} 
                 />

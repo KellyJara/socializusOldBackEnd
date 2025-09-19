@@ -1,5 +1,5 @@
-import IActivity from '../../types/Activity/IActivity';
-import IUser from '../../types/User/IUser';
+import {Activity} from '../../../../frontendmobile/src/redux/Features/Activity/activityTypes';
+import {User} from "../../../../frontendmobile/src/redux/Features/Users/userTypes";
 import Axios from '../Axios/AxiosService';
 
 
@@ -10,12 +10,12 @@ const getActivities = async (userId: string, isAdmin: boolean) => {
 
 	try {
 		const response = await Axios.get(`/activities`);
-		let activities: IActivity[] = response.data;
+		let activities: Activity[] = response.data;
 
 		// Si l'utilisateur n'est pas admin, filtrer les activités shadow banned
 		if (!isAdmin) {
 			// On récupère les auteurs uniques
-			const authorIds = Array.from(new Set(activities.map((activity) => activity.author)));
+			const authorIds = Array.from(new Set(activities.map((activity) => activity.basicInfo.author)));
 
 			// Récupérer les détails des auteurs
 			const userDetailsResponse = await Axios.post(`/users/details`, {
@@ -24,37 +24,37 @@ const getActivities = async (userId: string, isAdmin: boolean) => {
 				headers: { 'Content-Type': 'application/json' }
 			});
 
-			const authorDetails: IUser[] = userDetailsResponse.data;
+			const authorDetails: User[] = userDetailsResponse.data;
 
 			// Mapper les états de shadowban par ID utilisateur
 			const shadowBannedUserIds = new Set(
-				authorDetails.filter(user => user.isShadowBanned).map(user => user._id)
+				authorDetails.filter(user => user.basicInfo.isShadowBanned).map(user => user._id)
 			);
 
 			// Appliquer le filtre final
 			activities = activities.filter(
 				activity =>
 					// Garder si l'activité n'est pas shadowBanned
-					(!activity.isShadowBanned && !shadowBannedUserIds.has(activity.author)) ||
+					(!activity.basicInfo.isShadowBanned && !shadowBannedUserIds.has(activity.basicInfo.author)) ||
 					// OU si l'utilisateur est l'auteur de l'activité
-					activity.author === userId
+					activity.basicInfo.author === userId
 			);
 		}
 
-		const attendedActivities = activities.filter((activity: IActivity) =>
-			activity?.attendees?.includes(userId) ?? false
+		const attendedActivities = activities.filter((activity: Activity) =>
+			activity?.social.attendees?.includes(userId) ?? false
 		);
 
 		const networkUserIds = new Set();
-		attendedActivities.forEach((activity: IActivity) => {
-			activity?.attendees?.forEach((attendeeId: string) => {
+		attendedActivities.forEach((activity: Activity) => {
+			activity?.social.attendees?.forEach((attendeeId: string) => {
 				if (attendeeId !== userId) {
 					networkUserIds.add(attendeeId);
 				}
 			});
 		});
 
-		const networkUsers: IUser[] = await Axios.post(`/users/details`, {
+		const networkUsers: User[] = await Axios.post(`/users/details`, {
 			userIds: Array.from(networkUserIds)
 		}, {
 			headers: { 'Content-Type': 'application/json' }
@@ -62,8 +62,8 @@ const getActivities = async (userId: string, isAdmin: boolean) => {
 
 		return {
 			activities,
-			userOrganisedActivities: activities.filter((activity: IActivity) => activity.author === userId),
-			userCoOrganisedActivities: activities.filter((activity: IActivity) => activity?.coOrganizers?.includes(userId)),
+			userOrganisedActivities: activities.filter((activity: Activity) => activity.basicInfo.author === userId),
+			userCoOrganisedActivities: activities.filter((activity: Activity) => activity?.social.coOrganizers?.includes(userId)),
 			userAttendedActivities: attendedActivities,
 			networkUsers
 		};
@@ -118,12 +118,12 @@ const deleteAllRecurringActivities = async (activityId: string) => {
 	}
 }
 
-const addActivity = async (datas: IActivity) => {
+const addActivity = async (datas: Activity) => {
 	console.log("add Activity");
 	return await Axios.post(`/activities`, datas)
 };
 
-export const updateActivity = async (activityId: string, datas: Partial<IActivity>) => {
+export const updateActivity = async (activityId: string, datas: Partial<Activity>) => {
     console.log(`Updating activity with ID: ${activityId}`, datas);
     
     try {
@@ -213,11 +213,11 @@ const unBanActivity = async (activityId: string) => {
 	}
 }
 
-const getActivitybyId = (activities: IActivity[], activityId: string) =>
+const getActivitybyId = (activities: Activity[], activityId: string) =>
 	activities.find((activity) => activity._id === activityId);
 
-const getActivitybyName = (activities: IActivity[], activityName: string) =>
-	activities.find((activity) => activity.title === activityName);
+const getActivitybyName = (activities: Activity[], activityName: string) =>
+	activities.find((activity) => activity.basicInfo.title === activityName);
 
 export const ActivityServices = {
 	createActivity,

@@ -4,16 +4,16 @@ import {useEffect, useState} from 'react';
 import {hostname} from '../../../hostName/hostName';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/Store';
-import IActivity from '../../types/Activity/IActivity';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
 
 export const calculateUserPoints = (userId: string) => {
-  const {allUsers} = useSelector((state: RootState) => state.user);
+  const {users} = useSelector((state: RootState) => state.user);
   const {userToken} = useSelector((state: RootState) => state.auth);
   const [userOrganisedActivities, setUserOrganisedActivities] = useState([]);
   const [userCoOrganisedActivities, setUserCoOrganisedActivities] = useState([]);
   const [userAttendedActivities, setUserAttendedActivities] = useState([]);
 
-  const currentUser = allUsers.find(user => user._id === userId);
+  const currentUser = users.find(user => user._id === userId);
 
   useEffect(() => {
     const fetchActivities = async () => {
@@ -26,9 +26,9 @@ export const calculateUserPoints = (userId: string) => {
         });
         if (response.ok) {
           const data = await response.json();
-          const userOrganisedActivities = data.filter((activity: IActivity) => activity.author === userId);
-          const userCoOrganisedActivities = data.filter((activity: IActivity) => activity.coOrganizers?.includes(userId));
-          const userAttendedActivities = data.filter((activity: IActivity) => activity.attendees?.includes(userId));
+          const userOrganisedActivities = data.filter((activity: Activity) => activity.basicInfo.author === userId);
+          const userCoOrganisedActivities = data.filter((activity: Activity) => activity.social.coOrganizers?.includes(userId));
+          const userAttendedActivities = data.filter((activity: Activity) => activity.social.attendees?.includes(userId));
           setUserOrganisedActivities(userOrganisedActivities);
           setUserCoOrganisedActivities(userCoOrganisedActivities);
           setUserAttendedActivities(userAttendedActivities);
@@ -45,7 +45,7 @@ export const calculateUserPoints = (userId: string) => {
   const userActivitiesCoOrganising = userCoOrganisedActivities?.length > 0 ? userCoOrganisedActivities.length : 0;
   const userActivitiesAttending = userAttendedActivities?.length > 0 ? userAttendedActivities.length : 0;
   const userFriends = (currentUser?.friends ?? []).length;
-  const userSponsoredUsers = (currentUser?.sponsoredUsers ?? []).length;
+  const userSponsoredUsers = (currentUser?.social.sponsoredUsers ?? []).length;
 
   const userPoints =
     userFriends * 20 +

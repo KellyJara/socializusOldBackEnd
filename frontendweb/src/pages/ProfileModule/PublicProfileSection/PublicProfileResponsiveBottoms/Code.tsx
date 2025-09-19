@@ -3,14 +3,13 @@ import {View, ImageBackground, Text, useWindowDimensions} from 'react-native';
 import {Vectors} from '../../../../constants/Vectors';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 import ChatModal from '../../../../components/ModalPopUpModule/ModalSection/ChatModal/Code';
-import {User} from '../../../../types/Profile/PublicProfile/MyProfileType';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {CompleteProfileScreen} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code';
 import {OnlyFriendsChatModal} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/OnlyFriendsCanChatModal';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
 import StyleMobile from '../PublicProfileResponsiveBottoms/Styles/StyleMobile';
 import StyleDesktop from './Styles/StyleDesktop';
 
@@ -28,7 +27,7 @@ import UserChatButton from '../../../../components/ButtonSection/UserChatButton/
 interface PublicProfileResponsiveBottomsProps {
   userId: string;
   status: boolean;
-  user: IUser;
+  user: string | undefined;
   initialProfileOwner: User;
 }
 
@@ -55,7 +54,7 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
   const toggleModal = () => setShowModal(!showModal);
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const toggleOnlyFriendsChatModal = () => setShowOnlyFriendsChatModal(!showOnlyFriendsChatModal);
-  const [_userPoints, setUserPoints] = useState<number>(profileOwnerState.appPoints || 0); // Use profileOwnerState
+  const [_userPoints, setUserPoints] = useState<number>(profileOwnerState.basicInfo.appPoints || 0); // Use profileOwnerState
   const styles = getStyles(width);
   const [shadowBanModalVisible, setShadowBanModalVisible] = useState(false);
   const [unbanModalVisible, setUnbanModalVisible] = useState(false);
@@ -88,7 +87,7 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        await userServices.addVisiteProfile(user._id, profileOwnerState._id);
+        await userServices.addVisiteProfile(user?._id, profileOwnerState._id);
       } catch (error) {
         console.error('Erreur lors de la récupération des points :', error);
       }
@@ -108,11 +107,11 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
   }
 
   function friendsWithUser(): boolean {
-    return profileOwnerState?.friends?.includes(user._id) ?? false;
+    return profileOwnerState?.friends?.includes(user?._id) ?? false;
   }
 
   function completeProfile(): boolean {
-    return !!user.useMyBirthday || !!user.useMyPhone || !!user.useMyLastName;
+    return !! user?.preferences.useMyBirthday || !!user?.preferences.useMyPhone || !!user?.preferences.useMyLastName;
   }
 
   async function getTodayContactedUsers(): Promise<number> {
@@ -130,10 +129,10 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
     console.log('count', count);
 
     if (!friendsWithUser()) {
-      if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+      if (user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'ambassadorUser') {
         return true;
       }
-      switch (user.rolePremium) {
+      switch (user?.preferences.rolePremium) {
         case 'diamondStarUser':
           if (count < 4) return true;
           break;
@@ -163,7 +162,7 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
       fetchProfileOwner();
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwnerState.isShadowBanned);
+      console.log('user shadow ?', profileOwnerState.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -189,7 +188,7 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
       fetchProfileOwner();
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwnerState.isShadowBanned);
+      console.log('user shadow ?', profileOwnerState.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -223,8 +222,8 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
 
       <View style={styles.container}>
        
-          {user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
-            profileOwnerState?.isShadowBanned ? (
+          {user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'moderatorUser' ? (
+            profileOwnerState?.basicInfo.isShadowBanned ? (
               <MyButtonPress
                 text={'Unban'}
                 txtCol="black"
@@ -252,7 +251,7 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
               />
             )
           ) : null}
-          {user.roleApp === 'adminUser' ? (
+          {user?.basicInfo.roleApp === 'admin' ? (
             <MyButtonPress
               text={translations.JsonAlert.JsonAlertDelete}
               txtCol="white"
@@ -286,11 +285,11 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
                   activityId={''}
                   isVisible={showChatModal}
                   closeModal={() => toggleChatModal()}
-                  participants={[user._id, profileOwnerState._id]}
+                  participants={[user?._id, profileOwnerState._id]}
                 />
               )}
               <BlockUnblockButton 
-                currentUserId={user._id} 
+                currentUserId={user?._id} 
                 profileOwnerId={profileOwnerState._id} 
                 onToggle={fetchProfileOwner} 
                 />

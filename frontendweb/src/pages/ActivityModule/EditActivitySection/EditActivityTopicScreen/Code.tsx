@@ -11,8 +11,8 @@ import ProgressBar from '../../../../components/ProgressBarSection/Code';
 import { EditActivityTopicScreenProps } from '../../../../types/Activity/EditActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../types/Activity/IActivity';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import styles from "./Styles/Web";
@@ -25,7 +25,7 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useIn
   const { currentActivity } = useSelector((state: RootState) => state.activities);
   console.log('currentActivity at EditActivityTopicScreen', currentActivity);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data }));
   };
 
@@ -39,7 +39,7 @@ const EditActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useIn
       ...currentActivity,
       topic: index,
       activityTopicTitle: activitiesIcon[index].activityTitle,
-    } as IActivity);
+    } as Activity);
   };
 
   const navigation = useNavigation();

@@ -6,7 +6,7 @@ import {View, Text, useWindowDimensions} from 'react-native';
 import countriesListCircleFlags from '../../../../components/GeneralSection/LanguagesFlags/LanguagesFlags.tsx';
 import HorizontalScrollWrapper from '../../../../components/ProfileSection/HorizontalScrollWrapper/Code.tsx';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
-import {ProfileOwner} from '../../../../types/Profile/MyProfile/MyProfileType.tsx';
+import {User} from '../../../../redux/Features/Users/userTypes.ts';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 
@@ -19,7 +19,7 @@ const getStyles = () => {
 };
 
 interface MyProfileFavoriteScreenProps {
-  profileOwner: ProfileOwner;
+  profileOwner: User;
 }
 
 const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) => {
@@ -35,7 +35,7 @@ const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) =
       return flag?.FlagComponent;
     });
   };
-  const _languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.spokenLanguage);
+  const _languageFlagsSpoken = mapLanguagesToFlags(profileOwner?.preferences.spokenLanguage);
 
   const userActivityVectors = activitiesIcon.filter(icon => {
     return profileOwner?.activitiesTopic?.some(topic => Number(topic) === Number(icon.id));

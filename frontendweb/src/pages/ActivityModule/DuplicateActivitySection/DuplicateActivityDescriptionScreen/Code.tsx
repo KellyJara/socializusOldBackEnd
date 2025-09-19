@@ -19,12 +19,12 @@ import {ActivityCRUD, ActivityImage} from '../../../../services/activities/Activ
 import {DuplicateActivityDescriptionScreenProps} from '../../../../types/Activity/DuplicateActivityTypes';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activity/activitySlice';
 import {nanoid} from '@reduxjs/toolkit';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 import {CropperImage, ImagePicked, ImageUrlProps} from '../../../../types/Others/FilesTypes';
-import IUser from '../../../../types/User/IUser';
-import IActivity from '../../../../types/Activity/IActivity';
+import {User} from '../../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import {CroppedImage} from '../../../../types/Activity/ImageTypes';
 
 //Definir le type des props
@@ -37,7 +37,7 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
   const {user} = useSelector((state: RootState) => state.user);
   const {currentActivity} = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -77,14 +77,14 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
   const [isSavingActivity, setIsSavingActivity] = useState(false);
 
   const fetchActivitiesData = async () => {
-    const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+    const isAdmin = user?.basicInfo.roleApp=== 'admin' || user?.basicInfo.roleApp === 'moderatorUser';
     const activitiesData = await ActivityServices.getActivities(user._id, isAdmin);
     if (activitiesData) {
       dispatch(ActivitiesSlice.actions.setActivities(activitiesData.activities));
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({id: nanoid(), value: activitiesData.userOrganisedActivities}));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({id: nanoid(), value: activitiesData.userCoOrganisedActivities}));
       dispatch(
-        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: IUser) => ({id: user._id, name: user.userName, ...user}))),
+        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: User) => ({id: user._id, name: user.userName, ...user}))),
       );
     }
     // dispatch(ActivitiesSlice.actions.setStateValue({ id: nanoid(), value: { activities: activitiesData.activities } }));
@@ -121,10 +121,10 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
     if (image.imageUrl) {
       if (Platform.OS === 'web') {
         setActivityImage(image);
-        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as IActivity);
+        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as Activity);
       } else {
         setActivityImage(image);
-        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as IActivity);
+        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as Activity);
       }
       if (image.source == 'file')
         // image selectionnée depuis la bibliothèque de l'utilisateur
@@ -176,7 +176,7 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
       if (newActivity) {
         await fetchActivitiesData();
         //Vider le context
-        setCurrentActivity({} as IActivity);
+        setCurrentActivity({} as Activity);
         setCurrentActivityDate({
           date: '',
           endTime: '',
@@ -315,7 +315,7 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
     setCurrentActivity({
       ...currentActivity,
       description: text,
-    } as IActivity);
+    } as Activity);
   };
 
   //Fonction pour recuperer le text howToFind
@@ -328,7 +328,7 @@ const DuplicateActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTi
     setCurrentActivity({
       ...currentActivity,
       howToFind: text,
-    } as IActivity);
+    } as Activity);
   };
   return (
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>

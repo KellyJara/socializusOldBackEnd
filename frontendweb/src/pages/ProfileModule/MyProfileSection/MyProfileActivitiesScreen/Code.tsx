@@ -5,11 +5,11 @@ import {View, Text, useWindowDimensions} from 'react-native';
 // import NextActivitiesBoard from './NextActivitiesBoard/Code';
 import LastActionBoard from './LastActionBoard/Code';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
-import {User} from '../../../../types/Profile/MyProfile/MyProfileType';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import ProfilActivitiesBanner from '../../../../components/BannerSection/ProfilActivitiesBanner/Code';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 // Import Styles
 import StylesDesktop from './Styles/StyleDesktop';
 import StylesMobile from './Styles/StyleMobile';
@@ -21,15 +21,15 @@ interface ActivityIcon {
 
 interface MyProfileActivitiesScreenProps {
   profileOwner: User;
-  allUsers: User[];
-  userActivities: IActivity[];
+  users: User[];
+  userActivities: Activity[];
 }
 
 const getStyles = (isMobile: boolean) => {
   return isMobile ? StylesMobile : StylesDesktop;
 };
 
-const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyProfileActivitiesScreenProps) => {
+const MyProfileActivitiesScreen = ({profileOwner, users, userActivities}: MyProfileActivitiesScreenProps) => {
   const {width} = useWindowDimensions();
   const isMobile = width <= 768;
   const styles = getStyles(isMobile);
@@ -38,19 +38,19 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
   const memoizedData = useMemo(() => {
     const now = new Date();
     const upcomingActivities = userActivities.filter(activity => {
-      const timeElapsed = new Date(activity.date);
+      const timeElapsed = new Date(activity.schedule.date);
       return timeElapsed.getDate() > now.getDate();
     });
 
     const pastActivities = userActivities.filter(activity => {
-      const timeElapsed = new Date(activity.date);
+      const timeElapsed = new Date(activity.schedule.date);
       return timeElapsed.getDate() <= now.getDate();
     });
 
     const userActivityVectors = activitiesIcon.filter((icon: ActivityIcon) => userActivities.some(activity => activity.topic === icon.id - 1));
 
     const iconCounts = userActivities.reduce<Record<number, number>>((acc, activity) => {
-      acc[activity.topic + 1] = (acc[activity.topic + 1] || 0) + 1;
+      acc[activity.features.topic + 1] = (acc[activity.features.topic + 1] || 0) + 1;
       return acc;
     }, {});
 
@@ -58,7 +58,7 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
   }, [userActivities]);
 
   const {upcomingActivities, pastActivities, userActivityVectors, iconCounts} = memoizedData;
-  const userName = profileOwner?.userName || 'unknown';
+  const userName = profileOwner?.basicInfo.pseudo || 'unknown';
 
   return (
     <View style={styles.container}>
@@ -73,7 +73,7 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
                 userName
               }
             />
-            <LastActionBoard users={allUsers} userActivities={upcomingActivities} />
+            <LastActionBoard users={users} userActivities={upcomingActivities} />
           </View>
         ) : (
           <Text>{userName + translations.JsonProfilePages.JsonMyProfileScreen.JsonNoUpcomingActivities}</Text>
@@ -82,7 +82,7 @@ const MyProfileActivitiesScreen = ({profileOwner, allUsers, userActivities}: MyP
         {pastActivities.length > 0 ? (
           <View>
             <ProfilActivitiesBanner Json={`${translations.JsonProfilePages.JsonMyProfileScreen.JsonLastAction} ${userName}`}/>
-            <LastActionBoard users={allUsers} userActivities={pastActivities} />
+            <LastActionBoard users={users} userActivities={pastActivities} />
           </View>
         ) : (
           <Text>{userName + translations.JsonProfilePages.JsonMyProfileScreen.JsonDoesntParticipate}</Text>

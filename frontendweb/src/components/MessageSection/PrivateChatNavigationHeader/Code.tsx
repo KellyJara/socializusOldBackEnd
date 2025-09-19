@@ -14,7 +14,7 @@ import Vectors from '../../../constants/Vectors';
 import {NavigationProp, ParamListBase, useNavigation} from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 const OptionsMenu = ({isActivity}: {isActivity: boolean}) => {
   const {translations} = useSelector((state: RootState) => state.language)
@@ -56,7 +56,7 @@ const OptionsMenu = ({isActivity}: {isActivity: boolean}) => {
   );
 };
 
-const ChatNavigationHeader = ({activity}: {activity: IActivity; receiver: {_id: ObjectIdString} & IUserBasics}) => {
+const ChatNavigationHeader = ({activity}: {activity: Activity; receiver: {_id: ObjectIdString} & IUserBasics}) => {
   const {width} = useWindowDimensions();
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const styles = width <= 425 ? stylesMobile : width > 425 && width <= 768 ? stylesTablet : stylesDesktop;

@@ -6,7 +6,7 @@ import TextInputCustomComponent from '../../../components/GeneralSection/TextInp
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/Store";
 import apiClient from '../../../services/apiClient';
-import { ApiResponse, User } from '../../../redux/featuresNew/Auth/authTypes';
+import { ApiResponse, User } from '../../../redux/Features/Auth/authTypes';
 
 interface ConfirmationModalProps {
   showConfirmation: boolean;
@@ -39,7 +39,7 @@ const ConfirmationModal = ({ showConfirmation, setShowConfirmation, formData }: 
         setError(translations.PasswordConfirmationModal.JsonPasswordPlaceholder);
         return;
       }
-      const email = user?.email;
+      const email = user?.basicInfo.email;
       const response = await apiClient.post<
         ApiResponse<{ authToken: string; user: User }>,
         { email: string; password: string }

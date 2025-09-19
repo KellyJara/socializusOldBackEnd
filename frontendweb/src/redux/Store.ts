@@ -3,7 +3,7 @@ import { persistStore, persistReducer, FLUSH, PAUSE, PERSIST, PURGE, REGISTER, R
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LanguageSlice from './Features/Language/LanguagesSlice';
 import authSlice from './Features/Auth/authSlice'; // Mis à jour : de featuresNew/Auth à Features/Auth
-import userSlice from './Features/Users/userSlice'; // Mis à jour : de featuresNew/Users à Features/Users
+import userSlice from './Features/Users/userSlice';
 import activitySlice from './Features/Activity/activitySlice'; // Remplacé ActivitiesSlice par activitySlice
 import mapsSlice from './Features/Maps/mapsSlice'; // Remplacé LocationSlice par mapsSlice
 import adminSlice from './Features/Admin/adminSlice'; // Ajouté

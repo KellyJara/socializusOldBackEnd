@@ -7,7 +7,7 @@ import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
 // Accès à l'état global Redux
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // Appels aux services utilisateur (API)
 
@@ -23,7 +23,7 @@ import Vectors from '../../../constants/Vectors';
 
 // Composant principal pour gérer les notifications
 // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
-const NotificationsManageScreen = ({ user }: { user: IUser }) => {
+const NotificationsManageScreen = ({ user }: { user: User }) => {
   const { translations : _translations} = useSelector((state: RootState) => state.language); // Traductions depuis Redux
     const { width } = useWindowDimensions();
     const isMobile = width <= 468; // Define mobile breakpoint

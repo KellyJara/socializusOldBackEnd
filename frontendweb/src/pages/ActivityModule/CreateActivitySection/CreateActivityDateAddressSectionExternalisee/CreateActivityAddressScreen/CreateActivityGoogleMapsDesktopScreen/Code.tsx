@@ -23,8 +23,8 @@ import { CreateActivityLocationDesktopScreenProps } from '../../../../../../type
 import { CoordsType, PostalCodeType, UrlType, LocationType } from '../../../../../../types/Activity/LocationsTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/Store';
-import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../../../types/Activity/IActivity';
+import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activity/activitySlice';
+import {Activity} from '../../../../../../redux/Features/Activity/activityTypes';
 
 import { useActionBus } from '../../../../../../../src/contexts/CreateActivityStep1Context';
 
@@ -133,7 +133,7 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
     setConditionNeed(value ? metroStation.length > 0 : (myPositionRef.current || validateGoogleUrl(googleUrl)));
   };
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -149,7 +149,7 @@ const CreateActivityGoogleMapsDeskstopScreen = ({ setHeaderTitle, setIsError, se
       location, googleUrl: myPositionRef.current? myPositionGoogleUrl.url : googleUrl.url, myPosition: myPositionRef.current,
       metroStation: switchMetroBtn ? metroStation : '', infoLine: '',
       isShadowBanned: currentActivity.isShadowBanned ?? false, 
-    } as IActivity);
+    } as Activity);
 
     setCurrentActivitySwitch({ ...currentActivitySwitch,
       butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,

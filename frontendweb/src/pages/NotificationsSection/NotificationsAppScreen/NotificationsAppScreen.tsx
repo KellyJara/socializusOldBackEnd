@@ -16,7 +16,7 @@ import { userServices } from '../../../services/user/UserServices';
 import { ActivityServices } from '../../../services/activities/ActivityServices';
 import { RootState } from '../../../redux/Store';
 import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import ProfileMedal from '../../../components/ProfileSection/ProfileMedal/Code';
 import StarRating from '../../../components/NotificationSection/StarRating';
 import TextInputCustomSize from '../../../components/GeneralSection/TextInputCustomSize/Code';
@@ -37,13 +37,13 @@ const NotificationsInteractScreen = () => {
   const styles = getStyles();
   const _dispatch = useDispatch();
 
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [participantsInfo, setParticipantsInfo] = useState<({ id: string; firstName: string; lastName: string; profileImage: string; userName: string; } | { id: string; firstName: string; lastName: string; profileImage: null; userName?: undefined; })[]>([]);
   const [participantSwitches, setParticipantSwitches] = useState<Record<string, boolean>>({});
   const [masterSwitch, setMasterSwitch] = useState(false);
   const [isOrganizer, setIsOrganizer] = useState(false);
   const [feedback, setFeedback] = useState('');
-  const [lastPastActivity, setLastPastActivity] = useState<IActivity | null>(null);
+  const [lastPastActivity, setLastPastActivity] = useState<Activity | null>(null);
 
   const { user } = useSelector((state: RootState) => state.user);
   const { translations } = useSelector((state: RootState) => state.language);
@@ -65,26 +65,26 @@ const NotificationsInteractScreen = () => {
 
   const fetchActivities = async () => {
     try {
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
 
       const result = await ActivityServices.getActivities(user._id,isAdmin);
       if (!result) return;
 
       const pastOrganised = (result.userOrganisedActivities || []).filter(
-        (a: IActivity) => new Date(a.date) < new Date()
+        (a: Activity) => new Date(a.schedule.date) < new Date()
       );
       const pastParticipated = (result.userAttendedActivities || []).filter(
-        (a: IActivity) => new Date(a.date) < new Date()
+        (a: Activity) => new Date(a.schedule.date) < new Date()
       );
 
       const allPast = [...pastOrganised, ...pastParticipated];
-      const sorted = allPast.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      const sorted = allPast.sort((a, b) => new Date(b.schedule.date).getTime() - new Date(a.schedule.date).getTime());
 
       setActivities(sorted);
       
       if (sorted.length > 0) {
         const latest = sorted[0];
-        const isOrganizer = result.userOrganisedActivities.some((act: IActivity) => act._id === latest._id);
+        const isOrganizer = result.userOrganisedActivities.some((act: Activity) => act._id === latest._id);
         setIsOrganizer(isOrganizer);
 
 
@@ -112,10 +112,10 @@ const NotificationsInteractScreen = () => {
       const participantPresent = lastPastActivity.attendeesPresent ?? [];
       if (!participantPresent.includes(id)) {
         const updatedPresent = [...participantPresent, id];
-        const updateActivity: IActivity = {
+        const updateActivity: Activity = {
           ...lastPastActivity,
           attendeesPresent: updatedPresent
-        } as IActivity;
+        } as Activity;
         setLastPastActivity(updateActivity);
         // Sauvegarder dans AsyncStorage
         await saveAttendeesToStorage(lastPastActivity._id, updatedPresent);
@@ -125,9 +125,9 @@ const NotificationsInteractScreen = () => {
 
   useEffect(() => {
     const fetchParticipantsInfo = async () => {
-      if (lastPastActivity?.attendees?.length) {
+      if (lastPastActivity?.social.attendees?.length) {
         const usersData = await Promise.all(
-          lastPastActivity.attendees.map(async (userId: string) => {
+          lastPastActivity.social.attendees.map(async (userId: string) => {
             try {
               const data = await userServices.getUserById(userId);
               return {
@@ -189,7 +189,7 @@ const NotificationsInteractScreen = () => {
         ? [...participantsInfo.map(p => p.id)]
         : [];
 
-      const updateActivity: IActivity = {
+      const updateActivity: Activity = {
         ...lastPastActivity,
         attendeesPresent: updatedPresent
       };
@@ -218,7 +218,7 @@ const NotificationsInteractScreen = () => {
         updatedPresent = updatedPresent.filter(pid => pid !== id);
       }
 
-      const updateActivity: IActivity = {
+      const updateActivity: Activity = {
         ...lastPastActivity,
         attendeesPresent: updatedPresent
       };
@@ -293,10 +293,10 @@ const NotificationsInteractScreen = () => {
                                 <View style={styles.defaultImage} />
                               )}
                               <ProfileMedal
-                                role={user.rolePremium}
-                                noOfSponsorships={user.sponsoredUsers?.length || 0}
-                                points={user.appPoints ?? 0}
-                                isAmbassador={user.roleApp === 'ambassadorUser'}
+                                role={user.preferences.rolePremium}
+                                noOfSponsorships={user.social.sponsoredUsers?.length || 0}
+                                points={user.basicInfo.appPoints ?? 0}
+                                isAmbassador={user.basicInfo.roleApp === 'ambassadorUser'}
                                 size={40}
                               />
                               <Text style={styles.participantName}>
@@ -334,16 +334,16 @@ const NotificationsInteractScreen = () => {
                   lastPastActivity?.attendeesPresent?.includes(user._id) ? (
                     <View style={styles.titleContainer}>
                       <Text style={styles.titleTextOpinion}>{translations.JsonNotificationsScreen.JsonInteractionScreen.JsonYourOpinionMatter}</Text>
-                      {typeof lastPastActivity?.activityImage === 'string' && (
+                      {typeof lastPastActivity?.features.mainActivityImageUrl === 'string' && (
                         <View style={styles.activityImageCircle}>
                           <Image
-                            source={{ uri: lastPastActivity.activityImage as string }}
+                            source={{ uri: lastPastActivity.features.mainActivityImageUrl as string }}
                             style={styles.activityImage}
                           />
                         </View>
                       )}
                       <View style={styles.titleActivity}>
-                        <Text style={styles.titleText}>{lastPastActivity?.title}</Text>
+                        <Text style={styles.titleText}>{lastPastActivity?.basicInfo.title}</Text>
                       </View>
                       <View style={styles.titleQuestionSection}>
                         <Text style={styles.titleQuestion}>

@@ -7,19 +7,19 @@ import {useSelector} from 'react-redux';
 import {RootState} from '../../redux/Store';
 
 export const CalculateUserPointsDrawer = (userId: string) => {
-  const {allUsers} = useSelector((state: RootState) => state.user);
+  const {users} = useSelector((state: RootState) => state.user);
   const {userToken} = useSelector((state: RootState) => state.auth);
   const [userPoints, setUserPoints] = useState(0);
 
   useEffect(() => {
     const fetchUserDetails = async () => {
       try {
-        const user = allUsers.find(user => user._id === userId);
+        const user = users.find(user => user._id === userId);
 
         if (!user) return;
 
         const userFriends = (user?.friends ?? []).length;
-        const userSponsoredUsers = (user?.sponsoredUsers ?? []).length;
+        const userSponsoredUsers = (user?.social.sponsoredUsers ?? []).length;
         const activitiesOrganising = user.activitiesOrganising ?? 0;
         const activitiesAttending = user.activitiesAttending ?? 0;
         const activitiesCoOrganising = user.activitiesCoOrganising ?? 0;
@@ -44,7 +44,7 @@ export const CalculateUserPointsDrawer = (userId: string) => {
     };
 
     fetchUserDetails();
-  }, [userId, userToken, allUsers]);
+  }, [userId, userToken, users]);
 
   return userPoints;
 };

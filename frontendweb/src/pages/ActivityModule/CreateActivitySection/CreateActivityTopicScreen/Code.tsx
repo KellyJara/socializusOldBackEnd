@@ -9,10 +9,10 @@ import { useNavigation } from '@react-navigation/native';
 import { CreateActivityTopicScreenProps } from '../../../../types/Activity/CreateActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
 import ProgressBar from '../../../../components/ProgressBarSection/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import styles from "./Styles/Web";
@@ -25,7 +25,7 @@ const CreateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, use
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
 
@@ -38,7 +38,7 @@ const CreateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, use
       ...currentActivity,
       topic: index,
       activityTopicTitle: activitiesIcon[index].activityTitle,
-    } as IActivity);
+    } as Activity);
     resetHeader()
   };
 
