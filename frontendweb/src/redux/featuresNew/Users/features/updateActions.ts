@@ -134,7 +134,7 @@ export const addUpdateExtraReducers = (builder: ActionReducerMapBuilder<UserStat
     })
     .addCase(updateUser.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.data?.user || null;
+      state.user = action.payload.data?.user || {} as User;
       state.error = null;
       state.errorAction = null;
     })
@@ -150,7 +150,7 @@ export const addUpdateExtraReducers = (builder: ActionReducerMapBuilder<UserStat
     })
     .addCase(updateProfileImages.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.data?.user || null;
+      state.user = action.payload.data?.user || {} as User;
       state.error = null;
       state.errorAction = null;
     })
@@ -166,7 +166,7 @@ export const addUpdateExtraReducers = (builder: ActionReducerMapBuilder<UserStat
     })
     .addCase(selectProfileImage.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.data?.user || null;
+      state.user = action.payload.data?.user || {} as User;
       state.error = null;
       state.errorAction = null;
     })

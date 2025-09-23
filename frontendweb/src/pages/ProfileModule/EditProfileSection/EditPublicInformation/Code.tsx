@@ -15,7 +15,7 @@ import {userServices} from '../../../../services/user/UserServices';
 import UserSlice from '../../../../redux/Features/Users/userSlice';
 import {nanoid} from '@reduxjs/toolkit';
 import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
-import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 
 import StyleDesktop from './Styles/StyleDesktop';

@@ -23,7 +23,7 @@ import { CoordsType, PostalCodeType, LocationType } from '../../../../../types/A
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity';
 
 // Import Styles
 import StylesAndroid from "../Styles/Android";
@@ -115,7 +115,7 @@ const CreateActivityAdresseScreen = ({ onNextStep, onPrevStep, setHeaderTitle, s
     return true;
   };
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 

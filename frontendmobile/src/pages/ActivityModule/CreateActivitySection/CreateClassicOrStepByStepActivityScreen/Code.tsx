@@ -24,11 +24,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import { nanoid } from '@reduxjs/toolkit';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 import { CompleteProfileScreen } from "../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code";
 import { userServices } from '../../../../services/user/UserServices';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import  SuccesModal  from "../../../../components/ModalPopUpModule/ModalSection/SuccesModal/Code";
 
@@ -55,9 +55,9 @@ const CreateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle }:
   const { translations } = useSelector((state: RootState) => state.language);
   const { user } = useSelector((state: RootState) => state.user);
   const { currentActivity, currentActivityDate, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
-  const [activities, setActivities] = useState<IActivity[]>([]);
-  const [_activitiesOrganised, setActivitiesOrganised] = useState<IActivity[]>([]);
-   const [userUpdate, setUserUpdate] = useState<IUser>();
+  const [activities, setActivities] = useState<Activity[]>([]);
+  const [_activitiesOrganised, setActivitiesOrganised] = useState<Activity[]>([]);
+   const [userUpdate, setUserUpdate] = useState<User>();
 
   const fetchActivities = async () => {
     try {
@@ -67,13 +67,13 @@ const CreateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle }:
         return;
       }
 
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
 
       const activityData = await ActivityServices.getActivities(currentUserId,isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) =>
-        new Date(activity.date) >= new Date()
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) =>
+        new Date(activity.schedule.date) >= new Date()
       );
 
       setActivities(upcoming);
@@ -115,9 +115,9 @@ const CreateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle }:
 
   // 🇫🇷 Récupération des activitées de l'utilisateur (qui ne sont pas passé) pour ensuite voir si il y'a des conflits avec la nouvelle activité
   const userActivities = activities.map(event => {
-    const date = new Date(event.date);
-    const startTime = event.startTime || { hour: null, minute: null };
-    const endTime = event.endTime || { hour: null, minute: null };
+    const date = new Date(event.schedule.date);
+    const startTime = event.schedule.startTime || { hour: null, minute: null };
+    const endTime = event.schedule.endTime || { hour: null, minute: null };
     // 🇫🇷 On ne récupére que les données dont on a besoin
     return {
         date: date,
@@ -128,7 +128,7 @@ const CreateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle }:
 
   const [endDateSuperiortoStartdate, setendDateSuperiortoStartdate] = useState<boolean>(false);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data, id: nanoid() }));
   };
   const setCurrentActivityDate = (data:CurrentActivityDate) => {
@@ -187,7 +187,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
    useEffect(() => {
   const fetchActivities = async () => {
     try {
-        const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+        const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
 
         const activityData = await ActivityServices.getActivities(user._id, isAdmin);
         if (!activityData) return;
@@ -204,8 +204,8 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
 
       // 🇫🇷 Affiche le modal si le téléphone n'est pas renseigné ou si la date de naissance n'est pas renseignée et que l'utilisateur participe à 5 activités ou plus.
       // 🇬🇧 Show the modal if the phone is missing or if the birth date is missing and the user participates in 5 or more activities.
-      console.log(`${cpt} Nombre d'activités organisées par ${user.userName}`);
-      if (!user.phone || (!user.dateOfBirth && cpt === 4)) {
+      console.log(`${cpt} Nombre d'activités organisées par ${user.basicInfo.pseudo}`);
+      if (!user.profile.phone || (!user.profile.dateOfBirth && cpt === 4)) {
         toggleCompleteModal();
       }
       const value = await AsyncStorage.getItem('isAdded');
@@ -244,7 +244,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const handleQuestionPress = (option: string) => {
     setSelectedQuestion(option);
     setHeaderTitle(option);
-    setCurrentActivity({ ...currentActivity, createAtivityType: option } as IActivity);
+    setCurrentActivity({ ...currentActivity, createAtivityType: option } as Activity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement de l'option de la validation des participants
@@ -254,7 +254,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
     setCurrentActivity({
       ...currentActivity,
       attendeesValidation: !attendeesValidation,
-    } as IActivity);
+    } as Activity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement du titre de l'activité
@@ -298,7 +298,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       ...currentActivity,
       date: nextDay.toISOString(),
       startTime: { hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() }, // 🇫🇷 Si switchBtn est activé, on met à jour startTime, sinon on garde la valeur de startTime // 🇬🇧 If switchBtn is activated, we update startTime, otherwise we keep the value of startTime
-    } as IActivity);
+    } as Activity);
   
     setStartTime({ hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() });
   
@@ -398,7 +398,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       const { endDate, endTime, ...rest } = currentActivity;
       setCurrentActivity({
         ...rest,
-      } as IActivity);
+      } as Activity);
     }
 
     setCurrentActivityDate({ ...currentActivityDate, switchBtn });
@@ -409,14 +409,14 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   // 🇬🇧 Function to manage the switch for localization
   const handleSwitchLocation = (state: boolean) => {
     const addressOnlyForAttendees = !state;
-    setCurrentActivity({ ...currentActivity, addressOnlyForAttendees : addressOnlyForAttendees} as IActivity);
+    setCurrentActivity({ ...currentActivity, addressOnlyForAttendees : addressOnlyForAttendees} as Activity);
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchBtn1: addressOnlyForAttendees });
   };
   // 🇫🇷 Fonction pour gérer le switch pour les invitations
   // 🇬🇧 Function to manage the switch for invitations
   const handleSwitchInvite = (state: boolean) => {
     const inviteCommunity = !state;
-    setCurrentActivity({ ...currentActivity, inviteCommunity } as IActivity);
+    setCurrentActivity({ ...currentActivity, inviteCommunity } as Activity);
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchBtn2: inviteCommunity });
   };
   
@@ -447,7 +447,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           ...currentActivity,
           endDate: newEndDate.toISOString(), 
           endTime: { hour: time.hour, minute: time.minute }, 
-        } as IActivity);
+        } as Activity);
     
         conditionNeedRef.current = true;
       }
@@ -548,7 +548,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         // 🇫🇷 Si le switch est désactivé
         // 🇬🇧 if the switch is deactivated
         const { endTime, ...rest } = currentActivity; // 🇫🇷 On enlève endTime de currentActivity, 🇬🇧 We remove endTime from currentActivity
-        setCurrentActivity({ ...rest } as IActivity);
+        setCurrentActivity({ ...rest } as Activity);
         const { endTime: endTime2, ...restDate } = currentActivityDate; // 🇫🇷 On enlève endTime de currentActivityDate, 🇬🇧 We remove endTime from currentActivityDate
         setCurrentActivityDate({
           ...restDate,
@@ -565,7 +565,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         addressOnlyForAttendees : switchBtn1,
         createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
         attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
-      } as IActivity);
+      } as Activity);
       setCurrentActivitySwitch({
         ...currentActivitySwitch,
         switchBtn: switchBtn,
@@ -621,7 +621,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
                   attendees: [user._id],
                   createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
                   attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
-                } as IActivity);
+                } as Activity);
                 setCurrentActivitySwitch({
                   ...currentActivitySwitch,
                   switchBtn: switchBtn,
@@ -751,8 +751,8 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
             label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton,
             onPress: () => {
               if (
-                  !user.phone || 
-                  (activityCount === 4 && !user.dateOfBirth) || (!isAdded && (activityCount === 9 || 
+                  !user.profile.phone || 
+                  (activityCount === 4 && !user.profile.dateOfBirth) || (!isAdded && (activityCount === 9 || 
                   activityCount === 14 || 
                   activityCount === 19))
                   
@@ -768,7 +768,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       />
         {/* 🇫🇷 Ce modal s'affiche pour compléter le profil secret de l'utilisateur afin qu'il puisse créer une activité.
         🇬🇧 This modal appears to complete the user's secret profile so they can create an activity. */}
-        <CompleteProfileScreen onClose={toggleCompleteModal} isVisible={showCompleteModal} userFriendId= {user._id} action="createActivity" phone={!user.phone} dateOfBirth={(userUpdate?.activities?.length ?? 0) === 4 && !userUpdate?.dateOfBirth} moreAboutYou={activityCount === 9 || activityCount === 14 || activityCount === 19} />  
+        <CompleteProfileScreen onClose={toggleCompleteModal} isVisible={showCompleteModal} userFriendId= {user._id} action="createActivity" phone={!user.profile.phone} dateOfBirth={(userUpdate?.activities?.length ?? 0) === 4 && !userUpdate?.profile.dateOfBirth} moreAboutYou={activityCount === 9 || activityCount === 14 || activityCount === 19} />  
         <SuccesModal modalVisible={showSuccesModal} setModalVisible={setShowSuccesModal} message={translations.JsonActivityPages.JsonActivityManagement.JsonMainInformationScreen.JsonUpdateDone} />
       </View>
     </TouchableWithoutFeedback>

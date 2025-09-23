@@ -64,7 +64,7 @@ const CreateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle }:
       if (!activityData) return;
 
       const upcoming = activityData.userAttendedActivities.filter((activity: Activity) =>
-        new Date(activity.date) >= new Date()
+        new Date(activity.schedule.date) >= new Date()
       );
 
       setActivities(upcoming);

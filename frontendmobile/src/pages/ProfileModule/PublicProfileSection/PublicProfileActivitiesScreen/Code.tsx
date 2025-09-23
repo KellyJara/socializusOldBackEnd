@@ -10,7 +10,7 @@ import { User } from '../../../../types/Profile/PublicProfile/MyProfileType';
 import ProfilActivitiesBanner from '../../../../components/BannerSection/ProfilActivitiesBanner/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // 🇫🇷 Importation des styles spécifiques à chaque plateforme.
 // 🇬🇧 Importing platform-specific styles.
@@ -40,8 +40,8 @@ interface ActivityIcon {
 // 🇬🇧 Component props: profile owner, all users, and the user's activities.
 interface PublicProfileActivitiesScreenProps {
     profileOwner: User;
-    allUsers: User[];
-    userActivities: IActivity[];
+    users: User[];
+    userActivities: Activity[];
 }
 
 // 🇫🇷 Fonction qui retourne les styles selon la plateforme en cours (web, iOS ou Android).
@@ -55,7 +55,7 @@ const getStyles = () => {
 };
 
 
-const PublicProfileActivitiesScreen = ({ profileOwner, allUsers, userActivities }: PublicProfileActivitiesScreenProps) => {
+const PublicProfileActivitiesScreen = ({ profileOwner, users, userActivities }: PublicProfileActivitiesScreenProps) => {
     const styles: Styles = getStyles();
 
     // 🇫🇷 Récupération des traductions depuis le store Redux.
@@ -69,11 +69,11 @@ const PublicProfileActivitiesScreen = ({ profileOwner, allUsers, userActivities 
 
         // 🇫🇷 Activités à venir (date future).
         // 🇬🇧 Upcoming activities (future dates).
-        const upcomingActivities = userActivities.filter((activity) => new Date(activity.date) > now);
+        const upcomingActivities = userActivities.filter((activity) => new Date(activity.schedule.date) > now);
 
         // 🇫🇷 Activités passées (date antérieure ou égale à maintenant).
         // 🇬🇧 Past activities (date before or equal to now).
-        const pastActivities = userActivities.filter((activity) => new Date(activity.date) <= now);
+        const pastActivities = userActivities.filter((activity) => new Date(activity.schedule.date) <= now);
 
         // 🇫🇷 Pictogrammes associés aux activités de l'utilisateur.
         // 🇬🇧 Icons associated with the user's activities.
@@ -110,7 +110,7 @@ const PublicProfileActivitiesScreen = ({ profileOwner, allUsers, userActivities 
                             translations.JsonProfilePages.JsonMyProfileScreen.JsonActivitiesParticipation +
                             userName
                         }/>
-                        <NextActivitiesBoard users={allUsers} userActivities={upcomingActivities} />
+                        <NextActivitiesBoard users={users} userActivities={upcomingActivities} />
                     </View>
                 ) : (
                     // 🇫🇷 Message en cas d'absence d'activités à venir.
@@ -125,7 +125,7 @@ const PublicProfileActivitiesScreen = ({ profileOwner, allUsers, userActivities 
                         <ProfilActivitiesBanner Json={
                             translations.JsonProfilePages.JsonMyProfileScreen.JsonLastAction + userName
                         }/>
-                        <LastActionBoard users={allUsers} userActivities={pastActivities} />
+                        <LastActionBoard users={users} userActivities={pastActivities} />
                     </View>
                 ) : (
                     // 🇫🇷 Message en cas d'absence de participation.

@@ -10,7 +10,7 @@ import MyProfileTopScreen from './PublicProfileTopScreen/Code';
 import MyProfileBottomNavigator from './PublicProfileBottomNavigator';
 
 import { User } from '../../../types/Profile/PublicProfile/MyProfileType';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import {userServices} from '../../../services/user/UserServices';
 
 type PublicProfileParentProps = {
@@ -30,9 +30,9 @@ const PublicProfileParent = ({ route }: PublicProfileParentProps) => {
   const { user } = useSelector((state: RootState) => state.user);
   const { activities } = useSelector((state: RootState) => state.activities);
 
-  const [userActivities, setUserActivities] = useState<IActivity[]>([]);
+  const [userActivities, setUserActivities] = useState<Activity[]>([]);
   const [profileOwner, setProfileOwner] = useState<User | null>(null);
-  const [allUsers, _setAllUsers] = useState<User[]>([]);
+  const [users, _setAllUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const userID = route?.params?.userId as string;
@@ -57,9 +57,9 @@ const PublicProfileParent = ({ route }: PublicProfileParentProps) => {
 // 🇫🇷 Filtre les activités organisées et les activités auxquelles l'utilisateur a assisté, puis met à jour userActivities avec ces informations.
 // 🇬🇧 Filters the activities organized and attended by the user, then updates userActivities with this data.
   useEffect(() => {
-    const userOrganisedActivities = activities.filter((activity: IActivity) => activity.author === user._id);
-    const userAttendedActivities = activities.filter((activity: IActivity) =>
-      activity.attendees?.includes(user._id)
+    const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user._id);
+    const userAttendedActivities = activities.filter((activity: Activity) =>
+      activity.social.attendees?.includes(user._id)
     );
     setUserActivities([...userOrganisedActivities, ...userAttendedActivities]);
   }, [userID, user, activities]);
@@ -79,7 +79,7 @@ const PublicProfileParent = ({ route }: PublicProfileParentProps) => {
       <MyProfileTopScreen userId={userID} user={user} profileOwner={profileOwner} status={status as boolean}/>
 
       <MyProfileBottomNavigator
-        allUsers={allUsers.map((u) => ({ ...u, lastName: u.lastName ?? '' }))}
+        users={users.map((u) => ({ ...u, lastName: u.lastName ?? '' }))}
         profileOwner={profileOwner}
         userActivities={userActivities}
       />

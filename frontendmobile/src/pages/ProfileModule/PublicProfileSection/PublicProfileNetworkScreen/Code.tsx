@@ -4,7 +4,7 @@ import NetworkUserCard from '../../../../components/CardSection/UserCardBasic/Co
 import { ProfileOwner, User } from '../../../../types/Profile/PublicProfile/MyProfileType'
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 // Import Styles
 
 import StylesAndroid from "./Styles/Android";
@@ -13,7 +13,7 @@ import StylesIos from "./Styles/Ios";
 interface PublicProfileNetworkScreenProps {
     profileOwner: ProfileOwner;
     allUsers: User[];
-    userActivities: IActivity[];
+    userActivities: Activity[];
 }
 
 const getStyles = () => {
@@ -32,7 +32,7 @@ const PublicProfileNetworkScreenProps = ({ profileOwner, allUsers, userActivitie
 
     const userHasMet = userActivities?.flatMap((activity) => {
         // Trouver les rencontres depuis les listes attendees
-        const attendees = activity.attendees?.filter((attendee) => attendee !== profileOwner?._id);
+        const attendees = activity.social.attendees?.filter((attendee) => attendee !== profileOwner?._id);
         // Enlever les doublons dans la liste userHasMet
         const uniqueUserHasMet = [...new Set(attendees)];
         return uniqueUserHasMet;

@@ -14,14 +14,13 @@ import {Vectors} from '../../../../constants/Vectors';
 import ProfileMedal from '../../../../components/ProfileSection/ProfileMedal/Code';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 import ChatModal from '../../../../components/ModalPopUpModule/ModalSection/ChatModal/Code';
-import {User} from '../../../../types/Profile/PublicProfile/MyProfileType';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 import {useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {CompleteProfileScreen} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code';
 import {OnlyFriendsChatModal} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/OnlyFriendsCanChatModal';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 import StylesAndroid from './Styles/Android';
 import StylesIos from './Styles/Ios';
@@ -43,7 +42,7 @@ import {ParticipantsServices} from '../../../../services/activities/Participants
 interface PublicProfileTopScreenProps {
   userId: string;
   status: boolean;
-  user: IUser;
+  user: User;
   profileOwner: User;
 }
 
@@ -94,7 +93,7 @@ const PublicProfileTopScreen = ({
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const toggleOnlyFriendsChatModal = () =>
     setShowOnlyFriendsChatModal(!showOnlyFriendsChatModal);
-  const [userPoints] = useState<number>(profileOwner.appPoints || 0);
+  const [userPoints] = useState<number>(profileOwner.basicInfo.appPoints || 0);
   console.log('profileOwner', profileOwner);
   const styles = getStyles();
   const [shadowBanModalVisible, setShadowBanModalVisible] = useState(false);
@@ -180,7 +179,7 @@ const PublicProfileTopScreen = ({
   // 🇫🇷 Cette fonction vérifie si le profil est complet.
   // 🇬🇧 This function checks if the profile is complete
   function completeProfile(): boolean {
-    return !!user.useMyBirthday || !!user.useMyPhone || !!user.useMyLastName;
+    return !!user.preferences.useMyBirthday || !!user.preferences.useMyPhone || !!user.preferences.useMyLastName;
   }
 
   // 🇫🇷 Fonction qui permet de récupérer combien de nouveaux utilisateurs (non amis) l'utilisateur a contacté aujourd'hui.
@@ -212,13 +211,13 @@ const PublicProfileTopScreen = ({
     if (!friendsWithUser()) {
       // 🇫🇷 Si l'utilisateur est un administrateur ou un ambassadeur, autoriser l'envoi de messages sans limite
       // 🇬🇧 If the user is an admin or ambassador, allow sending messages without limit
-      if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+      if (user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'ambassadorUser') {
         return true;
       }
 
       // 🇫🇷 Selon le rôle premium de l'utilisateur, on applique des limites de messages envoyés par jour
       // 🇬🇧 Based on the user's premium role, apply daily message sending limits
-      switch (user.rolePremium) {
+      switch (user.preferences.rolePremium) {
         case 'diamondStarUser':
           if (count < 4) return true;
           break;
@@ -253,7 +252,7 @@ const PublicProfileTopScreen = ({
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
       // navigation.navigate('ProfileScreen');
-      console.log('user shadow ?', profileOwner.isShadowBanned);
+      console.log('user shadow ?', profileOwner.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -278,7 +277,7 @@ const PublicProfileTopScreen = ({
       setUnbanModalVisible(false);
       navigation.push('ProfileScreen', {userId: _id} as NavigationParams);
       navigation.push('Activities');
-      console.log('user shadow ?', profileOwner.isShadowBanned);
+      console.log('user shadow ?', profileOwner.basicInfo.isShadowBanned);
     } catch (error) {
       console.error('Error banning user:', error);
     }
@@ -294,7 +293,7 @@ const PublicProfileTopScreen = ({
     }
   };
 
-  const adressArray = profileOwner?.city?.split(',');
+  const adressArray = profileOwner?.profile.city?.split(',');
 
   const [isBlocked, setIsBlocked] = useState(false);
   const handleBlockUser = async () => {
@@ -373,11 +372,11 @@ const PublicProfileTopScreen = ({
       </MyModal>
       <View style={styles.container}>
         <ImageBackground
-          source={{uri: profileOwner?.profileImage}}
+          source={{uri: profileOwner?.profile.mainProfileImageUrl}}
           style={styles.profileImage}>
-          {user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
+          {user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser' ? (
             // Bouton uban
-            profileOwner?.isShadowBanned ? (
+            profileOwner?.basicInfo.isShadowBanned ? (
               // Bouton uban
               <MyButtonPress
                 text={'Unban'}
@@ -407,7 +406,7 @@ const PublicProfileTopScreen = ({
               />
             )
           ) : null}
-          {user.roleApp === 'adminUser' ? (
+          {user.basicInfo.roleApp === 'admin' ? (
             <MyButtonPress
               // disabled={activityView.isPassed}
               text={translations.JsonAlert.JsonAlertDelete}
@@ -444,13 +443,13 @@ const PublicProfileTopScreen = ({
           <View style={styles.cupIcon}>
             <ProfileMedal
               role={
-                profileOwner?.rolePremium === 'diamondStarUser'
+                profileOwner?.preferences.rolePremium === 'diamondStarUser'
                   ? 'diamondStarUser'
-                  : profileOwner?.rolePremium === 'emeraldStarUser'
+                  : profileOwner?.preferences.rolePremium === 'emeraldStarUser'
                   ? 'emeraldStarUser'
-                  : profileOwner?.rolePremium === 'rubyStarUser'
+                  : profileOwner?.preferences.rolePremium === 'rubyStarUser'
                   ? 'rubyStarUser'
-                  : profileOwner?.rolePremium === 'goldStarUser'
+                  : profileOwner?.preferences.rolePremium === 'goldStarUser'
                   ? 'goldStarUser'
                   : 'noStarUser'
               }
@@ -484,10 +483,10 @@ const PublicProfileTopScreen = ({
         </View>
 
         <View style={styles.infosContainer2}>
-          <Text style={styles.userName}>{profileOwner?.userName}</Text>
-          {profileOwner?.useMyAge ? (
+          <Text style={styles.userName}>{profileOwner?.basicInfo.pseudo}</Text>
+          {profileOwner?.preferences.useMyAge ? (
             <Text style={styles.info2Text}>
-              {calculYears(profileOwner?.dateOfBirth || '')}{' '}
+              {calculYears(profileOwner?.profile.dateOfBirth || '')}{' '}
               {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
             </Text>
           ) : null}

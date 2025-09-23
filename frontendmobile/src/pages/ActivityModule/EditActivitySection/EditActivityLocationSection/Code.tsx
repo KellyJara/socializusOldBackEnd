@@ -13,7 +13,7 @@ import ProgressBar from '../../../../components/ProgressBarSection/Code';
 import { EditActivityLocationSectionProps } from '../../../../types/Activity/EditActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 
 // Import Des Différentes Pages
 import EditActivityAdresseScreen from './EditActivityAdresseScreen/Code';

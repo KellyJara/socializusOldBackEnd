@@ -18,7 +18,7 @@ import Vectors from '../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
 import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 //import EditActivityLocationScreen from './EditActivityLocationScreen/Code';
 import EditActivityLocationSection from './EditActivityLocationSection/Code';
 
@@ -29,7 +29,7 @@ const EditActivityScreen = () => {
 
   const { currentActivity, currentActivitySwitch  } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data }));
   };
 
@@ -51,14 +51,14 @@ const EditActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   // const {translations} = useLanguage();
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
+  const [roleApp] = useState<string | null>(user.basicInfo.roleApp ?? null);
+  const [rolePremium] = useState<string | null>(user.preferences.rolePremium ?? null);
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
     // setStep(1);
     setQuestionType(null);
-    setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
+    setCurrentActivity({} as Activity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
       date: '',
       endTime: '',
@@ -114,7 +114,7 @@ const EditActivityScreen = () => {
   };
   
   const onPrevStep = () => {
-    if (step === 7 && user.roleApp === 'basicUser') {
+    if (step === 7 && user.basicInfo.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
       } else {

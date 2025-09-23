@@ -14,7 +14,7 @@ import LastNameInputScreen from '../LastNameInputScreen/Code';
 
 // Import Vectors
 import {Vectors} from '../../../../constants/Vectors';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 // import styles
 import StylesAndroid from "./Styles/Android";
@@ -36,7 +36,7 @@ interface Step1InputScreenProps {
     };
     onBack: () => void;
     onClose: () => void;
-    currentUser: IUser; // Adjust this type according to your currentUser object structure
+    currentUser: User; // Adjust this type according to your currentUser object structure
 }
 
 // Logique de component commence ici --------------------------------------------------

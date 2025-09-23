@@ -1,5 +1,5 @@
-import {Activity} from '../../../../frontendmobile/src/redux/Features/Activity/activityTypes';
-import {User} from "../../../../frontendmobile/src/redux/Features/Users/userTypes";
+import {Activity} from '../../redux/Features/Activity/activityTypes';
+import {User} from "../../redux/Features/Users/userTypes";
 import Axios from '../Axios/AxiosService';
 
 

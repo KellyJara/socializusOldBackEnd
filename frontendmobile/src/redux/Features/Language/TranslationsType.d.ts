@@ -192,8 +192,8 @@ export type FullTranslation = {
     JsonManageParticipation: string;
     JsonActivityWithGpsLink: string;
     JsonVipBadgeEmerald: string;
-    JsonVipBadgeRuby: string;
     JsonVipBadgeDiamond: string;
+    JsonVipBadgeRuby: string;
     JsonVipBadgeGold: string;
     JsonConcept: string;
     JsonAboutUs: string;
@@ -414,7 +414,7 @@ export type FullTranslation = {
         JsonTelegram: string;
         JsonOtherLink: string;
         JsonOptionalFeatures: string;
-        Json50Guys50Girls: string;
+        "Json50Guys/50Girls": string;
         JsonGirlsOnly: string;
         JsonGuysOnly: string;
         JsonFriendsOnly: string;
@@ -490,6 +490,7 @@ export type FullTranslation = {
       JsonViewAllActivities: string;
       JsonParticipationPrompt: string;
       JsonSecretAdress: string;
+      JsonSecretChat: string;
       JsonPopupMessage:       {
         JsonUnsubscribeUserMessage: string;
         JsonAdressOnlyForParticipants: string;
@@ -498,7 +499,7 @@ export type FullTranslation = {
         JsonShadowBanConfirmationUser: string;
         JsonShadowBanConfirmationActivity: string;
         JsonUnbanConfirmationUser: string,
-        JsonUnbanConfirmationActivity: string,     
+        JsonUnbanConfirmationActivity: string,
         JsonCancelParticipationConfirmation: string;
         JsonOtherPeopleComing: string;
         JsonDeleteAllRepeatedActivityOrThisOne: string;
@@ -707,7 +708,6 @@ export type FullTranslation = {
         JsonPhoneNumberCharLimit: string;
         JsonBirthdayDescription: string;
         JsonBirthday: string;
-        JsonInvalidDateMessage: string;
         JsonMinAgeError: string;
         JsonEmailDescription: string;
         JsonEmail: string;
@@ -715,8 +715,8 @@ export type FullTranslation = {
         JsonChooseMember: string;
         JsonPeopleCanAddYouIfTheyKnowYour: string;
         JsonMemberShip: string;
-        JsonMemberShipPlaceHolder: string;
         JsonPrivateForEveryone: string;
+        JsonMemberShipPlaceHolder: string;
         JsonLastnamePlaceholder: string;
         JsonPhoneNumberPlaceholder: string;
         JsonBirthdayPlaceholder: string;
@@ -942,6 +942,9 @@ export type FullTranslation = {
     JsonPopupReport: string;
     JsonPopupBlock: string;
     JsonPopupClearContent: string;
+    JsonSelectPrivateChat: string;
+    JsonPopupDisplayActivity: string;
+    JsonNoChatAvailable: string;
   };
   JsonAchievementsPages:   {
     JsonTitleCupsAndAwards: string;
@@ -958,7 +961,7 @@ export type FullTranslation = {
     JsonBuyDiamond: string;
     JsonMedalsScreen:     {
       JsonMedalsPresentation: string;
-      Json500Points: string;
+      Json500Points:string;
       Json1000Points: string;
       JsonBronze1: string;
       Json2000Points: string;
@@ -1007,13 +1010,12 @@ export type FullTranslation = {
     JsonSponsorshipScreen:     {
       JsonSponsorshipTitle: string;
       JsonSponsorshipText: string;
-      JsonSponsorshipLeft: string
+      JsonSponsorshipLeft: string;
       JsonGainPointsReward: string;
-     JsonBestSponsors: string,
+      JsonBestSponsors: string,
       JsonHistorySuccess: string,
       JsonMedalsButton: string,
       JsonActiveRewards: string,
-      JsonGetForFree: string;
       JsonGetForFree: string;
       JsonVIPPack: string;
       JsonSponsorCode: string;

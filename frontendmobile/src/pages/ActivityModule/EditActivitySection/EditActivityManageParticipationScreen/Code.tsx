@@ -17,7 +17,7 @@ import { RootState } from '../../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../types/Activity/IActivity';
 import ProgressBar from '../../../../components/ProgressBarSection/Code';
 
 // Import Styles
@@ -43,7 +43,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
   const navigation = useNavigation();
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
@@ -77,7 +77,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
       ...currentActivity,
       attendeeLimit : state ? 2 : 1000000,
       switchBtnUnlimitted: !state,
-    } as IActivity);
+    } as Activity);
   };
 
   useEffect(() => {
@@ -93,7 +93,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
     setCurrentActivity({
       ...currentActivity,
       hasPrice: !state,
-    } as IActivity);
+    } as Activity);
     if(!state && buyTicketsLink===''){
       conditionNeedRef.current = false;
       return;
@@ -109,7 +109,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
     setCurrentActivity({
       ...currentActivity,
       buyTicketsLink: text,
-    } as IActivity);
+    } as Activity);
     conditionNeedRef.current = true;
   };
 
@@ -120,7 +120,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
         ...currentActivity,
         friendsNumber: null,
         notifyPreviousAttendees: false,
-      } as unknown as IActivity);
+      } as unknown as Activity);
       setCurrentActivitySwitch({
         ...currentActivitySwitch,
         switchBtn7: false,
@@ -137,7 +137,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
     setCurrentActivity({
       ...currentActivity,
       inviteMore: !state,
-    } as IActivity);
+    } as Activity);
     if(state){
       conditionNeedRef.current = false;
       return;
@@ -156,7 +156,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
       requestCoOrga: !state,
       coOrganizerConditions: '',
       coOrganizerGifts: '',
-    } as unknown as IActivity);
+    } as unknown as Activity);
     if(state){
       conditionNeedRef.current = false;
       return;
@@ -172,7 +172,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
     setCurrentActivity({
       ...currentActivity,
       attendeeLimit: value,
-    } as IActivity);
+    } as Activity);
   };
 
   //Fonction pour le slider du nombre d'invité
@@ -181,7 +181,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
     setCurrentActivity({
       ...currentActivity,
       friendsNumber: value,
-    } as unknown as IActivity);
+    } as unknown as Activity);
   };
 
   //Permet de gérer l'affichage des erreurs
@@ -252,7 +252,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
         ...currentActivity,
         buyTicketsLink: '',
         hasPrice: false,
-      } as IActivity);
+      } as Activity);
     }
 
     console.log("activity {"+JSON.stringify(currentActivity,null,2)+"}");
@@ -264,13 +264,13 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
         setCurrentActivity({
           ...currentActivity,
           coOrganizerConditions: '',
-        } as unknown as IActivity)
+        } as unknown as Activity)
       }
       if (!currentActivity.coOrganizerGifts?.length || currentActivity.coOrganizerGifts[0] === '') {
         setCurrentActivity({
           ...currentActivity,
           coOrganizerGifts: '',
-        }as unknown as IActivity)
+        }as unknown as Activity)
       }
       if ((!currentActivity?.coOrganizerConditions?.length || currentActivity.coOrganizerConditions[0] === '') && (!currentActivity.coOrganizerGifts?.length || currentActivity.coOrganizerGifts[0] === '')) {
         console.log("switchBtn6 activé et les deux tableaux sont vides");
@@ -316,7 +316,7 @@ const EditActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHead
 
     setCurrentActivity({
       ...currentActivity,
-    } as unknown as IActivity)
+    } as unknown as Activity)
     setCurrentActivitySwitch({
       ...currentActivitySwitch,
       switchBtnUnlimitted: switchBtnUnlimitted,

@@ -7,14 +7,14 @@ import PublicProfileActivitiesScreen from './PublicProfileActivitiesScreen/Code'
 import PublicProfileNetworkScreen from './PublicProfileNetworkScreen/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
   interface PublicProfileBottomNavigatorProps {
     profileOwner: ProfileOwner;
-    allUsers: User[];
-    userActivities: IActivity[];
+    users: User[];
+    userActivities: Activity[];
   }
-const PublicProfileBottomNavigator = ({allUsers, profileOwner, userActivities }:PublicProfileBottomNavigatorProps) => {
+const PublicProfileBottomNavigator = ({users, profileOwner, userActivities }:PublicProfileBottomNavigatorProps) => {
     const [screen, setScreen] = useState('Info');
   const {translations}=useSelector((state: RootState)=>state.language);
 
@@ -27,9 +27,9 @@ const PublicProfileBottomNavigator = ({allUsers, profileOwner, userActivities }:
             case 'Info':
                 return <PublicProfileInfoScreen profileOwner={profileOwner} />;
             case 'Activities':
-                return <PublicProfileActivitiesScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
+                return <PublicProfileActivitiesScreen profileOwner={profileOwner} users={users} userActivities={userActivities} />;
             case 'Network':
-                return <PublicProfileNetworkScreen profileOwner={profileOwner} allUsers={allUsers} userActivities={userActivities} />;
+                return <PublicProfileNetworkScreen profileOwner={profileOwner} users={users} userActivities={userActivities} />;
             default:
                 return <PublicProfileInfoScreen profileOwner={profileOwner} />;
         }

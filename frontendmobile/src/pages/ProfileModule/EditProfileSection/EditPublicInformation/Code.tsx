@@ -12,10 +12,10 @@ import Vectors from '../../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import AddFriendModal from '../../../../components/ModalPopUpModule/ModalSection/AddFriendModal/Code';
 
 
@@ -52,7 +52,7 @@ interface FormData {
 
 const EditProfileStep3Screen = () => {
   const styles = getStyles();
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const { updateUser, getUserByFilter } = userServices;
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const [isChanged, setIsChanged] = useState<boolean>(false);
@@ -71,7 +71,7 @@ const EditProfileStep3Screen = () => {
   const { translations } = useSelector((state: RootState) => state.language);
   const dispatch = useDispatch();
   
-  const [userFriend, setUserFriend] = useState<IUser>();
+  const [userFriend, setUserFriend] = useState<User>();
   const [showModal, setShowModal] = useState(false);
   const toggleModal = () => setShowModal(!showModal);  
   
@@ -95,27 +95,27 @@ const EditProfileStep3Screen = () => {
         const parsedData: FormData = JSON.parse(storedData);
         setFormData(parsedData);
         const initialFormData: FormData = {
-          about: user?.about || '',
+          about: user?.profile.about || '',
           activitiesTopic: user?.activitiesTopic ? [...user.activitiesTopic] : [],
-          spokenLanguage: user?.spokenLanguage ? [...user.spokenLanguage] : [],
-          studies: user?.studies || '',
-          university: user?.university || '',
-          children: user?.children || "Don't Display",
-          tobacco: user?.tobacco || "Don't Display",
-          alcohol: user?.alcohol || "Don't Display",
+          spokenLanguage: user?.preferences.spokenLanguage ? [...user.preferences.spokenLanguage] : [],
+          studies: user?.profile.studies || '',
+          university: user?.profile.university || '',
+          children: user?.preferences.children || "Don't Display",
+          tobacco: user?.preferences.tobacco || "Don't Display",
+          alcohol: user?.preferences.alcohol || "Don't Display",
         };
         setFormDataBefore(initialFormData);
         setIsChanged(JSON.stringify(parsedData) !== JSON.stringify(initialFormData));
       } else if (user) {
         const initialData: FormData = {
-          about: user?.about || '',
+          about: user?.profile.about || '',
           activitiesTopic: user?.activitiesTopic ? [...user.activitiesTopic] : [],
-          spokenLanguage: user?.spokenLanguage ? [...user.spokenLanguage] : [],
-          studies: user?.studies || '',
-          university: user?.university || '',
-          children: user?.children || "Don't Display",
-          tobacco: user?.tobacco || "Don't Display",
-          alcohol: user?.alcohol || "Don't Display",
+          spokenLanguage: user?.preferences.spokenLanguage ? [...user.preferences.spokenLanguage] : [],
+          studies: user?.profile.studies || '',
+          university: user?.profile.university || '',
+          children: user?.preferences.children || "Don't Display",
+          tobacco: user?.preferences.tobacco || "Don't Display",
+          alcohol: user?.preferences.alcohol || "Don't Display",
         };
         setFormData(initialData);
         setFormDataBefore(initialData);
@@ -198,7 +198,7 @@ const EditProfileStep3Screen = () => {
       navigation.navigate('MyProfileScreen', { userData: user, userId: user._id });
       return;
     }
-    const submitData: Partial<IUser> = {
+    const submitData: Partial<User> = {
       ...formData,
       activitiesTopic: formData.activitiesTopic,
       children: formData.children === "Yes" || formData.children === "No" || formData.children === "Don't Display" ? formData.children : undefined,
@@ -212,7 +212,7 @@ const EditProfileStep3Screen = () => {
         await AsyncStorage.removeItem('profileData1');
         await AsyncStorage.removeItem('profileData2');
         await AsyncStorage.removeItem('profileData3');
-        getUserByFilter(allUsers, user._id);
+        getUserByFilter(users, user._id);
         navigation.navigate('MyProfileScreen', { userData: user, userId: user._id });
     } catch (error) {
       console.error('Error updating user:', error);
@@ -226,7 +226,7 @@ const EditProfileStep3Screen = () => {
       await AsyncStorage.removeItem('profileData1');
       await AsyncStorage.removeItem('profileData2');
       await AsyncStorage.removeItem('profileData3');
-      getUserByFilter(allUsers, user._id);
+      getUserByFilter(users, user._id);
       navigation.navigate('MyProfileScreen', { userData: user, userId: user._id });
   }
   

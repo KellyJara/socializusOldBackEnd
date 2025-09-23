@@ -7,7 +7,7 @@ import { useNavigation, ParamListBase,  NavigationProp } from '@react-navigation
 import { hostname } from '../../../../hostName/hostName';
 import ProfileMedal from '../../ProfileSection/ProfileMedal/Code';
 import { Vectors } from "../../../constants/Vectors";
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 //import des reduxs
 import { useSelector } from 'react-redux';
@@ -32,7 +32,7 @@ interface NavigationParams {
 }
 
 interface UserCardFriendProps {
-  user: IUser;
+  user: User;
 }
 
 const UserCardFriend= ({ user }:UserCardFriendProps) => {
@@ -45,30 +45,30 @@ const UserCardFriend= ({ user }:UserCardFriendProps) => {
     return <Text>{t.JsonUserCardParagraph1}</Text>;
   }
 
-  const imageUrl = user.profileImage ? user.profileImage : `${hostname}/uploads/${user.profileImage}`;
+  const imageUrl = user.profile.mainProfileImageUrl ? user.profile.mainProfileImageUrl : `${hostname}/uploads/${user.profile.mainProfileImageUrl}`;
 
   const handleMemberPress = () => {
     // Type assertion for navigation params
     navigation.navigate('ProfileScreen', { userId: user._id } as NavigationParams);
   };
 
-  const formattedCity = user?.city?.split(',')[0]?.trim();
+  const formattedCity = user?.profile.city?.split(',')[0]?.trim();
 
   return (
     <Pressable style={styles.cardContainer} onPress={handleMemberPress}>
       <Image source={{ uri: imageUrl }} style={styles.profileImage} />
       <View style={styles.profileMedal}>
         <ProfileMedal 
-          role = {user.rolePremium}
-          points={user.appPoints || 0} 
-          noOfSponsorships={user.sponsoredUsers?.length || 0} 
+          role = {user.preferences.rolePremium}
+          points={user.basicInfo.appPoints || 0} 
+          noOfSponsorships={user.social.sponsoredUsers?.length || 0} 
           isAmbassador={false}
           size={40}
         />
       </View>
       <View style={styles.infoContainer}>
         <View style={styles.nameContainer}>
-          <Text style={styles.nameText}>{user.userName}</Text>
+          <Text style={styles.nameText}>{user.basicInfo.pseudo}</Text>
         </View>
         <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <Vectors.MapsPinBlackAndWhite width={18} height={18}/>

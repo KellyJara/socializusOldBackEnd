@@ -59,7 +59,11 @@ const sendCoOrganiserRequest = async (
         ? [...activity.social.coOrganizerRequests, userId]
         : [userId];
 
-      setActivityView({ ...activity, coOrganizerRequests: updatedRequests });
+      setActivityView({ 
+        ...activity, 
+        social: {
+          ...activity.social,
+          coOrganizerRequests: updatedRequests}, });
     }
   } catch (error) {
     console.error('Error sending co-organiser request:', error);

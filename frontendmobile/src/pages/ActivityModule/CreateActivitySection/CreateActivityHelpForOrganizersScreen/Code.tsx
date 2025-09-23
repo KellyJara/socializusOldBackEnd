@@ -50,7 +50,7 @@ const CreateActivityHelpForOrganizersScreen = ({onNextStep, onPrevStep, setHeade
 
 
   const flagsDetails = countriesListSquareFlags.filter(flag => {
-    const languageSpokenFlag = user?.spokenLanguage?.includes(flag.bigram);
+    const languageSpokenFlag = user?.preferences.spokenLanguage?.includes(flag.bigram);
     return languageSpokenFlag;
   });
 
@@ -158,7 +158,7 @@ const CreateActivityHelpForOrganizersScreen = ({onNextStep, onPrevStep, setHeade
         </Text>
         <SwitchBtn state={peopleMyLanguage} setState={peopleMyLanguageFunction} />
       </View>
-      {peopleMyLanguage === true && user?.spokenLanguage && (
+      {peopleMyLanguage === true && user?.preferences.spokenLanguage && (
         <View style={styles.flagsContainer}>
           {flagsDetails.map(({FlagComponent, bigram}:{FlagComponent:React.ComponentType<{width:number, height:number}>, bigram:string}) => (
             <TouchableOpacity

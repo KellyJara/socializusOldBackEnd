@@ -25,8 +25,8 @@ import {authorServices} from '../../../services/activities/auhorServices';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {RootState} from '../../../redux/Store';
 import {useDispatch, useSelector} from 'react-redux';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
-import IUser from '../../../types/User/IUser';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
+import {User} from '../../../redux/Features/Users/userTypes';
 import IActivity from '../../../types/Activity/IActivity';
 
 // import styles
@@ -51,13 +51,13 @@ const MyActivityCard = ({
 }) => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const [liked] = useState(false);
-  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+  const [authorDetails, setAuthorDetails] = useState<User | null>(null);
   const {translations} = useSelector((state: RootState) => state.language);
   const dispatch = useDispatch();
   const {width} = useWindowDimensions();
   const isSmallPhone = width < 400;
 
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(
       ActivitiesSlice.actions.setAuthor({
         ...data,
@@ -177,7 +177,7 @@ const MyActivityCard = ({
           <View style={styles.authorImageView}>
             {authorDetails ? (
               <Image
-                source={{uri: authorDetails.profileImage}}
+                source={{uri: authorDetails.profile.mainProfileImageUrl}}
                 style={styles.authorImage}
               />
             ) : null}

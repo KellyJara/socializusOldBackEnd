@@ -11,8 +11,7 @@ import Vectors from '../../../../constants/Vectors';
 import { hostname } from '../../../../../hostName/hostName';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import UserSlice from '../../../../redux/Features/Users/userSlice';
-import { nanoid } from '@reduxjs/toolkit';
+import {setUser} from '../../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { userServices } from '../../../../services/user/UserServices';
 import {User} from '../../../../redux/Features/Users/userTypes';
@@ -41,7 +40,7 @@ const VerifyEmailExistingUserScreen = ({ navigation }: VerifyEmailExistingUserSc
   });
   const dispatch = useDispatch();
   const updateUserState = (loginData: User) => {
-    dispatch(UserSlice.actions.setUser({ id: nanoid(), value: loginData }));
+    dispatch(setUser(loginData));
   };
   const login = async (token: string, userData: User) => {
     dispatch(

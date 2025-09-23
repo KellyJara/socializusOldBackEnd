@@ -24,7 +24,7 @@ interface AppReducerState {
   auth: ReturnType<typeof authSlice>;
   user: ReturnType<typeof userSlice>;
   activity: ReturnType<typeof activitySlice>; // Mis à jour : activities → activity
-  maps: ReturnType<typeof mapsSlice>; // Mis à jour : location → maps
+  maps: ReturnType<typeof mapsSlice>; // Mis à jour : location → maps 
   admin: ReturnType<typeof adminSlice>;
   mediaActivities: ReturnType<typeof mediaActivitiesSlice>;
   mediaUser: ReturnType<typeof mediaUserSlice>;

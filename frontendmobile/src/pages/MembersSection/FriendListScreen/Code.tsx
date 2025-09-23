@@ -6,17 +6,17 @@ import { FlatList, ActivityIndicator, Text } from 'react-native';
 import UserCard from '../../../components/CardSection/UserCardFriend/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 interface FriendListScreenProps {
-  allUsers: IUser[];
+  allUsers: User[];
 }
 
 // FR Interface pour les props du composant FriendListScreen
 // EN Interface for the props of the FriendListScreen component
 const FriendListScreen = ({allUsers} : FriendListScreenProps) => {
   const { translations } = useSelector((state: RootState) => state.language);
-  const [users, setUsers] = useState<IUser[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
   const [userFriendsListIsEmpty, setUserFriendsListIsEmpty] = useState(false);
   const [loading, setLoading] = useState(true);
   const { user } = useSelector((state: RootState) => state.user);

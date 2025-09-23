@@ -9,9 +9,9 @@ import NetworkScreen from '../../../pages/MembersSection/NetworkScreen/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
 import { NavigationProp, ParamListBase } from '@react-navigation/native';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import { ProfileOwner } from '../../../types/Profile/PublicProfile/MyProfileType';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles (Android & Ios)
 import StylesAndroid from "./Styles/Android";
@@ -32,11 +32,11 @@ const MembersNavigator = (_props: {navigation: NavigationProp<ParamListBase>}) =
   const [subFilter, setSubFilter] = useState("");
   const [searchValue, setSearchValue] = useState("");
   const [isScrolling , setIsScrolling] = useState(false);
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
-  const { activities } = useSelector((state: RootState) => state.activities);
-  const [userActivities, setUserActivities] = useState<IActivity[]>([]);
+  const { user, users } = useSelector((state: RootState) => state.user);
+  const { activities } = useSelector((state: RootState) => state.activity);
+  const [userActivities, setUserActivities] = useState<Activity[]>([]);
   const userID = user._id;
-  const profileOwner: ProfileOwner | IUser = userID === user?._id ? user : allUsers.find((u: { _id: string }) => u._id === userID) || user;
+  const profileOwner: ProfileOwner | User = userID === user?._id ? user : users.find((u: { _id: string }) => u._id === userID) || user;
 
   const headerAnim = useRef(new Animated.Value(0)).current;
   const scrollOffset = useRef(0);
@@ -73,9 +73,9 @@ const MembersNavigator = (_props: {navigation: NavigationProp<ParamListBase>}) =
 
   useEffect(() => {
       // User is organising
-      const userOrganisedActivities = activities.filter((activity: IActivity) => activity.author === user._id);
+      const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user._id);
       // User is Attending
-      const userAttendedActivities = activities.filter((activity: IActivity) => activity.attendees?.includes(user._id));
+      const userAttendedActivities = activities.filter((activity: Activity) => activity.social.attendees?.includes(user._id));
       setUserActivities([...userOrganisedActivities, ...userAttendedActivities]);
       console.log(userActivities)
   
@@ -224,7 +224,7 @@ const MembersNavigator = (_props: {navigation: NavigationProp<ParamListBase>}) =
 
     {activeButton === "Network" && (
       <NetworkScreen
-        allUsers={allUsers}
+        users={users}
         profileOwner={profileOwner}
         userActivities={userActivities}
         handleScrolling={handleScrolling}
@@ -232,7 +232,7 @@ const MembersNavigator = (_props: {navigation: NavigationProp<ParamListBase>}) =
     )}
 
     {activeButton === "FriendList" && (
-      <FriendListScreen allUsers={allUsers} />
+      <FriendListScreen users={users} />
     )}
   </>
 );

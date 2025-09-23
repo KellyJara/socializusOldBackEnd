@@ -13,9 +13,9 @@ import { RootState } from '../../../redux/Store';
 import { createStackNavigator, StackNavigationOptions } from '@react-navigation/stack';
 import EditProfileScreen from '../EditProfileSection/EditProfileNavigator';
 import Vectors from '../../../constants/Vectors';
-import { ProfileOwner, User } from '../../../types/Profile/MyProfile/MyProfileType';
-import IUser from '../../../types/User/IUser';
-import IActivity from '../../../types/Activity/IActivity';
+import { ProfileOwner } from '../../../types/Profile/MyProfile/MyProfileType';
+import {User} from '../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 
 type ProfileParentProps = {
@@ -30,20 +30,20 @@ type ProfileParentProps = {
 
 function ProfileParent({ navigation }: ProfileParentProps) {
   // Utiliser le contexte pour accéder aux données de l'utilisateur
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const { activities } = useSelector((state: RootState) => state.activities);
-  const [userActivities, setUserActivities] = useState<IActivity[]>([]);
+  const [userActivities, setUserActivities] = useState<Activity[]>([]);
 
   // Utiliser le contexte pour accéder aux données de l'utilisateur
   // const status = route.params.status
   const userID = user._id;
-  const profileOwner: IUser | undefined = 
-  userID === user?._id ? user : allUsers.find((u: { _id: string }) => u._id === userID);  // Charger les détails de l'utilisateur au montage du composant
+  const profileOwner: User | undefined = 
+  userID === user?._id ? user : users.find((u: { _id: string }) => u._id === userID);  // Charger les détails de l'utilisateur au montage du composant
   useEffect(() => {
     // User is organising
-    const userOrganisedActivities = activities.filter((activity: IActivity) => activity.author === user._id);
+    const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user._id);
     // User is Attending
-    const userAttendedActivities = activities.filter((activity: IActivity) => activity.attendees?.includes(user._id));
+    const userAttendedActivities = activities.filter((activity: Activity) => activity.social.attendees?.includes(user._id));
     setUserActivities([...userOrganisedActivities, ...userAttendedActivities]);
     console.log(userActivities)
 
@@ -57,14 +57,14 @@ function ProfileParent({ navigation }: ProfileParentProps) {
       <MyProfileTopScreen
           userId={userID}
           user={user}
-          profileOwner={profileOwner as IUser}
+          profileOwner={profileOwner as User}
           navigation={navigation!}
-          status={Boolean(user.status)}
+          status={Boolean(user.basicInfo.status)}
         />
       )}
       {/* Bas de profil */}
       <MyProfileBottomNavigator 
-        allUsers={allUsers.map((user) => ({ ...user, role: user.role ?? '' })) as User[]}
+        users={users.map((user) => ({ ...user, role: user.basicInfo.roleApp ?? '' })) as User[]}
         profileOwner={profileOwner as ProfileOwner}
         userActivities={userActivities} 
       />

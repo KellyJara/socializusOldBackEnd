@@ -1,5 +1,5 @@
-import IUser from "../User/IUser";
+import {User} from "../../redux/Features/Users/userTypes";
 
 export interface MapsComponentProps {
-    users?: IUser[];
+    users?: User[];
 }

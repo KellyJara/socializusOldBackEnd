@@ -268,7 +268,7 @@ const NotificationsInteractScreen = () => {
                     <View style={styles.titleContainer}>
   
                       <Text style={styles.titleText}>
-                        {translations.JsonNotificationsScreen.JsonInteractionScreen.JsonYouOrganized} &quot;{lastPastActivity?.title}&quot;{translations.JsonNotificationsScreen.JsonInteractionScreen.JsonWasEveryonePresent}
+                        {translations.JsonNotificationsScreen.JsonInteractionScreen.JsonYouOrganized} &quot;{lastPastActivity?.basicInfo.title}&quot;{translations.JsonNotificationsScreen.JsonInteractionScreen.JsonWasEveryonePresent}
                       </Text>
                     </View>
 

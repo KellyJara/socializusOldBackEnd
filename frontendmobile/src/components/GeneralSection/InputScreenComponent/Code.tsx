@@ -9,7 +9,7 @@ import PhonePicker from '../../PickerSection/PhonePicker/Code';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import {userServices} from '../../../services/user/UserServices';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 import CustomDatePicker from '../../PickerSection/DateWheelPicker/Code';
 import {
   useNavigation,
@@ -32,7 +32,7 @@ const styles = getStyles();
 
 interface InputScreenProps {
   icon: ReactNode;
-  currentUser: IUser;
+  currentUser: User;
   onClose: () => void;
   placeholder: string;
   validationKey: string;
@@ -62,7 +62,7 @@ const InputScreen: React.FC<InputScreenProps> = ({
     useState<boolean>(false);
 
   const [isOnline, setIsOnline] = useState<string | boolean>('');
-  const [userFriend, setUserFriend] = useState<IUser>();
+  const [userFriend, setUserFriend] = useState<User>();
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
   const handleInputChange = (value: string) => {
@@ -108,7 +108,7 @@ const InputScreen: React.FC<InputScreenProps> = ({
         const userFriendData = await userServices.getUserById(currentUser._id);
         setUserFriend(userFriendData);
         const userFriendIsOnline =
-          user._id === user._id ? 'online' : userFriend?.status === 'online';
+          user._id === user._id ? 'online' : userFriend?.basicInfo.status === 'online';
         setIsOnline(userFriendIsOnline);
 
         navigation.navigate('ProfileScreen', {

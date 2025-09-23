@@ -5,14 +5,14 @@ import React from 'react';
 import MyButtonPress from '../../ButtonSection/PressButton/Code';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from '../../../types/User/IUser';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../redux/Features/Users/userTypes';
 import Vectors from '../../../constants/Vectors';
 
 interface ParticipateUnsubscribeProps {
   disabled: boolean;
-  activity: IActivity;
-  user: IUser;
+  activity: Activity;
+  user: User;
   type: string;
   handleClick?: () => void;
   scale?: number;
@@ -61,14 +61,14 @@ const ParticipateUnsubscribeInviteButton: React.FC<ParticipateUnsubscribeProps> 
     case 'participate':
       return (
         <MyButtonPress
-          disabled={disabled || activity.coOrganizers?.includes(user._id)}
+          disabled={disabled || activity.social.coOrganizers?.includes(user._id)}
           text={translations.JsonActivityPages.JsonActivityScreen.JsonParticipate}
           txtCol="white"
           txtS={20 * (scale ? scale : 1)}
           txtFW="bold"
           w={190 * (scale ? scale : 1)}
           h={47 * (scale ? scale : 1)}
-          bgC={disabled || activity.coOrganizers?.includes(user._id) ? 'grey' : '#59c09b'}
+          bgC={disabled || activity.social.coOrganizers?.includes(user._id) ? 'grey' : '#59c09b'}
           br={10}
           cb={handleClick}
         />

@@ -20,11 +20,11 @@ const MembersScreen: React.FC<MembersScreenProps> = ({ searchValue, subFilter, h
   
   console.log('MembersScreen.js: MembersScreen');
 
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
 
   const actualUser = user ? user : null;
 
-  const filteredUsers = allUsers.filter((user: {_id: string; userName: string; sexe: string; accountType?: 'personal' | 'professional'; }) => {
+  const filteredUsers = users.filter((user: {_id: string; userName: string; sexe: string; accountType?: 'personal' | 'professional'; }) => {
     if (actualUser?._id === user._id) return false;
     if (actualUser?.usersBlockedMe?.includes(user._id)) return false;
 
@@ -45,7 +45,7 @@ const MembersScreen: React.FC<MembersScreenProps> = ({ searchValue, subFilter, h
 
   return (
     <>
-    {allUsers.length === 0 && <ActivityIndicator size="large" />}
+    {users.length === 0 && <ActivityIndicator size="large" />}
       <FlatList
         showsHorizontalScrollIndicator={true}
         data={filteredUsers}
@@ -54,9 +54,9 @@ const MembersScreen: React.FC<MembersScreenProps> = ({ searchValue, subFilter, h
           <UserCard 
             userCard={{ 
               ...item, 
-              profileImage: item.profileImage || 'defaultProfileImage.jpg', 
-              appPoints : item.appPoints || 0,
-              rolePremium: item.rolePremium
+              profileImage: item.profile.mainProfileImageUrl || 'defaultProfileImage.jpg', 
+              appPoints : item.basicInfo.appPoints || 0,
+              rolePremium: item.preferences.rolePremium
             }} 
           />
         )}

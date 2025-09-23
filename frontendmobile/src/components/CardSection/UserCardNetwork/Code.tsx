@@ -3,7 +3,7 @@
 import React, {useState, useEffect} from 'react';
 import { useNavigation, ParamListBase,  NavigationProp } from '@react-navigation/native';
 import { View, Text, Platform, Image, Pressable } from 'react-native';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 import { hostname } from '../../../../hostName/hostName';
 import { Vectors } from "../../../constants/Vectors";
 import ProfileMedal from '../../../components/ProfileSection/ProfileMedal/Code';
@@ -29,7 +29,7 @@ const getStyles = () => {
 const styles = getStyles();
 
 interface UserCardNetworkProps {
-    user: IUser;
+    user: User;
     isFriend: boolean;
 }
 
@@ -40,9 +40,9 @@ const UserCardNetwork : React.FC<UserCardNetworkProps> = ({ user, isFriend }) =>
     const navigation:NavigationProp<ParamListBase> = useNavigation();
 
     // Image profile of the user
-    const imageUrl = user.profileImage
-        ? user.profileImage
-        : `${hostname}/uploads/${user.profileImage}`;
+    const imageUrl = user.profile.mainProfileImageUrl
+        ? user.profile.mainProfileImageUrl
+        : `${hostname}/uploads/${user.profile.mainProfileImageUrl}`;
 
     const [userIsLiked, setUserIsLiked] = useState(false);
     const [showModal, setShowModal] = useState(false);
@@ -56,7 +56,7 @@ const UserCardNetwork : React.FC<UserCardNetworkProps> = ({ user, isFriend }) =>
     // }
      // Check if the user has completed their profile
     function completeProfile(): boolean {
-        return !!currentUser.dateOfBirth && (!!currentUser.useMyBirthday || !!currentUser.useMyPhone || !!currentUser.useMyEmail || !!currentUser.useMyLastName)
+        return !!currentUser.profile.dateOfBirth && (!!currentUser.preferences.useMyBirthday || !!currentUser.preferences.useMyPhone || !!currentUser.preferences.useMyLastName)
     }
 
     // Show add friend modals
@@ -82,7 +82,7 @@ const UserCardNetwork : React.FC<UserCardNetworkProps> = ({ user, isFriend }) =>
     };
 
     // Format the city to show only the first 15 characters
-    const formattedCity = user?.city?.split(',')[0]?.trim().slice(0, 15);
+    const formattedCity = user?.profile.city?.split(',')[0]?.trim().slice(0, 15);
 
     useEffect(() => {
         fetchLikeStatus();
@@ -106,15 +106,15 @@ const UserCardNetwork : React.FC<UserCardNetworkProps> = ({ user, isFriend }) =>
                     />
                     <View style={styles.profileMedal}>
                         <ProfileMedal 
-                            role = {user.rolePremium} 
-                            points={user.appPoints || 0} 
-                            noOfSponsorships={user.sponsoredUsers?.length || 0} 
+                            role = {user.preferences.rolePremium} 
+                            points={user.basicInfo.appPoints || 0} 
+                            noOfSponsorships={user.social.sponsoredUsers?.length || 0} 
                             isAmbassador={false} 
                             size={40}
                         />
                     </View>
                     <View style={styles.userInfo}>
-                        <Text style={styles.userName}>{user.userName}</Text>
+                        <Text style={styles.userName}>{user.basicInfo.pseudo}</Text>
                         <View style={{flexDirection: 'row', alignItems: 'center'}}>
                             <Vectors.MapsPinBlackAndWhite width={18} height={18}/>
                             <Text style={styles.userCity}>{formattedCity}</Text>

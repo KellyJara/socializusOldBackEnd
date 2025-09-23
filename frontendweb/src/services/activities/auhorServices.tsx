@@ -1,4 +1,4 @@
-import { User } from "../../../../frontendmobile/src/redux/Features/Users/userTypes";
+import { User } from "../../../../frontendweb/src/redux/Features/Users/userTypes";
 import Axios from "../Axios/AxiosService";
 
 const getAuthorByFilter = (Aid: string, users: User[]) => {

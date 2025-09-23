@@ -4,19 +4,19 @@
 import {ParticipantsServices} from './ParticipantsServices';
 import {ActivityServices} from './ActivityServices';
 import {userServices} from '../user/UserServices';
-import IActivity from '../../types/Activity/IActivity';
-import IUser from '../../types/User/IUser';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
+import {User} from '../../redux/Features/Users/userTypes';
 
 const joinActivity = async (
-  activity: IActivity,
-  user: IUser,
+  activity: Activity,
+  user: User,
   navigation: {navigate: (_route: string) => void},
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
 ) => {
   const userId = user._id;
   const activityJoin = {
     ...activity,
-    attendees: [...(activity?.attendees ?? []), userId],
+    attendees: [...(activity?.social.attendees ?? []), userId],
   };
   const userJoin = {
     ...user,
@@ -28,7 +28,7 @@ const joinActivity = async (
     await userServices.updateUser(user._id, userJoin);
     setActivityView({
       ...activity,
-      attendees: [...(activity?.attendees ?? []), user._id],
+      attendees: [...(activity?.social.attendees ?? []), user._id],
     }); // mets à jour le contexte
     {
       // activity.infoLine === '' ? navigation.navigate('Address') : navigation.navigate('Online')
@@ -40,15 +40,15 @@ const joinActivity = async (
 };
 
 const leaveActivity = async (
-  activity: IActivity,
-  user: IUser,
+  activity: Activity,
+  user: User,
   navigation: {navigate: (_route: string) => void},
 ) => {
   const userId = user._id;
   const ActivityLeave = {
     ...activity,
-    attendees: activity.attendees?.filter((id: string) => id !== userId),
-    coOrganizers: activity.coOrganizers?.filter((id: string) => id !== userId),
+    attendees: activity.social.attendees?.filter((id: string) => id !== userId),
+    coOrganizers: activity.social.coOrganizers?.filter((id: string) => id !== userId),
   };
   const userLeave = {
     ...user,
@@ -65,10 +65,10 @@ const leaveActivity = async (
 };
 
 const activityParticpate = async (
-  activityView: IActivity,
-  setActivityView: (_data: IActivity) => void,
+  activityView: Activity,
+  setActivityView: (_data: Activity) => void,
   navigation: {navigate: (_route: string) => void},
-  user: IUser,
+  user: User,
   setModalWaitingListVisible: (_visible: boolean) => void,
 ) => {
   const response = await ActivityServices.getActivity(activityView._id);
@@ -89,10 +89,10 @@ const activityParticpate = async (
 };
 
 export const deleteActivityParticipate = async (
-  activityView: IActivity,
-  setActivityView: (_data: IActivity) => void,
+  activityView: Activity,
+  setActivityView: (_data: Activity) => void,
   navigation: {navigate: (_arg0: string) => void},
-  user: IUser,
+  user: User,
   _setModalWaitingListVisible: unknown,
 ) => {
   try {

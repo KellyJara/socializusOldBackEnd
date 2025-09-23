@@ -6,7 +6,7 @@ import {View, Text, useWindowDimensions} from 'react-native';
 import countriesListCircleFlags from '../../../../components/GeneralSection/LanguagesFlags/LanguagesFlags.tsx';
 import HorizontalScrollWrapper from '../../../../components/ProfileSection/HorizontalScrollWrapper/Code.tsx';
 import {activitiesIcon} from '../../../../constants/VectorsOnOff/ActivityListIcon';
-import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
 

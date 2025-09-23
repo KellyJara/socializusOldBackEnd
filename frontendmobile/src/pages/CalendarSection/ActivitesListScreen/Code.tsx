@@ -14,13 +14,13 @@ import ActivityCard from '../../../components/CardSection/ActivityCard/Code';
 import { RootState } from '../../../redux/Store';
 import { Vectors } from '../../../constants/Vectors';
 import { NavigationProp, ParamListBase, useFocusEffect } from '@react-navigation/native';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import { userServices } from '../../../services/user/UserServices';
 import { formatDateWithDay } from '../../../utils/Functions/functions';
 import { ActivityServices } from '../../../services/activities/ActivityServices';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
-import IUser from '../../../types/User/IUser';
-import IActivity from '../../../types/Activity/IActivity';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
+import {User} from '../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 // import styles
 import StylesAndroid from "./Styles/Android";
@@ -36,7 +36,7 @@ const getStyles = () => {
 const styles = getStyles();
 
 const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamListBase> }) => {
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const { activities } = useSelector((state: RootState) => state.activities);
   const { getAllUsers } = userServices;
   const { getActivities } = ActivityServices;
@@ -53,7 +53,7 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
   useFocusEffect(
     useCallback(() => {
       fetchActivitiesData();
-      if (!allUsers.length) fetchAllUser();
+      if (!users.length) fetchAllUser();
 
       setLoading(false);
     }, [])
@@ -69,7 +69,7 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
   };
 
   const fetchActivitiesData = async () => {
-    const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+    const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
 
     const activitiesData = await getActivities(user._id, isAdmin);
     if (activitiesData) {
@@ -77,38 +77,38 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({ id: nanoid(), value: activitiesData.userOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({ id: nanoid(), value: activitiesData.userCoOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setNetworkUsers(
-        activitiesData.networkUsers.map((user: IUser) => ({ id: user._id, name: user.userName }))
+        activitiesData.networkUsers.map((user: User) => ({ id: user._id, name: user.userName }))
       ));
 
     }
     else console.log("failed to fetch activities data");
   };
 
-  const numberUsersConnect: number = allUsers.filter((user: IUser) => user.status !== 'offline').length;
+  const numberUsersConnect: number = users.filter((user: User) => user.basicInfo.status !== 'offline').length;
 
-  const isPrivilegedUser = user.roleApp === "adminUser" || user.roleApp === "moderatorUser";
+  const isPrivilegedUser = user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser";
 
   // 🇫🇷 Filtrage principal des activités à afficher dans la SectionList
   // 🇬🇧 Main filtering of activities to display in the SectionList
-  const filteredActivities = activities.filter((activity: IActivity) => {
-    const activityDate = new Date(activity.date);
+  const filteredActivities = activities.filter((activity: Activity) => {
+    const activityDate = new Date(activity.schedule.date);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     // 🇫🇷 Vérifie si l'utilisateur est approuvé pour cette activité
     // 🇬🇧 Checks if the user is approved for this activity
-    const userIsApproved = !activity.unApprovedUsers?.includes(user._id);
+    const userIsApproved = !activity.social.unApprovedUsers?.includes(user._id);
 
     // 🇫🇷 Vérifie si l'activité est shadowban ou non
     // 🇬🇧 Checks if the activity is shadowbanned or not
-    const activityIsVisible = !activity.isShadowBanned;
+    const activityIsVisible = !activity.basicInfo.isShadowBanned;
 
-    const authorId = activity.author;
-    const author = allUsers.find((u: IUser) => u._id === authorId);
+    const authorId = activity.basicInfo.author;
+    const author = users.find((u: User) => u._id === authorId);
 
     // 🇫🇷 Vérifie si l'auteur est shadow ban
     // 🇬🇧 Checks if the author is shadowbanned
-    const authorIsVisible = !(author?.isShadowBanned ?? false);
+    const authorIsVisible = !(author?.basicInfo.isShadowBanned ?? false);
 
     const activityIsTodayOrFuture = activityDate >= today;
 
@@ -143,9 +143,9 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
   }
 
   if (filteredActivities.length > 0) {
-    const sortedActivities = filteredActivities.sort((a: IActivity, b: IActivity) => new Date(a.date).valueOf() - new Date(b.date).valueOf());
-    const activitiesByDate = sortedActivities.reduce((acc: Record<string, IActivity[]>, activity: IActivity) => {
-      const date = englishDateToTranslatedDate(formatDateWithDay(activity.date, language));
+    const sortedActivities = filteredActivities.sort((a: Activity, b: Activity) => new Date(a.schedule.date).valueOf() - new Date(b.date).valueOf());
+    const activitiesByDate = sortedActivities.reduce((acc: Record<string, Activity[]>, activity: Activity) => {
+      const date = englishDateToTranslatedDate(formatDateWithDay(activity.schedule.date, language));
       if (!acc[date]) {
         acc[date] = [];
       }
@@ -184,7 +184,7 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
     </View>
   );
 
-  const renderItem = ({ item }: { item: IActivity }) => (
+  const renderItem = ({ item }: { item: Activity }) => (
     <View>
       <ActivityCard key={item._id} activity={item} userId={user._id} />
     </View >
@@ -194,7 +194,7 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
   const renderListHeader = () => (
     <View style={styles.listHeaderContainer}>
       <Text style={styles.centeredText}>
-        {`${allUsers.length} ${translations.JsonActivityPages.JsonActivityScreen.JsonMembers} ${numberUsersConnect} ${translations.JsonHomeScreen.JsonOnline}`}
+        {`${users.length} ${translations.JsonActivityPages.JsonActivityScreen.JsonMembers} ${numberUsersConnect} ${translations.JsonHomeScreen.JsonOnline}`}
       </Text>
     </View>
   );
@@ -212,8 +212,8 @@ const ActivitiesScreen = ({ navigation }: { navigation: NavigationProp<ParamList
           <Animated.SectionList
             ListHeaderComponent={renderListHeader}
             ref={sectionListRef}
-            sections={groupedActivities as Array<{ date: string; data: IActivity[]; index: number }>}
-            keyExtractor={(item: IActivity, index) => item._id + index.toString()}
+            sections={groupedActivities as Array<{ date: string; data: Activity[]; index: number }>}
+            keyExtractor={(item: Activity, index) => item._id + index.toString()}
             renderItem={renderItem}
             renderSectionHeader={renderSectionHeader}
             stickySectionHeadersEnabled

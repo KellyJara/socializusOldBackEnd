@@ -14,11 +14,12 @@ import { useError } from '../../../../contexts/ErrorContext';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { nanoid } from '@reduxjs/toolkit';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
 import { userServices } from '../../../../services/user/UserServices';
 import { setToken } from '../../../../services/Axios/AxiosService';
-import IUser, { LoginResponse } from '../../../../types/User/IUser';
+import { LoginResponse } from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes'
 import {TranslationObject} from '../../../../redux/Features/Language/TranslationsType';
 // Import Styles
 import StylesAndroid from "./Styles/Android";
@@ -45,11 +46,11 @@ const ExistingUserPasswordScreen = ({ navigation }: ExistingUserPasswordScreenPr
   const [email, setEmail] = useState<string>('');
   const dispatch = useDispatch();
 
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: loginData }));
   };
 
-  const login = (token: string, userData: IUser) => {
+  const login = (token: string, userData: User) => {
     dispatch(AuthSlice.actions.login({ id: nanoid(), value: {
       token, userData,
       isLoggedIn: false,

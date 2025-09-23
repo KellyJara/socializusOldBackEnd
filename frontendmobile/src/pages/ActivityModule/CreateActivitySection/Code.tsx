@@ -116,7 +116,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   };
   const defaultTitle = 'Create Activity'
   const onPrevStep = () => {
-    if (step === 7 && user.roleApp === 'basicUser') {
+    if (step === 7 && user.basicInfo.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
       } else {
@@ -195,11 +195,11 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (user.rolePremium !== 'noStarUser' || user.roleApp === 'ambassadorUser' || user.roleApp === 'adminUser') {
+        if (user.preferences.rolePremium !== 'noStarUser' || user.basicInfo.roleApp === 'ambassadorUser' || user.basicInfo.roleApp === 'admin') {
           return (
-            console.log('user.rolePremium', user.rolePremium),
+            console.log('user.rolePremium', user.preferences.rolePremium),
             <CreateActivityPremiumFeaturesScreen
-              rolePremium={user.rolePremium ?? null}
+              rolePremium={user.preferences.rolePremium ?? null}
               onPrevStep={onPrevStep}
               onNextStep={onNextStep}
               setHeaderTitle={setHeaderTitle}
@@ -210,7 +210,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           break;
         }
       case 6:
-        if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+        if (user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'ambassadorUser') {
           return <CreateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

@@ -2,7 +2,7 @@ import React from "react";
 import { Modal, ScrollView, View, Image, Text, TouchableOpacity } from "react-native";
 import styles from "./Styles/Android";
 import Vectors from "../../../constants/Vectors";
-import IUser from "../../../types/User/IUser";
+import {User} from "../../../redux/Features/Users/userTypes";
 
 interface MessageViewersProps {
   onClose: () => void;
@@ -10,7 +10,7 @@ interface MessageViewersProps {
 
 const MessageViewers: React.FC<MessageViewersProps> = ({ onClose }) => {
 
-  const viewers: IUser[] = [];
+  const viewers: User[] = [];
 
   return (
     <Modal
@@ -35,11 +35,11 @@ const MessageViewers: React.FC<MessageViewersProps> = ({ onClose }) => {
             <View key={index} style={styles.userCard}>
 
                 <Image
-                    source={{ uri: receiver.profileImage }}
+                    source={{ uri: receiver.profile.mainProfileImageUrl }}
                     style={styles.userImage}
                 />
                 <Text style={styles.userName}>
-                    {`${receiver.firstName} ${receiver.lastName}`}
+                    {`${receiver.profile.firstName} ${receiver.profile.lastName}`}
                 </Text>
 
                 <View style={styles.checkIconContainer}>

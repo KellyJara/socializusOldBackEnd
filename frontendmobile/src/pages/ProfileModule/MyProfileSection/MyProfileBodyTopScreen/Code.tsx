@@ -7,7 +7,7 @@ import {Vectors} from '../../../../constants/Vectors';
 import ProfileMedal from '../../../../components/ProfileSection/ProfileMedal/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import OrganizerRating from '../../../../components/ProfileSection/Rating/OrganizerRate/OrganizerRating';
 
 
@@ -21,9 +21,9 @@ import StylesIos from "./Styles/Ios";
 
 interface MyProfileTopScreenProps {
   userId?: string;
-  user: IUser;
+  user: User;
   status: boolean;
-  profileOwner: IUser;
+  profileOwner: User;
   navigation: {
     navigate: (_screen: string, _params: object) => void;
   };
@@ -51,7 +51,7 @@ const MyProfileTopScreen = ({ profileOwner, navigation }:MyProfileTopScreenProps
     const styles = getStyles();
     const {translations}=useSelector((state: RootState)=>state.language);
     const { user } = useSelector((state: RootState) => state.user);
-    const [appPoints, setAppPoints] = useState<number>(user.appPoints ?? 0);
+    const [appPoints, setAppPoints] = useState<number>(user.basicInfo.appPoints ?? 0);
     const calculYears = (dateOfBirth: string): number => {
     const today = new Date();
     const birthDate = new Date(dateOfBirth);
@@ -70,14 +70,14 @@ const MyProfileTopScreen = ({ profileOwner, navigation }:MyProfileTopScreenProps
 // EN : Updates the `appPoints` state whenever the user's points change in the Redux store.
 
   useEffect(() => {
-    setAppPoints(user.appPoints ?? 0);
-  }, [user.appPoints]);
+    setAppPoints(user.basicInfo.appPoints ?? 0);
+  }, [user.basicInfo.appPoints]);
 
-  const adressArray = profileOwner?.city?.split(',');
+  const adressArray = profileOwner?.profile.city?.split(',');
 
   return (
     <View style={styles.container}>
-      <ImageBackground source={{uri: profileOwner?.profileImage}} style={styles.profileImage}>
+      <ImageBackground source={{uri: profileOwner?.profile.mainProfileImageUrl}} style={styles.profileImage}>
         <TouchableOpacity onPress={() => navigation.navigate('EditProfile', {userData: user})} style={styles.editButton}>
           <Vectors.ProfilesEdit/>
           <Text style={styles.editButtonText}>{translations.JsonProfilePages.JsonEditProfileScreen.JsonTitleEditProfile}</Text>
@@ -87,10 +87,10 @@ const MyProfileTopScreen = ({ profileOwner, navigation }:MyProfileTopScreenProps
         <View style={styles.cupIcon}>
           <ProfileMedal
               role={
-                profileOwner?.rolePremium === 'diamondStarUser' ? 'diamondStarUser' :
-                profileOwner?.rolePremium === 'emeraldStarUser' ? 'emeraldStarUser' :
-                profileOwner?.rolePremium === 'rubyStarUser' ? 'rubyStarUser' :
-                profileOwner?.rolePremium === 'goldStarUser' ? 'goldStarUser' :
+                profileOwner?.preferences.rolePremium === 'diamondStarUser' ? 'diamondStarUser' :
+                profileOwner?.preferences.rolePremium === 'emeraldStarUser' ? 'emeraldStarUser' :
+                profileOwner?.preferences.rolePremium === 'rubyStarUser' ? 'rubyStarUser' :
+                profileOwner?.preferences.rolePremium === 'goldStarUser' ? 'goldStarUser' :
                 'noStarUser'
               }
               points={appPoints}
@@ -109,10 +109,10 @@ const MyProfileTopScreen = ({ profileOwner, navigation }:MyProfileTopScreenProps
       </View>
       <View style={styles.separator}/>
       <View style={styles.infosContainer2}>
-  <Text style={styles.userName} numberOfLines={1}>{profileOwner?.userName}</Text>
-  {profileOwner?.useMyAge && profileOwner?.dateOfBirth && (
+  <Text style={styles.userName} numberOfLines={1}>{profileOwner?.basicInfo.pseudo}</Text>
+  {profileOwner?.preferences.useMyAge && profileOwner?.profile.dateOfBirth && (
     <Text style={styles.info2Text}>
-      {calculYears(profileOwner?.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
+      {calculYears(profileOwner?.profile.dateOfBirth)} {translations.JsonProfilePages.JsonMyProfileScreen.JsonYears}
     </Text>
   )}
   <View style={styles.infosCityRow}>

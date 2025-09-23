@@ -14,11 +14,12 @@ import Vectors from '../../../../constants/Vectors';
 import { hostname } from '../../../../../hostName/hostName';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { userServices } from '../../../../services/user/UserServices';
-import IUser, { CodeVerificationResponse } from '../../../../types/User/IUser';
+import  { CodeVerificationResponse } from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes'
 import { setToken } from '../../../../services/Axios/AxiosService';
 
 // Import Styles (Ios & Android)
@@ -47,10 +48,10 @@ const VerifyEmailExistingUserScreen = ({ navigation, route }: VerifyEmailExistin
   const { error, setError } = useError();
   const { newPassword } = route!.params;
   const dispatch = useDispatch();
-  const updateUserState = (loginData: IUser) => {
+  const updateUserState = (loginData: User) => {
     dispatch(UserSlice.actions.setUser({id: nanoid(), value: loginData}));
   };
-  const login = (token: string, userData: IUser) => {
+  const login = (token: string, userData: User) => {
     dispatch(AuthSlice.actions.login({ id: nanoid(), value: {
       token, userData,
       isLoggedIn: false,

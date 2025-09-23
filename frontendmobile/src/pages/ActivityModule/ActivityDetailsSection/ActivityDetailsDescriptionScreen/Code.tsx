@@ -47,9 +47,9 @@ import Vectors from '../../../../constants/Vectors';
 import {userServices} from '../../../../services/user/UserServices';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../types/Activity/IActivity';
-import IUser from '../../../../types/User/IUser';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import {useActivityUpdate} from '../../../../contexts/ActivityUpdateContext';
 
 import {updateUserPointsActivity} from '../../../../services/user/UserServices';
@@ -74,7 +74,7 @@ const styles = getStyles();
 const ActivityDetailsDescriptionScreen = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const {translations} = useSelector((state: RootState) => state.language);
-  const [activity, setActivity] = useState<IActivity | null>(null);
+  const [activity, setActivity] = useState<Activity | null>(null);
   const {activityView} = useSelector((state: RootState) => state.activities);
   const {user} = useSelector((state: RootState) => state.user);
   const [isLiked, setIsLiked] = useState(false);
@@ -82,7 +82,7 @@ const ActivityDetailsDescriptionScreen = () => {
   const {width} = useWindowDimensions();
   const isSmallPhone = width < 400;
   const t = translations.JsonDrawerNavMenu;
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -90,7 +90,7 @@ const ActivityDetailsDescriptionScreen = () => {
     );
   };
 
-  const setActivityViewClone = (data: IActivity) => {
+  const setActivityViewClone = (data: Activity) => {
     // Clonage profond pour forcer le changement
     const clonedData = JSON.parse(JSON.stringify(data));
 
@@ -105,10 +105,10 @@ const ActivityDetailsDescriptionScreen = () => {
   const {showErrorInHeader} = route.params as {
     showErrorInHeader: (_message: string) => void;
   };
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const [activitiesLoading, setActivitiesLoading] = useState<boolean>(true);
   const [activityCount, setActivityCount] = useState(0);
-  const [userUpdate, setUserUpdate] = useState<IUser>();
+  const [userUpdate, setUserUpdate] = useState<User>();
   const {newActivity, setNewActivity} = useActivityUpdate();
 
   const fetchActivities = async () => {
@@ -120,7 +120,7 @@ const ActivityDetailsDescriptionScreen = () => {
       }
 
       const isAdmin =
-        user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+        user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
       const activityData = await ActivityServices.getActivities(
         currentUserId,
         isAdmin,
@@ -128,7 +128,7 @@ const ActivityDetailsDescriptionScreen = () => {
       if (!activityData) return;
 
       const upcoming = activityData.userAttendedActivities.filter(
-        (activity: IActivity) => new Date(activity.date) >= new Date(),
+        (activity: Activity) => new Date(activity.schedule.date) >= new Date(),
       );
 
       setActivities(upcoming);
@@ -183,9 +183,9 @@ const ActivityDetailsDescriptionScreen = () => {
   // 🇫🇷 Récupération des activitées de l'utilisateur (qui ne sont pas passé) pour ensuite voir si il y'a des conflits avec la nouvelle activité
   const userActivities = activities
     .map(event => {
-      const date = new Date(event.date);
-      const startTime = event.startTime || {hour: null, minute: null};
-      const endTime = event.endTime || {hour: null, minute: null};
+      const date = new Date(event.schedule.date);
+      const startTime = event.schedule.startTime || {hour: null, minute: null};
+      const endTime = event.schedule.endTime || {hour: null, minute: null};
       // 🇫🇷 On ne récupére que les données dont on a besoin
       return {
         date: date,
@@ -277,8 +277,8 @@ const ActivityDetailsDescriptionScreen = () => {
   // 🇬🇧 Method to register a user’s participation in an activity, update their points,and prompt them to complete their profile if required.
 
   const handleParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -346,8 +346,8 @@ const ActivityDetailsDescriptionScreen = () => {
   // 🇫🇷 Méthode pour faire quitter un utilisateur à une activité et mettre à jour ses points.
   // 🇬🇧 Method to make a user leave an activity and update their points.
   const handleDeleteParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
   ) => {
     try {
@@ -367,7 +367,7 @@ const ActivityDetailsDescriptionScreen = () => {
       const activityData = activity.data;
 
       if (activityData) {
-        if (activityCopie.coOrganizers?.includes(user._id)) {
+        if (activityCopie.social.coOrganizers?.includes(user._id)) {
           await updateUserPointsActivity(user._id, 'DeleteCoOrga');
         } else {
           await updateUserPointsActivity(user._id, 'Delete');
@@ -380,9 +380,9 @@ const ActivityDetailsDescriptionScreen = () => {
   };
 
   const action = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
-    user: IUser,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
+    user: User,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
     if (!ParticipantsServices.isUserInWaitingList(activityView, user._id)) {
@@ -416,7 +416,7 @@ const ActivityDetailsDescriptionScreen = () => {
     }
   };
 
-  const actionLike = async (_activityView: IActivity) => {
+  const actionLike = async (_activityView: Activity) => {
     setIsLiked(!isLiked);
   };
 
@@ -555,7 +555,7 @@ const ActivityDetailsDescriptionScreen = () => {
         activityId={activityView?._id}
         dateOfBirth={
           (userUpdate?.activities?.length ?? 0) === 4 &&
-          !userUpdate?.dateOfBirth
+          !userUpdate?.profile.dateOfBirth
         }
         moreAboutYou={
           activityCount === 9 || activityCount === 14 || activityCount === 19

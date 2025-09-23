@@ -9,6 +9,8 @@ import {RootState} from '../../../redux/Store';
 import {nanoid} from '@reduxjs/toolkit';
 import {userServices} from '../../../services/user/UserServices';
 import UserSlice from '../../../redux/Features/Users/userSlice';
+import {User} from '../../../redux/Features/Users/userTypes'
+
 interface MembersScreenProps {
   searchValue: string;
   subFilter: string;
@@ -25,13 +27,13 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
   const dispatch = useDispatch();
   const getAllUsers = userServices;
 
-  const filteredUsers = users.filter((user: {_id: string; userName: string; sexe: string; accountType?: 'personal' | 'professional'}) => {
+  const filteredUsers = users.filter((user:User) => {
     if (actualUser?._id === user._id) return false;
     if (actualUser?.usersBlockedMe?.includes(user._id)) return false;
 
     const userName = user.basicInfo.pseudo ? user.basicInfo.pseudo.toLowerCase() : '';
-    const userSexe = user.sexe ? user.profile.sexe.toLowerCase() : '';
-    const userAccountType = user.accountType ? user.accountType.toLowerCase() : '';
+    const userSexe = user.profile.sexe ? user.profile.sexe.toLowerCase() : '';
+    const userAccountType = user.profile.accountType ? user.profile.accountType.toLowerCase() : '';
 
     const cleanedSearchText = searchValue.trimStart().replace(/\s+/g, ' ').toLowerCase();
     const subFilterText = subFilter ? subFilter.toLowerCase() : '';

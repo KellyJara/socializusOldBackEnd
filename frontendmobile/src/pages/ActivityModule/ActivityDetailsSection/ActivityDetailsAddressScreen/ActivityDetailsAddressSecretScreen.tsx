@@ -26,9 +26,9 @@ import {ParticipantsServices} from '../../../../services/activities/Participants
 // import contexts
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store.js';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../types/Activity/IActivity';
-import IUser from '../../../../types/User/IUser';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice.js';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes.js';
+import {User} from '../../../../redux/Features/Users/userTypes.js';
 
 const ActivityDetailsAddressSecretScreen = () => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
@@ -36,7 +36,7 @@ const ActivityDetailsAddressSecretScreen = () => {
   const {activityView} = useSelector((state: RootState) => state.activities);
   const {user} = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -47,15 +47,15 @@ const ActivityDetailsAddressSecretScreen = () => {
   const [modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
 
   const handleParticipate = (
-    activityView: IActivity,
-    setActivityView: (_activity: IActivity) => void,
+    activityView: Activity,
+    setActivityView: (_activity: Activity) => void,
     navigation: Omit<
       NavigationProp<ReactNavigation.RootParamList>,
       'getState'
     > & {
       getState(): NavigationState | undefined;
     },
-    user: IUser,
+    user: User,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
@@ -69,9 +69,9 @@ const ActivityDetailsAddressSecretScreen = () => {
   };
 
   const action = (
-    activityView: IActivity,
+    activityView: Activity,
     user: {_id: string},
-    setActivityView: (_activity: IActivity) => void,
+    setActivityView: (_activity: Activity) => void,
     setModalWaitingListVisible: {
       (_value: React.SetStateAction<boolean>): void;
       (_arg0: boolean): void;

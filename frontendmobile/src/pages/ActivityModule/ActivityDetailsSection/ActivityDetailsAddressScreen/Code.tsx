@@ -31,9 +31,9 @@ import {RootState} from '../../../../redux/Store';
 import StylesAndroid from './Styles/Android';
 import StylesIos from './Styles/Ios';
 import {useActivityUpdate} from '../../../../contexts/ActivityUpdateContext';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../types/Activity/IActivity';
-import IUser from '../../../../types/User/IUser';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import activityParticpate, {
@@ -64,23 +64,23 @@ const ActivityDetailsAddressScreen = () => {
   const [_isScriptMapLoad, setIsScriptMapLoad] = useState(false);
 
   const [_isAdded, setIsAdded] = useState(false);
-  const [_userUpdate, setUserUpdate] = useState<IUser>();
+  const [_userUpdate, setUserUpdate] = useState<User>();
   const [_activityCount, setActivityCount] = useState(0);
   const toggleCompleteModal = () => setShowCompleteModal(!showCompleteModal);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
-  const [_activity, setActivity] = useState<IActivity | null>(null);
+  const [_activity, setActivity] = useState<Activity | null>(null);
 
   const [modalWaitingListVisible, setModalWaitingListVisible] = useState(false);
 
   const dispatch = useDispatch();
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
       }),
     );
   };
-  const setActivityViewClone = (data: IActivity) => {
+  const setActivityViewClone = (data: Activity) => {
     // Clonage profond pour forcer le changement
     const clonedData = JSON.parse(JSON.stringify(data));
 
@@ -95,8 +95,8 @@ const ActivityDetailsAddressScreen = () => {
     navigation.navigate(translations.JsonInviteFriends, {userId: user?._id});
   };
   const cbParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
     modalWaitingListVisible: boolean,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -161,9 +161,9 @@ const ActivityDetailsAddressScreen = () => {
     }
   };
   const cbLeave = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
-    user: IUser,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
+    user: User,
     setModalWaitingListVisible: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
     if (!ParticipantsServices.isUserInWaitingList(activityView, user._id)) {
@@ -197,8 +197,8 @@ const ActivityDetailsAddressScreen = () => {
     }
   };
   const cbDeleteParticipate = async (
-    activityView: IActivity,
-    setActivityView: React.Dispatch<React.SetStateAction<IActivity | null>>,
+    activityView: Activity,
+    setActivityView: React.Dispatch<React.SetStateAction<Activity | null>>,
     navigation: NavigationProp<ParamListBase>,
   ) => {
     try {
@@ -218,7 +218,7 @@ const ActivityDetailsAddressScreen = () => {
       const activityData = activity.data;
 
       if (activityData) {
-        if (activityCopie.coOrganizers?.includes(user._id)) {
+        if (activityCopie.social.coOrganizers?.includes(user._id)) {
           await updateUserPointsActivity(user._id, 'DeleteCoOrga');
         } else {
           await updateUserPointsActivity(user._id, 'Delete');

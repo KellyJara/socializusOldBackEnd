@@ -11,7 +11,7 @@ import { Vectors } from '../../../constants/Vectors';
 import SwitchBtn from '../../../components/ButtonSection/SwitchButton/Code';
 
 
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 
 
 // Import Styles

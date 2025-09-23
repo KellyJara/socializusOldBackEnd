@@ -25,10 +25,10 @@ import {authorServices} from '../../../services/activities/auhorServices';
 import {InterestedServices} from '../../../services/activities/InterestedServices';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {useDispatch, useSelector} from 'react-redux';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import {RootState} from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from '../../../types/User/IUser';
+import {Activity} from '../../../types/Activity/IActivity';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles
 import StylesAndroid from './Styles/Android';
@@ -44,7 +44,7 @@ const getStyles = () => {
 const styles = getStyles();
 
 interface ActivityCardProps {
-  activity: IActivity;
+  activity: Activity;
   userId: string;
 }
 
@@ -53,7 +53,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   const {translations} = useSelector((state: RootState) => state.language);
 
   const dispatch = useDispatch();
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(
       ActivitiesSlice.actions.setAuthor({
         ...data,
@@ -62,7 +62,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
     );
   };
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -76,7 +76,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
 
   const [isLiked] = useState<boolean>(false);
   // const [isUserParticpate, setIsUserParticpate] = useState<boolean>(false);
-  const [authorDetails, setAuthorDetails] = useState<IUser | null>(null);
+  const [authorDetails, setAuthorDetails] = useState<User | null>(null);
 
 
   const getActAuthor = async (authorID: string) => {
@@ -163,7 +163,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
     }*/
   }, [activity]);
 
-  const isAuthorShadowBanned = authorDetails?.isShadowBanned ?? false;
+  const isAuthorShadowBanned = authorDetails?.basicInfo.isShadowBanned ?? false;
   const isAuthor = activity.author === userId;
 
   const getPins = () => {
@@ -267,7 +267,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                 <View style={styles.authorImageView}>
                   {authorDetails ? (
                     <Image
-                      source={{uri: authorDetails.profileImage}}
+                      source={{uri: authorDetails.profile.mainProfileImageUrl}}
                       style={styles.authorImage}
                     />
                   ) : null}

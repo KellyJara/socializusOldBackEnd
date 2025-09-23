@@ -10,8 +10,8 @@ import {NavigationProp, useNavigation} from '@react-navigation/native';
 import OnlineStatus from '../../GeneralSection/NotificationBulles/OnlineStatus';
 import { ParticipantsServices } from '../../../services/activities/ParticipantsServices';
 import { RootState } from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import { updateActivity } from '../../../services/activities/ActivityServices';
 import { updateUserPointsActivity, userServices } from '../../../services/user/UserServices';
 import { useDispatch, useSelector } from "react-redux";
@@ -70,7 +70,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
     const dispatch = useDispatch();
     const { translations } = useSelector((state: RootState) => state.language);
     const t = translations.JsonActivityPages.JsonActivityScreen.JsonActivityParticipantsScreen
-    const setActivityView = (data: IActivity) => {
+    const setActivityView = (data: Activity) => {
         dispatch(ActivitiesSlice.actions.setActivityView({...data}))
     };
     const { user } = useSelector((state: RootState) => state.user);
@@ -85,7 +85,7 @@ const ParticipantCard: React.FC<ParticipantCardProps> = ({participant, isAuthor,
 
 
        useEffect(() => {
-        if(user.roleApp === 'adminUser'){
+        if(user.basicInfo.roleApp === 'admin'){
           setIsAdmin(true);
         } else{
           setIsAdmin(false);

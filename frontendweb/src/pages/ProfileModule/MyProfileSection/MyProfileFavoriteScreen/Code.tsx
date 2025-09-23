@@ -27,7 +27,7 @@ const MyProfileFavoriteScreen = ({profileOwner}: MyProfileFavoriteScreenProps) =
   const {translations} = useSelector((state: RootState) => state.language);
   const { width } = useWindowDimensions();
   const isMobile = width < 468;
-  const _LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.nativeLanguage);
+  const _LanguageFlagNative = countriesListCircleFlags.find(flag => flag.bigram === profileOwner?.preferences.nativeLanguage);
 
   const mapLanguagesToFlags = (Languages?: string[]) => {
     return Languages?.map(language => {

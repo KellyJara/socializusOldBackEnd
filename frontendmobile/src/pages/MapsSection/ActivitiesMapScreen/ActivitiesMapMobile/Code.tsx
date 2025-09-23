@@ -8,13 +8,13 @@ import { useNavigation, NavigationProp, ParamListBase } from '@react-navigation/
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Clusterer } from 'react-native-clusterer';
 import { useDispatch, useSelector } from 'react-redux';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 import { RootState } from '../../../../redux/Store';
 import { InterestedServices } from '../../../../services/activities/InterestedServices';
 import { authorServices } from '../../../../services/activities/auhorServices';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 import IActivity from '../../../../types/Activity/IActivity';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import { MapsComponentProps } from '../../../../types/Activity/MapsProps';
 import { hostname } from '../../../../../hostName/hostName';
 import { activitiesIcon } from '../../../../constants/VectorsOnOff/ActivityListIcon';
@@ -117,7 +117,7 @@ const MapsMobileActivities = ({ users: _users }: MapsComponentProps) => {
     dispatch(ActivitiesSlice.actions.setActivityView(data));
   };
 
-  const setAuthor = (data: IUser) => {
+  const setAuthor = (data: User) => {
     dispatch(ActivitiesSlice.actions.setAuthor(data));
   };
 

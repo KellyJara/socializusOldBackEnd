@@ -20,9 +20,9 @@ import { RootState } from '../../../../redux/Store';
 import LanguageSlice from '../../../../redux/Features/Language/LanguagesSlice';
 import { nanoid } from '@reduxjs/toolkit';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 
 import StylesAndroid from "./Styles/Android";
@@ -149,14 +149,14 @@ const EditProfileStep1Screen = ({ onNextStep }: EditProfileStep1ScreenProps) => 
     } else if (user) {
       // If no stored data, use user's data from context
       const initialFormData = {
-        profileImage: user.profileImage || '',
+        profileImage: user.profile.mainProfileImageUrl || '',
         //profilePictureGallery: user.profilePictureGallery || [],
-        accountType: user.accountType || '',
-        firstName: user.firstName || '',
-        userName: user.userName || '',
-        city: user.city || '',
-        nativeLanguage: user.nativeLanguage || '',
-        appDisplayLanguages: user.appDisplayLanguages || user.nativeLanguage || '',
+        accountType: user.profile.accountType || '',
+        firstName: user.profile.firstName || '',
+        userName: user.basicInfo.pseudo || '',
+        city: user.profile.city || '',
+        nativeLanguage: user.preferences.nativeLanguage || '',
+        appDisplayLanguages: user.preferences.appDisplayLanguages || user.preferences.nativeLanguage || '',
       };
       // Set initial form data
       setFormData(initialFormData);
@@ -426,7 +426,7 @@ const EditProfileStep1Screen = ({ onNextStep }: EditProfileStep1ScreenProps) => 
     try {
       // Update user information without profile image
       const updated = await updateUser(user._id, formData);
-      const submitData: Partial<IUser> = {
+      const submitData: Partial<User> = {
         ...formData,
         accountType: formData.accountType === "personal" || formData.accountType === "professional" ? formData.accountType : undefined,
         };
@@ -628,7 +628,7 @@ const EditProfileStep1Screen = ({ onNextStep }: EditProfileStep1ScreenProps) => 
           <Text style={styles.label}>{translations.JsonProfilePages.JsonEditProfileScreen.JsonStep1.JsonActivityAroundYourCity}</Text>
           <AddressAutoPicker 
             //onAddressSelect
-            selectedAddress={user?.city}
+            selectedAddress={user?.profile.city}
             setSelectedAddress={(text: string) => handleInputChange('city', text)}
             placeholder={translations.JsonProfilePages.JsonEditProfileScreen.JsonStep1.JsonActivityAroundYourCity}
           //addressType

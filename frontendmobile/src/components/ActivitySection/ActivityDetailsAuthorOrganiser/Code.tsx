@@ -67,8 +67,8 @@ import { RootState } from '../../../redux/Store';
 // Типы интерфейсов 🇷🇺
 // Tipi di interfaccia 🇮🇹
 // أنواع الواجهات 🇦🇪
-import IActivity from '../../../types/Activity/IActivity';
-import IUser from '../../../types/User/IUser';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles
 import StylesAndroid from "./Styles/Android";
@@ -110,7 +110,7 @@ interface CoOrganizer {
 
 const ActivityDetailsAuthorComponent: React.FC = () => {
   const { activityView, author}=useSelector((state: RootState)=>state.activities);
-  const { allUsers } = useSelector((state: RootState) => state.user);
+  const { users } = useSelector((state: RootState) => state.user);
   const [status, setStatus] = useState<string | null>();
   const [coOrganizers, setCoOrganizers] = useState<CoOrganizer[]>([]);
 
@@ -124,11 +124,11 @@ const { user } = useSelector((state: RootState) => state.user);
 const [appPoints, setAppPoints] = useState<number>(0);
 
  const fetchCoOrganizers = async (
-    activityView: IActivity,
-    allUsers: IUser[],
+    activityView: Activity,
+    users: User[],
     setCoOrganizers: React.Dispatch<React.SetStateAction<CoOrganizer[]>>
   ) => {
-    await CoOrganizerServices.getCoOrganizers(activityView, allUsers, setCoOrganizers);
+    await CoOrganizerServices.getCoOrganizers(activityView, users, setCoOrganizers);
   };
 // FR : Récupère les valeurs du profil à consulter.
 // GB : Retrieves the values of the profile to be viewed.
@@ -140,14 +140,14 @@ const [appPoints, setAppPoints] = useState<number>(0);
         setAppPoints(userAuthor?.appPoints ?? 0); 
         setStatus(userAuthor.status);
     
-        fetchCoOrganizers(activityView, allUsers, setCoOrganizers);
+        fetchCoOrganizers(activityView, users, setCoOrganizers);
       } catch (error) {
         console.error("Error in useFocusEffect:", error);
       }
     };
 
     fetchData();
-  }, [author._id, activityView, allUsers])
+  }, [author._id, activityView, users])
 );
 
 // FR : Calcule l'âge de chaque personne participant à une activité à partir de leur date de naissance.

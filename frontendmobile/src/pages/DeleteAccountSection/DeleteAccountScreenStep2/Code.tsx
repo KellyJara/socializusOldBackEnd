@@ -6,7 +6,7 @@ import React, { } from 'react';
 import { userServices } from '../../../services/user/UserServices';
 import { RootState } from '../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../redux/Features/Auth/AuthSlice';
 
 

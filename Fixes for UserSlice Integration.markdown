@@ -258,7 +258,7 @@ const ActivityDetailsNavigator = () => {
 
 const MyProfileParents = () => {
   // ...
-  const userOrganisedActivities = activities.filter((activity: IActivity) => activity.author === user?._id);
+  const userOrganisedActivities = activities.filter((activity: a) => activity.author === user?._id);
 
   const userAttendedActivities = activities.filter((activity: IActivity) => activity.attendees?.includes(user?._id));
 

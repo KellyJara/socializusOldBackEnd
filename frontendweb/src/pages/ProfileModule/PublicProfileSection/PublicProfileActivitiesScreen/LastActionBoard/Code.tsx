@@ -16,10 +16,10 @@ import StylesWeb from "../NextActivitiesBoard/Styles/Web";
 
 // 🇫🇷 Importation des types et des outils Redux
 // 🇬🇧 Import types and Redux tools
-import {User} from '../../../../../redux/featuresNew/Users/userTypes';
+import {User} from '../../../../../redux/Features/Users/userTypes';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
-import {Activity} from '../../../../../redux/featuresNew/Activity/activityTypes';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 
 // 🇫🇷 Définition des props du composant
 // 🇬🇧 Define the component props
@@ -176,7 +176,7 @@ const InterventionsDernieres = ({ users, userActivities }: InterventionsDerniere
             {/* 🇫🇷 Date de l'activité */}
             {/* 🇬🇧 Activity date */}
             <Text style={{ ...styles.column, width: 100 }}>
-              {convertFormatDate(activity.date)}
+              {convertFormatDate(activity.schedule.date)}
             </Text>
 
             {/* 🇫🇷 Titre de l'activité (tronqué à 17 caractères) */}

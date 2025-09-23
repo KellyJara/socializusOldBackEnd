@@ -200,7 +200,7 @@ export const addGetExtraReducers = (builder: ActionReducerMapBuilder<UserState>)
     })
     .addCase(getUserById.fulfilled, (state, action) => {
       state.loading = false;
-      state.user = action.payload.data || null;
+      state.user = action.payload.data || {} as User;
       state.error = null;
       state.errorAction = null;
     })

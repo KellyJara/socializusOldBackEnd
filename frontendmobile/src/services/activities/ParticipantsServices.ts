@@ -1,34 +1,37 @@
-import IActivity from "../../types/Activity/IActivity";
-import IUser from "../../types/User/IUser";
+import {Activity} from "../../redux/Features/Activity/activityTypes";
+import {User} from "../../redux/Features/Users/userTypes";
 import { userServices } from "../user/UserServices";
 import { ActivityServices } from "./ActivityServices";
 
 // Updated Service Functions
-const getParticipants = (activity: IActivity, allUsers: IUser[]): IUser[] => {
-  const participantsIds = activity.attendees;
+const getParticipants = (activity: Activity, users: User[]): User[] => {
+  const participantsIds = activity.social.attendees;
   if (participantsIds?.length === 0) {
     return [];
   } else {
-    return allUsers.filter((user) => participantsIds?.includes(user._id));
+    return users.filter((user) => participantsIds?.includes(user._id));
   }
 };
 
-const getParticipantById = (allUsers: IUser[], id: string): IUser | undefined => {
+const getParticipantById = (allUsers: User[], id: string): User | undefined => {
   return allUsers.find((user) => user._id === id);
 };
-const isUserParticipate = (activity: IActivity | null | undefined, userId: string): boolean => {
-  return Array.isArray(activity?.attendees) && activity.attendees?.includes(userId);
+const isUserParticipate = (activity: Activity | null | undefined, userId: string): boolean => {
+  return Array.isArray(activity?.social.attendees) && activity.social.attendees?.includes(userId);
 };
 
 const joinWaitingList = async (
-  activity: IActivity,
+  activity: Activity,
   userId: string,
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
   setModalWaitingListVisible: (_visible: boolean) => void
 ): Promise<void> => {
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: [...activity?.waitingList ?? [], userId] });
-    setActivityView({ ...activity, waitingList: [...activity?.waitingList ?? [], userId] });
+    await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: [...activity?.social.waitingList ?? [], userId] });
+    setActivityView({ ...activity, 
+      social: {
+      ...activity.social,
+      waitingList: [...activity?.social.waitingList ?? [], userId] },});
     setModalWaitingListVisible(false);
   } catch (error) {
     console.log('Error joining waiting list', error);
@@ -36,32 +39,38 @@ const joinWaitingList = async (
 };
 
 const leaveWaitingList = async (
-  activity: IActivity,
+  activity: Activity,
   userId: string,
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
   setModalWaitingListVisible: (_visible: boolean) => void,
   isAuthor?: boolean,
 ): Promise<void> => {
 
   if(isAuthor){
-  const waitingListArray = activity?.waitingList?.filter((id) => id !== userId);
-  const currentUnapproved = activity?.unApprovedUsers || [];
+  const waitingListArray = activity?.social.waitingList?.filter((id) => id !== userId);
+  const currentUnapproved = activity?.social.unApprovedUsers || [];
   const unapprovedListArray = currentUnapproved.includes(userId)
     ? currentUnapproved
     : [...currentUnapproved, userId];
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: waitingListArray,unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, waitingList: waitingListArray,unApprovedUsers:unapprovedListArray });
+    setActivityView({ ...activity, 
+      social:{
+      ...activity.social,
+      waitingList: waitingListArray,unApprovedUsers:unapprovedListArray}, });
     setModalWaitingListVisible(false);
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
 
   } else {
-     const waitingListArray = activity?.waitingList?.filter((id) => id !== userId);
+     const waitingListArray = activity?.social.waitingList?.filter((id) => id !== userId);
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: waitingListArray});
-    setActivityView({ ...activity, waitingList: waitingListArray});
+    setActivityView({ ...activity, 
+     social:{
+      ...activity.social,
+      waitingList: waitingListArray},});
     setModalWaitingListVisible(false);
   } catch (error) {
     console.log('Error leaving waiting list', error);
@@ -73,18 +82,21 @@ const leaveWaitingList = async (
 };
 
 const leaveCoOrganisateurWaitingList = async (
-  activity: IActivity,
+  activity: Activity,
   userId: string,
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
   isAuthor?: boolean,
 ): Promise<void> => {
   if(isAuthor){
-    const coOrganisateurWaitingListArray = activity?.coOrganizerRequests?.filter((id) => id !== userId);
-  const currentUnapproved = activity?.unApprovedUsers || [];
-  if(activity.attendees?.includes(userId)){
+    const coOrganisateurWaitingListArray = activity?.social.coOrganizerRequests?.filter((id) => id !== userId);
+  const currentUnapproved = activity?.social.unApprovedUsers || [];
+  if(activity.social.attendees?.includes(userId)){
      try {
     await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
+    setActivityView({ ...activity, 
+     social:{
+      ...activity.social,
+      coOrganizerRequests: coOrganisateurWaitingListArray},});
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
@@ -95,7 +107,10 @@ const leaveCoOrganisateurWaitingList = async (
     : [...currentUnapproved, userId];
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray });
+    setActivityView({ ...activity, 
+     social:{
+      ...activity.social,  
+    coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray },});
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
@@ -103,11 +118,14 @@ const leaveCoOrganisateurWaitingList = async (
   }
  
 } else {
-     const coOrganisateurWaitingListArray = activity?.coOrganizerRequests?.filter((id) => id !== userId);
+     const coOrganisateurWaitingListArray = activity?.social.coOrganizerRequests?.filter((id) => id !== userId);
  
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray });
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
+    setActivityView({ ...activity, 
+     social:{
+      ...activity.social,
+      coOrganizerRequests: coOrganisateurWaitingListArray},});
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
@@ -117,12 +135,12 @@ const leaveCoOrganisateurWaitingList = async (
   }
  
 
-const isUserInWaitingList = (activity: IActivity, userId: string): boolean => {
-  return activity?.waitingList?.includes(userId) ?? false;
+const isUserInWaitingList = (activity: Activity, userId: string): boolean => {
+  return activity?.social.waitingList?.includes(userId) ?? false;
 };
 
-const getParticipantwaitingList = (activity: IActivity, allUsers: IUser[]): IUser[] => {
-  const participantsIds = activity.waitingList;
+const getParticipantwaitingList = (activity: Activity, allUsers: User[]): User[] => {
+  const participantsIds = activity.social.waitingList;
   if (participantsIds?.length === 0) {
     return [];
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
@@ -131,8 +149,8 @@ const getParticipantwaitingList = (activity: IActivity, allUsers: IUser[]): IUse
   }
 };
 
-const getCoOrganizers = (activity: IActivity, allUsers: IUser[]): IUser[] => {
-  const participantsIds = activity.coOrganizers;
+const getCoOrganizers = (activity: Activity, allUsers: User[]): User[] => {
+  const participantsIds = activity.social.coOrganizers;
   if (participantsIds?.length === 0) {
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
     return [];
@@ -141,8 +159,8 @@ const getCoOrganizers = (activity: IActivity, allUsers: IUser[]): IUser[] => {
   }
 };
 
-const getCoOrganizersWaitingList = (activity: IActivity, allUsers: IUser[]): IUser[] => {
-  const participantsIds = activity.coOrganizerRequests;
+const getCoOrganizersWaitingList = (activity: Activity, allUsers: User[]): User[] => {
+  const participantsIds = activity.social.coOrganizerRequests;
   if (participantsIds?.length === 0) {
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
     return [];
@@ -151,8 +169,8 @@ const getCoOrganizersWaitingList = (activity: IActivity, allUsers: IUser[]): IUs
   }
 };
 
-const getUnApprovedParticipants = (activity: IActivity, allUsers: IUser[]): IUser[] => {
-  const participantsIds = activity.unApprovedUsers;
+const getUnApprovedParticipants = (activity: Activity, allUsers: User[]): User[] => {
+  const participantsIds = activity.social.unApprovedUsers;
   if (participantsIds?.length === 0) {
     return [];
   } else {
@@ -162,19 +180,24 @@ const getUnApprovedParticipants = (activity: IActivity, allUsers: IUser[]): IUse
 // 🇫🇷 Cette fonction permet de mettre un utilisateur dans la liste des participants écartés.
 // 🇬🇧 This function adds a user to the list of excluded participants.
 const leaveAttendeesList = async (
-  activity: IActivity,
+  activity: Activity,
   userId: string,
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
   
 ): Promise<void> => {
-  const attendeesListArray = activity?.attendees?.filter((id) => id !== userId);
-   const currentUnapproved = activity?.unApprovedUsers || [];
+  const attendeesListArray = activity?.social.attendees?.filter((id) => id !== userId);
+   const currentUnapproved = activity?.social.unApprovedUsers || [];
   const unapprovedListArray = currentUnapproved.includes(userId)
     ? currentUnapproved
     : [...currentUnapproved, userId];
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, attendees: attendeesListArray, unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, attendees: attendeesListArray, unApprovedUsers: unapprovedListArray });
+    setActivityView({ ...activity, 
+    social: {
+      ...activity.social,
+      attendees: attendeesListArray, unApprovedUsers: unapprovedListArray 
+  },
+});
     
   } catch (error) {
     console.log('Error leaving attendees list', error);
@@ -185,16 +208,20 @@ const leaveAttendeesList = async (
 // 🇫🇷 Cette fonction permet de retirer un utilisateur de la liste des participants écartés.
 // 🇬🇧 This function removes a user from the list of excluded participants.
 const leaveUnapprovedList = async (
-  activity: IActivity,
+  activity: Activity,
   userId: string,
-  setActivityView: (_activity: IActivity) => void,
+  setActivityView: (_activity: Activity) => void,
   
 ): Promise<void> => {
-  const unapprovedListArray = activity?.unApprovedUsers?.filter((id) => id !== userId);
+  const unapprovedListArray = activity?.social.unApprovedUsers?.filter((id) => id !== userId);
   
   try {
     await ActivityServices.updateActivity(activity._id, { ...activity, unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity,  unApprovedUsers: unapprovedListArray });
+    setActivityView({ ...activity,  
+      social: {
+      ...activity.social,
+      unApprovedUsers: unapprovedListArray},
+     });
     
   } catch (error) {
     console.log('Error leaving unapproved list', error);
@@ -249,7 +276,7 @@ const leaveUnapprovedListAndBlock = async (
 const leaveUnapprovedListAndUnBlock = async (
   userId: string,
   participantId: string,
-  activityView?: IActivity
+  activityView?: Activity
 ): Promise<void> => {
   try {
     const user = await userServices.getUserById(userId);
@@ -265,7 +292,7 @@ const leaveUnapprovedListAndUnBlock = async (
 
      const activities = data.activities;
 
-    const filteredActivities = activities.filter((activity: IActivity)  => activity._id !== activityView?._id);
+    const filteredActivities = activities.filter((activity: Activity)  => activity._id !== activityView?._id);
 
     for (const activity of filteredActivities) {
 

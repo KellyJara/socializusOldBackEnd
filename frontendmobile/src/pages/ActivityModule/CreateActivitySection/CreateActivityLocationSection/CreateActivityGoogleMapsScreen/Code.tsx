@@ -25,7 +25,7 @@ import { CoordsType, PostalCodeType, UrlType, LocationType } from '../../../../.
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import StylesAndroid from "../Styles/Android";
@@ -135,7 +135,7 @@ const CreateActivityGoogleMapsScreen = ({ onNextStep, onPrevStep, setHeaderTitle
     setConditionNeed(value ? metroStation.length > 0 : (myPositionRef.current || validateGoogleUrl(googleUrl)));
   };
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -151,7 +151,7 @@ const CreateActivityGoogleMapsScreen = ({ onNextStep, onPrevStep, setHeaderTitle
       location, googleUrl: myPositionRef.current? myPositionGoogleUrl.url : googleUrl.url, myPosition: myPositionRef.current,
       metroStation: switchMetroBtn ? metroStation : '', infoLine: '',
       isShadowBanned: currentActivity.isShadowBanned ?? false, disabledLike: currentActivity.disabledLike ?? false,
-    } as IActivity);
+    } as Activity);
 
     setCurrentActivitySwitch({ ...currentActivitySwitch,
       butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,

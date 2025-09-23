@@ -14,7 +14,7 @@ import { useNavigation, NavigationProp, ParamListBase } from '@react-navigation/
 //Import Redux et Types
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 //Import services
 import { userServices } from '../../../../services/user/UserServices'
@@ -39,7 +39,7 @@ const DEFAULT_OPTIONS = {
   minPoints: 2, // nombre minimum pour former un cluster
 };
 
-interface IUserMarker {
+interface UserMarker {
   type: 'Feature';
   geometry: {
     type: 'Point'; 
@@ -56,11 +56,11 @@ interface IUserMarker {
 }
 
 const MapsMobileUser = () => {
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const [locationGranted, setLocationGranted] = useState<boolean>(false); //useState qui permet de savoir si l'utilisateur à partager sa position avec l'application ou non
   const { translations } = useSelector((state: RootState) => state.language);
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
-  const [markers, setMarkers] = useState<IUserMarker[]>([]);
+  const [markers, setMarkers] = useState<UserMarker[]>([]);
   const mapRef = React.useRef<MapView>(null);
 
   const [region, setRegion] = useState<Region>({
@@ -96,15 +96,15 @@ const MapsMobileUser = () => {
 
   useEffect(() => {
     // On convertit les utilisateurs en format GeoJSON-like pour Clusterer
-    const userMarkers : IUserMarker[] = allUsers 
+    const userMarkers : UserMarker[] = users 
       .filter(u =>
         u._id !== user._id // on affiche pas l'utilisateur actuel (il est affiché séparement)
         && !u.blockList?.includes(user._id) // on affiche pas un utilisateur si l'utilisateur actuel s'est fait bloqué par lui
-        && u.location?.coordinates // Si il n'a pas de coordonnée (pour les anciens comptes, les nouveaux on toujours une coordonné lors de la création)
-        && (u.locationType === "approximate" || u.locationType === "exact") // comme les coordonnée (approximate par default)
+        && u.profile.location?.coordinates // Si il n'a pas de coordonnée (pour les anciens comptes, les nouveaux on toujours une coordonné lors de la création)
+        && (u.profile.locationType === "approximate" || u.profile.locationType === "exact") // comme les coordonnée (approximate par default)
       )
       .map(u => {
-        let [lng, lat] = u.location?.coordinates as number[];
+        let [lng, lat] = u.profile.location?.coordinates as number[];
         if(!user.friends?.includes(u._id)){ // ajuste la position avec un decalage si l'utilisateur n'est pas ami avec l'utilisateur actuel
           const { latOffset, lngOffset } = getOffsetFromId(u._id);
           lat += latOffset;
@@ -118,15 +118,15 @@ const MapsMobileUser = () => {
           },
           properties: {
             id: u._id,
-            image: u.profileImage,
-            userName: u.userName,
+            image: u.profile.mainProfileImageUrl,
+            userName: u.basicInfo.pseudo,
             cluster: false,
           },
         }
       }).filter(Boolean);
 
     setMarkers(userMarkers);
-  }, [allUsers]);
+  }, [users]);
 
   const requestLocationPermission = async (): Promise<boolean> => {
     if (Platform.OS === 'ios') {
@@ -158,8 +158,8 @@ const MapsMobileUser = () => {
           longitudeDelta: 0.0421,
         });
         // On actualise la position de l'utilisateur dans la bdd
-        if (user.locationType === 'exact') {
-          const updatedUser : IUser = {...user,
+        if (user.profile.locationType === 'exact') {
+          const updatedUser : User = {...user,
             location : {
               type : "exact", 
               coordinates : [latitude,longitude]
@@ -167,7 +167,7 @@ const MapsMobileUser = () => {
           }
           userServices.updateUser(user._id, updatedUser)
         }else{
-          const updatedUser : IUser = {...user, 
+          const updatedUser : User = {...user, 
             locationType : "approximate",
             location : {
               type : "approximate", 
@@ -192,9 +192,9 @@ const MapsMobileUser = () => {
   }, []);
 
   const UserMarker = () => { // Marker de l'utilisateur actuel
-    if (!user.location?.coordinates || user.location.coordinates.length < 2) return null;
+    if (!user.profile.location?.coordinates || user.profile.location.coordinates.length < 2) return null;
 
-    const [longitude, latitude] = user.location.coordinates;
+    const [longitude, latitude] = user.profile.location.coordinates;
     // On affiche un point bleu de là où on se situe sur la Maps 
     return (
       <Marker coordinate={{ latitude, longitude }} title={translations.JsonMapsScreen.JsonYouAreHere}>

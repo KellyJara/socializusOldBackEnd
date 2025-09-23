@@ -3,14 +3,14 @@ import {Text, Pressable} from 'react-native';
 import {Vectors} from '../../../constants/Vectors';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import IUser from '../../../types/User/IUser';
+import {User} from '../../../redux/Features/Users/userTypes';
 
 // Assume StylesWeb is imported or defined similarly to the original file
 import Styles from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileTopScreen/Styles/Android'; // You might need to adjust this path
 
 interface UserChatButtonProps {
   userId: string; // The ID of the user whose profile is being viewed
-  profileOwnerState: IUser; // The profile owner object (IUser or similar)
+  profileOwnerState: User; // The profile owner object (User or similar)
   friendsWithUser: () => boolean;
 }
 
@@ -31,10 +31,10 @@ const UserChatButton = ({
     const count = 0;
 
     if (!friendsWithUser()) {
-      if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+      if (user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'ambassadorUser') {
         return true;
       }
-      switch (user.rolePremium) {
+      switch (user.preferences.rolePremium) {
         case 'diamondStarUser':
           if (count < 4) return true;
           break;

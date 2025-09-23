@@ -8,7 +8,7 @@ import { User } from '../../../../types/Profile/MyProfile/MyProfileType';
 import ProfilActivitiesBanner from '../../../../components/BannerSection/ProfilActivitiesBanner/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 // Import Styles
 
 import StylesAndroid from "./Styles/Android";
@@ -24,7 +24,7 @@ interface ActivityIcon {
 interface MyProfileActivitiesScreenProps {
   profileOwner: User;
   allUsers: User[];
-  userActivities: IActivity[];
+  userActivities: Activity[];
 }
 
 const getStyles = () => {
@@ -43,12 +43,12 @@ const MyProfileActivitiesScreen = ({ profileOwner, allUsers, userActivities }:My
     const memoizedData = useMemo(() => {
         const now = new Date();
         const upcomingActivities = userActivities.filter((activity) => {
-            const timeElapsed = new Date(activity.date);
+            const timeElapsed = new Date(activity.schedule.date);
             return timeElapsed.getDate() > now.getDate()
         });
 
         const pastActivities = userActivities.filter((activity) => {
-            const timeElapsed = new Date(activity.date);
+            const timeElapsed = new Date(activity.schedule.date);
             return timeElapsed.getDate() <= now.getDate()
         });
 

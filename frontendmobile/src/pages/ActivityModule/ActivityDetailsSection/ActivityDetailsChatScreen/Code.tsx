@@ -13,7 +13,8 @@ import ActivityDetailsButtonsButtonComponent from '../../../../components/Button
 // Import Contexts
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity, { ILocation, ITime } from '../../../../types/Activity/IActivity';
+import { ILocation, ITime } from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes'
 
 // Import Styles
 import StylesAndroid from "./Styles/Android";
@@ -41,7 +42,7 @@ const ActivityDetailsChatScreen = () => {
     const cbLeave = () => {/*TODO*/}
     const cbInvite = () => {/*TODO*/}
     const id = '1';
-    const activity: IActivity = {
+    const activity: Activity = {
         isShadowBanned: false,
         disabledLike: false,
         isPassed: false,

@@ -1,6 +1,6 @@
 import Axios from "../Axios/AxiosService";
-import IUser from "../../types/User/IUser";
-//import IUserBasics from "../../types/User/IUserBasics";
+import {User} from "../../redux/Features/Users/userTypes";
+//import UserBasics from "../../types/User/UserBasics";
 // import * as axios from '../axios/index'
 
 
@@ -54,8 +54,8 @@ const getUserById = async (otherUserId: string) => {
 };
 
 
-const getUserByFilter = async (allUsers: IUser[], uId: string) => {
-    return allUsers.find(user => user._id === uId); // return user object
+const getUserByFilter = async (users: User[], uId: string) => {
+    return users.find(user => user._id === uId); // return user object
 };
 
 

@@ -54,7 +54,7 @@ const EditActivityHelpForOrganizersScreen = ({
     const [peopleChoiceLanguages, setPeopleChoiceLanguages] = useState<string[]>([]);
 
     const flagsDetails = countriesListSquareFlags.filter(flag => {
-        const languageSpokenFlag = user?.spokenLanguage?.includes(flag.bigram);
+        const languageSpokenFlag = user?.preferences.spokenLanguage?.includes(flag.bigram);
         return languageSpokenFlag;
     });
 

@@ -6,7 +6,7 @@ import { formatDate, ActivitiesWithDate } from '../../../../utils/Functions/func
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // import styles
 import StylesAndroid from "./Styles/Android";
@@ -34,7 +34,7 @@ const LikedScreen = ({
   const { translations } = useSelector((state: RootState) => state.language);
   const { user } = useSelector((state: RootState) => state.user);
 
-  const [likedActivities] = useState<IActivity[]>([]);
+  const [likedActivities] = useState<Activity[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const { setIsDisplayBannerVisible } = route.params;
   const scrollY = useRef(new Animated.Value(0)).current;
@@ -67,7 +67,7 @@ const LikedScreen = ({
       if (!currentUserId) return;
       setUserId(currentUserId);
 
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser");
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser");
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
@@ -90,9 +90,9 @@ const LikedScreen = ({
     });
 
     sortedGroupedActivities.forEach(([_date, activities]) => {
-      activities.sort((a: IActivity, b: IActivity) => {
-        const startTimeA = a.startTime.hour * 60 + a.startTime.minute;
-        const startTimeB = b.startTime.hour * 60 + b.startTime.minute;
+      activities.sort((a: Activity, b: Activity) => {
+        const startTimeA = a.schedule.startTime.hour * 60 + a.schedule.startTime.minute;
+        const startTimeB = b.schedule.startTime.hour * 60 + b.schedule.startTime.minute;
         return startTimeA - startTimeB;
       });
     });
@@ -115,7 +115,7 @@ const LikedScreen = ({
           Array.from(groupedActivities).map(([date, activities]) => (
             <View key={date}>
               <Text style={styles.DisplayDate}>{formatDate(date)}</Text>
-              {activities.map((activity: IActivity) => (
+              {activities.map((activity: Activity) => (
                 <MyActivityCard key={activity._id} activity={activity} userId={userId ?? ''} />
               ))}
           <View style={{ height: 1, backgroundColor: '#E0E0E0', marginTop: 20, marginBottom: 10 }} /> {/* ligne grise */}

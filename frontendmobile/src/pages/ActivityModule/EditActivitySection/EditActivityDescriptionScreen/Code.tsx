@@ -34,7 +34,7 @@ import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../
 import { nanoid } from '@reduxjs/toolkit';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 import { CropperImage, ImagePicked, ImageUrlProps } from '../../../../types/Others/FilesTypes';
-import IUser from '../../../../types/User/IUser';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import IActivity from '../../../../types/Activity/IActivity';
 import { CroppedImage } from '../../../../types/Activity/ImageTypes';
 
@@ -89,14 +89,14 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
   const [isSavingActivity, setIsSavingActivity] = useState(false);
 
   const fetchActivitiesData = async () => {
-    const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+    const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
     const activitiesData = await ActivityServices.getActivities(user._id,isAdmin);
     if (activitiesData) {
       dispatch(ActivitiesSlice.actions.setActivities(activitiesData.activities));
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({ id: nanoid(), value: activitiesData.userOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({ id: nanoid(), value: activitiesData.userCoOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setNetworkUsers(        
-        activitiesData.networkUsers.map((user: IUser) => ({ id: user._id, name: user.userName, ...user }))
+        activitiesData.networkUsers.map((user: User) => ({ id: user._id, name: user.basicInfo.pseudo, ...user }))
       ));
 
     }

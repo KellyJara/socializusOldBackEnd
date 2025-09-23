@@ -9,7 +9,7 @@ import {useNavigation, useFocusEffect} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {CompleteProfileScreen} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/Code';
 import {OnlyFriendsChatModal} from '../../../../components/ModalPopUpModule/AddFriendPopUpSection/CompleteProfileToChatScreen/OnlyFriendsCanChatModal';
-import {User} from '../../../../../../frontendmobile/src/redux/Features/Users/userTypes';
+import {User} from '../../../../redux/Features/Users/userTypes';
 import StyleMobile from '../PublicProfileResponsiveBottoms/Styles/StyleMobile';
 import StyleDesktop from './Styles/StyleDesktop';
 
@@ -27,7 +27,7 @@ import UserChatButton from '../../../../components/ButtonSection/UserChatButton/
 interface PublicProfileResponsiveBottomsProps {
   userId: string;
   status: boolean;
-  user: string | undefined;
+  user: string;
   initialProfileOwner: User;
 }
 

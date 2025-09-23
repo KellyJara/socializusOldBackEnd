@@ -27,7 +27,7 @@ import MyProfileResponsiveNavigator from './MyProfileResponsiveNavigator';
 type ProfileParentProps = {
   route?: {
     params: {
-      userId: string | undefined;
+      userId: string;
       status: string;
     };
   };

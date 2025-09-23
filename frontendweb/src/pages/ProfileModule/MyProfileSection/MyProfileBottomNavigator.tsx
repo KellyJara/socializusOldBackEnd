@@ -2,14 +2,14 @@
 //  serves as a bottom navigator for the user profile screen (FrameFigma071A)
 import React, { useState} from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
-import { User } from '../../../../../frontendmobile/src/redux/Features/Users/userTypes'
+import { User } from '../../../redux/Features/Users/userTypes'
 import MyProfileFavoriteScreen from './MyProfileFavoriteScreen/Code';
 import MyProfileInfoScreen from './MyProfileInfoScreen/Code';
 import MyProfileActivitiesScreen from './MyProfileActivitiesScreen/Code';
 import MyProfileNetworkScreen from './MyProfileNetworkScreen/Code';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import {Activity} from '../../../../../frontendmobile/src/redux/Features/Activity/activityTypes';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
   interface MyProfileBottomNavigatorProps {
     profileOwner: User;

@@ -27,8 +27,19 @@ const joinWaitingList = async (
   setModalWaitingListVisible: (_visible: boolean) => void
 ): Promise<void> => {
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: [...activity?.waitingList ?? [], userId] });
-    setActivityView({ ...activity, waitingList: [...activity?.social.waitingList ?? [], userId] });
+    await ActivityServices.updateActivity(activity._id, { 
+      social: {...activity.social, 
+        waitingList: [...activity.social.waitingList, userId],
+       
+  },
+});
+    setActivityView({ 
+      ...activity, 
+      social: {
+        ...activity.social,
+        waitingList: [...activity.social.waitingList, userId],
+   },
+   });
     setModalWaitingListVisible(false);
   } catch (error) {
     console.log('Error joining waiting list', error);
@@ -50,21 +61,46 @@ const leaveWaitingList = async (
     ? currentUnapproved
     : [...currentUnapproved, userId];
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: waitingListArray,unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, waitingList: waitingListArray,unApprovedUsers:unapprovedListArray });
+    await ActivityServices.updateActivity(activity._id, { 
+    social:{  
+    ...activity.social, 
+    waitingList: waitingListArray,
+    unApprovedUsers:unapprovedListArray 
+    },
+   });
+    setActivityView({ 
+      ...activity, 
+      social: {
+        ...activity.social,
+        waitingList: waitingListArray,unApprovedUsers:unapprovedListArray},
+       });
     setModalWaitingListVisible(false);
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
 
   } else {
-     const waitingListArray = activity?.social.waitingList?.filter((id) => id !== userId);
+  const waitingListArray = activity.social.waitingList.filter((id) => id !== userId);
+
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, waitingList: waitingListArray});
-    setActivityView({ ...activity, waitingList: waitingListArray});
+    await ActivityServices.updateActivity(activity._id, {
+      social: {
+        ...activity.social,
+        waitingList: waitingListArray,
+      },
+    });
+
+    setActivityView({
+      ...activity,
+      social: {
+        ...activity.social,
+        waitingList: waitingListArray,
+      },
+    });
+
     setModalWaitingListVisible(false);
   } catch (error) {
-    console.log('Error leaving waiting list', error);
+    console.log("Error leaving waiting list", error);
   }
 
 
@@ -83,8 +119,19 @@ const leaveCoOrganisateurWaitingList = async (
   const currentUnapproved = activity?.social.unApprovedUsers || [];
   if(activity.social.attendees?.includes(userId)){
      try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
+    await ActivityServices.updateActivity(activity._id, { 
+      social:{
+      ...activity.social, 
+      coOrganizerRequests: coOrganisateurWaitingListArray,
+     },
+    });
+    setActivityView({ 
+      ...activity, 
+      social: {
+       ... activity.social,
+      coOrganizerRequests: coOrganisateurWaitingListArray
+     },
+    });
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
@@ -94,8 +141,19 @@ const leaveCoOrganisateurWaitingList = async (
     ? currentUnapproved
     : [...currentUnapproved, userId];
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray });
+    await ActivityServices.updateActivity(activity._id, { 
+    social:{
+      ...activity.social, 
+      coOrganizerRequests: coOrganisateurWaitingListArray,
+      unApprovedUsers:unapprovedListArray,
+   },
+   });
+    setActivityView({ ...activity,
+    social:{
+      ...activity.social,
+     coOrganizerRequests: coOrganisateurWaitingListArray,unApprovedUsers:unapprovedListArray 
+  },
+});
   } catch (error) {
     console.log('Error leaving waiting list', error);
   }
@@ -105,12 +163,24 @@ const leaveCoOrganisateurWaitingList = async (
 } else {
      const coOrganisateurWaitingListArray = activity?.social.coOrganizerRequests?.filter((id) => id !== userId);
  
-  try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, coOrganizerRequests: coOrganisateurWaitingListArray });
-    setActivityView({ ...activity, coOrganizerRequests: coOrganisateurWaitingListArray});
-  } catch (error) {
-    console.log('Error leaving waiting list', error);
-  }
+ try {
+  await ActivityServices.updateActivity(activity._id, {
+    social: {
+      ...activity.social,
+      coOrganizerRequests: coOrganisateurWaitingListArray,
+    },
+  });
+
+  setActivityView({
+    ...activity,
+    social: {
+      ...activity.social,
+      coOrganizerRequests: coOrganisateurWaitingListArray,
+    },
+  });
+} catch (error) {
+  console.log("Error leaving waiting list", error);
+}
 
 }
 
@@ -173,12 +243,25 @@ const leaveAttendeesList = async (
     ? currentUnapproved
     : [...currentUnapproved, userId];
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, attendees: attendeesListArray, unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity, attendees: attendeesListArray, unApprovedUsers: unapprovedListArray });
-    
-  } catch (error) {
-    console.log('Error leaving attendees list', error);
-  }
+  await ActivityServices.updateActivity(activity._id, {
+    social: {
+      ...activity.social,
+      attendees: attendeesListArray,
+      unApprovedUsers: unapprovedListArray,
+    },
+  });
+
+  setActivityView({
+    ...activity,
+    social: {
+      ...activity.social,
+      attendees: attendeesListArray,
+      unApprovedUsers: unapprovedListArray,
+    },
+  });
+} catch (error) {
+  console.log("Error leaving attendees list", error);
+}
 };
 
 
@@ -188,16 +271,30 @@ const leaveUnapprovedList = async (
   activity: Activity,
   userId: string,
   setActivityView: (_activity: Activity) => void,
-  
 ): Promise<void> => {
-  const unapprovedListArray = activity?.social.unApprovedUsers?.filter((id) => id !== userId);
-  
+  const unapprovedListArray = activity?.social.unApprovedUsers?.filter(
+    (id) => id !== userId
+  );
+
   try {
-    await ActivityServices.updateActivity(activity._id, { ...activity, unApprovedUsers:unapprovedListArray });
-    setActivityView({ ...activity,  unApprovedUsers: unapprovedListArray });
-    
+    // Actualizamos solo la parte de social
+    await ActivityServices.updateActivity(activity._id, {
+      social: {
+        ...activity.social,
+        unApprovedUsers: unapprovedListArray,
+      },
+    });
+
+    // Refrescamos el estado local con la versión corregida
+    setActivityView({
+      ...activity,
+      social: {
+        ...activity.social,
+        unApprovedUsers: unapprovedListArray,
+      },
+    });
   } catch (error) {
-    console.log('Error leaving unapproved list', error);
+    console.log("Error leaving unapproved list", error);
   }
 };
 
@@ -234,8 +331,11 @@ const leaveUnapprovedListAndBlock = async (
               : [...currentUnapproved, participantId];
 
             await ActivityServices.updateActivity(activity._id, {
-              unApprovedUsers: updatedUnapprovedList,
-            });
+              social: {
+                ...activity.social,
+                 unApprovedUsers: updatedUnapprovedList,
+               },
+             });
       }
     }
   } catch (error) {
@@ -273,8 +373,10 @@ const leaveUnapprovedListAndUnBlock = async (
       const unapprovedListArray = activity?.social.unApprovedUsers?.filter((id: string) => id !== participantId);
       
       await ActivityServices.updateActivity(activity._id, {
-        ...activity,
+        social:{
+        ...activity.social,
         unApprovedUsers: unapprovedListArray,
+        },
       });
       }
       

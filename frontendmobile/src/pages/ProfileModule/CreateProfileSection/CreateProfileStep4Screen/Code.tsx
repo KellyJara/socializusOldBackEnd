@@ -29,9 +29,9 @@ import { nanoid } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
-import AuthSlice from '../../../../redux/Features/Auth/AuthSlice';
-import IUser from '../../../../types/User/IUser';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
+import AuthSlice from '../../../../redux/Features/Auth/authSlice';
+import {User} from '../../../../redux/Features/Users/userTypes';
 
 // Import Styles
 
@@ -60,13 +60,13 @@ const Step4Screen = () => {
   const [isImageSelected, setIsImageSelected] = useState<boolean>(false);
   const { user: _user } = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
-  const setUser = (user: IUser) => {
+  const setUser = (user: User) => {
     dispatch(UserSlice.actions.setUser({ id: nanoid(), value: user }));
   };
   type UserDataType = {
     _id : string;
     email : string;
-    user: IUser;
+    user: User;
     userId: string;
     profileImage: string;
     userName: string;
@@ -230,7 +230,7 @@ const Step4Screen = () => {
           email: responseData.user.email,
           userName: responseData.user.userName,
           profileImage: responseData.user.profileImage,
-          user: {} as IUser,
+          user: {} as User,
           userId: '',
           userToken: '',
           authToken: '',

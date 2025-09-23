@@ -13,7 +13,7 @@ import PhonePicker from '../../../../components/PickerSection/PhonePicker/Code';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
-import UserSlice from '../../../../redux/Features/User/UserSlice';
+import UserSlice from '../../../../redux/Features/Users/userSlice';
 import { nanoid } from '@reduxjs/toolkit';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
 import { countries as COUNTRY_CODES } from 'country-codes-flags-phone-codes';
@@ -135,14 +135,14 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
       const storedData = await AsyncStorage.getItem('profileData2');
 
       const initialFormData: FormData = {
-        lastName: user.lastName || '',
-        phone: user.phone || '',
-        dateOfBirth: user.dateOfBirth ? new Date(user.dateOfBirth).toISOString().split('T')[0] : '',
-        email: user.email || '',
-        useMyPhone: user.useMyPhone || false,
-        useMyLastName: user.useMyLastName || false,
-        useMyBirthday: user.useMyBirthday || false,
-        useMyAge: user.useMyAge || false,
+        lastName: user.profile.lastName || '',
+        phone: user.profile.phone || '',
+        dateOfBirth: user.profile.dateOfBirth ? new Date(user.profile.dateOfBirth).toISOString().split('T')[0] : '',
+        email: user.basicInfo.email || '',
+        useMyPhone: user.preferences.useMyPhone || false,
+        useMyLastName: user.preferences.useMyLastName || false,
+        useMyBirthday: user.preferences.useMyBirthday || false,
+        useMyAge: user.preferences.useMyAge || false,
       };
 
       if (storedData) {
@@ -162,9 +162,9 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
         setFormData(initialFormData);
         setFormDataBefore(initialFormData);
         setIsSelected({
-          phone: user.useMyPhone || false,
-          lastName: user.useMyLastName || false,
-          birthday: user.useMyBirthday || false,
+          phone: user.preferences.useMyPhone || false,
+          lastName: user.preferences.useMyLastName || false,
+          birthday: user.preferences.useMyBirthday || false,
           email: true,
           memberNumber: true,
         });
@@ -172,7 +172,7 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
     };
 
     // 🇫🇷 Charger le pays du numéro de téléphone s'il existe
-      const cleanedInput = (user.phone || '').replace(/\s+/g, '');
+      const cleanedInput = (user.profile.phone || '').replace(/\s+/g, '');
     
       // 🇫🇷 1. Vérifier si un indicatif de pays est détecté
       // 🇬🇧 1. Check if a country code is detected
@@ -514,7 +514,7 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
 
         <View style={styles.label}>
           <Text style={styles.labelText}>{translations.JsonProfilePages.JsonEditProfileScreen.JsonStep2.JsonYourMembershipIs}</Text>
-          <Text style={styles.memberId}> {splitMemberId(user?.memberId)} </Text>
+          <Text style={styles.memberId}> {splitMemberId(user?.basicInfo.memberId)} </Text>
         </View>
 
         <View style={styles.elementContainer}>

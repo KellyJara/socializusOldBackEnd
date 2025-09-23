@@ -81,7 +81,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: CustomTabBarPropsType)
 
 const TabNavigator = () => {
   // Utilisation du contexte User
-  const { user, allUsers: _allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users: _users } = useSelector((state: RootState) => state.user);
   const { translations } = useSelector((state: RootState) => state.language);
 
   const [showInteraction2, setShowInteraction2] = useState(false);

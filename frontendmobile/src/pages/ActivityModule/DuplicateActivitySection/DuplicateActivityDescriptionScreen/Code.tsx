@@ -30,12 +30,13 @@ import { ActivityCRUD, ActivityImage } from '../../../../services/activities/Act
 import { DuplicateActivityDescriptionScreenProps } from '../../../../types/Activity/DuplicateActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
+import { CurrentActivityDate, CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice'
 import { nanoid } from '@reduxjs/toolkit';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 import { CropperImage, ImagePicked, ImageUrlProps } from '../../../../types/Others/FilesTypes';
-import IUser from '../../../../types/User/IUser';
-import IActivity from '../../../../types/Activity/IActivity';
+import {User} from '../../../../redux/Features/Users/userTypes';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import { CroppedImage } from '../../../../types/Activity/ImageTypes';
 
 //Definir le type des props
@@ -47,9 +48,9 @@ const DuplicateActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderT
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
   const { translations } = useSelector((state: RootState) => state.language);
   const { user } = useSelector((state: RootState) => state.user);
-  const { currentActivity} = useSelector((state: RootState) => state.activities);
+  const { currentActivity} = useSelector((state: RootState) => state.activity);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -67,9 +68,9 @@ const DuplicateActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderT
   const [modalVisible, setModalVisible] = useState(false);
   const [cropperModalVisible, setCropperModalVisible] = useState(false);
   // const [activityImage, setActivityImage] = useState<string | ImageUrlProps>(currentActivity?.activityImage ? currentActivity.activityImage : ''); // Ajouté pour gérer l'image sélectionnée
-  const initialActivityImage: ActivityImage = currentActivity?.activityImage
-  ? typeof currentActivity.activityImage === 'string'
-    ? currentActivity.activityImage
+  const initialActivityImage: ActivityImage = currentActivity?.features.mainActivityImageUrl
+  ? typeof currentActivity.features.mainActivityImageUrl === 'string'
+    ? currentActivity.features.mainActivityImageUrl
     : {
         file: currentActivity.activityImage.file
           ? { uri: URL.createObjectURL(currentActivity.activityImage.file), mime: currentActivity.activityImage.file.type }
@@ -80,20 +81,20 @@ const DuplicateActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderT
 
 const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivityImage);
 console.log("--------------->",activityImage)
-  const [description, setDescription] = useState(currentActivity.description ?? '');
-  const [howToFind, setHowToFind] = useState(currentActivity.howToFind ?? '');
+  const [description, setDescription] = useState(currentActivity?.basicInfo.description ?? '');
+  const [howToFind, setHowToFind] = useState(currentActivity?.features.howToFind ?? '');
   // const {selectedActivityTitle, switchBtnUnlimitted = false} = currentActivity; //Avec la destructuration je recupère ces deux valeurs
   const [isSavingActivity, setIsSavingActivity] = useState(false);
 
   const fetchActivitiesData = async () => {
-    const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+    const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
     const activitiesData = await ActivityServices.getActivities(user._id,isAdmin);
     if (activitiesData) {
       dispatch(ActivitiesSlice.actions.setActivities(activitiesData.activities));
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({ id: nanoid(), value: activitiesData.userOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({ id: nanoid(), value: activitiesData.userCoOrganisedActivities }));
       dispatch(ActivitiesSlice.actions.setNetworkUsers(        
-        activitiesData.networkUsers.map((user: IUser) => ({ id: user._id, name: user.userName, ...user }))
+        activitiesData.networkUsers.map((user: User) => ({ id: user._id, name: user.basicInfo.pseudo, ...user }))
       ));
 
     }
@@ -131,10 +132,10 @@ console.log("--------------->",activityImage)
     if (image.imageUrl) {
       if (Platform.OS === 'web') {
         setActivityImage(image);
-        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as IActivity);
+        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as Activity);
       } else {
         setActivityImage(image);
-        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as IActivity);
+        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as Activity);
       }
       if (image.source == 'file') // image selectionnée depuis la bibliothèque de l'utilisateur
         setCropperModalVisible(true);
@@ -196,7 +197,7 @@ console.log("--------------->",activityImage)
       if (newActivity) {
         await fetchActivitiesData();
         //Vider le context
-        setCurrentActivity({} as IActivity);
+        setCurrentActivity({} as Activity);
         setCurrentActivityDate({
           date: '',
           endTime: '',
@@ -294,7 +295,7 @@ console.log("--------------->",activityImage)
     } else if (description.trim().length === 0) {
       setIsError(true);
       showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonDescriptionErrorMessage);
-    } else if (howToFind.trim().length === 0 && !currentActivity.infoLine) {
+    } else if (howToFind.trim().length === 0 && !currentActivity?.features.infoLine) {
       setIsError(true);
       showErrorInHeader(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonHowToFindMeErrorMessage);
     } else {
@@ -327,7 +328,7 @@ console.log("--------------->",activityImage)
     setCurrentActivity({
       ...currentActivity,
       description: text,
-    } as IActivity);
+    } as Activity);
   };
 
   //Fonction pour recuperer le text howToFind
@@ -340,7 +341,7 @@ console.log("--------------->",activityImage)
     setCurrentActivity({
       ...currentActivity,
       howToFind: text,
-    } as IActivity);
+    } as Activity);
   };
   return (
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>
@@ -385,7 +386,7 @@ console.log("--------------->",activityImage)
               setModalVisible={setModalVisible}
               // ouvrir crop image automatiquement pour image local library
               onImageSelected={handleActivityImagePicker}
-              selectedActivityTitle={currentActivity.activityTopicTitle || ""}
+              selectedActivityTitle={currentActivity?.features.activityTopicTitle || ""}
             />
             <View style={styles.inputContainer}>
               <TextInputCustomComponent

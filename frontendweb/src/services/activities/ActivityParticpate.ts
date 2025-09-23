@@ -3,8 +3,8 @@
 import { ParticipantsServices } from './ParticipantsServices'
 import { ActivityServices } from './ActivityServices'
 import { userServices } from '../user/UserServices'
-import {Activity} from '../../redux/featuresNew/Activity/activityTypes';
-import {User} from '../../redux/featuresNew/Users/userTypes';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
+import {User} from '../../redux/Features/Users/userTypes';
 
 const joinActivity = async (activity: Activity, user: User, navigation: { navigate: (_route: string)=> void }, setActivityView:(_activity: Activity) => void   ) => {
     const userId = user._id;
@@ -13,7 +13,11 @@ const joinActivity = async (activity: Activity, user: User, navigation: { naviga
     try {
         await ActivityServices.updateActivity(activity._id, activityJoin);
         await userServices.updateUser(user._id, userJoin);
-        setActivityView({ ...activity, attendees: [...activity?.social.attendees ?? [], user._id] });// mets à jour le contexte
+        setActivityView({ ...activity,
+          social: {
+            ...activity.social,
+          attendees: [...activity?.social.attendees ?? [], user._id],},
+         });// mets à jour le contexte
     } catch (error) {
         console.log('Error joining activity', error);
     }
