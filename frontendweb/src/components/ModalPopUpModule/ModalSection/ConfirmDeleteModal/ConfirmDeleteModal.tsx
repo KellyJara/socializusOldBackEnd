@@ -31,7 +31,7 @@ const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({ visible, onClos
             <Text style={styles.textMsg}>{translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonDeleteConfirmation}</Text>
           </View>
           <View style={styles.btnContainer}>
-            <Pressable style={styles.btnConfirm} onPress={onDelete}>
+            <Pressable style={styles.btnConfirm} onPress={onDelete} >
               <Text style={styles.textMsgConfirm}>{translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonConfirmButton}</Text>
             </Pressable>
             <Pressable style={styles.btnCancel} onPress={onClose}>

@@ -7,7 +7,7 @@ import MyButtonPress from '../../../ButtonSection/PressButton/Code';
 
 // import services
 import {ParticipantsServices} from '../../../../services/activities/ParticipantsServices';
-import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../../types/Activity/IActivity';
 
 //import context
 import {useSelector} from 'react-redux';
@@ -16,7 +16,7 @@ import {RootState} from '../../../../redux/Store';
 interface ActivityWaitingListModalProps {
   setModalVisible: (_visible: boolean) => void;
   action: () => void;
-  activity: Activity;
+  activity: IActivity;
   user: {_id: string};
   text?: string;
 }

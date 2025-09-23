@@ -1,10 +1,10 @@
 import React from 'react';
 import InputScreen from '../../../GeneralSection/InputScreen/Code';
-import {User} from '../../../../redux/Features/Users/userTypes'
+import IUser from '../../../../types/User/IUser';
 
 interface BirthdayInputScreenProps {
     icon?: React.ReactNode;
-    currentUser: User;
+    currentUser: IUser;
     onClose: () => void;
 }
 

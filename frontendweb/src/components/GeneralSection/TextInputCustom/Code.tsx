@@ -24,6 +24,7 @@ interface TextInputCustomProps {
   cb?: () => void | undefined;
   IconRight?: React.ComponentType<React.SVGProps<SVGSVGElement>>; 
   maxLength?: number;
+  isNewDesign?: boolean
 }
 
 const TextInputCustom= ({
@@ -39,7 +40,8 @@ const TextInputCustom= ({
   editable = true,
   IconRight,
   cb, 
-  maxLength
+  maxLength,
+  isNewDesign=false
 }:TextInputCustomProps) => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -57,15 +59,39 @@ const TextInputCustom= ({
 
 
   return (
-    <View style={styles.container}>
-      <View style={styles.inputContainer} >
+    <View style={isNewDesign ?{}:styles.container}>
+      <View style={isNewDesign ?{}:styles.inputContainer} >
          {Icon && (
         <View style={styles.iconLeft}>
             <Icon />
         </View>
       )}
          <TextInput
-         style={[isFocused ? styles.focusedInput :styles.Input,]}
+         style={[isFocused ?
+          isNewDesign ?
+            {
+              padding: 10,
+              backgroundColor: '#F0EEE9',
+              height: 350,
+              width: "100%",
+              marginVertical: 10,
+              borderRadius: 10
+            }
+          : 
+            styles.focusedInput 
+            :
+          isNewDesign ?
+            {
+              padding: 10,
+              backgroundColor: '#F0EEE9',
+              marginVertical: 10,
+              height:350,
+              width: "100%",
+              borderRadius: 10
+            }
+          :
+            styles.Input
+          ]}
             multiline={multiline} // ✅ Placeholder sur plusieurs lignes, texte sur une seule ligne
             numberOfLines={numberOfLines} // ✅ 2 lignes pour placeholder, 1 ligne pour texte
             placeholder={placeholderText}

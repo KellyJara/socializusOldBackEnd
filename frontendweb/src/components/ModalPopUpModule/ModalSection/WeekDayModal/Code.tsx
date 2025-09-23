@@ -7,7 +7,6 @@ interface WeekDayModalProps {
     acceptAct: () => void;
     refuseAct: () => void;
     selectedWeekDay: string;
-
 }
 
 // Import Styles

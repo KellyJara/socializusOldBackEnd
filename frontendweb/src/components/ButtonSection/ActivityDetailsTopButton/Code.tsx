@@ -9,7 +9,7 @@ import {View} from 'react-native';
 import {authorServices} from '../../../services/activities/auhorServices';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../types/Activity/IActivity';
 
 // 🇫🇷 Importation des styles
 // 🇬🇧 Import of styles
@@ -21,7 +21,7 @@ interface Props {
   cbLeave: () => void;
   cbInvite: () => void;
   id: string;
-  act: Activity;
+  act: IActivity;
   disabled?: boolean;
   cbDeleteParticipate?: () => void;
   style?: object;

@@ -20,12 +20,12 @@ import {ActivityCRUD, ActivityImage} from '../../../../services/activities/Activ
 import {EditActivityDescriptionScreenProps} from '../../../../types/Activity/EditActivityTypes';
 import {useDispatch, useSelector} from 'react-redux';
 import store, {RootState} from '../../../../redux/Store';
-import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activity/activitySlice';
+import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activities/AtivitiesSlice';
 import {nanoid} from '@reduxjs/toolkit';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 import {CropperImage, ImagePicked, ImageUrlProps} from '../../../../types/Others/FilesTypes';
-import {User} from '../../../../redux/Features/Users/userTypes';
-import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import IUser from '../../../../types/User/IUser';
+import IActivity from '../../../../types/Activity/IActivity';
 import {CroppedImage} from 'src/types/Activity/ImageTypes';
 
 //Definir le type des props
@@ -38,7 +38,7 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
   console.log('editAll', editAll);
 
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -78,14 +78,14 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
   const [isSavingActivity, setIsSavingActivity] = useState(false);
 
   const fetchActivitiesData = async () => {
-    const isAdmin = user?.basicInfo.roleApp === 'admin' || user?.basicInfo.roleApp === 'moderatorUser';
-    const activitiesData = await ActivityServices.getActivities(user?._id, isAdmin);
+    const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
+    const activitiesData = await ActivityServices.getActivities(user._id, isAdmin);
     if (activitiesData) {
       dispatch(ActivitiesSlice.actions.setActivities(activitiesData.activities));
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({id: nanoid(), value: activitiesData.userOrganisedActivities}));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({id: nanoid(), value: activitiesData.userCoOrganisedActivities}));
       dispatch(
-        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: User) => ({id: user._id, name: user.basicInfo.pseudo, ...user}))),
+        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: IUser) => ({id: user._id, name: user.userName, ...user}))),
       );
     }
     // dispatch(ActivitiesSlice.actions.setStateValue({ id: nanoid(), value: { activities: activitiesData.activities } }));
@@ -122,10 +122,10 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
     if (image.imageUrl) {
       if (Platform.OS === 'web') {
         setActivityImage(image);
-        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as Activity);
+        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as IActivity);
       } else {
         setActivityImage(image);
-        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as Activity);
+        setCurrentActivity({...currentActivity, activityImage: image.imageUrl} as IActivity);
       }
       if (image.source == 'file')
         // image selectionnée depuis la bibliothèque de l'utilisateur
@@ -143,7 +143,7 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
       if (newActivity) {
         await fetchActivitiesData();
         //Vider le context
-        setCurrentActivity({} as Activity);
+        setCurrentActivity({} as IActivity);
         setCurrentActivityDate({
           date: '',
           endTime: '',
@@ -179,7 +179,10 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
           switchBtn3: false,
           switchBtn2: false,
           switchBtn1: false,
+          switchBtnOption: false,
           switchBtnUnlimitted: false,
+          ageRestriction: false,
+          manageParityIsSelected: false,
           id: '',
           _id: '',
           repeatEvent: false,
@@ -282,7 +285,7 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
     setCurrentActivity({
       ...currentActivity,
       description: text,
-    } as Activity);
+    } as IActivity);
   };
 
   //Fonction pour recuperer le text howToFind
@@ -295,7 +298,7 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
     setCurrentActivity({
       ...currentActivity,
       howToFind: text,
-    } as Activity);
+    } as IActivity);
   };
   return (
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>
