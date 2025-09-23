@@ -73,7 +73,9 @@ const clamp = (v:number, a:number, b:number) => Math.max(a, Math.min(v, b));
 
 const SliderComponent = ({min, max, sliderValue, setSliderValue, type = '', translations, callBack}: SliderComponentProps) => {
   const [trackWidth, setTrackWidth] = useState(0);
+  const [trackWidth2, setTrackWidth2] = useState(0);
   const [labelWidth, setLabelWidth] = useState(0);
+  const [labelWidth2, setLabelWidth2] = useState(0);
   const [dragging, setDragging] = useState(false);
 // valeur numérique courante (moyenne si range)
 
@@ -96,9 +98,15 @@ const computeX = (val: number) => {
   const onTrackLayout = (e: LayoutChangeEvent) => {
     setTrackWidth(e.nativeEvent.layout.width);
   };
+  const onTrackLayout2 = (e: LayoutChangeEvent) => {
+    setTrackWidth2(e.nativeEvent.layout.width);
+  };
 
   const onLabelLayout = (e: LayoutChangeEvent) => {
     setLabelWidth(e.nativeEvent.layout.width);
+  };
+  const onLabelLayout2 = (e: LayoutChangeEvent) => {
+    setLabelWidth2(e.nativeEvent.layout.width);
   };
 
   // valeur numérique “courante” (si range, on prend la moyenne des deux pour centrer)
@@ -139,10 +147,10 @@ const computeX = (val: number) => {
           onValueChange={(value: number) => {
             if (isNaN(value)) {
               setSliderValue(0);
-              callBack && callBack(0);
+              if (callBack) callBack(0);
             } else {
               setSliderValue(value);
-              callBack && callBack(Math.round(value));
+              if (callBack) callBack(Math.round(value));
             }
           }}
         />
@@ -158,46 +166,96 @@ const computeX = (val: number) => {
     );
   }
 
+  const PARITY_SIDE_GUTTER = 32;     // marge latérale spécifique au mode parity (icônes)
+  const PARITY_BADGE_MARGIN = 4;     // petite marge pour éviter que le badge touche les bords
+  // Spécifique au type "parity" : tient compte d'un gutter plus large pour les icônes
+  const computeX2 = (val: number) => {
+    if (!trackWidth2) return 0;
+
+    const v = clamp(val, min, max);
+    const progress = (v - min) / (max - min || 1);
+
+    // largeur utile en tenant compte des icônes/gutters
+    const usable = Math.max(trackWidth2 - 2 * PARITY_SIDE_GUTTER, 0);
+
+    // centre du pouce sur la piste
+    const thumbCenterX = PARITY_SIDE_GUTTER + progress * (usable - THUMB_VISUAL_SIZE) + THUMB_VISUAL_SIZE / 0.5;
+
+    // position brute du badge (centré sous/au-dessus du pouce)
+    const rawX = thumbCenterX - (labelWidth2 || 0) / 0.5;
+
+    // on s'assure que le badge reste entièrement visible
+    const minX = PARITY_BADGE_MARGIN;
+    const maxX = Math.max(trackWidth2 - (labelWidth2 || 0) - PARITY_BADGE_MARGIN, 0);
+    
+    if (val < 60 && val > 40) return (clamp(rawX, minX, maxX)) - 250;
+    if (val >= 70 && val < 80) return (clamp(rawX, minX, maxX)) - 235;
+    if (val >= 80 && val <= 99) return (clamp(rawX, minX, maxX)) - 227;
+    if (val === 100) return (clamp(rawX, minX, maxX)) - 210;
+    if (val < 70 && val >= 60) return (clamp(rawX, minX, maxX)) - 240;
+    if (val <= 40 && val > 30) return (clamp(rawX, minX, maxX)) - 260;
+    if (val <= 30 && val > 11) return (clamp(rawX, minX, maxX)) - 270;
+    if (val === 10 || val === 11) return (clamp(rawX, minX, maxX)) - 280;
+    if (val <= 9) return (clamp(rawX, minX, maxX)) - 300;
+    return (clamp(rawX, minX, maxX));
+    //return clamp(val, min, max);
+  };
+
+
   if (type === 'parity') {
     return (
       <View style={styles.containerForParity}>
-        <View style={{ width: '100%' }} onLayout={onTrackLayout}>
-        <Slider
-          style={{...styles.slider, marginTop: dragging ? 40 : 17}}
-          minimumValue={min}
-          maximumValue={max}
-          value={typeof sliderValue !== "number" ? 0 : sliderValue}
-          onSlidingStart={() => setDragging(true)}
-          onSlidingComplete={() => setDragging(false)}
-          onValueChange={(value: number) => setSliderValue(value)}
-          thumbTintColor="#A5CCF2"
-          minimumTrackTintColor="#A5CCF2"
-          maximumTrackTintColor="#FF4181"
-        />
-        </View>
-
-        <View style={styles.valueContainer}>
-          <Text style={styles.label}>{min}%</Text>
-          <Text style={styles.label}>{max}%</Text>
-        </View>
 
         <View style={styles.VectorsContainerTop}>
           <Vectors.ProfilesMaleSign />
           <Vectors.ProfilesFemaleSign />
         </View>
-
         {/* Badge */}
-        <View
-          onLayout={onLabelLayout}
-          style={[
-            styles.sliderValueFollowerTop,
-            { transform: [{ translateX: computeX(Number(currentValue) || 0) }] }
-          ]}
-        >
-          <Text style={styles.sliderValue}>
-            {typeof currentValue !== "number" ? "" : Math.round(currentValue)}%
-          </Text>
+        {(Number(currentValue) !== 0 && Number(currentValue) !== 100) ? (
+          <View
+            onLayout={onLabelLayout2}
+            style={[
+              styles.sliderValueFollowerTop,
+              { transform: [{ translateX: computeX2(Number(currentValue) || 0) }] }
+            ]}
+          >
+            <Text style={{ ...styles.sliderValue, transform: [{ translateY: dragging ? -17 : 5 }] }}>
+              {Number.isFinite(Number(currentValue)) ? Math.round(Number(currentValue)) : ""}
+              %
+            </Text>
+          </View>
+        ) : (
+          <View />
+        )}
+
+        <View style={{ width: '100%' }} onLayout={onTrackLayout2}>
+          <Slider
+            style={{...styles.slider, marginTop: dragging ? 40 : 17}}
+            minimumValue={min}
+            maximumValue={max}
+            value={typeof sliderValue !== "number" ? 0 : sliderValue}
+            onSlidingStart={() => setDragging(true)}
+            onSlidingComplete={() => setDragging(false)}
+            onValueChange={(value: number) => {
+              if (isNaN(value)) {
+                setSliderValue(0);
+                if (callBack) callBack(0);
+              } else {
+                setSliderValue(value);
+                if (callBack) callBack(Math.round(value));
+              }
+            }}
+            thumbTintColor="#A5CCF2"
+            minimumTrackTintColor="#A5CCF2"
+            maximumTrackTintColor="#FF4181"
+          />
         </View>
+
+        <View style={styles.valueContainer}>
+          <Text style={{...styles.label, fontWeight: currentValue === 0 ? 'bold' : 'normal'}}>{min}%</Text>
+          <Text style={{...styles.label, fontWeight: currentValue === 100 ? 'bold' : 'normal'}}>{max}%</Text>
+        </View>
+
       </View>
     );
   }
@@ -205,9 +263,22 @@ const computeX = (val: number) => {
   // Cas range (miblanchard)
   return (
     <View style={styles.container}>
+      
+      {/* Badge centré sur la moyenne du range */}
+      <View
+        onLayout={onLabelLayout}
+        style={[styles.sliderValueFollowerAge]}
+      >
+        <Text style={styles.sliderValue}>
+          {Array.isArray(sliderValue)
+            ? `${Math.round(sliderValue[0])}–${Math.round(sliderValue[sliderValue.length - 1])}`
+            : Math.round(Number(currentValue))}
+        </Text>
+      </View>
+
       <View style={{ width: '100%' }} onLayout={onTrackLayout}>
         <SliderRange
-          containerStyle={{...styles.slider, marginTop: dragging ? 40 : 17}}
+          containerStyle={styles.slider}
           maximumTrackTintColor="#d3d3d3"
           maximumValue={max}
           minimumTrackTintColor="#1fb28a"
@@ -215,7 +286,10 @@ const computeX = (val: number) => {
           value={sliderValue}
           onSlidingStart={() => setDragging(true)}
           onSlidingComplete={() => setDragging(false)}
-          onValueChange={(value) => setSliderValue(value)}
+          onValueChange={(value) => {
+            const roundedValue = [Math.round(value[0]), Math.round(value[1])];
+            setSliderValue(roundedValue);
+          }}
           thumbTintColor="#1a9274"
         />
       </View>
@@ -227,20 +301,7 @@ const computeX = (val: number) => {
         </Text>
       </View>
 
-      {/* Badge centré sur la moyenne du range */}
-      <View
-        onLayout={onLabelLayout}
-        style={[
-          styles.sliderValueFollowerAge,
-          { transform: [{ translateX: computeX(Number(currentValue) || 0) }] }
-        ]}
-      >
-        <Text style={styles.sliderValue}>
-          {Array.isArray(sliderValue)
-            ? `${Math.round(sliderValue[0])}–${Math.round(sliderValue[sliderValue.length - 1])}`
-            : Math.round(Number(currentValue))}
-        </Text>
-      </View>
+
     </View>
   );
 };

@@ -16,6 +16,7 @@ import CreateActivityManageParticipationScreen from './CreateActivityManageParti
 import CreateActivityTopicDescriptionScreen from './CreateActivityTopicDescriptionScreen/Code';
 import CreateActivityTopicScreen from './CreateActivityTopicScreen/Code';
 import CreateActivityDescriptionScreen from './CreateActivityDescriptionScreen/Code';
+import CreateActivityVIPAmbassadorScreen from './CreateActivityVIPAmbassadorScreen/Code';
 //import CreateActivityHelpForOrganizersScreen from './CreateActivityHelpForOrganizersScreen/Code';
 import CreateActivityInviteMorePeopleScreen from './CreateActivityInviteMorePeopleScreen/Code';
 import CreateActivityPremiumFeaturesScreen from './CreateActivityPremiumFeaturesScreen/Code';
@@ -125,7 +126,10 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
       switchBtn3: false,
       switchBtn2: false,
       switchBtn1: false,
+      switchBtnOption: false,
       switchBtnUnlimitted: false,
+      ageRestriction: false,  
+      manageParityIsSelected: false,
       id: '',
       _id: '',
       repeatEvent: false,
@@ -138,7 +142,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   const defaultTitle = 'Create Activity';
 
   const onNextStep = async (sliderValue?: number, selectedQuestion?: string) => {
-    switch (step) {
+  /*  switch (step) {
       case 1:
         setStep2(1);
         break;
@@ -172,7 +176,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         break;
       default:
         setStep2(1);
-    }
+    }*/
     if (sliderValue) setSliderValue(sliderValue);
     if (step === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
@@ -185,7 +189,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const onPrevStep = () => {
-    switch (step) {
+   /* switch (step) {
       case 1:
         setStep2(1);
         break;
@@ -214,7 +218,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         break;
       default:
         setStep2(1);
-    }
+    }*/
     if (step === 7 && user.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
@@ -234,7 +238,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
 
   };
   const onNextStep2 = async (sliderValue?: number, selectedQuestion?: string) => {
-    switch (step2) {
+   /* switch (step2) {
       case 1:
         setStep(1);
         setStep(prev => prev + 2 );
@@ -253,20 +257,20 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         break;
       default:
         setStep(1);
-    }
+    }*/
     if (sliderValue) setSliderValue(sliderValue);
     if (step2 === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
       setQuestionType(selectedQuestion === 'Classic' || selectedQuestion === 'Parcours' ? 'Classic' : 'withStep');
     }
-    if (step2 < 4) {
+    if (step2 < 5) {
       setStep2(prevStep => prevStep + 1);
     }
 
   };
 
     const onPrevStep2 = () => {
-    switch(step2) {
+   /* switch(step2) {
       case 1:
         setStep(1);
         break;
@@ -290,7 +294,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         break;
       default:
         setStep(1);
-    }
+    }*/
     if (step2 === 7 && user.roleApp === 'basicUser') {
       setStep2(2);
     } else {
@@ -404,7 +408,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
         return null;
     }
   };
-
+  const [isChoix, setIsChoix] = useState(false);
   const renderStep2 = () => {
     switch (step2) {
       case 1:
@@ -416,6 +420,12 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
             <CreateActivityManageInviteScreen onNextStep={onNextStep2} onPrevStep={onPrevStep2} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople} setUseInviteMorePeople={setUseInviteMorePeople}/>
         );
       case 3:
+        if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+          return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} rolePremium={user.rolePremium ?? null} setIsChoix={setIsChoix}/>);
+        } else {
+          return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} rolePremium={'diamondStarUser'} setIsChoix={setIsChoix}/>);
+        }
+      case 4:
         return  (<CreateActivityTopicDescriptionScreen onPrevStep={onPrevStep2} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} navigateToCalendar={navigateToCalendar} />);
         default:
         return null;
@@ -431,7 +441,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
             <DrawerWeb />
           </View>
 
-          <View style={{...desktopStyles.rightContentContainer, flexGrow: (step2 === 2) ? (useInviteMorePeople ? 2.1:2.6):1.5 }}>
+          <View style={{...desktopStyles.rightContentContainer, flexGrow: (step2 === 2) ? (useInviteMorePeople ? 2.1:2.6): (step2 === 3 ? (isChoix ? 2.55 : 2.55) : 1.5) }}>
             <WhiteUpperTabBar />
 
             <View style={desktopStyles.desktopContainer}>

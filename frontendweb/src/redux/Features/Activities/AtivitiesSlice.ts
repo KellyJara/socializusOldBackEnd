@@ -45,7 +45,10 @@ export interface CurrentActivitySwitch {
   switchBtn3: boolean;
   switchBtn2: boolean;
   switchBtn1: boolean;
+  ageRestriction: boolean;
+  switchBtnOption: boolean;
   switchBtnUnlimitted: boolean;
+  manageParityIsSelected: boolean;
   price: boolean;
   repeatEvent: boolean;
   editAll?: boolean;

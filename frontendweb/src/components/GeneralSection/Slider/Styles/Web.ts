@@ -23,7 +23,7 @@ const styles: StylesType = StyleSheet.create<StylesType>({
   containerForParity: {
     flexDirection: 'column',
     alignItems: 'center',
-    marginTop: 30,
+    marginTop: 5,
     width: '100%',
   },
   label: { fontSize: 15 },
@@ -44,20 +44,15 @@ const styles: StylesType = StyleSheet.create<StylesType>({
     position: "absolute"
   },
   sliderValueFollowerTop: {
-    top: 0,
-    left: 0,
-    marginTop: -20,
+    position: "absolute",
   },
   sliderValueFollowerAge: {
-    top: 0,
-    left: 0,
-    marginTop: 10,
+    alignItems: 'center',
   },
 
   sliderValue: {
     fontSize: 16,
     fontWeight: 'bold',
-
   },
 });
 
