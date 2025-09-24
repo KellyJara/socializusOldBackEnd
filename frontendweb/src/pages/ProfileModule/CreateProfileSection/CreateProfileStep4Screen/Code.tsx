@@ -27,6 +27,7 @@ import { userServices } from '../../../../services/user/UserServices';
 import UserSlice from '../../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import {User} from '../../../../redux/Features/Users/userTypes';
+import {login} from '../../../../redux/Features/Auth/authSlice'
 // Import Styles
 import StylesWeb from './Styles/Web';
 

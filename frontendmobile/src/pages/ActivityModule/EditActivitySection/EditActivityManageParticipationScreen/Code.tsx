@@ -17,7 +17,7 @@ import { RootState } from '../../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
-import {Activity} from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import ProgressBar from '../../../../components/ProgressBarSection/Code';
 
 // Import Styles

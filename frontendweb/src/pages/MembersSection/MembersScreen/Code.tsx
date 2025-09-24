@@ -78,6 +78,11 @@ const MembersScreen: React.FC<MembersScreenProps> = ({searchValue, subFilter, ha
               profileImage: item.profile.mainProfileImageUrl || 'defaultProfileImage.jpg',
               appPoints: item.basicInfo.appPoints || 0,
               rolePremium: item.preferences.rolePremium,
+              _id: item._id,
+              status: item.basicInfo.status,
+              firstName: item.profile.firstName,
+              userName: item.basicInfo.pseudo,
+              city: item.profile.city,
             }}
           />
         )}

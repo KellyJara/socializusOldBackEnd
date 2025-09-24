@@ -9,19 +9,19 @@ import { RootState } from '../../../redux/Store';
 
 
 const UsersMapsScreen = () => {
-    const { user, allUsers } = useSelector((state: RootState) => state.user);
+    const { user, users } = useSelector((state: RootState) => state.user);
 
     // Déterminer le composant à utiliser en fonction de la plateforme
     const MapsComponent = MapsMobileUser;
 
     return (
         <>
-            {!allUsers || !user
+            {!users || !user
                 ? <ActivityIndicator size="large" color="#0000ff"/>
                 :
                 <ScrollView>
                     {/* Afficher la carte avec les utilisateurs */}
-                    <MapsComponent users={allUsers}/>
+                    <MapsComponent users={users}/>
                 </ScrollView>
             }
         </>

@@ -1,8 +1,8 @@
 import { User } from "../../types/Profile/MyProfile/MyProfileType";
 import Axios from "../Axios/AxiosService";
 
-const getAuthorByFilter = (Aid: string, allUsers: User[]) => {
-    return allUsers.find((user) => user._id === Aid.toString());
+const getAuthorByFilter = (Aid: string, users: User[]) => {
+    return users.find((user) => user._id === Aid.toString());
 }; // Returns the author of the activity as an object
 
 const getAuthor = async (Aid: string) => {

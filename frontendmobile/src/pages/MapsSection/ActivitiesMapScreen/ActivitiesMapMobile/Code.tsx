@@ -13,7 +13,7 @@ import { RootState } from '../../../../redux/Store';
 import { InterestedServices } from '../../../../services/activities/InterestedServices';
 import { authorServices } from '../../../../services/activities/auhorServices';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import {User} from '../../../../redux/Features/Users/userTypes';
 import { MapsComponentProps } from '../../../../types/Activity/MapsProps';
 import { hostname } from '../../../../../hostName/hostName';
@@ -113,7 +113,7 @@ const MapsMobileActivities = ({ users: _users }: MapsComponentProps) => {
     dispatch(ActivitiesSlice.actions.setActivityTopicTitle(data));
   };
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setActivityView(data));
   };
 
@@ -154,10 +154,10 @@ const MapsMobileActivities = ({ users: _users }: MapsComponentProps) => {
         headers: { Authorization: `Bearer ${userToken}` },
       });
       if (!response.ok) throw new Error('Failed to fetch activities');
-      const data: IActivity[] = await response.json();
+      const data: Activity[] = await response.json();
 
       const markers: IActivityMarker[] = data
-        .filter((act: IActivity) => {
+        .filter((act: Activity) => {
           const { date, location } = act;
 
           // Ignorer les activités passées

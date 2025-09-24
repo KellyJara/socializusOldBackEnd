@@ -31,12 +31,12 @@ import ActivityDetailsDescriptionComponent from '../../../../components/Activity
 import Vectors from '../../../../constants/Vectors';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
 import {userServices} from '../../../../services/user/UserServices';
 import {ParticipantsServices} from '../../../../services/activities/ParticipantsServices';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import StylesAndroid from './Styles/Android';
@@ -60,7 +60,7 @@ const ActivityDetailsOnlineScreen = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
 
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     setIsLoading(true);
     dispatch(
       ActivitiesSlice.actions.setActivityView({
@@ -70,10 +70,10 @@ const ActivityDetailsOnlineScreen = () => {
     setIsLoading(false);
   };
 
-  const joinActivity = async (activity: IActivity, userId: string) => {
+  const joinActivity = async (activity: Activity, userId: string) => {
     const activityJoin = {
       ...activity,
-      attendees: [...(activity?.attendees ?? []), userId],
+      attendees: [...(activity?.social.attendees ?? []), userId],
     };
     const userJoin = {
       ...user,
@@ -88,9 +88,9 @@ const ActivityDetailsOnlineScreen = () => {
       await userServices.updateUser(user._id, userJoin);
       setActivityView({
         ...activity,
-        attendees: [...(activity.attendees ?? []), user._id],
+        attendees: [...(activity.social.attendees ?? []), user._id],
       }); // mets à jour le contexte
-      if (activity.infoLine === '') {
+      if (activity.features.infoLine === '') {
         navigation.navigate('Address');
       } else {
         navigation.navigate('Online');
@@ -100,16 +100,16 @@ const ActivityDetailsOnlineScreen = () => {
     }
   };
 
-  const leaveActivity = async (activity: IActivity, userId: string) => {
+  const leaveActivity = async (activity: Activity, userId: string) => {
     const ActivityLeave = {
       ...activity,
-      attendees: activity?.attendees?.filter((id: string) => id !== userId),
+      attendees: activity?.social.attendees?.filter((id: string) => id !== userId),
     };
     const userLeave = {
       ...user,
       status: 'online',
-      activities: user.activities
-        ? user.activities.filter((id: string) => id !== activity._id)
+      activities: user.media.activities
+        ? user.media.activities.filter((id: string) => id !== activity._id)
         : [],
     };
     try {
@@ -122,7 +122,7 @@ const ActivityDetailsOnlineScreen = () => {
     }
   };
 
-  const handleParticipateAction = async (activity: IActivity) => {
+  const handleParticipateAction = async (activity: Activity) => {
     try {
       if (ParticipantsServices.isUserParticipate(activity, user._id)) {
         await leaveActivity(activity, user._id);
@@ -131,9 +131,9 @@ const ActivityDetailsOnlineScreen = () => {
         await joinActivity(activity, user._id);
         setActivityView({
           ...activity,
-          attendees: [...(activity?.attendees ?? []), user._id],
+          attendees: [...(activity?.social.attendees ?? []), user._id],
         }); // mets à jour le contexte
-        if (activity.infoLine === '') {
+        if (activity.features.infoLine === '') {
           navigation.navigate('Address');
         } else {
           navigation.navigate('Online');

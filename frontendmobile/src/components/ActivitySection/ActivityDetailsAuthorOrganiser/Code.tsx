@@ -109,7 +109,7 @@ interface CoOrganizer {
 }
 
 const ActivityDetailsAuthorComponent: React.FC = () => {
-  const { activityView, author}=useSelector((state: RootState)=>state.activities);
+  const { activityView, author}=useSelector((state: RootState)=>state.activity.activities);
   const { users } = useSelector((state: RootState) => state.user);
   const [status, setStatus] = useState<string | null>();
   const [coOrganizers, setCoOrganizers] = useState<CoOrganizer[]>([]);

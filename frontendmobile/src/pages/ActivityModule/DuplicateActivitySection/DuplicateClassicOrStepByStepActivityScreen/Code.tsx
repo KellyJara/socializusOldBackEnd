@@ -25,7 +25,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
 import { nanoid } from '@reduxjs/toolkit';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 
 
@@ -50,7 +50,7 @@ const DuplicateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle
   const { translations } = useSelector((state: RootState) => state.language);
   const { user } = useSelector((state: RootState) => state.user);
   const { currentActivity, currentActivityDate, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
 
   const fetchActivities = async () => {
     try {
@@ -60,12 +60,12 @@ const DuplicateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle
         return;
       }
 
-      const isAdmin = (user.roleApp === "adminUser" || user.roleApp === "moderatorUser") ;
+      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
       const activityData = await ActivityServices.getActivities(currentUserId, isAdmin);
       if (!activityData) return;
 
-      const upcoming = activityData.userAttendedActivities.filter((activity: IActivity) =>
-        new Date(activity.date) >= new Date()
+      const upcoming = activityData.userAttendedActivities.filter((activity: Activity) =>
+        new Date(activity.schedule.date) >= new Date()
       );
 
       setActivities(upcoming);
@@ -82,16 +82,16 @@ const DuplicateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle
     fetchActivities();
     if(currentActivity.date === ""){
       const {date, ...rest} = currentActivity
-      setCurrentActivity(rest as IActivity)
+      setCurrentActivity(rest as Activity)
     }
   }, []);
 
 
   // 🇫🇷 Récupération des activitées de l'utilisateur (qui ne sont pas passé) pour ensuite voir si il y'a des conflits avec la nouvelle activité
   const userActivities = activities.map(event => {
-    const date = new Date(event.date);
-    const startTime = event.startTime || { hour: null, minute: null };
-    const endTime = event.endTime || { hour: null, minute: null };
+    const date = new Date(event.schedule.date);
+    const startTime = event.schedule.startTime || { hour: null, minute: null };
+    const endTime = event.schedule.endTime || { hour: null, minute: null };
     // 🇫🇷 On ne récupére que les données dont on a besoin
     return {
         date: date,
@@ -102,7 +102,7 @@ const DuplicateClassicOrStepByStepActivityScreen = ({ onNextStep, setHeaderTitle
   }).filter(activity => activity.date >= new Date()).filter(activity => activity._id !== currentActivity._id); // le filtre qui permet d'exclure les activitées passé et l'activité qu'on est entrain de modifié
   const [endDateSuperiortoStartdate, setendDateSuperiortoStartdate] = useState<boolean>(false);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data, id: nanoid() }));
   };
   const setCurrentActivityDate = (data:CurrentActivityDate) => {
@@ -160,7 +160,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const handleQuestionPress = (option: string) => {
     setSelectedQuestion(option);
     setHeaderTitle(option);
-    setCurrentActivity({ ...currentActivity, createAtivityType: option } as IActivity);
+    setCurrentActivity({ ...currentActivity, createAtivityType: option } as Activity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement de l'option de la validation des participants
@@ -170,7 +170,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
     setCurrentActivity({
       ...currentActivity,
       attendeesValidation: !attendeesValidation,
-    } as IActivity);
+    } as Activity);
   };
 
   // 🇫🇷 Fonction pour gérer le changement du titre de l'activité
@@ -215,7 +215,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       ...currentActivity,
       date: nextDay.toISOString(),
       startTime: { hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() }, // 🇫🇷 Si switchBtn est activé, on met à jour startTime, sinon on garde la valeur de startTime // 🇬🇧 If switchBtn is activated, we update startTime, otherwise we keep the value of startTime
-    } as IActivity);
+    } as Activity);
   
     setStartTime({ hour: nextDay.getUTCHours(), minute: nextDay.getUTCMinutes() });
   
@@ -316,7 +316,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       setCurrentActivity({
         endTime : {},
         ...rest,
-      } as IActivity);
+      } as Activity);
     }
 
     setCurrentActivityDate({ ...currentActivityDate, switchBtn });
@@ -327,14 +327,14 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   // 🇬🇧 Function to manage the switch for localization
   const handleSwitchLocation = (state: boolean) => {
     const addressOnlyForAttendees = !state;
-    setCurrentActivity({ ...currentActivity, addressOnlyForAttendees } as IActivity);
+    setCurrentActivity({ ...currentActivity, addressOnlyForAttendees } as Activity);
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchBtn1: addressOnlyForAttendees });
   };
   // 🇫🇷 Fonction pour gérer le switch pour les invitations
   // 🇬🇧 Function to manage the switch for invitations
   const handleSwitchInvite = (state: boolean) => {
     const inviteCommunity = !state;
-    setCurrentActivity({ ...currentActivity, inviteCommunity } as IActivity);
+    setCurrentActivity({ ...currentActivity, inviteCommunity } as Activity);
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchBtn2: inviteCommunity });
   };
   
@@ -365,7 +365,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           ...currentActivity,
           endDate: newEndDate.toISOString(), 
           endTime: { hour: time.hour, minute: time.minute }, 
-        } as IActivity);
+        } as Activity);
     
         conditionNeedRef.current = true;
       }
@@ -471,7 +471,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
         attendees: [user._id],
         createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
         attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
-      } as IActivity);
+      } as Activity);
       setCurrentActivitySwitch({
         ...currentActivitySwitch,
         switchBtn: switchBtn,
@@ -525,7 +525,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
                   attendees: [user._id],
                   createAtivityType: currentActivity?.createActivityType ? currentActivity.createActivityType : 'Classic',
                   attendeesValidation: currentActivity.attendeesValidation ? currentActivity.attendeesValidation : false,
-                } as IActivity);
+                } as Activity);
                 setCurrentActivitySwitch({
                   ...currentActivitySwitch,
                   switchBtn: switchBtn,

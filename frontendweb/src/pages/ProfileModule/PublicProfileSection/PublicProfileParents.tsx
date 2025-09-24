@@ -31,7 +31,7 @@ type PublicProfileParentProps = {
 
 const PublicProfileParent = ({route}: PublicProfileParentProps) => {
   const {user} = useSelector((state: RootState) => state.user);
-  const {activities} = useSelector((state: RootState) => state.activities);
+  const {activities} = useSelector((state: RootState) => state.activity);
   const {isOpen, toggleDrawer} = useWebDrawer();
   const {width} = useWindowDimensions();
   const isMobile = width <= 480;

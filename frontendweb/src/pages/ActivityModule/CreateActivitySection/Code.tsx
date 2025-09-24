@@ -25,20 +25,13 @@ import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
 //import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 //import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
-=======
->>>>>>> Stashed changes
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
 import { StackNavigationProp } from '@react-navigation/stack';
 import {LoggedInStackParamList} from '../../../navigation/Navigator';
-<<<<<<< Updated upstream
-=======
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
->>>>>>> Stashed changes
 //import {CreateActivityStep1Provider} from '../../../contexts/CreateActivityStep1Context';
 import {desktopStyles} from './Styles/StyleDesktop';
 
@@ -309,7 +302,7 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
       default:
         setStep(1);
     }
-    if (step2 === 7 && user.roleApp === 'basicUser') {
+    if (step2 === 7 && user.basicInfo.roleApp === 'basicUser') {
       setStep2(2);
     } else {
       if (step2 === 1) setHeaderTitle(currentActivity.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType);

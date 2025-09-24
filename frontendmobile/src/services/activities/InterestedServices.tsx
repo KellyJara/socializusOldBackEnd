@@ -1,4 +1,4 @@
-import IActivity from "../../types/Activity/IActivity";
+import {Activity} from "../../redux/Features/Activity/activityTypes";
 //import { ActivityServices } from "./ActivityServices";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -10,12 +10,12 @@ interface UserAccountService {
 }*/
 
 // Get the array of interested user IDs from an activity
-const getInterestedArray = (activity: IActivity): string[] => {
-    return activity.interested || []; // Return an empty array if 'interested' is undefined
+const getInterestedArray = (activity: Activity): string[] => {
+    return activity.social.interested || []; // Return an empty array if 'interested' is undefined
 };
 
 // Add the user ID to the array of interested users for an activity
-const addUserIdToInterestedArray = async (activity: IActivity): Promise<string[] | void> => {
+const addUserIdToInterestedArray = async (activity: Activity): Promise<string[] | void> => {
     try {
         const userId = await AsyncStorage.getItem('userId');
         
@@ -24,15 +24,15 @@ const addUserIdToInterestedArray = async (activity: IActivity): Promise<string[]
             throw new Error('User ID or Activity ID is null');
         }
 
-        if (!activity.interested) {
-            activity.interested = []; // Ensure 'interested' is defined
+        if (!activity.social.interested) {
+            activity.social.interested = []; // Ensure 'interested' is defined
         }
-        if (activity.interested.includes(userId)) {
+        if (activity.social.interested.includes(userId)) {
             return; // User already in the interested list
         }
-        const updatedActivity: IActivity = {
+        const updatedActivity: Activity = {
             ...activity,
-            interested: [...activity.interested, userId]
+            interested: [...activity.social.interested, userId]
         };
         console.log('-------- Interrested Services -------');
         console.log('Updated Activity:', updatedActivity);

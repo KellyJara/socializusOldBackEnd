@@ -27,7 +27,7 @@ import {RootState} from '../../../redux/Store';
 import {useDispatch, useSelector} from 'react-redux';
 import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import {User} from '../../../redux/Features/Users/userTypes';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 // import styles
 import StylesAndroid from './Styles/Android';
@@ -46,7 +46,7 @@ const MyActivityCard = ({
   activity,
   userId,
 }: {
-  activity: IActivity;
+  activity: Activity;
   userId: string;
 }) => {
   const navigation: NavigationProp<ParamListBase> = useNavigation();
@@ -64,7 +64,7 @@ const MyActivityCard = ({
       }),
     );
   };
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(
       ActivitiesSlice.actions.setActivityView({
         ...data,
@@ -85,18 +85,18 @@ const MyActivityCard = ({
   };
 
   useEffect(() => {
-    getActAuthor(activity.author);
+    getActAuthor(activity.basicInfo.author);
     return () => {
       setAuthorDetails(null);
     };
-  }, [activity.author]);
+  }, [activity.basicInfo.author]);
 
   const userStatus = {
-    participant: activity?.attendees?.length
-      ? activity.attendees.includes(userId)
+    participant: activity?.social.attendees?.length
+      ? activity.social.attendees.includes(userId)
       : false,
-    inWaitingList: activity?.waitingList?.length
-      ? activity.waitingList.includes(userId)
+    inWaitingList: activity?.social.waitingList?.length
+      ? activity.social.waitingList.includes(userId)
       : false,
   };
 
@@ -106,7 +106,7 @@ const MyActivityCard = ({
     }
     const response = await ActivityServices.getActivity(activity._id);
     const act = response.data;
-    if (new Date(activity.date).getTime() > new Date().getTime()) setActivityView(activity);
+    if (new Date(activity.schedule.date).getTime() > new Date().getTime()) setActivityView(activity);
     else setActivityView({...act, isPassed: true, disabledLike: true});
     navigation.navigate('Activity', {activityId: activity._id});
   };
@@ -125,9 +125,9 @@ const MyActivityCard = ({
   };
 
   const getPins = () => {
-    return activity.infoLine ? (
+    return activity.features.infoLine ? (
       <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
-    ) : activity.metroStation ? (
+    ) : activity.location.metroStation ? (
       <Vectors.Metro style={styles.NotificationsVectors} />
     ) : (
       <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
@@ -138,7 +138,7 @@ const MyActivityCard = ({
     const postalCode: string = activity.location?.postalCode ?? '';
     let location = '';
 
-    if (activity.infoLine) {
+    if (activity.features.infoLine) {
       location = 'Online';
     } else if (postalCode.length > 0) {
       location = postalCode;
@@ -162,16 +162,16 @@ const MyActivityCard = ({
             <Text
               style={[
                 styles.circleText,
-                {fontSize: (activity?.price ?? 0) > 0 ? 10 : 4},
+                {fontSize: (activity?.restrictions.price ?? 0) > 0 ? 10 : 4},
               ]}>
-              {(activity?.price ?? 0) > 0 ? '$' : 'GRATUIT'}
+              {(activity?.restrictions.price ?? 0) > 0 ? '$' : 'GRATUIT'}
             </Text>
           </View>
         </View>
         <View style={styles.centerItemUp}>
           <View style={styles.activityTitleContainer}>
             <Text style={styles.activityTitle}>
-              ★ {formatString(activity.title)} ★
+              ★ {formatString(activity.basicInfo.title)} ★
             </Text>
           </View>
           <View style={styles.authorImageView}>
@@ -201,7 +201,7 @@ const MyActivityCard = ({
                   : userStatus.inWaitingList
                   ? translations.JsonActivityPages.JsonActivityScreen
                       .JsonActivityParticipantsScreen.JsonWaitingList
-                  : activitiesIcon[activity.topic]?.activityTitle ||
+                  : activitiesIcon[activity.features.topic]?.activityTitle ||
                     translations.JsonActivityPages.JsonActivityScreen
                       .JsonActivityParticipantsScreen.JsonTitleActivity}
               </Text>
@@ -215,13 +215,13 @@ const MyActivityCard = ({
                 />
               </View>
               <Text style={styles.textParticipants}>
-                {activity.attendeeLimit != null
-                  ? activity.attendeeLimit === 1000000
-                    ? activity.attendees?.length ?? 0
-                    : `${activity.attendees?.length ?? 0}/${
-                        activity.attendeeLimit
+                {activity.restrictions.attendeeLimit != null
+                  ? activity.restrictions.attendeeLimit === 1000000
+                    ? activity.social.attendees?.length ?? 0
+                    : `${activity.social.attendees?.length ?? 0}/${
+                        activity.restrictions.attendeeLimit
                       }`
-                  : activity.attendees?.length ?? 0}
+                  : activity.social.attendees?.length ?? 0}
                 {/* {activity.attendeeLimit === 1000000 ? activity.attendees.length : `${activity.attendees.length}/${activity.attendeeLimit}`} */}
               </Text>
             </View>
@@ -249,19 +249,19 @@ const MyActivityCard = ({
           </View>
           <View style={styles.timeContainer}>
             <Text style={styles.activityTime}>
-              {activity.startTime?.hour}:
-              {activity.startTime.minute > 9
-                ? activity.startTime?.minute
-                : `0${activity.startTime?.minute}`}
+              {activity.schedule.startTime?.hour}:
+              {activity.schedule.startTime.minute > 9
+                ? activity.schedule.startTime?.minute
+                : `0${activity.schedule.startTime?.minute}`}
             </Text>
-            {activity.endTime && (
+            {activity.schedule.endTime && (
               <>
                 <Text style={styles.activityTime}> - </Text>
                 <Text style={styles.activityTime}>
-                  {activity.endTime?.hour}:
-                  {activity.endTime.minute > 9
-                    ? activity.endTime?.minute
-                    : `0${activity.endTime?.minute}`}
+                  {activity.schedule.endTime?.hour}:
+                  {activity.schedule.endTime.minute > 9
+                    ? activity.schedule.endTime?.minute
+                    : `0${activity.schedule.endTime?.minute}`}
                 </Text>
               </>
             )}

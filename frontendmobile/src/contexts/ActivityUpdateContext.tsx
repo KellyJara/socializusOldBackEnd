@@ -1,9 +1,9 @@
 import React, { createContext, useState, useContext, ReactNode } from 'react';
-import IActivity from '../types/Activity/IActivity';
+import {Activity} from '../redux/Features/Activity/activityTypes';
 
 interface ActivityUpdateContextType {
-    newActivity: IActivity | undefined,
-    setNewActivity: (_activity: IActivity) => void,
+    newActivity: Activity | undefined,
+    setNewActivity: (_activity: Activity) => void,
 }
 
 const ActivityUpdateContext = createContext<ActivityUpdateContextType | undefined>(undefined)
@@ -13,9 +13,9 @@ interface ActivityUpdateProviderProps {
 }
 
 export const ActivityUpdateProvider: React.FC<ActivityUpdateProviderProps> = ({ children }) => {
-    const [newActivity, setActivity] = useState<IActivity>();
+    const [newActivity, setActivity] = useState<Activity>();
 
-    const setNewActivity = (activity: IActivity) => {
+    const setNewActivity = (activity: Activity) => {
         setActivity(activity)
     }
 

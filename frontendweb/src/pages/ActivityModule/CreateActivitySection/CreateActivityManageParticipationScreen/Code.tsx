@@ -76,28 +76,25 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   },[ticketing]);
 
   useEffect(() => {
-<<<<<<< Updated upstream
+
 =======
-<<<<<<< HEAD
+
     setCurrentActivity({
       ...currentActivity,
       attendeeLimit : 20,
     } as Activity);
   },[]);
 =======
->>>>>>> Stashed changes
-    const patch: Partial<IActivity> = {};
+
+    const patch: Partial<Activity> = {};
     if (currentActivity.attendeeLimit == null) patch.attendeeLimit = 20;
     if (currentActivity.friendsNumber == null) patch.friendsNumber = 0;
     if (Object.keys(patch).length) {
-      setCurrentActivity({ ...currentActivity, ...patch } as IActivity);
+      setCurrentActivity({ ...currentActivity, ...patch } as Activity);
     }
   }, []);
 
-<<<<<<< Updated upstream
-=======
->>>>>>> 6799fb6e1d5bb9ec6681fcbfd5640ac0025aca99
->>>>>>> Stashed changes
+
 
   //Fonction pour gerer l'état du switch price
   const handleSwitchPrice = (state: boolean) => {

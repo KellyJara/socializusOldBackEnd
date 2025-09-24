@@ -20,7 +20,7 @@ import { DuplicateActivityVipOrUserWithAStarScreenProps } from '../../../../type
 // Import Styles
 import StylesAndroid from "./Styles/Android";
 import StylesIos from "./Styles/Ios";
-//import IActivity from 'src/types/Activity/IActivity';
+//import Activity from 'src/types/Activity/Activity';
 // import ActivitiesSlice from 'src/redux/Features/Activities/AtivitiesSlice';
 import { Slider } from '@miblanchard/react-native-slider';
 //import BottomWhiteNav from 'src/components/NavBarSection/BottomNav/BottomWhiteNav/Code';  //A vérifier
@@ -41,7 +41,7 @@ const DuplicateActivityVipOrUserWithAStarScreen = ({onNextStep, onPrevStep, setH
     //const { translations } = useSelector((state: RootState) => state.language);
     //const { currentActivity } = useSelector((state: RootState) => state.activities);
     //const dispatch = useDispatch();
-    //const setCurrentActivity = (data: IActivity) => {
+    //const setCurrentActivity = (data: Activity) => {
     //   dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
     //};
 

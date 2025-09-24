@@ -9,12 +9,12 @@ import { RootState } from '../../../redux/Store';
 import {User} from '../../../redux/Features/Users/userTypes';
 
 interface FriendListScreenProps {
-  allUsers: User[];
+  users: User[];
 }
 
 // FR Interface pour les props du composant FriendListScreen
 // EN Interface for the props of the FriendListScreen component
-const FriendListScreen = ({allUsers} : FriendListScreenProps) => {
+const FriendListScreen = ({users} : FriendListScreenProps) => {
   const { translations } = useSelector((state: RootState) => state.language);
   const [users, setUsers] = useState<User[]>([]);
   const [userFriendsListIsEmpty, setUserFriendsListIsEmpty] = useState(false);
@@ -25,7 +25,7 @@ const FriendListScreen = ({allUsers} : FriendListScreenProps) => {
     const fetchUsers = async () => {
       try {
         const userFriends = user?.friends || [];
-        const userFriendsList = allUsers.filter((user: { _id: string }) => userFriends.includes(user._id));
+        const userFriendsList = users.filter((user: { _id: string }) => userFriends.includes(user._id));
         setUsers(userFriendsList);
         setUserFriendsListIsEmpty(userFriendsList.length === 0);
       } catch (error) {

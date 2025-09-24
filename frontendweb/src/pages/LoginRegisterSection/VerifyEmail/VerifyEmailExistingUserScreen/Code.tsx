@@ -17,6 +17,7 @@ import { userServices } from '../../../../services/user/UserServices';
 import {User} from '../../../../redux/Features/Users/userTypes';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import { syncUserWithChatService } from '../../../../services/ChatIntegrationService';
+import { nanoid } from '@reduxjs/toolkit';
 // Import Styles
 import StylesWeb from './Styles/Web';
 const getStyles = () => {

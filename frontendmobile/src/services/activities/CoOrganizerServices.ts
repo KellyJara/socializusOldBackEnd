@@ -15,7 +15,7 @@ type SetCoOrganizers = React.Dispatch<React.SetStateAction<CoOrganizer[]>>;
 
 const getCoOrganizers = async (
   activity: Activity,
-  allUsers: User[],
+  users: User[],
   setCoOrganizers: SetCoOrganizers
 ): Promise<void> => {
   const arrayCoOrganizers = activity.social.coOrganizers;
@@ -23,7 +23,7 @@ const getCoOrganizers = async (
   if (arrayCoOrganizers?.length === 0) {
     setCoOrganizers([]); // Set an empty array if there are no co-organizers
   } else {
-    const coOrganizers = allUsers
+    const coOrganizers = users
       .filter(user => arrayCoOrganizers?.includes(user._id))
       .map(user => ({
         _id: parseInt(user._id, 10),  // EN Convert string ID to number - FR Convertir l'ID de chaîne en nombre

@@ -47,7 +47,7 @@ const MyProfileActivitiesScreen = ({profileOwner, users, userActivities}: MyProf
       return timeElapsed.getDate() <= now.getDate();
     });
 
-    const userActivityVectors = activitiesIcon.filter((icon: ActivityIcon) => userActivities.some(activity => activity.topic === icon.id - 1));
+    const userActivityVectors = activitiesIcon.filter((icon: ActivityIcon) => userActivities.some(activity => activity.features.topic === icon.id - 1));
 
     const iconCounts = userActivities.reduce<Record<number, number>>((acc, activity) => {
       acc[activity.features.topic + 1] = (acc[activity.features.topic + 1] || 0) + 1;

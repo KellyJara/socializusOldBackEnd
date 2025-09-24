@@ -19,9 +19,9 @@ import CreateActivityAmbassadorFeaturesScreen from './CreateActivityAmbassadorFe
 import Vectors from '../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activity/activitySlice';
 //import { useError } from '../../../contexts/ErrorContext';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
 const CreateActivityScreen = () => {
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
@@ -38,7 +38,7 @@ const CreateActivityScreen = () => {
   const [headerTitle, setHeaderTitle] = useState(translations.JsonActivityPages.JsonActivityManagement.JsonTitleCreateActivity);
   //const [rolePremium, setRolePremium] = useState<string | null>(user.rolePremium ?? null);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
   };
 
@@ -59,7 +59,7 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   const resetSteps = () => {
     setStep(1);
     setQuestionType(null);
-    setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
+    setCurrentActivity({} as Activity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
       date: '',
       endTime: '',
@@ -136,9 +136,9 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
   };
 
   useEffect(() => {
-    setCurrentActivity({} as IActivity);
+    setCurrentActivity({} as Activity);
     return () => {
-      setCurrentActivity({} as IActivity);
+      setCurrentActivity({} as Activity);
     }
   }, [])
 

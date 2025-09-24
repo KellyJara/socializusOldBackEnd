@@ -19,6 +19,8 @@ import { nanoid } from '@reduxjs/toolkit';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import {User} from '../../../../redux/Features/Users/userTypes';
+import { updateUser } from '../../../../redux/Features/Auth/authSlice';
+
 
 // Import Styles
 import StylesWeb from "./Styles/Web";
@@ -45,7 +47,7 @@ const VerifyPhoneExistingUserScreen = ({ navigation, route }: VerifyPhoneExistin
   const { newPassword } = route!.params;
   const dispatch = useDispatch();
   const updateUserState = (loginData: User) => {
-    dispatch(UserSlice.actions.updateUser({id: nanoid(), value: loginData}));
+    dispatch(updateUser({id: nanoid(), value: loginData}));
   };
   const login = (token: string, userData: User) => {
       dispatch(AuthSlice.actions.login({ id: nanoid(), value: {

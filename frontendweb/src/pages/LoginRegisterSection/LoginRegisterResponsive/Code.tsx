@@ -23,6 +23,7 @@ import {User} from '../../../redux/Features/Users/userTypes'
 import { hostname } from '../../../../hostName/hostName';
 import SponsorshipSwitch from '../../../components/ButtonSection/SponsorshipSwitchButton/Code';
 import { syncUserWithChatService } from '../../../services/ChatIntegrationService';
+import {login} from '../../../redux/Features/Auth/authSlice'
 
 const emailRegex = /^[\s\w.!#$%&'*+/=?^`{|}~-]+@\w+(\.\w+)+$/;
 

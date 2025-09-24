@@ -1,4 +1,4 @@
-import IActivity from '../../types/Activity/IActivity';
+import {Activity} from '../../redux/Features/Activity/activityTypes';
 import { ActivityServices } from './ActivityServices';
 import { Platform } from 'react-native';
 
@@ -21,13 +21,13 @@ const getImageType = (uri: string): string => {
   }
 };
 
-const CreateActivity = async (datas: Partial<IActivity>, activityImage: ActivityImage) => {
+const CreateActivity = async (datas: Partial<Activity>, activityImage: ActivityImage) => {
   const formData = new FormData();
 
   try {
     for (const key in datas) {
       if (Object.prototype.hasOwnProperty.call(datas, key)) {
-        const value = datas[key as keyof IActivity];
+        const value = datas[key as keyof Activity];
         if (value === undefined || value === null) continue;
 
         if (typeof value === 'object') {
@@ -63,14 +63,14 @@ const CreateActivity = async (datas: Partial<IActivity>, activityImage: Activity
   }
 };
 
-const EditActivity = async (currentActivity: Partial<IActivity>, activityImage: ActivityImage | null, editAll?: boolean | false) => {
+const EditActivity = async (currentActivity: Partial<Activity>, activityImage: ActivityImage | null, editAll?: boolean | false) => {
   console.log('Editing activity:', currentActivity);
   try {
     const formData = new FormData();
 
     for (const key in currentActivity) {
       if (Object.prototype.hasOwnProperty.call(currentActivity, key)) {
-        const value = currentActivity[key as keyof IActivity];
+        const value = currentActivity[key as keyof Activity];
         if (value === undefined || value === null) continue;
 
         if (typeof value === 'object') {

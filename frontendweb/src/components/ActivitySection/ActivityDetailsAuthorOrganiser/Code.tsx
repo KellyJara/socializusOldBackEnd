@@ -67,7 +67,7 @@ import { RootState } from '../../../redux/Store';
 // Типы интерфейсов 🇷🇺
 // Tipi di interfaccia 🇮🇹
 // أنواع الواجهات 🇦🇪
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles
@@ -108,7 +108,7 @@ const { user } = useSelector((state: RootState) => state.user);
 const [appPoints, setAppPoints] = useState<number>(0);
 
  const fetchCoOrganizers = async (
-    activityView: IActivity,
+    activityView: Activity,
     users: User[],
     setCoOrganizers: React.Dispatch<React.SetStateAction<CoOrganizer[]>>
   ) => {

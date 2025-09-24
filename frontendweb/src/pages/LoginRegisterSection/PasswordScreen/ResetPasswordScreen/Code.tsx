@@ -18,6 +18,8 @@ import UserSlice from '../../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import {setToken} from '../../../../services/Axios/AxiosService';
 import {User} from '../../../../redux/Features/Users/userTypes';
+import { updateUser } from '../../../../redux/Features/Auth/authSlice';
+import {login} from '../../../../redux/Features/Auth/authSlice'
 
 // Import Styles
 import StylesWeb from './Styles/Web';
@@ -37,7 +39,7 @@ const ResetExistingUserPasswordScreen = ({navigation}: ResetExistingUserPassword
   const [email, setEmail] = useState('');
   const dispatch = useDispatch();
   const updateUserState = (loginData: User) => {
-    dispatch(UserSlice.actions.updateUser({id: nanoid(), value: loginData}));
+    dispatch(updateUser({id: nanoid(), value: loginData}));
   };
   const login = (token: string, userData: User) => {
     dispatch(

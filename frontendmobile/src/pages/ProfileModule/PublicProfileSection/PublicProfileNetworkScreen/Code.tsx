@@ -12,7 +12,7 @@ import StylesIos from "./Styles/Ios";
 
 interface PublicProfileNetworkScreenProps {
     profileOwner: ProfileOwner;
-    allUsers: User[];
+    users: User[];
     userActivities: Activity[];
 }
 
@@ -25,7 +25,7 @@ const getStyles = () => {
 };
 
 
-const PublicProfileNetworkScreenProps = ({ profileOwner, allUsers, userActivities }: PublicProfileNetworkScreenProps) => {
+const PublicProfileNetworkScreenProps = ({ profileOwner, users, userActivities }: PublicProfileNetworkScreenProps) => {
 
     const styles = getStyles();
     const {translations}=useSelector((state: RootState)=>state.language);
@@ -37,7 +37,7 @@ const PublicProfileNetworkScreenProps = ({ profileOwner, allUsers, userActivitie
         const uniqueUserHasMet = [...new Set(attendees)];
         return uniqueUserHasMet;
     });
-    const filteredNetwork = allUsers?.filter((user) => userHasMet.includes(user._id) || profileOwner?.friends.includes(user._id));
+    const filteredNetwork = users?.filter((user) => userHasMet.includes(user._id) || profileOwner?.friends.includes(user._id));
     const userNetwork = filteredNetwork?.map((user) => ({
         user: user,
         hasMet: userHasMet.includes(user._id),

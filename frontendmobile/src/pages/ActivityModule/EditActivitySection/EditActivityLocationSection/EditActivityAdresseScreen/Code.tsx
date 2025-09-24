@@ -126,7 +126,7 @@ const EditActivityAdresseScreen = ({ onNextStep, onPrevStep, setHeaderTitle, set
       longitude: Coords.lng ?? 0,
       postalCode: (postalCode as { postalCode: string }).postalCode || "",
     } as LocationType;
-    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '', metroStation: switchMetroBtn ? metroStation : '' } as IActivity);
+    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '', metroStation: switchMetroBtn ? metroStation : '' } as Activity);
     setCurrentActivitySwitch({ switchMetroBtn, butLoc: 'Address', conditionNeedLoc: true });
   }
   const handleNextStep = () => {

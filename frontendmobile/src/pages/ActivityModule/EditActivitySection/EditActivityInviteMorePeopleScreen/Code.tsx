@@ -112,7 +112,7 @@ const EditActivityInviteMorePeopleScreen = ({onNextStep, onPrevStep, setHeaderTi
     setCurrentActivity({
       ...currentActivity,
       inviteMore: !state,
-    } as IActivity);
+    } as Activity);
   };*/
 
   const handleSliderPeopleAroundNumber = () => {

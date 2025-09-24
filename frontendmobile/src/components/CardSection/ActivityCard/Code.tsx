@@ -27,7 +27,7 @@ import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {useDispatch, useSelector} from 'react-redux';
 import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 import {RootState} from '../../../redux/Store';
-import {Activity} from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import {User} from '../../../redux/Features/Users/userTypes';
 
 // import styles
@@ -92,18 +92,18 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   const userStatus = {
     // Retourne boolean si l'utilisateur est participant ou dans la liste d'attente pour modifier le style de la carte
     participant:
-      (activity?.attendees?.length
-        ? activity.attendees.includes(userId)
+      (activity?.social.attendees?.length
+        ? activity.social.attendees.includes(userId)
         : false) ||
-      (activity?.coOrganizers?.length
-        ? activity.coOrganizers.includes(userId)
+      (activity?.social.coOrganizers?.length
+        ? activity.social.coOrganizers.includes(userId)
         : false),
     inWaitingList:
-      (activity?.waitingList?.length
-        ? activity.waitingList.includes(userId)
+      (activity?.social.waitingList?.length
+        ? activity.social.waitingList.includes(userId)
         : false) ||
-      (activity?.coOrganizerRequests?.length
-        ? activity.coOrganizerRequests.includes(userId)
+      (activity?.social.coOrganizerRequests?.length
+        ? activity.social.coOrganizerRequests.includes(userId)
         : false),
   };
 
@@ -131,13 +131,13 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
 
   useEffect(() => {
     console.log('useEffectAuthor');
-    getActAuthor(activity.author);
+    getActAuthor(activity.basicInfo.author);
   }, []);
 
   useEffect(() => {
-    if (activity.date) {
+    if (activity.schedule.date) {
       // Convertir la chaîne de caractères en objet Date
-      const dateObject = new Date(activity.date);
+      const dateObject = new Date(activity.schedule.date);
 
       // Vérifier si la conversion a réussi
       if (!isNaN(dateObject.getTime())) {
@@ -164,12 +164,12 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
   }, [activity]);
 
   const isAuthorShadowBanned = authorDetails?.basicInfo.isShadowBanned ?? false;
-  const isAuthor = activity.author === userId;
+  const isAuthor = activity.basicInfo.author === userId;
 
   const getPins = () => {
-    return activity.infoLine ? (
+    return activity.features.infoLine ? (
       <Vectors.GeneralColorsLinkChain style={styles.NotificationsVectors} />
-    ) : activity.metroStation ? (
+    ) : activity.location.metroStation ? (
       <Vectors.Metro style={styles.NotificationsVectors} />
     ) : (
       <Vectors.PinGoogleMaps style={styles.NotificationsVectors} />
@@ -180,7 +180,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
     const postalCode: string = activity.location?.postalCode ?? '';
     let location = '';
 
-    if (activity.infoLine) {
+    if (activity.features.infoLine) {
       location =
         translations.JsonActivityPages.JsonActivityScreen.JsonOnline ||
         'Online';
@@ -201,7 +201,7 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
               isLiked && styles.activityCardLiked,
               userStatus.participant && styles.activityCardParticipant,
               userStatus.inWaitingList && styles.activityCardWaitingList,
-              (activity.isShadowBanned || isAuthorShadowBanned) &&
+              (activity.basicInfo.isShadowBanned || isAuthorShadowBanned) &&
                 !isAuthor &&
                 styles.shadowBannedCard,
             ]}
@@ -212,8 +212,8 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                   <Image
                     source={{
                       uri:
-                        typeof activity.activityImage === 'string'
-                          ? activity.activityImage
+                        typeof activity.features.mainActivityImageUrl=== 'string'
+                          ? activity.features.mainActivityImageUrl
                           : '',
                     }}
                     style={styles.activityImageOne}
@@ -257,11 +257,11 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                   <Text
                     style={[
                       styles.activityTitle,
-                      (activity.isShadowBanned || isAuthorShadowBanned) &&
+                      (activity.basicInfo.isShadowBanned || isAuthorShadowBanned) &&
                         !isAuthor &&
                         styles.shadowBannedText,
                     ]}>
-                    {activity.title}
+                    {activity.basicInfo.title}
                   </Text>
                 </View>
                 <View style={styles.authorImageView}>
@@ -282,11 +282,11 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                       />
                     </View>
                     <Text style={styles.textParticipants}>
-                      {`${activity.attendees?.length ?? 1}${
-                        activity.attendeeLimit === 1000000 ||
-                        !activity.attendeeLimit
+                      {`${activity.social.attendees?.length ?? 1}${
+                        activity.restrictions.attendeeLimit === 1000000 ||
+                        !activity.restrictions.attendeeLimit
                           ? ''
-                          : '/' + activity.attendeeLimit
+                          : '/' + activity.restrictions.attendeeLimit
                       }`}
                     </Text>
                   </View>
@@ -299,14 +299,14 @@ const ActivityCard = ({activity, userId}: ActivityCardProps) => {
                 </View>
                 <View style={styles.timeContainer}>
                   <Text style={styles.activityTime}>{formattedStartTime}</Text>
-                  {activity.endTime && (
+                  {activity.schedule.endTime && (
                     <>
                       <Text style={styles.activityTime}> - </Text>
                       <Text style={styles.activityTime}>
-                        {activity.endTime?.hour}:
-                        {activity.endTime.minute > 9
-                          ? activity.endTime?.minute
-                          : '0' + activity.endTime?.minute}
+                        {activity.schedule.endTime?.hour}:
+                        {activity.schedule.endTime.minute > 9
+                          ? activity.schedule.endTime?.minute
+                          : '0' + activity.schedule.endTime?.minute}
                       </Text>
                     </>
                   )}

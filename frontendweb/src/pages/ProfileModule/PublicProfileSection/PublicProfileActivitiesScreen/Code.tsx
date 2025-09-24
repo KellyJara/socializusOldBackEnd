@@ -61,12 +61,12 @@ const PublicProfileActivitiesScreen = ({profileOwner, users, userActivities}: Pu
 
     // 🇫🇷 Pictogrammes associés aux activités de l'utilisateur.
     // 🇬🇧 Icons associated with the user's activities.
-    const userActivityVectors = activitiesIcon.filter((icon: ActivityIcon) => userActivities.some(activity => activity.topic === icon.id - 1));
+    const userActivityVectors = activitiesIcon.filter((icon: ActivityIcon) => userActivities.some(activity => activity.features.topic === icon.id - 1));
 
     // 🇫🇷 Comptage des activités par thème pour chaque pictogramme.
     // 🇬🇧 Count of activities per topic for each icon.
     const iconCounts = userActivities.reduce<Record<number, number>>((acc, activity) => {
-      acc[activity.features.topic + 1] = (acc[activity.features.topic + 1] || 0) + 1;
+      acc[activity.topic + 1] = (acc[activity.topic + 1] || 0) + 1;
       return acc;
     }, {});
 

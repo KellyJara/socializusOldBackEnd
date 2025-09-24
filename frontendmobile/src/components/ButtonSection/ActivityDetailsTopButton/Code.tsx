@@ -9,7 +9,7 @@ import {View, Platform} from 'react-native';
 import {authorServices} from '../../../services/activities/auhorServices';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import ParticipateUnsubscribeInviteButton from '../ActivityParticipateButton/Code';
 
 // 🇫🇷 Importation des styles
@@ -31,7 +31,7 @@ interface Props {
   cbLeave: () => void;
   cbInvite: () => void;
   id: string;
-  act: IActivity;
+  act: Activity;
   disabled?: boolean;
   cbDeleteParticipate?: () => void;
 }
@@ -45,7 +45,7 @@ const ActivityDetailsButtonTopComponent: React.FC<Props> = ({
   disabled = false,
   cbDeleteParticipate,
 }) => {
-  const {activityView} = useSelector((state: RootState) => state.activities);
+  const {activityView} = useSelector((state: RootState) => state.activity);
   const {user} = useSelector((state: RootState) => state.user);
 
   return (

@@ -9,10 +9,10 @@ import { useNavigation } from '@react-navigation/native';
 import { DuplicateActivityTopicScreenProps } from '../../../../types/Activity/DuplicateActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice from '../../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
 import ProgressBar from '../../../../components/ProgressBarSection/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import StylesAndroid from "./Styles/Android";
@@ -36,7 +36,7 @@ const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, 
   const { translations } = useSelector((state: RootState) => state.language);
   const { currentActivity } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
 
@@ -48,7 +48,7 @@ const DuplicateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, 
       ...currentActivity,
       topic: index,
       activityTopicTitle: activitiesIcon[index].activityTitle,
-    } as IActivity);
+    } as Activity);
     resetHeader()
   };
 

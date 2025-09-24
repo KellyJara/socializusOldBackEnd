@@ -19,9 +19,9 @@ import CreateRequestModal from "../../ModalPopUpModule/ModalSection/BecomeCoOrga
 import Vectors from "../../../constants/Vectors";
 import { useSelector } from "react-redux";
 import { RootState } from "../../../redux/Store";
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import { useDispatch } from "react-redux";
-import ActivitiesSlice from '../../../redux/Features/Activities/AtivitiesSlice';
+import ActivitiesSlice from '../../../redux/Features/Activity/activitySlice';
 
 // FR : Importe les styles
 // GB : Import styles
@@ -59,6 +59,7 @@ const BecomeCoOrganiser: React.FC<BecomeCoOrganiserProps> = ({ activity, user, s
   const {translations:_translations}=useSelector((state: RootState)=>state.language);
   const {userToken:_userToken}=useSelector((state: RootState)=>state.auth);
   const { author:_author, activityView } = useSelector((state: RootState) => state.activities);
+  const { author:_author, activityView } = useSelector((state: RootState) => state.activity);
 
   const [success, setSuccess] = useState(false);
   const [alreadyRequested, setAlreadyRequested] = useState(false);
@@ -70,7 +71,7 @@ const BecomeCoOrganiser: React.FC<BecomeCoOrganiserProps> = ({ activity, user, s
     success: "Congratulations! You are now on the waiting list to become a co-organizer",
     alreadyRequested: "You have already requested to become a co-organizer",
   }
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
             dispatch(ActivitiesSlice.actions.setActivityView({...data}))
         };
   const dispatch = useDispatch();

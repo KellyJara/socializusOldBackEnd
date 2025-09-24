@@ -46,7 +46,7 @@ const RequestCoOrganisers: React.FC<RequestCoOrganisersProps> = ({
     console.log('coOrgOffersExisting', coOrgOffersExisting);
     // Contexts
     const { translations } = useSelector((state: RootState) => state.language);
-    const { currentActivity } = useSelector((state: RootState) => state.activities);
+    const { currentActivity } = useSelector((state: RootState) => state.activity.currentActivity);
     // States
     const [coOrgConditions, setCoOrgConditions] = useState<number[]>([]);
     const [coOrgOffers, setCoOrgOffers] = useState<number[]>([]);

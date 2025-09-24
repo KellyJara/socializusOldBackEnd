@@ -229,7 +229,7 @@ const MapsWebActivities = ({ users: _users }: MapsComponentProps) => {
 
     // On ajoute les activitées dans le marker
     activities.forEach((activity: Activity) => {
-      const { date, location } = activity;
+      const { schedule: {date}, location } = activity;
 
       if (new Date(date) < new Date()) return; // si l'activité est passé
 

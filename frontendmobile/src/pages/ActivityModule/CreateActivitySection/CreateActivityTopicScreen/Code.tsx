@@ -12,7 +12,7 @@ import { RootState } from '../../../../redux/Store';
 import ActivitiesSlice from '../../../../redux/Features/Activity/activitySlice';
 import BottomWhiteNav from '../../../../components/NavigatorSection/BottomNavigator/BottomWhiteNavigator/Code';
 import ProgressBar from '../../../../components/ProgressBarSection/Code';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // Import Styles
 import StylesAndroid from "./Styles/Android";
@@ -34,12 +34,12 @@ type Props = CreateActivityTopicScreenProps & {
 const CreateActivityTopicScreen = ({ onNextStep, onPrevStep, setHeaderTitle, useInviteMorePeople }: Props) => {
   console.log('EditActivityTopicScreen 1');
   const { translations } = useSelector((state: RootState) => state.language);
-  const { currentActivity } = useSelector((state: RootState) => state.activities);
+  const { currentActivity } = useSelector((state: RootState) => state.activity);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
-const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(currentActivity?.topic || null);
+const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(currentActivity?.features.topic || null);
   //Fonction pour sauvegarder le topic choisi
   const handleTopicBtn = (index: number) => {
     setSelectedTopicIndex(index);
@@ -47,7 +47,7 @@ const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(curr
       ...currentActivity,
       topic: index,
       activityTopicTitle: activitiesIcon[index].activityTitle,
-    } as IActivity);
+    } as Activity);
     resetHeader()
   };
 
@@ -122,9 +122,9 @@ const [selectedTopicIndex, setSelectedTopicIndex] = useState<number | null>(curr
             {activitiesIcon.map((activity, index) => (
               <TouchableOpacity
                 key={index}
-                style={[styles.activityCard, { backgroundColor: currentActivity?.topic === index ? '#59c09b' : 'white' }]}
+                style={[styles.activityCard, { backgroundColor: currentActivity?.features.topic === index ? '#59c09b' : 'white' }]}
                 onPress={() => handleTopicBtn(index)}>
-                <View style={styles.flexView}>{currentActivity?.topic === index ? activity.activityIconOn : activity.activityIconOff}</View>
+                <View style={styles.flexView}>{currentActivity?.features.topic === index ? activity.activityIconOn : activity.activityIconOff}</View>
                 <Text
                   style={[
                     styles.activityTitle,

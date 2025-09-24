@@ -35,7 +35,7 @@ import { nanoid } from '@reduxjs/toolkit';
 import { ActivityServices } from '../../../../services/activities/ActivityServices';
 import { CropperImage, ImagePicked, ImageUrlProps } from '../../../../types/Others/FilesTypes';
 import {User} from '../../../../redux/Features/Users/userTypes';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 import { CroppedImage } from '../../../../types/Activity/ImageTypes';
 
 //Definir le type des props
@@ -52,7 +52,7 @@ const EditActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderTitle,
   console.log("editAll", editAll);
 
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -134,10 +134,10 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
     if (image.imageUrl) {
       if (Platform.OS === 'web') {
         setActivityImage(image);
-        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as IActivity);
+        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as Activity);
       } else {
         setActivityImage(image);
-        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as IActivity);
+        setCurrentActivity({ ...currentActivity, activityImage: image.imageUrl } as Activity);
       }
       if (image.source == 'file') // image selectionnée depuis la bibliothèque de l'utilisateur
         setCropperModalVisible(true);
@@ -156,7 +156,7 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
  
         await fetchActivitiesData();
         //Vider le context
-        setCurrentActivity({} as IActivity);
+        setCurrentActivity({} as Activity);
         setCurrentActivityDate({
           date: '',
           endTime: '',
@@ -287,7 +287,7 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
     setCurrentActivity({
       ...currentActivity,
       description: text,
-    } as IActivity);
+    } as Activity);
   };
 
   //Fonction pour recuperer le text howToFind
@@ -300,7 +300,7 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
     setCurrentActivity({
       ...currentActivity,
       howToFind: text,
-    } as IActivity);
+    } as Activity);
   };
   return (
     <TouchableWithoutFeedback onPress={resetHeader} disabled={!isError}>

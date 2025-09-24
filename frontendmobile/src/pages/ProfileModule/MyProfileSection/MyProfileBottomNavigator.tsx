@@ -13,7 +13,7 @@ import {Activity} from '../../../redux/Features/Activity/activityTypes';
 
   interface MyProfileBottomNavigatorProps {
     profileOwner: ProfileOwner;
-    allUsers: User[];
+    users: User[];
     userActivities: Activity[];
   }
 

@@ -23,7 +23,7 @@ import { CoordsType, PostalCodeType, UrlType, LocationType } from '../../../../.
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activities/AtivitiesSlice';
-import IActivity from '../../../../../../types/Activity/IActivity';
+import {Activity} from '../../../../../../redux/Features/Activity/activityTypes';
 
 
 // Import Styles
@@ -100,7 +100,7 @@ const CreateActivityGoogleMapsDesktopScreen = ({ setHeaderTitle, setIsValidAddre
       infoLine: '',
       metroStation: switchMetroBtn ? metroStation : '',
       isShadowBanned: currentActivity.isShadowBanned ?? false, 
-    } as IActivity);
+    } as Activity);
 
     setCurrentActivitySwitch({ ...currentActivitySwitch,
       butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,
@@ -150,7 +150,7 @@ const CreateActivityGoogleMapsDesktopScreen = ({ setHeaderTitle, setIsValidAddre
       infoLine: '',
       metroStation: switchMetroBtn ? metroStation : '',
       isShadowBanned: currentActivity.isShadowBanned ?? false, 
-    } as IActivity);
+    } as Activity);
 
     setCurrentActivitySwitch({ ...currentActivitySwitch,
       butLoc: selectedButtonRef.current, conditionNeedLoc: true, switchMetroBtn : switchMetroBtn,
@@ -162,7 +162,7 @@ const CreateActivityGoogleMapsDesktopScreen = ({ setHeaderTitle, setIsValidAddre
     setConditionNeed(cleanedText.length > 0)
     setMetroStation(cleanedText);
     if(cleanedText.length>0) setIsValidAddress(true);else setIsValidAddress(false);
-    setCurrentActivity({ ...currentActivity, metroStation: cleanedText } as IActivity);
+    setCurrentActivity({ ...currentActivity, metroStation: cleanedText } as Activity);
   };
 
   const handleSwitchChange = (value: boolean) => {
@@ -173,7 +173,7 @@ const CreateActivityGoogleMapsDesktopScreen = ({ setHeaderTitle, setIsValidAddre
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchMetroBtn: value });
   };
 
-  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 

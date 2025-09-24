@@ -32,7 +32,7 @@ import ActivitiesSlice, {
 // import { nanoid } from '@reduxjs/toolkit';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {userServices} from '../../../services/user/UserServices';
-import IActivity from '../../../types/Activity/IActivity';
+import {Activity} from '../../../redux/Features/Activity/activityTypes';
 import ShadowBanModal from '../../ModalPopUpModule/ModalSection/ShadowBanModal/Code';
 // Import Styles
 import StylesAndroid from './Styles/Android';
@@ -99,7 +99,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
     );
   };
 
-  const setCurrentActivity = (data: IActivity) => {
+  const setCurrentActivity = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -159,7 +159,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
       setCurrentActivity({
         ...endRest,
         date: '',
-      } as IActivity);
+      } as Activity);
     } else {
       const updatedActivity = activityView;
       const {coOrganizerRequests, coOrganizerOffers, ...endRest} =
@@ -167,7 +167,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
       setCurrentActivity({
         ...endRest,
         date: '',
-      } as IActivity);
+      } as Activity);
     }
     setCurrentActivityDate({
       selectedDate: '',
@@ -384,7 +384,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
     }
   };
 
-  console.log("role de l'utilisateur", user.firstName, user.roleApp);
+  console.log("role de l'utilisateur", user.profile.firstName, user.basicInfo.roleApp);
 
   const [showCoOrganizers, setShowCoOrganizers] = useState(false);
   const [requestCoOrga, setRequestCoOrga] = useState<boolean | null>(null);
@@ -392,7 +392,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
     [],
   );
   const [coOrganizerGifts, setCoOrganizerGifts] = useState<string[]>([]);
-  const setActivityView = (data: IActivity) => {
+  const setActivityView = (data: Activity) => {
     dispatch(ActivitiesSlice.actions.setActivityView({...data}));
   };
 
@@ -537,8 +537,8 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
       {/* 🇫🇷 Seuls les admins/modos et le créateur de l'activité peut modifier et supprimer l'activité et ont accès aux boutons edit et delete */}
       {/* 🇬🇧 Only admins/mods and the activity creator can edit and delete the activity and have access to the edit and delete buttons */}
       {author._id === id ||
-      user.roleApp === 'adminUser' ||
-      user.roleApp === 'moderatorUser' ? (
+      user.basicInfo.roleApp === 'admin' ||
+      user.basicInfo.roleApp === 'moderatorUser' ? (
         <View style={styles.ButtonsContainer}>
           <MyButtonPress // Edit activity button
             disabled={activityView.isPassed}
@@ -595,7 +595,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
             Icon={Vectors.SettingsDeleteAccount}
           />
 
-          {user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
+          {user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser' ? (
             activityView.isShadowBanned ? (
               <MyButtonPress // Unban button
                 disabled={activityView.isPassed}

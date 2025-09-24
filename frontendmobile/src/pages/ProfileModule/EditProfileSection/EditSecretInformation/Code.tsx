@@ -67,7 +67,7 @@ const getStyles = () => {
 
 const EditProfileStep2Screen = ({ onNextStep }: EditProfileStep2ScreenProps) => {
   const styles = getStyles();
-  const { user, allUsers } = useSelector((state: RootState) => state.user);
+  const { user, users } = useSelector((state: RootState) => state.user);
   const { updateUser, getUserByFilter } = userServices;
   const { translations } = useSelector((state: RootState) => state.language);
   const { error, setError } = useError();
@@ -91,7 +91,7 @@ useEffect(() => {console.log("route params",route.params);},[route.params]);
    */
 
   const fetchUser = () => {
-    getUserByFilter(allUsers, user._id);
+    getUserByFilter(users, user._id);
     console.log(user._id);
   };
 

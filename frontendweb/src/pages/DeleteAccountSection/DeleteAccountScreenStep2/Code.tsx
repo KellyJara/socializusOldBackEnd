@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import UserSlice from '../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../redux/Features/Auth/authSlice';
 import { useNavigation, NavigationProp, ParamListBase } from '@react-navigation/native';
+import logout from '../../../redux/Features/Auth/authSlice'
 
 interface RouteParams {
     params: {

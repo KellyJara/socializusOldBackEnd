@@ -13,8 +13,8 @@ const getParticipants = (activity: Activity, users: User[]): User[] => {
   }
 };
 
-const getParticipantById = (allUsers: User[], id: string): User | undefined => {
-  return allUsers.find((user) => user._id === id);
+const getParticipantById = (users: User[], id: string): User | undefined => {
+  return users.find((user) => user._id === id);
 };
 const isUserParticipate = (activity: Activity | null | undefined, userId: string): boolean => {
   return Array.isArray(activity?.social.attendees) && activity.social.attendees?.includes(userId);
@@ -139,42 +139,42 @@ const isUserInWaitingList = (activity: Activity, userId: string): boolean => {
   return activity?.social.waitingList?.includes(userId) ?? false;
 };
 
-const getParticipantwaitingList = (activity: Activity, allUsers: User[]): User[] => {
+const getParticipantwaitingList = (activity: Activity, users: User[]): User[] => {
   const participantsIds = activity.social.waitingList;
   if (participantsIds?.length === 0) {
     return [];
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
   } else {
-    return allUsers.filter((user) => participantsIds?.includes(user._id));
+    return users.filter((user) => participantsIds?.includes(user._id));
   }
 };
 
-const getCoOrganizers = (activity: Activity, allUsers: User[]): User[] => {
+const getCoOrganizers = (activity: Activity, users: User[]): User[] => {
   const participantsIds = activity.social.coOrganizers;
   if (participantsIds?.length === 0) {
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
     return [];
   } else {
-    return allUsers.filter((user) => participantsIds?.includes(user._id));
+    return users.filter((user) => participantsIds?.includes(user._id));
   }
 };
 
-const getCoOrganizersWaitingList = (activity: Activity, allUsers: User[]): User[] => {
+const getCoOrganizersWaitingList = (activity: Activity, users: User[]): User[] => {
   const participantsIds = activity.social.coOrganizerRequests;
   if (participantsIds?.length === 0) {
     // On retire le renvoi de string afin d'uniformiser les types, il faudra ajouter un message d'erreur directement dans ActivityDetailsAttendeesScreen
     return [];
   } else {
-    return allUsers.filter((user) => participantsIds?.includes(user._id));
+    return users.filter((user) => participantsIds?.includes(user._id));
   }
 };
 
-const getUnApprovedParticipants = (activity: Activity, allUsers: User[]): User[] => {
+const getUnApprovedParticipants = (activity: Activity, users: User[]): User[] => {
   const participantsIds = activity.social.unApprovedUsers;
   if (participantsIds?.length === 0) {
     return [];
   } else {
-    return allUsers.filter((user) => participantsIds?.includes(user._id));
+    return users.filter((user) => participantsIds?.includes(user._id));
   }
 };
 // 🇫🇷 Cette fonction permet de mettre un utilisateur dans la liste des participants écartés.
@@ -252,8 +252,8 @@ const leaveUnapprovedListAndBlock = async (
     // Pour chaque activité, ajouter participantId dans unApprovedUsers s'il n'y est pas déjà
     for (const activity of activities) {
 
-      if(activity.author === userId ) {
-      const currentUnapproved: string[] = activity.unApprovedUsers || [];
+      if(activity.basicInfo.author === userId ) {
+      const currentUnapproved: string[] = activity.restrictions.unApprovedUsers || [];
 
             const isAlreadyUnapproved = currentUnapproved.includes(participantId);
             const updatedUnapprovedList = isAlreadyUnapproved
@@ -296,7 +296,7 @@ const leaveUnapprovedListAndUnBlock = async (
 
     for (const activity of filteredActivities) {
 
-      if(activity.author === userId) {
+      if(activity.basicInfo.author === userId) {
       const unapprovedListArray = activity?.unApprovedUsers?.filter((id: string) => id !== participantId);
       
       await ActivityServices.updateActivity(activity._id, {

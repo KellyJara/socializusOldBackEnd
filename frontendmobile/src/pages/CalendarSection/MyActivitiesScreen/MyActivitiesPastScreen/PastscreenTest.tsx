@@ -5,7 +5,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import{formatDate,ActivitiesWithDate}  from '../../../../utils/Functions/functions';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import IActivity from '../../../../types/Activity/IActivity';
+import {Activity} from '../../../../redux/Features/Activity/activityTypes';
 
 // import styles
 import StylesAndroid from "./Styles/Android";
@@ -21,7 +21,7 @@ const getStyles = () => {
 const styles = getStyles();
 
 const PastScreen = ( route: { params: { isDisplayBannerVisible: boolean; setIsDisplayBannerVisible: (_value: boolean) => void } }) => {
-  const [activities, setActivities] = useState<IActivity[]>([]);
+  const [activities, setActivities] = useState<Activity[]>([]);
   const {translations}=useSelector((state: RootState)=>state.language);
   const activitiesStore = useSelector((state: RootState) => state.activities);
   const {user}=useSelector((state: RootState)=>state.user);
@@ -57,8 +57,8 @@ const PastScreen = ( route: { params: { isDisplayBannerVisible: boolean; setIsDi
       setUserId(userId);
       
       const Liked: string[] = [];
-      const myPastActivities = activitiesStore.activities.filter((activity: IActivity) => {
-        return (activity.attendees?.includes(userId) || activity.waitingList?.includes(userId)|| Liked ) && new Date(activity.date) <= new Date();
+      const myPastActivities = activitiesStore.activities.filter((activity: Activity) => {
+        return (activity.social.attendees?.includes(userId) || activity.social.waitingList?.includes(userId)|| Liked ) && new Date(activity.schedule.date) <= new Date();
       })
       ;
       setActivities(myPastActivities);
@@ -119,8 +119,8 @@ const PastScreen = ( route: { params: { isDisplayBannerVisible: boolean; setIsDi
           Array.from(groupedActivities.entries()).map(([date, activities]) => (
             <View key={date} data-date={date}>
               <Text style={styles.DisplayDate}>{formatDate(date)}</Text>
-              {activities.map((activity: IActivity) => (
-                <View key={activity._id ? activity._id.toString() : activity.date.toString()}>
+              {activities.map((activity: Activity) => (
+                <View key={activity._id ? activity._id.toString() : activity.schedule.date.toString()}>
                   <MyActivityCard activity={activity} userId={userId} />
                 </View>
               ))}

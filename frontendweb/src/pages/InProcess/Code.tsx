@@ -72,8 +72,10 @@ const InProcess = () => {
       setSelectedDate(date);  // Mets à jour la date sélectionnée
       setCurrentActivity({
         ...currentActivity,
+        schedule:{
+        ...currentActivity.schedule,
         date: date.toISOString(),  // Met la date au format ISO
-        startTime: { hour: date.getHours(), minute: date.getMinutes() },  // Met à jour l'heure de début
+        startTime: { hour: date.getHours(), minute: date.getMinutes() }, },  // Met à jour l'heure de début
       });
     };
 
