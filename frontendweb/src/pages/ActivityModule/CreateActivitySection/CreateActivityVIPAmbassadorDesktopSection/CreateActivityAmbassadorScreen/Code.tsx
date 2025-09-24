@@ -2,7 +2,7 @@ import { Text, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import TextInputCustomComponent from '../../../../../components/GeneralSection/TextInputCustom/Code';
 import Vectors from '../../../../../constants/Vectors';
-import {useError} from '../../../../../contexts/ErrorContext';
+//import {useError} from '../../../../../contexts/ErrorContext';
 
 //Import type des props
 import { CreateActivityAmbassadorFeaturesScreenProps } from '../../../../../types/Activity/CreateActivityTypes';
@@ -21,7 +21,7 @@ const CreateActivityAmbassadorScreen = ({setHeaderTitle}:CreateActivityAmbassado
   const [meetupLink, setMeetupLink] = useState('');
   const [telegramLink, setTelegramLink] = useState('');
   const [blogLink, setBlogLink] = useState('');
-  const {error, setError} = useError();
+  //const {error, setError} = useError();
   const urlRegex = /^(https?:\/\/(?:www\.|(?!www))[^\s.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})$/;
 
   useEffect(() => {
@@ -144,14 +144,14 @@ const CreateActivityAmbassadorScreen = ({setHeaderTitle}:CreateActivityAmbassado
   // }
 
   useEffect(() => {
-    setError('');
+    //setError('');
   }, [whatsappGroupLink, facebookGroupLink, facebookLink, meetupLink, telegramLink, blogLink]);
 
   return (
     <View>
       <View style={styles.container}>
         <Text style={styles.textDescription}>
-          {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonOptionalFeatures}
+          Optional features available only for ambassadors activities in order to interacts with others social network 
         </Text>
         <View style={styles.inputContainer}>
           {inputData.map((input, i) => (
