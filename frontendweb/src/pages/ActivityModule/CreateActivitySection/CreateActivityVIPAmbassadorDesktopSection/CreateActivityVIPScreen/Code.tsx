@@ -56,9 +56,9 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   const [weekDayModalVisible, setWeekDayModalVisible] = useState(false);
   const [selectedWeekDayId, setSelectedWeekDayId] = useState<number | null>(null);
   // const [repeatEventEndDate, setRepeatEventEndDate] = useState<Date | null>(null);
-  const [manageParity, setManageParity] = useState(false);
-  const [guestWithFriends, setGuestWithFriends] = useState(false);
-  const [ageRestriction, setAgeRestriction] = useState(false);
+  const [manageParity, setManageParity] = useState(currentActivitySwitch?.manageParityIsSelected || false);
+  const [guestWithFriends, setGuestWithFriends] = useState(currentActivitySwitch?.guestWithFriends || false);
+  const [ageRestriction, setAgeRestriction] = useState(currentActivitySwitch?.ageRestriction || false);
   const [sliderSexeValue, setSliderSexeValue] = useState<number | number[]>(50);
   const [sliderFriendValue, setSliderFriendValue] = useState<number | number[]>(3);
   const [sliderAgeValue, setSliderAgeValue] = useState<number | number[]>([18, 99]);
@@ -82,7 +82,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
     eventDate?: string;
     eventDay: number; // jour de la semaine où l'activité se passe
     optionalselected: string[];
-    repeatEventFrequency: string; // weekly, monthly, yearly
+    repeatEventFrequency: string; // hebdomadaire, 2 weekly, 5 weekly, monthly, yearly
     repeatEventDays: number[]; // days of the week selected
     repeatEventDate: string | null; // date à laquelle l'activité se répète annuellement
     repeatEventEndDate: string | null;
@@ -92,7 +92,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   const [formData, setFormData] = useState<formDataProps>({
     eventDate: currentActivity.date,
     eventDay: currentActivity.eventDay || 0, // jour de la semaine où l'activité se passe
-    optionalselected: [],
+    optionalselected: currentActivity.optionalFeaturesOptions || [],
     repeatEventFrequency: currentActivity.repeatEventFrequency || '',
     repeatEventDays: currentActivity.repeatEventDays || [], // jours de la semaine où l'activité se répète
     repeatEventDate: currentActivity.repeatEventDate || null, // date à laquelle l'activité se répète annuellement
@@ -101,15 +101,29 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   });
   //  a modifier plus tard
 
-  const optionalFeatures = [
-    {id: 'girls', text: 'Girls only'},
-    {id: 'guys', text: 'Guys only'},
-    {id: 'friendsOnly', text: 'Event visible for friends only'},
-    {id: 'parity', text: '50% Guys 50% girls'},
-    {id: 'PhoneVisible', text: 'Phone number visble to attendees'},
-    {id: 'infos', text: 'Your phone number will be posted as an automatic reply in your event time'},
-    {id: 'selectPeople', text: 'Select people'},
-  ];
+  const [optionalFeatures, setOptionalFeatures] = useState<optionalFeaturesProps[]>([]);
+
+  useEffect(() => {
+    if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') {
+      setOptionalFeatures([
+        {id: 'girls', text: 'Girls only'},
+        {id: 'guys', text: 'Guys only'},
+        {id: 'friendsOnly', text: 'Event visible for friends only'},
+        {id: 'parity', text: '50% Guys 50% girls'},
+        {id: 'PhoneVisible', text: 'Phone number visble to attendees'},
+        {id: 'infos', text: 'Your phone number will be posted as an automatic reply in your event time'},
+        {id: 'selectPeople', text: 'Select people'},
+      ])
+    }else{
+      setOptionalFeatures([
+        {id: 'girls', text: 'Girls only'},
+        {id: 'guys', text: 'Guys only'},
+        {id: 'PhoneVisible', text: 'Phone number visble to attendees'},
+        {id: 'infos', text: 'Your phone number will be posted as an automatic reply in your event time'},
+        {id: 'selectPeople', text: 'Select people'},        
+      ]);
+    }
+  }, []);
 
   const days = [
     {id: 1, text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonMonday},
@@ -150,35 +164,85 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           functionParityPositif();
         }
       }
-      setFormData((prevFormData: formDataProps) => ({
-        ...prevFormData,
-        optionalselected: prevFormData.optionalselected.includes(btn.id)
-          ? prevFormData.optionalselected.filter((id: string) => id !== btn.id)
-          : [...prevFormData.optionalselected, btn.id],
-      }));
-      setCurrentActivity({
-        ...currentActivity,
-        optionalFeaturesOptions: formData.optionalselected.includes(btn.id)
-          ? formData.optionalselected.filter((id: string) => id !== btn.id)
-          : [...formData.optionalselected, btn.id],
-      } as IActivity);
+      if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') {
+
+        setFormData((prevFormData: formDataProps) => {
+
+          const selectedNext = prevFormData.optionalselected;
+          let nextSelected:string[] = [];
+          if (selectedNext.includes(btn.id)) {
+            nextSelected = selectedNext.filter((id: string) => id !== btn.id);
+          } else {
+            if (selectedNext.includes('guys')) {
+              if(btn.id === 'girls') {
+                nextSelected = selectedNext;
+              } else {
+                nextSelected = [...selectedNext, btn.id];
+              }
+            }
+            else if (selectedNext.includes('girls')) {
+              if(btn.id === 'guys') {
+                nextSelected = selectedNext;
+              } else {
+                nextSelected = [...selectedNext, btn.id];
+              }
+            } else {
+              nextSelected = [...selectedNext, btn.id];
+            }
+          }
+          setCurrentActivity({
+            ...currentActivity,
+            optionalFeaturesOptions: nextSelected,
+          } as IActivity);
+          return {
+            ...prevFormData,
+            optionalselected: nextSelected,
+          }
+        });
+      } else {
+        setCurrentActivity({
+          ...currentActivity,
+          optionalFeaturesOptions: formData.optionalselected.includes(btn.id)
+            ? formData.optionalselected.filter((id: string) => id !== btn.id)
+            : (user.sexe === "Female") ? (
+                (btn.id !== 'guys') ? [...formData.optionalselected, btn.id] : formData.optionalselected
+            ) : (btn.id !== 'girls') ? [...formData.optionalselected, btn.id] : formData.optionalselected,
+        } as IActivity);
+      
+
+        setFormData((prevFormData: formDataProps) => ({
+          ...prevFormData,
+          optionalselected: prevFormData.optionalselected.includes(btn.id)
+            ? prevFormData.optionalselected.filter((id: string) => id !== btn.id)
+            : (user.sexe === "Female") ? (
+                (btn.id !== 'guys') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected
+            ) : (btn.id !== 'girls') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected,
+        }));
+      }
     }
   };
+
+  useLayoutEffect(() => {
+    if (formData.optionalselected.length > 0) {
+      //
+    } else {
+      setSwitchBtnOption(false);
+    }
+  }, [formData.optionalselected]);
 
   const handleDayPress = (dayId: number) => {
     setSelectedWeekDayId(dayId);
 
-    setFormData(prevFormData => {
+    setFormData((prevFormData) => {
       const wasSelected = prevFormData.repeatEventDays.includes(dayId);
       let updatedRepeatDays: number[] = [];
 
       if (user.roleApp !== 'adminUser') {
         // NON ADMIN : un seul jour possible
-        /*if (wasSelected) {
+        if (wasSelected) {
           // Ne pas autoriser à décocher le seul jour
           return prevFormData;
-        }*/
-
+        }
 
         // Remplace l'ancien jour par le nouveau
         updatedRepeatDays = [dayId];
@@ -187,12 +251,12 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
         setPreviousRepeatDays(prevFormData.repeatEventDays);
         setClickedDayId(dayId);
 
-        /*const shouldShowModal = !updatedRepeatDays.includes(prevFormData.eventDay);
+        const shouldShowModal = !updatedRepeatDays.includes(prevFormData.eventDay);
         if (shouldShowModal) {
           setWeekDayModalVisible(true);
-        }*/
+        }
 
-        setCurrentActivity({...currentActivity, repeatEventDays: updatedRepeatDays} as IActivity);
+        setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as IActivity);
 
         return {
           ...prevFormData,
@@ -201,50 +265,30 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
       }
 
       // 👑 ADMIN : toggle multiple
-      /*if (wasSelected && prevFormData.repeatEventDays.length === 1) {
+      if (wasSelected && prevFormData.repeatEventDays.length === 1) {
         return prevFormData; // Évite de décocher le dernier jour
-      }*/
+      }
 
-      updatedRepeatDays = wasSelected ? prevFormData.repeatEventDays.filter(id => id !== dayId) : [...prevFormData.repeatEventDays, dayId];
+      updatedRepeatDays = wasSelected
+        ? prevFormData.repeatEventDays.filter((id) => id !== dayId)
+        : [...prevFormData.repeatEventDays, dayId];
 
       setPreviousRepeatDays(prevFormData.repeatEventDays);
       setClickedDayId(dayId);
 
-      /*const shouldShowModal = !updatedRepeatDays.includes(prevFormData.eventDay);
+      const shouldShowModal = !updatedRepeatDays.includes(prevFormData.eventDay);
       if (shouldShowModal) {
         setWeekDayModalVisible(true);
-      }*/
-
-      if (prevFormData.repeatEventDays.includes(dayId)) {
-        if (prevFormData.repeatEventDays.length > 1) {
-          setCurrentActivity({...currentActivity, repeatEventDays: prevFormData.repeatEventDays.filter(id => id !== dayId)} as IActivity);
-
-          return {
-            ...prevFormData,
-            repeatEventDays: prevFormData.repeatEventDays.filter(id => id !== dayId),
-          };
-        }else{
-          const shouldShowModal = !updatedRepeatDays.includes(prevFormData.eventDay);
-          if (shouldShowModal) {
-            setWeekDayModalVisible(true);
-          }
-          return {
-            ...prevFormData,
-            repeatEventDays: [dayId],
-          }; // Évite de décocher le dernier jour
-        }
-
-      }else{
-        setCurrentActivity({...currentActivity, repeatEventDays: [...prevFormData.repeatEventDays, ...updatedRepeatDays]} as IActivity);
-
-        return {
-          ...prevFormData,
-          repeatEventDays: [...prevFormData.repeatEventDays, ...updatedRepeatDays],
-        };
       }
+
+      setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as IActivity);
+
+      return {
+        ...prevFormData,
+        repeatEventDays: updatedRepeatDays,
+      };
     });
   };
-
   const handleWeekDateChange = (newDayId: number) => {
     const currentDate = new Date(formData?.eventDate || Date.now());
     const currentDay = currentDate.getDay();
@@ -343,7 +387,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   }, []);
 
   const featureRequirements: {[key: string]: string | string[]} = {
-    switchBtnOption: ['goldStarUser', 'rubyStarUser', 'emeraldStarUser', 'diamondStarUser'],
+    switchBtnOption: ['noStarUser', 'goldStarUser', 'rubyStarUser', 'emeraldStarUser', 'diamondStarUser'],
     repeatEvent: ['rubyStarUser', 'emeraldStarUser', 'diamondStarUser'],
     manageParity: ['emeraldStarUser', 'diamondStarUser'],
     guestWithFriends: ['emeraldStarUser', 'diamondStarUser'],
@@ -359,21 +403,56 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
       if (state) _setState(state);
       if (feature === 'switchBtnOption') {
         if (state === true) {
-          setFormData((prevFormData: formDataProps) => ({
-            ...prevFormData,
-            optionalselected: ['girls', 'parity'],
-          }));
-          setCurrentActivity({
-            ...currentActivity,
-            optionalFeaturesOptions: ['girls', 'parity'],
-          } as IActivity);
-          setCurrentActivity({
-            ...currentActivity,
-            manageParityMalePercentage: 50,
-          } as IActivity);
-          functionParityPositif();
+          setCurrentActivitySwitch({...currentActivitySwitch, switchBtnOption: state});
+          if (user.sexe === 'Female') {
+            if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser'){
+              setFormData((prevFormData: formDataProps) => ({
+                ...prevFormData,
+                optionalselected: ['girls', 'parity'],
+              }));
+              setCurrentActivity({
+                ...currentActivity,
+                optionalFeaturesOptions: ['girls', 'parity'],
+              } as IActivity);
+              functionParityPositif();
+            } else {
+              setFormData((prevFormData: formDataProps) => ({
+                ...prevFormData,
+                optionalselected: ['girls'],
+              }));
+              setCurrentActivity({
+                ...currentActivity,
+                optionalFeaturesOptions: ['girls'],
+              } as IActivity);
+              functionParityPositif();            
+            }
+          } else {
+            if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser'){
+              setFormData((prevFormData: formDataProps) => ({
+                ...prevFormData,
+                optionalselected: ['guys', 'parity'],
+              }));
+              setCurrentActivity({
+                ...currentActivity,
+                optionalFeaturesOptions: ['guys', 'parity'],
+              } as IActivity);
+              functionParityPositif();
+            } else {
+              setFormData((prevFormData: formDataProps) => ({
+                ...prevFormData,
+                optionalselected: ['guys'],
+              }));
+              setCurrentActivity({
+                ...currentActivity,
+                optionalFeaturesOptions: ['guys'],
+              } as IActivity);
+              functionParityPositif();            
+            }
+          }
+
         }
         if (state === false) {
+          setCurrentActivitySwitch({...currentActivitySwitch, switchBtnOption: state});
           setFormData((prevFormData: formDataProps) => ({
             ...prevFormData,
             optionalselected: [],
@@ -381,10 +460,6 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           setCurrentActivity({
             ...currentActivity,
             optionalFeaturesOptions: [],
-          } as IActivity);
-          setCurrentActivity({
-            ...currentActivity,
-            manageParityMalePercentage: undefined,
           } as IActivity);
           functionParityNegatif();
         }
@@ -457,12 +532,14 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
             ...currentActivity,
             manageParityFriendsAllowed: 3,
           } as IActivity);
+          setCurrentActivitySwitch({...currentActivitySwitch, guestWithFriends: state});
         }
         if (state === false) {
           setCurrentActivity({
             ...currentActivity,
             manageParityFriendsAllowed: undefined,
           } as IActivity);
+          setCurrentActivitySwitch({...currentActivitySwitch, guestWithFriends: state});
         }
       }
     } else {
@@ -604,12 +681,17 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           ))}
         </View>
       )}
-      <View style={styles.switchBtn}>
-        <Text style={styles.textbtn}>
-          {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonRepeatEvent} :{' '}
-        </Text>
-        <SwitchBtn state={repeatEvent} setState={setRepeatEvent} callBack={handleRepeatEvent} />
-      </View>
+      {
+        (rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+          <View style={styles.switchBtn}>
+            <Text style={styles.textbtn}>
+              {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonRepeatEvent} :{' '}
+            </Text>
+            <SwitchBtn state={repeatEvent} setState={setRepeatEvent} callBack={handleRepeatEvent} />
+          </View>
+        )
+      }
+
       {
         // (
         repeatEvent && (
@@ -655,7 +737,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
               </Pressable>
             </View>
             {formData.repeatEventFrequency !== 'yearly' ? (
-              // {/* json a corriger, pas pareil que figma */}
+              /* json a corriger, pas pareil que figma */
               <View>
                 <Text style={styles.textbtn}>
                   {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonSelectDays}
@@ -706,7 +788,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           </View>
         )
       }
-      {switchBtnOption && (
+      {((rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && switchBtnOption) && (
         <View style={styles.switchBtn}>
           <Text style={styles.textbtn}>
             {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonParity}
@@ -714,8 +796,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           <SwitchBtn state={manageParity} setState={setManageParity} callBack={handleManageParity} />
         </View>
       )}
-
-      {manageParity && (
+      {((rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && manageParity && switchBtnOption) && (
         <View style={styles.parityContainer}>
           <SliderComponent
             min={0}
@@ -726,23 +807,28 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
             type="parity"
           />
           <View style={styles.twoSliders}></View>
+        </View>        
+      )}
+      {(rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+        <View style={styles.switchBtn}>
+          <Text style={styles.textbtn}>
+            {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAllowGuests}:
+          </Text>
+          <SwitchBtn state={guestWithFriends} setState={setGuestWithFriends} callBack={handleGuestWithFriends} />
         </View>
       )}
-      <View style={styles.switchBtn}>
-        <Text style={styles.textbtn}>
-          {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAllowGuests}:
-        </Text>
-        <SwitchBtn state={guestWithFriends} setState={setGuestWithFriends} callBack={handleGuestWithFriends} />
-      </View>
       {guestWithFriends && (
         <SliderComponent min={1} max={5} sliderValue={sliderFriendValue} setSliderValue={setSliderFriendValue} callBack={handleSliderFriendChange} />
       )}
-      <View style={styles.switchBtn}>
-        <Text style={styles.textbtn}>
-          {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAgeRestrict}
-        </Text>
-        <SwitchBtn state={ageRestriction} setState={setAgeRestriction} callBack={handleAgeRestriction} />
-      </View>
+      {(rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+        <View style={styles.switchBtn}>
+          <Text style={styles.textbtn}>
+            {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAgeRestrict}
+          </Text>
+          <SwitchBtn state={ageRestriction} setState={setAgeRestriction} callBack={handleAgeRestriction} />
+        </View>
+      )}
+
       {/* Slider pour la restriction d'âge n'est pas encore développé dans le backend */}
       {ageRestriction && (
         <SliderComponent min={18} max={99} sliderValue={sliderAgeValue} setSliderValue={setSliderAgeValue} type="age" translations={translations} />

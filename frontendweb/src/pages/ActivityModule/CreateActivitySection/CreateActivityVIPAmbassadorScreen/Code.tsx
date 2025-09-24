@@ -27,11 +27,11 @@ const CreateActivityVIPAmbassadorScreen = ({
 
   const handleNextStep = async () => {
     setIsHeaderTitle(false);
-    //
+    onNextStep();
   };
 
   const handlePrevStep = async () => {
-    //
+    onPrevStep();
   };
 
   return (
@@ -39,6 +39,7 @@ const CreateActivityVIPAmbassadorScreen = ({
       <View style={Web.titleContainer}>
         <View style={{...Web.bande, backgroundColor: isHeaderTitle ? 'red' : '#59C09B'}}>
           <Text style={Web.bandeTitle}>
+            Vip or user with a Star
           </Text>
         </View>
       </View>

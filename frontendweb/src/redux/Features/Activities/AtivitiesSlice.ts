@@ -47,6 +47,7 @@ export interface CurrentActivitySwitch {
   switchBtn1: boolean;
   ageRestriction: boolean;
   switchBtnOption: boolean;
+  guestWithFriends: boolean;
   switchBtnUnlimitted: boolean;
   manageParityIsSelected: boolean;
   price: boolean;
