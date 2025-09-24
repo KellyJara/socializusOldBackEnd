@@ -21,7 +21,10 @@ const ActivityDeleteModal: React.FC<ActivityDeleteModalProps> = ({setModalVisibl
       <Text style={styles.modalText}>{translations.JsonActivityPages.JsonActivityScreen.JsonPopupMessage.JsonDeleteConfirmation}</Text>
       <View style={styles.modalButtons}>
         <MyButtonPress
-          text={translations.JsonActivityPages.JsonActivityScreen.JsonActivityDescriptionScreen.JsonActivityDescriptionIsWaitingListModal.JsonIsWaitingListModalCancelButton} 
+          text={
+            translations.JsonActivityPages.JsonActivityScreen.JsonActivityDescriptionScreen.JsonActivityDescriptionIsWaitingListModal
+              .JsonIsWaitingListModalCancelButton
+          }
           txtCol="#59C09B"
           txtS={20}
           txtFW={'700'}

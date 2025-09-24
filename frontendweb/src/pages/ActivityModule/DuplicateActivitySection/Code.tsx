@@ -17,8 +17,8 @@ import DuplicateActivityAmbassadorFeaturesScreen from './DuplicateActivityAmbass
 import Vectors from '../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
-import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activity/activitySlice';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice, { CurrentActivityDate, CurrentActivitySwitch } from '../../../redux/Features/Activities/AtivitiesSlice';
+import IActivity from '../../../types/Activity/IActivity';
 //import DuplicateActivityLocationScreen from './DuplicateActivityLocationScreen/Code';
 import DuplicateActivityLocationSection from './DuplicateActivityLocationSection/Code';
 
@@ -29,7 +29,7 @@ const DuplicateActivityScreen = () => {
 
   const { currentActivity, currentActivitySwitch  } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({ ...data }));
   };
 
@@ -51,14 +51,14 @@ const DuplicateActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   const { translations } = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp] = useState<string | null>(user?.basicInfo.roleApp ?? null);
-  const [rolePremium] = useState<string | null>(user?.preferences.rolePremium ?? null);
+  const [roleApp] = useState<string | null>(user.roleApp ?? null);
+  const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
     // setStep(1);
     setQuestionType(null);
-    setCurrentActivity({} as Activity); // Réinitialisez l'activité actuelle
+    setCurrentActivity({} as IActivity); // Réinitialisez l'activité actuelle
     setCurrentActivityDate({
       date: '',
       endTime: '',
@@ -93,7 +93,10 @@ const DuplicateActivityScreen = () => {
       switchBtn3: false,
       switchBtn2: false,
       switchBtn1: false,
+      switchBtnOption: false,
       switchBtnUnlimitted: false,
+      ageRestriction: false,
+      manageParityIsSelected: false,
       price: false,
       id: '',
       _id: '',
@@ -115,7 +118,7 @@ const DuplicateActivityScreen = () => {
   const defaultTitle: string = translations.JsonActivityPages.JsonActivityManagement.JsonTitleCopyActivity
   
   const onPrevStep = () => {
-    if (step === 7 && user?.basicInfo.roleApp === 'basicUser') {
+    if (step === 7 && user.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
         setStep(4);
       } else {

@@ -11,6 +11,9 @@ export interface CreateActivityDateAddressScreenProps {
 export interface CreateActivityVipOrUserWithAStarScreenProps {
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
 }
+export interface CreateActivityVIPAmbassadorScreenProps {
+  onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
+}
 
 export interface CreateActivityLocationSectionProps{
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void

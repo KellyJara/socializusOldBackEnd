@@ -15,8 +15,8 @@ import ProgressBar from '../../../../components/ProgressBarSection/Code';
 // import { EditActivityPremiumFeaturesScreenProps } from '../Types/CreateActivityTypes';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import ActivitiesSlice, {CurrentActivitySwitch } from '../../../../redux/Features/Activity/activitySlice';
-import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice, {CurrentActivitySwitch } from '../../../../redux/Features/Activities/AtivitiesSlice';
+import IActivity from '../../../../types/Activity/IActivity';
 
 // Import Styles
 import styles from "./Styles/Web";
@@ -36,7 +36,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
   const { user } = useSelector((state: RootState) => state.user);
   const { currentActivity, currentActivityDate: _currentActivityDate, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
    // Fonction pour garder en mémoire l'état des différents boutons switch 
@@ -133,7 +133,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
       const wasSelected = prevFormData.repeatEventDays.includes(dayId);
       let updatedRepeatDays: number[] = [];
 
-      if (user.basicInfo.roleApp !== 'admin') {
+      if (user.roleApp !== 'adminUser') {
         // NON ADMIN : un seul jour possible
         if (wasSelected) {
           // Ne pas autoriser à décocher le seul jour
@@ -152,7 +152,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
           setWeekDayModalVisible(true);
         }
 
-        setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as Activity);
+        setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as IActivity);
 
         return {
           ...prevFormData,
@@ -177,7 +177,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
         setWeekDayModalVisible(true);
       }
 
-      setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as Activity);
+      setCurrentActivity({ ...currentActivity, repeatEventDays: updatedRepeatDays, } as IActivity);
 
       return {
         ...prevFormData,
@@ -203,7 +203,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
 
     console.log('oldDate', formData.eventDate);
     console.log('newDate', newDate);
-    setCurrentActivity({ ...currentActivity, date: newDate.toISOString(), } as Activity);
+    setCurrentActivity({ ...currentActivity, date: newDate.toISOString(), } as IActivity);
 
     setWeekDayModalVisible(false); // Ferme la modale
   };
@@ -216,7 +216,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
         repeatEventDays: previousRepeatDays,
       }));
 
-    setCurrentActivity({ ...currentActivity, repeatEventDays: previousRepeatDays, } as Activity);
+    setCurrentActivity({ ...currentActivity, repeatEventDays: previousRepeatDays, } as IActivity);
 
     setClickedDayId(null);
     setWeekDayModalVisible(false);
@@ -258,7 +258,7 @@ const EditActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderTit
         repeatEventDays: [adjustedDay],
         eventDay: adjustedDay,
         repeatEventFrequency: 'weekly',
-      } as Activity);
+      } as IActivity);
 
       hasInitializedFrequency.current = true;
     }
@@ -276,7 +276,7 @@ useEffect(() => {
       ...prevFormData,
       [key]: value,
     }));
-    setCurrentActivity({ ...currentActivity, [key]: value } as Activity);
+    setCurrentActivity({ ...currentActivity, [key]: value } as IActivity);
   };
 
   useEffect(() => {
@@ -321,7 +321,7 @@ useEffect(() => {
     console.log('handleRepeatEvent');
     setRepeatEvent(!repeatEvent);
     setCurrentActivitySwitch({ ...currentActivitySwitch, repeatEvent: !repeatEvent });
-    setCurrentActivity({ ...currentActivity, repeatEvent: !repeatEvent } as Activity);
+    setCurrentActivity({ ...currentActivity, repeatEvent: !repeatEvent } as IActivity);
     console.log('currentActivitySwitch', currentActivitySwitch);
     console.log('repeatEvent', repeatEvent);
   };
@@ -348,7 +348,7 @@ useEffect(() => {
     
     // 🇫🇷 Met à jour l'état avec la nouvelle date
     formData.eventDate = date.toISOString();
-    setCurrentActivity({ ...currentActivity, date: nextDay.toISOString() } as Activity);
+    setCurrentActivity({ ...currentActivity, date: nextDay.toISOString() } as IActivity);
   };
 
   const handleEndDateChange = (date: Date) => {
@@ -361,7 +361,7 @@ useEffect(() => {
     
     // 🇫🇷 Met à jour l'état avec la nouvelle date
     formData.repeatEventEndDate = date.toISOString();
-    setCurrentActivity({ ...currentActivity, repeatEventEndDate: nextDay.toISOString() } as Activity);
+    setCurrentActivity({ ...currentActivity, repeatEventEndDate: nextDay.toISOString() } as IActivity);
   };
 
   return (

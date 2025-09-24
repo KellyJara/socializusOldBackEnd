@@ -11,13 +11,13 @@ import { Step1InputScreen } from '../../AddFriendPopUpSection/Step1InputScreen/C
 import { Vectors } from '../../../../constants/Vectors';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../redux/Store';
-import {User} from '../../../../redux/Features/Users/userTypes';;
+import IUser from '../../../../types/User/IUser';
 
 // Define Props Interface
 interface AddFriendModalProps {
   visible: boolean;
   onClose: () => void;
-  currentUser : User;
+  currentUser : IUser;
 }
 
 // Define Button Interface
@@ -46,15 +46,15 @@ const AddFriendModal: React.FC<AddFriendModalProps> = ({ visible, onClose, curre
     { id: 2, text: 'Member Number', icon: <Vectors.ProfilesMemberNumber /> },
   ];
 
-  if (currentUser.preferences.useMyPhone) {
+  if (currentUser.useMyPhone) {
     buttons.push({ id: 3, text: 'Phone', icon: <Vectors.ProfilesPhone /> });
   }
 
-  if (currentUser.preferences.useMyBirthday) {
+  if (currentUser.useMyBirthday) {
     buttons.push({ id: 4, text: 'Birthday', icon: <Vectors.ProfilesBirthday /> });
   }
 
-  if (currentUser.preferences.useMyLastName) {
+  if (currentUser.useMyLastName) {
     buttons.push({ id: 5, text: 'Last Name', icon: <Vectors.ProfilesLastName /> });
   }
 

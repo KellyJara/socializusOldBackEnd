@@ -3,7 +3,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import MyButtonPress from '../PressButton/Code';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../types/Activity/IActivity';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../redux/Store';
 
@@ -11,7 +11,7 @@ interface CoOrganizeButtonProps {
   requestCoOrga: boolean;
   userId: string;
   activityAuthorId: string;
-  activityView: Activity;
+  activityView: IActivity;
   openCoOrganizersPopup: () => void;
   leaveCoOrganisateur: () => void;
   containerStyle?: object;
@@ -30,7 +30,7 @@ const CoOrganizeButton: React.FC<CoOrganizeButtonProps> = ({
   fromParticipantView = false,
   scale
 }) => {
-  const hasRequested = activityView?.social.coOrganizerRequests?.includes(userId);
+  const hasRequested = activityView?.coOrganizerRequests?.includes(userId);
   const { translations } = useSelector((state: RootState) => state.language);
 
   if (!requestCoOrga || userId === activityAuthorId) return null;

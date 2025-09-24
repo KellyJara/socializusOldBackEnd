@@ -17,8 +17,8 @@ import { UrlType, LocationType} from '../../../../../types/Activity/LocationsTyp
 import Vectors from '../../../../../constants/Vectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
-import ActivitiesSlice, {CurrentActivitySwitch} from '../../../../../redux/Features/Activity/activitySlice';
-import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import ActivitiesSlice, {CurrentActivitySwitch} from '../../../../../redux/Features/Activities/AtivitiesSlice';
+import IActivity from '../../../../../types/Activity/IActivity';
 
 // Import Styles
 import styles from "../Styles/Web";
@@ -80,7 +80,7 @@ const CreateActivityOnlineScreen = ({ onNextStep, onPrevStep, setHeaderTitle, se
     });
   };
 
-  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -89,7 +89,7 @@ const CreateActivityOnlineScreen = ({ onNextStep, onPrevStep, setHeaderTitle, se
       infoLine: onlineUrl.url,
       location: { address: '', latitude: 0, longitude: 0, postalCode: '' } as LocationType, googleUrl: '', myPosition: false,
       metroStation: '', isShadowBanned: currentActivity.isShadowBanned ?? false,
-    } as Activity);
+    } as IActivity);
 
     setCurrentActivitySwitch({...currentActivitySwitch,
       butLoc: 'Online', conditionNeedLoc: true,

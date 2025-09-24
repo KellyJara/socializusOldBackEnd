@@ -22,7 +22,7 @@ import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../..
 // import { nanoid } from '@reduxjs/toolkit';
 import {ActivityServices} from '../../../services/activities/ActivityServices';
 import {userServices} from '../../../services/user/UserServices';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../types/Activity/IActivity';
 import ShadowBanModal from '../../ModalPopUpModule/ModalSection/ShadowBanModal/Code';
 // Import Styles
 import styles from './Styles/Web';
@@ -68,7 +68,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
     ParticipantsServices.leaveCoOrganisateurWaitingList(activityView, user._id, setActivityView, false);
   };
 
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity({...data}));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -122,14 +122,14 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
       setCurrentActivity({
         ...endRest,
         date: '',
-      } as Activity);
+      } as IActivity);
     } else {
       const updatedActivity = activityView;
       const {coOrganizerRequests, coOrganizerOffers, ...endRest} = updatedActivity;
       setCurrentActivity({
         ...endRest,
         date: '',
-      } as Activity);
+      } as IActivity);
     }
     setCurrentActivityDate({
       selectedDate: '',
@@ -158,13 +158,21 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
       switchBtn4: !!activityView.notifyPreviousAttendees,
       switchBtn5: !!activityView.inviteMore,
       switchBtn6: !!activityView.requestCoOrga,
-      switchBtn7: !!activityView.requestCoOrga,
-      switchBtn8: !!activityView.requestCoOrga,
-      switchBtn9: !!activityView.requestCoOrga,
-      switchBtn10: !!activityView.requestCoOrga,
-      switchBtn11: !!activityView.requestCoOrga,
-      switchBtn12: !!activityView.requestCoOrga,
-      switchBtn13: !!activityView.requestCoOrga,
+      switchBtn7: !!activityView.notifyPreviousAttendees,
+      switchBtn8: false,
+      switchBtn9: false,
+      switchBtn10: false,
+      switchBtn11: false,
+      switchBtn12: false,
+      switchBtn13: false,
+      switchBtn14: !!(activityView.coOrganizerConditions?.includes('1')),
+      switchBtn15: !!(activityView.coOrganizerConditions?.includes('2')),
+      switchBtn16: !!(activityView.coOrganizerGifts?.includes('1')),
+      switchBtn17: !!(activityView.coOrganizerGifts?.includes('2')),
+      switchBtn18: !!(activityView.coOrganizerGifts?.includes('3')),
+      ageRestriction: !!(activityView.ageRestriction),
+      manageParityIsSelected: !!(activityView.manageParityIsSelected),
+      switchBtnOption: false,
       price: !!activityView.hasPrice,
       switchBtnUnlimitted: activityView.attendeeLimit === 1000000 ? true : !activityView.attendeeLimit,
       date: undefined,
@@ -250,13 +258,21 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
       switchBtn4: !!activityView.notifyPreviousAttendees,
       switchBtn5: !!activityView.inviteMore,
       switchBtn6: !!activityView.requestCoOrga,
-      switchBtn7: !!activityView.requestCoOrga,
-      switchBtn8: !!activityView.requestCoOrga,
-      switchBtn9: !!activityView.requestCoOrga,
-      switchBtn10: !!activityView.requestCoOrga,
-      switchBtn11: !!activityView.requestCoOrga,
-      switchBtn12: !!activityView.requestCoOrga,
-      switchBtn13: !!activityView.requestCoOrga,
+      switchBtn7: !!activityView.notifyPreviousAttendees,
+      switchBtn8: false,
+      switchBtn9: false,
+      switchBtn10: false,
+      switchBtn11: false,
+      switchBtn12: false,
+      switchBtn13: false,
+      switchBtn14: !!(activityView.coOrganizerConditions?.includes('1')),
+      switchBtn15: !!(activityView.coOrganizerConditions?.includes('2')),
+      switchBtn16: !!(activityView.coOrganizerGifts?.includes('1')),
+      switchBtn17: !!(activityView.coOrganizerGifts?.includes('2')),
+      switchBtn18: !!(activityView.coOrganizerGifts?.includes('3')),
+      ageRestriction: !!(activityView.ageRestriction),
+      manageParityIsSelected: !!(activityView.manageParityIsSelected),
+      switchBtnOption: false,
       price: !!activityView.hasPrice,
       switchBtnUnlimitted: activityView.attendeeLimit === 1000000 ? true : !activityView.attendeeLimit,
       date: undefined,
@@ -291,7 +307,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
   };
 
   // 🇫🇷 Fonction pour supprimer une activité
-  // 🇬🇧 Function to delete ban  activity
+  // 🇬🇧 Function to delete   activity
   const trashActivity = async (activityId: string) => {
     try {
       await ActivityServices.deleteActivity(activityId);
@@ -338,13 +354,13 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
     }
   };
 
-  console.log("role de l'utilisateur", user.profile.firstName, user.basicInfo.roleApp);
+  console.log("role de l'utilisateur", user.firstName, user.roleApp);
 
   const [showCoOrganizers, setShowCoOrganizers] = useState(false);
   const [requestCoOrga, setRequestCoOrga] = useState<boolean | null>(null);
   const [coOrganizerConditions, setCoOrganizerConditions] = useState<string[]>([]);
   const [coOrganizerGifts, setCoOrganizerGifts] = useState<string[]>([]);
-  const setActivityView = (data: Activity) => {
+  const setActivityView = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setActivityView({...data}));
   };
 
@@ -443,7 +459,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
 
       {/* 🇫🇷 Seuls les admins/modos et le créateur de l'activité peut modifier et supprimer l'activité et ont accès aux boutons edit et delete */}
       {/* 🇬🇧 Only admins/mods and the activity creator can edit and delete the activity and have access to the edit and delete buttons */}
-      {author._id === id || user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser' ? (
+      {author._id === id || user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
         <View style={!style ? styles.ButtonsContainer : style}>
           <MyButtonPress // Edit activity button
             disabled={activityView.isPassed}
@@ -501,7 +517,7 @@ const ActivityDetailsButtonsBottomComponent: React.FC<ActivityDetailsButtonsBott
             Icon={Vectors.SettingsDeleteAccount}
           />
 
-          {user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser' ? (
+          {user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser' ? (
             activityView.isShadowBanned ? (
               <MyButtonPress // Unban button
                 disabled={activityView.isPassed}

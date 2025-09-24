@@ -23,7 +23,7 @@ import { CoordsType, PostalCodeType, LocationType } from '../../../../../types/A
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../redux/Features/Activities/AtivitiesSlice';
-import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../../../types/Activity/IActivity';
 
 // Import Styles
 import styles from "../Styles/Web";
@@ -111,7 +111,7 @@ const CreateActivityAdresseScreen = ({ onNextStep, onPrevStep, setHeaderTitle, s
     return true;
   };
 
-  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -122,7 +122,7 @@ const CreateActivityAdresseScreen = ({ onNextStep, onPrevStep, setHeaderTitle, s
       longitude: Coords.lng ?? 0,
       postalCode: (postalCode as { postalCode: string }).postalCode || "",
     } as LocationType;
-    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '', metroStation: switchMetroBtn ? metroStation : '' } as Activity);
+    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '', metroStation: switchMetroBtn ? metroStation : '' } as IActivity);
     setCurrentActivitySwitch({ switchMetroBtn, butLoc: 'Address', conditionNeedLoc: true });
   }
   const handleNextStep = () => {
