@@ -26,9 +26,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../redux/Features/Activities/AtivitiesSlice';
 import {useError} from '../../../contexts/ErrorContext';
-//import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
-//import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
-import {Activity} from '../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../types/Activity/IActivity';
 import DrawerWeb from '../../../components/DrawerNavigator/DrawerWeb/Code';
 import WhiteUpperTabBar from '../../../navigation/TopNavigator/Code';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -41,6 +39,7 @@ interface Props {
   // Define any props if needed CreateActivity
   navigation: MyScreenNavigationProp;
 };
+
 
 const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   const navigations = useNavigation<NavigationProp<ParamListBase>>();
@@ -345,6 +344,9 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
     });
   }, [navigations, step, headerTitle]);
 
+  const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
+
+
   const renderStep = () => {
     switch (step) {
       case 1:
@@ -433,15 +435,15 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
             <CreateActivityManageInviteScreen onNextStep={onNextStep2} onPrevStep={onPrevStep2} setHeaderTitle={setHeaderTitle} useInviteMorePeople={useInviteMorePeople} setUseInviteMorePeople={setUseInviteMorePeople}/>
         );
       case 3:
-        //return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} rolePremium={user.rolePremium ?? null} setIsChoix={setIsChoix}/>);
-        return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep2} onNextStep={onNextStep2} setHeaderTitle={setHeaderTitle} rolePremium={'goldStarUser'} setIsChoix={setIsChoix}/>);
+        //return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} rolePremium={rolePremium} setIsChoix={setIsChoix}/>);
+        return (<CreateActivityVIPAmbassadorScreen onPrevStep={onPrevStep2} onNextStep={onNextStep2} setHeaderTitle={setHeaderTitle} rolePremium={['diamondStarUser', 'adminUser']} setIsChoix={setIsChoix}/>);
       case 4:
         return  (<CreateActivityTopicDescriptionScreen onPrevStep={onPrevStep2} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} navigateToCalendar={navigateToCalendar} />);
         default:
         return null;
     }
   };
-
+  
   
   return (
     <View style={styles.PContainer}>

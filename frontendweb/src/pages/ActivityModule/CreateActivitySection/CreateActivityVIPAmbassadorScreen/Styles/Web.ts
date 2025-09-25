@@ -8,7 +8,7 @@ const Web = StyleSheet.create({
   container: {
     flex: 1,
     width: 700,
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
   },
   titleContainer: {
     width: '100%',

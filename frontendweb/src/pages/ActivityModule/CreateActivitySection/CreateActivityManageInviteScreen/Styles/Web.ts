@@ -7,7 +7,7 @@ import { StyleSheet } from 'react-native';
 const Web = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
   },
   titleContainer: {
     width: '100%',

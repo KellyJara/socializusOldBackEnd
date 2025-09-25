@@ -76,24 +76,13 @@ const CreateActivityManageParticipationScreen = ({ onNextStep, onPrevStep, setHe
   },[ticketing]);
 
   useEffect(() => {
-
-=======
-
-    setCurrentActivity({
-      ...currentActivity,
-      attendeeLimit : 20,
-    } as Activity);
-  },[]);
-=======
-
-    const patch: Partial<Activity> = {};
+    const patch: Partial<IActivity> = {};
     if (currentActivity.attendeeLimit == null) patch.attendeeLimit = 20;
     if (currentActivity.friendsNumber == null) patch.friendsNumber = 0;
     if (Object.keys(patch).length) {
-      setCurrentActivity({ ...currentActivity, ...patch } as Activity);
+      setCurrentActivity({ ...currentActivity, ...patch } as IActivity);
     }
   }, []);
-
 
 
   //Fonction pour gerer l'état du switch price

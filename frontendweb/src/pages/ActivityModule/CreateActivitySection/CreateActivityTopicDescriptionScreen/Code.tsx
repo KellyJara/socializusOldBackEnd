@@ -16,9 +16,9 @@ import CreateActivityTopicScreen from '../../../../components/ActivitySection/Ac
 import ActivityDetailsPhoto from '../../../../components/ActivitySection/ActivityDetailsPhoto/Code';
 import {ActivityCRUD, ActivityImage} from '../../../../services/activities/ActivityCRUD';
 import {ActivityServices} from '../../../../services/activities/ActivityServices';
-import {Activity} from '../../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../../types/Activity/IActivity';
 import ActivitiesSlice, {CurrentActivityDate, CurrentActivitySwitch} from '../../../../redux/Features/Activities/AtivitiesSlice';
-import {User} from '../../../../redux/Features/Users/userTypes';
+import IUser from '../../../../types/User/IUser';
 
 //navigateToCalendar
 type Props = CreateActivityTopicDescriptionScreenProps & {
@@ -38,7 +38,7 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }
   const {currentActivity} = useSelector((state: RootState) => state.activities);
   const {user} = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   const setCurrentActivityDate = (data: CurrentActivityDate) => {
@@ -82,14 +82,14 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }
     }
   };
   const fetchActivitiesData = async () => {
-    const isAdmin = user.basicInfo.roleApp === 'admin' || user.basicInfo.roleApp === 'moderatorUser';
+    const isAdmin = user.roleApp === 'adminUser' || user.roleApp === 'moderatorUser';
     const activitiesData = await ActivityServices.getActivities(user._id, isAdmin);
     if (activitiesData) {
       dispatch(ActivitiesSlice.actions.setActivities(activitiesData.activities));
       dispatch(ActivitiesSlice.actions.setUserOrganisedActivities({id: nanoid(), value: activitiesData.userOrganisedActivities}));
       dispatch(ActivitiesSlice.actions.setUserCoOrganisedActivities({id: nanoid(), value: activitiesData.userCoOrganisedActivities}));
       dispatch(
-        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: User) => ({id: user._id, name: user.basicInfo.pseudo, ...user}))),
+        ActivitiesSlice.actions.setNetworkUsers(activitiesData.networkUsers.map((user: IUser) => ({id: user._id, name: user.userName, ...user}))),
       );
     }
     // dispatch(ActivitiesSlice.actions.setStateValue({ id: nanoid(), value: { activities: activitiesData.activities } }));
@@ -143,7 +143,7 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }
       if (newActivity) {
         await fetchActivitiesData();
         //Vider le context
-        setCurrentActivity({} as Activity);
+        setCurrentActivity({} as IActivity);
         setCurrentActivityDate({
           date: '',
           endTime: '',

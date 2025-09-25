@@ -20,7 +20,7 @@ import { CoordsType, PostalCodeType, LocationType } from '../../../../../../type
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../../../../../redux/Store';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../../redux/Features/Activities/AtivitiesSlice';
-import {Activity} from '../../../../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../../../../types/Activity/IActivity';
 
 
 // Import Styles
@@ -90,7 +90,7 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsVa
         longitude: Coords.lng ?? 0,
         postalCode: (postalCode as { postalCode: string }).postalCode || "",
       } as LocationType;
-      setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as Activity);
+      setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as IActivity);
       setCurrentActivitySwitch({ ...currentActivitySwitch, butLoc: 'Address', conditionNeedLoc: true });
     }else{
       //
@@ -106,7 +106,7 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsVa
     conditionNeedRef.current = cleanedText.length > 0;
     metroStationRef.current = cleanedText;
     setMetroStation(cleanedText);
-    setCurrentActivity({ ...currentActivity, metroStation: text } as Activity);
+    setCurrentActivity({ ...currentActivity, metroStation: text } as IActivity);
   };
 
   const handleSwitchChange = (value: boolean) => {
@@ -115,7 +115,7 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsVa
     conditionNeedRef.current = value ? metroStation.length > 0 : address.length > 0;
   };
 
-  const setCurrentActivity = (data: Activity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
+  const setCurrentActivity = (data: IActivity) => dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   const setCurrentActivitySwitch = (data: Partial<CurrentActivitySwitch>) =>
     dispatch(ActivitiesSlice.actions.setCurrentActivitySwitch({ ...currentActivitySwitch, ...data }));
 
@@ -152,7 +152,7 @@ const CreateActivityAdresseDesktopScreen = ({ setHeaderTitle, setButLoc, setIsVa
                       longitude: Coords.lng ?? 0,
                       postalCode: (postalCode as { postalCode: string }).postalCode || "",
                     } as LocationType;
-                    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as Activity);
+                    setCurrentActivity({ ...currentActivity, location: location, googleUrl: '', myPosition: false, infoLine: '' } as IActivity);
                     setCurrentActivitySwitch({ ...currentActivitySwitch, butLoc: 'Address', conditionNeedLoc: true });
                   }else{
                     //

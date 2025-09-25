@@ -16,7 +16,7 @@ import { CreateActivityManageScreenProps } from '../../../../../types/Activity/C
 import { RootState } from '../../../../../redux/Store';
 import { useDispatch, useSelector } from 'react-redux';
 import ActivitiesSlice, { CurrentActivitySwitch } from '../../../../../redux/Features/Activities/AtivitiesSlice';
-import {Activity} from '../../../../../redux/Features/Activity/activityTypes';
+import IActivity from '../../../../../types/Activity/IActivity';
 
 // Import Styles
 import styles from "./Styles/Web";
@@ -33,7 +33,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
   //const navigation = useNavigation();
   const { currentActivity, currentActivitySwitch } = useSelector((state: RootState) => state.activities);
   const dispatch = useDispatch();
-  const setCurrentActivity = (data: Activity) => {
+  const setCurrentActivity = (data: IActivity) => {
     dispatch(ActivitiesSlice.actions.setCurrentActivity(data));
   };
   //const [isCoOrga, setIsCoOrga] = useState<boolean>(true);
@@ -66,7 +66,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
     const base = nextUnlimited ? 1000000 : 20;
     setSliderValue(base);
     setCurrentActivitySwitch({ ...currentActivitySwitch, switchBtnUnlimitted: nextUnlimited });
-    setCurrentActivity({ ...currentActivity, attendeeLimit: base, switchBtnUnlimitted: nextUnlimited, } as Activity);
+    setCurrentActivity({ ...currentActivity, attendeeLimit: base, switchBtnUnlimitted: nextUnlimited, } as IActivity);
   };
 
   useEffect(() => {
@@ -76,8 +76,8 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
   }, []);
 
   useEffect(() => {
-    if (currentActivity.attendeeLimit == null) setCurrentActivity({ ...currentActivity, attendeeLimit: 20 } as Activity);
-    if (currentActivity.friendsNumber == null) setCurrentActivity({ ...currentActivity, friendsNumber: 0 } as Activity);
+    if (currentActivity.attendeeLimit == null) setCurrentActivity({ ...currentActivity, attendeeLimit: 20 } as IActivity);
+    if (currentActivity.friendsNumber == null) setCurrentActivity({ ...currentActivity, friendsNumber: 0 } as IActivity);
   });
 
 
@@ -89,7 +89,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
     setCurrentActivity({
       ...currentActivity,
       hasPrice: !state,
-    } as Activity);
+    } as IActivity);
     if(!state && buyTicketsLink===''){
       return;
     }
@@ -103,7 +103,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
     setCurrentActivity({
       ...currentActivity,
       buyTicketsLink: text,
-    } as Activity);
+    } as IActivity);
     const urlRegex = /^https?:\/\/([\w-]+\.)+[\w-]{1,}(\/\S*)?$/;
     if(urlRegex.test(text)) setIsValidTicket(true); else setIsValidTicket(false);
 
@@ -115,7 +115,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
       setCurrentActivity({
         ...currentActivity,
         inviteMore: false,
-      } as unknown as Activity);
+      } as unknown as IActivity);
       setSwitchBtn5(false)
     } 
   },[useInviteMorePeople])
@@ -127,7 +127,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
         ...currentActivity,
         friendsNumber: 0,
         notifyPreviousAttendees: false,
-      } as unknown as Activity);
+      } as unknown as IActivity);
       setCurrentActivitySwitch({
         ...currentActivitySwitch,
         switchBtn7: false,
@@ -148,7 +148,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
     setCurrentActivity({
       ...currentActivity,
       inviteMore: !state,
-    } as Activity);
+    } as IActivity);
   };
 
   //Fonction pour gerer l'état du switch invitation
@@ -165,14 +165,14 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
       requestCoOrga: !state,
       coOrganizerConditions: [],
       coOrganizerGifts: [],
-    } as unknown as Activity);
+    } as unknown as IActivity);
 
   };
 
   const handleSliderAttendeeLimitation = (value: number | number[]) => {
     const n = toNumber(value);
     setSliderValue(n);
-    setCurrentActivity({ ...currentActivity, attendeeLimit: n } as Activity);
+    setCurrentActivity({ ...currentActivity, attendeeLimit: n } as IActivity);
   };
 
   //Fonction pour le slider du nombre d'invité
@@ -180,7 +180,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
     setIsError(false);
     const n = toNumber(value);
     setSliderValue1(n);
-    setCurrentActivity({ ...currentActivity, friendsNumber: n } as Activity);
+    setCurrentActivity({ ...currentActivity, friendsNumber: n } as IActivity);
   };
 
   //Permet de gérer l'affichage des erreurs
@@ -200,7 +200,7 @@ const CreateActivityManageScreen = ({ setHeaderTitle, setUseInviteMorePeople, se
       setCurrentActivity({
         ...currentActivity,
         requestCoOrga: false,
-      } as Activity);
+      } as IActivity);
     } else {
       setIsBarre?.(true);
     }
