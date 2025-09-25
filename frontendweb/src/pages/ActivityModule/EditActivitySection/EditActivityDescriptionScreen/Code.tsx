@@ -181,6 +181,7 @@ const EditActivityDescriptionScreen = ({onPrevStep, onNextStep, setHeaderTitle}:
           switchBtn1: false,
           switchBtnOption: false,
           switchBtnUnlimitted: false,
+          guestWithFriends: false,
           ageRestriction: false,
           manageParityIsSelected: false,
           id: '',

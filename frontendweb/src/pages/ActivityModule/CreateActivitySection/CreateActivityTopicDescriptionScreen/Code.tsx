@@ -181,6 +181,7 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }
           switchBtn1: false,
           switchBtnOption: false,
           switchBtnUnlimitted: false,
+          guestWithFriends: false,
           ageRestriction: false,
           manageParityIsSelected: false,
           id: '',

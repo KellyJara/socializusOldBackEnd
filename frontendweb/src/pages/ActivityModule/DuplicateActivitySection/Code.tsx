@@ -95,6 +95,7 @@ const DuplicateActivityScreen = () => {
       switchBtn1: false,
       switchBtnOption: false,
       switchBtnUnlimitted: false,
+      guestWithFriends: false,
       ageRestriction: false,
       manageParityIsSelected: false,
       price: false,
