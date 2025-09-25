@@ -5,7 +5,7 @@ import Vectors from '../../../../../constants/Vectors';
 //import {useError} from '../../../../../contexts/ErrorContext';
 
 //Import type des props
-import { CreateActivityAmbassadorFeaturesScreenProps } from '../../../../../types/Activity/CreateActivityTypes';
+import { CreateActivityAmbassadorScreenProps } from '../../../../../types/Activity/CreateActivityTypes';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../../../redux/Store';
 //import BottomWhiteNavigator from '../../../../navigation/BottomNavigator/BottomWhiteNavigator/Code';
@@ -13,7 +13,7 @@ import { RootState } from '../../../../../redux/Store';
 // Import Styles
 import styles from "./Styles/Web";
 
-const CreateActivityAmbassadorScreen = ({setHeaderTitle}:CreateActivityAmbassadorFeaturesScreenProps) => {
+const CreateActivityAmbassadorScreen = ({setHeaderTitle}:CreateActivityAmbassadorScreenProps) => {
   const {translations}=useSelector((state: RootState)=>state.language);
   const [whatsappGroupLink, setWhatsappGroupLink] = useState('');
   const [facebookGroupLink, setFacebookGroupLink] = useState('');

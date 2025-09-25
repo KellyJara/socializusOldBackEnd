@@ -9,7 +9,7 @@ import Modal from '../../../../../components/ModalPopUpModule/ModalSection/Activ
 import DatePickerModal from '../../../../../components/PickerSection/DatePicker/Code';
 
 //Import type des props
-import {CreateActivityPremiumFeaturesScreenProps} from '../../../../../types/Activity/CreateActivityTypes';
+import {CreateActivityVIPScreenProps} from '../../../../../types/Activity/CreateActivityTypes';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../../../redux/Store';
 import ActivitiesSlice, {CurrentActivitySwitch} from '../../../../../redux/Features/Activities/AtivitiesSlice';
@@ -21,7 +21,7 @@ import styles from './Styles/Web';
 import MyModal from '../../../../../components/ModalPopUpModule/ModalSection/ActivityDetailsModal/MyModal';
 import WeekDayModal from '../../../../../components/ModalPopUpModule/ModalSection/WeekDayModal/Code';
 
-type Props = CreateActivityPremiumFeaturesScreenProps & {
+type Props = CreateActivityVIPScreenProps & {
   setIsChoix: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
@@ -102,9 +102,12 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   //  a modifier plus tard
 
   const [optionalFeatures, setOptionalFeatures] = useState<optionalFeaturesProps[]>([]);
-
   useEffect(() => {
-    if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') {
+    if (
+      rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
+      || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
+      || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
+    ) {
       setOptionalFeatures([
         {id: 'girls', text: 'Girls only'},
         {id: 'guys', text: 'Guys only'},
@@ -164,7 +167,11 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           functionParityPositif();
         }
       }
-      if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') {
+      if (
+        rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
+        || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
+        || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
+      ) {
 
         setFormData((prevFormData: formDataProps) => {
 
@@ -387,25 +394,28 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
   }, []);
 
   const featureRequirements: {[key: string]: string | string[]} = {
-    switchBtnOption: ['noStarUser', 'goldStarUser', 'rubyStarUser', 'emeraldStarUser', 'diamondStarUser'],
-    repeatEvent: ['rubyStarUser', 'emeraldStarUser', 'diamondStarUser'],
-    manageParity: ['emeraldStarUser', 'diamondStarUser'],
-    guestWithFriends: ['emeraldStarUser', 'diamondStarUser'],
-    ageRestriction: ['emeraldStarUser', 'diamondStarUser'],
+    switchBtnOption: ['noStarUser', 'goldStarUser', 'rubyStarUser', 'emeraldStarUser', 'diamondStarUser', 'adminUser', 'ambassadorUser', 'moderatorUser'],
+    repeatEvent: ['rubyStarUser', 'emeraldStarUser', 'diamondStarUser', 'adminUser', 'ambassadorUser', 'moderatorUser'],
+    manageParity: ['emeraldStarUser', 'diamondStarUser', 'adminUser', 'ambassadorUser', 'moderatorUser'],
+    guestWithFriends: ['emeraldStarUser', 'diamondStarUser', 'adminUser', 'ambassadorUser', 'moderatorUser'],
+    ageRestriction: ['emeraldStarUser', 'diamondStarUser', 'adminUser', 'ambassadorUser', 'moderatorUser'],
   };
-
+  const rolePremiums = rolePremium[0];
+  const roleApp = rolePremium[1];
   const switchBtnFunction = (feature: string, _setState: (_state: boolean) => void, state?: boolean) => {
     const requiredRole = featureRequirements[feature];
-    // console.log('requiredRole', requiredRole);
-    // console.log('rolePremium', rolePremium);
 
-    if (requiredRole.includes(rolePremium || 'noStarUser')) {
+    if (requiredRole.includes(rolePremiums || roleApp)) {
       if (state) _setState(state);
       if (feature === 'switchBtnOption') {
         if (state === true) {
           setCurrentActivitySwitch({...currentActivitySwitch, switchBtnOption: state});
           if (user.sexe === 'Female') {
-            if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser'){
+            if (
+              rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
+              || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
+              || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
+            ){
               setFormData((prevFormData: formDataProps) => ({
                 ...prevFormData,
                 optionalselected: ['girls', 'parity'],
@@ -427,7 +437,11 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
               functionParityPositif();            
             }
           } else {
-            if (rolePremium === 'goldStarUser' || rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser'){
+            if (
+              rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
+              || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
+              || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
+            ){
               setFormData((prevFormData: formDataProps) => ({
                 ...prevFormData,
                 optionalselected: ['guys', 'parity'],
@@ -544,11 +558,11 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
       }
     } else {
       let modalMessage;
-      if (rolePremium === 'noStarUser' && (requiredRole === 'goldStarUser' || requiredRole === 'emeraldStarUser')) {
+      if (rolePremium.includes('noStarUser') && (requiredRole === 'goldStarUser' || requiredRole === 'emeraldStarUser')) {
         modalMessage = `This feature will be available for VIP ${requiredRole} members or more!`;
-      } else if (rolePremium === 'goldStarUser' && requiredRole === 'emeraldStarUser') {
+      } else if (rolePremium.includes('goldStarUser') && requiredRole === 'emeraldStarUser') {
         modalMessage = 'This feature will be available for VIP emerald star members or more!';
-      } else if (rolePremium !== 'diamondStarUser') {
+      } else if (!rolePremium.includes('diamondStarUser')) {
         modalMessage = `This feature will be available for VIP emerald et diamond star members!`;
       } else {
         modalMessage = '🚧 We are working on this feature';
@@ -682,7 +696,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
         </View>
       )}
       {
-        (rolePremium === 'rubyStarUser' || rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+        (rolePremium.includes('rubyStarUser') || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')) && (
           <View style={styles.switchBtn}>
             <Text style={styles.textbtn}>
               {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonRepeatEvent} :{' '}
@@ -788,7 +802,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           </View>
         )
       }
-      {((rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && switchBtnOption) && (
+      {((rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')) && switchBtnOption) && (
         <View style={styles.switchBtn}>
           <Text style={styles.textbtn}>
             {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonParity}
@@ -796,7 +810,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           <SwitchBtn state={manageParity} setState={setManageParity} callBack={handleManageParity} />
         </View>
       )}
-      {((rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && manageParity && switchBtnOption) && (
+      {((rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')) && manageParity && switchBtnOption) && (
         <View style={styles.parityContainer}>
           <SliderComponent
             min={0}
@@ -809,7 +823,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
           <View style={styles.twoSliders}></View>
         </View>        
       )}
-      {(rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+      {(rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')) && (
         <View style={styles.switchBtn}>
           <Text style={styles.textbtn}>
             {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAllowGuests}:
@@ -820,7 +834,7 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
       {guestWithFriends && (
         <SliderComponent min={1} max={5} sliderValue={sliderFriendValue} setSliderValue={setSliderFriendValue} callBack={handleSliderFriendChange} />
       )}
-      {(rolePremium === 'emeraldStarUser' || rolePremium === 'diamondStarUser') && (
+      {(rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')) && (
         <View style={styles.switchBtn}>
           <Text style={styles.textbtn}>
             {translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonAgeRestrict}

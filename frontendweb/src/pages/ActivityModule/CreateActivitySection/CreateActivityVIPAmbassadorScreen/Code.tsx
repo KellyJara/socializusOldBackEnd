@@ -25,12 +25,12 @@ const CreateActivityVIPAmbassadorScreen = ({
   const { translations } = useSelector((state: RootState) => state.language);
   const [isHeaderTitle, setIsHeaderTitle] = useState(false);
 
-  const handleNextStep = async () => {
+  const handleNextStep = () => {
     setIsHeaderTitle(false);
     onNextStep();
   };
 
-  const handlePrevStep = async () => {
+  const handlePrevStep = () => {
     onPrevStep();
   };
 
@@ -48,15 +48,17 @@ const CreateActivityVIPAmbassadorScreen = ({
         <View style={Web.vipContainer}>
           <CreateActivityVIPScreen
             rolePremium={rolePremium}
-            onPrevStep={onPrevStep}
-            onNextStep={onNextStep}
             setHeaderTitle={setHeaderTitle}
             setIsChoix={setIsChoix}
           />
-        </View>
-        <View style={Web.ambassadorContainer}>
-          <CreateActivityAmbassadorScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
-        </View>
+        </View> 
+        {
+          (rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')) && 
+            <View style={Web.ambassadorContainer}>
+              <CreateActivityAmbassadorScreen  setHeaderTitle={setHeaderTitle} />;
+            </View>
+        }
+
       </View>
       <View style={Web.buttonContainer}>
         <BottomWhiteNavigator
@@ -65,7 +67,7 @@ const CreateActivityVIPAmbassadorScreen = ({
             {
               label: translations.JsonActivityPages.JsonActivityManagement.JsonContinueButton,
               onPress: handleNextStep,
-              disabled: false,
+              disabled: !true,
             },
           ]}
         />

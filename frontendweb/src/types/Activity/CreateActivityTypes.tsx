@@ -12,7 +12,10 @@ export interface CreateActivityVipOrUserWithAStarScreenProps {
   onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
 }
 export interface CreateActivityVIPAmbassadorScreenProps {
-  onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
+  onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string[]
+}
+export interface CreateActivityVIPScreenProps {
+  setHeaderTitle:(_title:string)=>void, rolePremium:string[]
 }
 
 export interface CreateActivityLocationSectionProps{
@@ -59,6 +62,9 @@ export interface CreateActivityPremiumFeaturesScreenProps {
 
 export interface CreateActivityAmbassadorFeaturesScreenProps{
     onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void
+  }
+export interface CreateActivityAmbassadorScreenProps{
+    setHeaderTitle:(_title:string)=>void
   }
 
 export interface CreateActivityTopicScreenProps{
