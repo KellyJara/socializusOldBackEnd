@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Oups... Efa saika vita ianao, misy saha iray tsy vita feno",
     "JsonTitleCreateProfile": "Mamorona profil",
+    "JsonVipAmbassador": "Vip na mpampiasa misy Kintana",
+    "JsonAmbassadorOptionalFeature": "Fampiasa fanampiny azo ampiasain’ny masoivoho, mpandrindra ary mpitantana mba hifandraisana amin’ny tambajotra sosialy hafa",
     "JsonContinueButton": "Tohizo",
     "JsonSaveButton": "Record",
     "JsonMale": "Lehilahy",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Asa miaraka amin'ny fepetra arahana",
     "JsonGirlsOnly": "Ho an'ny ankizivavy fotsiny",
     "JsonGuysOnly": "Ho an'ny tovolahy fotsiny",
-    "Json50Guys50Girls": "Ilaina 50% zazalahy sy 50% zazavavy",
+    "Json50Guys50Girls": "50% lehilahy 50% vehivavy",
+    "JsonInfos": "Ny laharan-telefaoninao dia hiseho ho valiny mandeha ho azy mandritra ny fotoanan’ny hetsika",
     "JsonWithPeopleIAlreadyMet": "Miaraka amin’ireo efa nihaonako",
     "JsonAge": "Taona",
     "JsonPastEvent": "Zava - nitranga taloha",

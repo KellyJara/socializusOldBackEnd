@@ -133,6 +133,8 @@
     "JsonCreateProfilePages": {
       "JsonCompleteAllBeforeContinuingMessage": "Ups... Oled peaaegu lõpetanud, üks väli on veel täitmata",
       "JsonTitleCreateProfile": "Loo profiil",
+      "JsonVipAmbassador": "VIP või kasutaja tärniga",
+      "JsonAmbassadorOptionalFeature": "Valikulised funktsioonid, mis on saadaval saadikute, moderaatorite ja administraatorite tegevuste jaoks, et suhelda teiste sotsiaalvõrgustikega",
       "JsonContinueButton": "Jätkama",
       "JsonSaveButton": "Rekord",
       "JsonMale": "Mees",
@@ -895,7 +897,8 @@
       "JsonActivitySpecifications": "Spetsifikatsioonidega tegevused",
       "JsonGirlsOnly": "Ainult tüdrukutele",
       "JsonGuysOnly": "Ainult poistele",
-      "Json50Guys50Girls": "Nõutud 50% poisse ja 50% tüdrukuid",
+      "Json50Guys50Girls": "50% poisid 50% tüdrukud",
+      "JsonInfos": "Teie telefoninumber postitatakse automaatse vastusena teie ürituse ajal",
       "JsonWithPeopleIAlreadyMet": "Inimestega, keda olen juba kohanud",
       "JsonAge": "Vanus",
       "JsonPastEvent": "Toimunud sündmused",

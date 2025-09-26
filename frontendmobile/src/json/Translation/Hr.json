@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ups... Skoro ste gotovi, još jedno polje treba popuniti",
     "JsonTitleCreateProfile": "Stvaranje profila",
+    "JsonVipAmbassador": "Vip ili korisnik sa Zvijezdom",
+    "JsonAmbassadorOptionalFeature": "Dodatne značajke dostupne ambasadorima, moderatorima i administratorima za interakciju s drugim društvenim mrežama",
     "JsonContinueButton": "Nastaviti",
     "JsonSaveButton": "Zapis",
     "JsonMale": "Muškarac",
@@ -897,7 +899,8 @@
     "JsonActivitySpecifications": "Aktivnosti sa specifikacijama:",
     "JsonGirlsOnly": "Samo žene",
     "JsonGuysOnly": "Samo muškarci",
-    "Json50Guys50Girls": "50% Muškarci 50% Žene obvezno",
+    "Json50Guys50Girls": "50% muškaraca 50% žena",
+    "JsonInfos": "Vaš telefonski broj bit će objavljen kao automatski odgovor u vrijeme vašeg događaja",
     "JsonWithPeopleIAlreadyMet": "S ljudima koje sam već upoznao.",
     "JsonAge": "Starost:",
     "JsonPastEvent": "Prošli događaji",

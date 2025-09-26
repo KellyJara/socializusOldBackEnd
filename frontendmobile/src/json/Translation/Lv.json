@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Oho... Tu esi gandrīz pabeidzis, vēl viens lauks jāaizpilda",
     "JsonTitleCreateProfile": "Profila izveide",
+    "JsonVipAmbassador": "Vip vai lietotājs ar zvaigzni",
+    "JsonAmbassadorOptionalFeature": "Papildu funkcijas, kas pieejamas vēstniekiem, moderatoriem un administratoriem, lai mijiedarbotos ar citiem sociālajiem tīkliem",
     "JsonContinueButton": "Turpināt",
     "JsonSaveButton": "Rekords",
     "JsonMale": "Vīrs",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Darbības ar specifikācijām",
     "JsonGirlsOnly": "Tikai meitenēm",
     "JsonGuysOnly": "Tikai puišiem",
-    "Json50Guys50Girls": "Nepieciešami 50% puiši un 50% meitenes",
+    "Json50Guys50Girls": "50% vīrieši 50% sievietes",
+    "JsonInfos": "Jūsu tālruņa numurs tiks publicēts kā automātiska atbilde jūsu pasākuma laikā",
     "JsonWithPeopleIAlreadyMet": "Ar cilvēkiem, kurus jau esmu saticis",
     "JsonAge": "Vecums",
     "JsonPastEvent": "Iepriekšējie notikumi",

@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Упс... Вы почти закончили, осталось заполнить одно поле",
     "JsonTitleCreateProfile": "Создать профиль",
+    "JsonVipAmbassador": "Vip или пользователь со Звездой",
+    "JsonAmbassadorOptionalFeature": "Дополнительные функции, доступные для послов, модераторов и администраторов для взаимодействия с другими социальными сетями",
     "JsonContinueButton": "Далее",
     "JsonSaveButton": "Сохранить",
     "JsonMale": "Мужчина",
@@ -903,7 +905,8 @@
     "JsonActivitySpecifications": "Мероприятия с указанными характеристиками",
     "JsonGirlsOnly": "Только для девочек",
     "JsonGuysOnly": "Только для парней",
-    "Json50Guys50Girls": "Требуется 50% парней и 50% девушек",
+    "Json50Guys50Girls": "50% мужчин 50% женщин",
+    "JsonInfos": "Ваш номер телефона будет опубликован как автоматический ответ во время вашего мероприятия",
     "JsonWithPeopleIAlreadyMet": "С людьми, которых я уже встречал",
     "JsonAge": "Возраст",
     "JsonPastEvent": "Прошедшие события",

@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ups... Už jsi skoro hotov, zbývá ještě jedno pole k vyplnění",
     "JsonTitleCreateProfile": "Vytvořte si profil",
+    "JsonVipAmbassador": "VIP nebo uživatel s hvězdou",
+    "JsonAmbassadorOptionalFeature": "Volitelné funkce dostupné pro aktivity ambasadorů, moderátorů a administrátorů za účelem interakce s dalšími sociálními sítěmi",
     "JsonContinueButton": "Pokračovat",
     "JsonSaveButton": "Záznam",
     "JsonMale": "Muž",
@@ -899,7 +901,8 @@
     "JsonActivitySpecifications": "Činnosti se specifikacemi",
     "JsonGirlsOnly": "Jen pro kluky",
     "JsonGuysOnly": "Pouze pro muže",
-    "Json50Guys50Girls": "Vyžadováno 50 % kluků a 50 % dívek",
+    "Json50Guys50Girls": "50 % chlapců 50 % dívek",
+    "JsonInfos": "Vaše telefonní číslo bude zveřejněno jako automatická odpověď v době vaší události",
     "JsonWithPeopleIAlreadyMet": "S lidmi, které jsem už potkal",
     "JsonAge": "Věk",
     "JsonPastEvent": "Proběhlé akce",

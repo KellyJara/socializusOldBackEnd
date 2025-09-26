@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ups... Du er næsten færdig, der mangler stadig et felt at udfylde",
     "JsonTitleCreateProfile": "Opret en profil",
+    "JsonVipAmbassador": "VIP eller bruger med en stjerne",
+    "JsonAmbassadorOptionalFeature": "Valgfrie funktioner tilgængelige for ambassadører, moderatorer og administratorer med henblik på at interagere med andre sociale netværk",
     "JsonContinueButton": "Fortsætte",
     "JsonSaveButton": "Rekord",
     "JsonMale": "Mand",
@@ -901,7 +903,8 @@
     "JsonActivitySpecifications": "Aktiviteter med specifikationer",
     "JsonGirlsOnly": "Kun for piger",
     "JsonGuysOnly": "Kun for drenge",
-    "Json50Guys50Girls": "Kræver 50 % fyre og 50 % piger",
+    "Json50Guys50Girls": "50% fyre 50% piger",
+    "JsonInfos": "Dit telefonnummer vil blive offentliggjort som et automatisk svar på tidspunktet for dit arrangement",
     "JsonWithPeopleIAlreadyMet": "Med folk jeg allerede har mødt",
     "JsonAge": "Alder",
     "JsonPastEvent": "Tidligere begivenheder",

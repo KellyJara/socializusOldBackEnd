@@ -109,21 +109,21 @@ const CreateActivityVIPScreen = ({setHeaderTitle, rolePremium, setIsChoix}: Prop
       || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
     ) {
       setOptionalFeatures([
-        {id: 'girls', text: 'Girls only'},
-        {id: 'guys', text: 'Guys only'},
-        {id: 'friendsOnly', text: 'Event visible for friends only'},
-        {id: 'parity', text: '50% Guys 50% girls'},
-        {id: 'PhoneVisible', text: 'Phone number visble to attendees'},
-        {id: 'infos', text: 'Your phone number will be posted as an automatic reply in your event time'},
-        {id: 'selectPeople', text: 'Select people'},
+        {id: 'girls', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGirlsOnly},
+        {id: 'guys', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGuysOnly},
+        {id: 'friendsOnly', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonFriendsOnly},
+        {id: 'parity', text: translations.JsonFilterScreen.Json50Guys50Girls},
+        {id: 'PhoneVisible', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonPhoneNumberVisible},
+        {id: 'infos', text: translations.JsonFilterScreen.JsonInfos},
+        {id: 'selectPeople', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonSelectPeople},
       ])
     }else{
       setOptionalFeatures([
-        {id: 'girls', text: 'Girls only'},
-        {id: 'guys', text: 'Guys only'},
-        {id: 'PhoneVisible', text: 'Phone number visble to attendees'},
-        {id: 'infos', text: 'Your phone number will be posted as an automatic reply in your event time'},
-        {id: 'selectPeople', text: 'Select people'},        
+        {id: 'girls', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGirlsOnly},
+        {id: 'guys', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGuysOnly},
+        {id: 'PhoneVisible', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonPhoneNumberVisible},
+        {id: 'infos', text: translations.JsonFilterScreen.JsonInfos},
+        {id: 'selectPeople', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonSelectPeople},        
       ]);
     }
   }, []);

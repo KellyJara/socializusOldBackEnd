@@ -35,7 +35,7 @@ const Web = StyleSheet.create({
   vipContainer: {
     marginTop: 45,
     marginBottom: 50,
-    width: 570,
+    width: 610,
   },
   ambassadorContainer: {
     width: '30%',

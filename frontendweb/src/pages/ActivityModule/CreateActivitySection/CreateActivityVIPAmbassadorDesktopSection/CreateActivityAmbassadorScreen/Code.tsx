@@ -151,7 +151,7 @@ const CreateActivityAmbassadorScreen = ({setHeaderTitle}:CreateActivityAmbassado
     <View>
       <View style={styles.container}>
         <Text style={styles.textDescription}>
-          Optional features available only for ambassadors activities in order to interacts with others social network 
+          {translations.JsonCreateProfilePages.JsonAmbassadorOptionalFeature} 
         </Text>
         <View style={styles.inputContainer}>
           {inputData.map((input, i) => (

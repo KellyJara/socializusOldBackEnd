@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Oi... Jūs beveik baigėte, liko dar vienas laukas užpildyti",
     "JsonTitleCreateProfile": "Sukurkite profilį",
+    "JsonVipAmbassador": "VIP arba naudotojas su žvaigžde",
+    "JsonAmbassadorOptionalFeature": "Papildomos funkcijos, prieinamos ambasadoriams, moderatoriams ir administratoriams, kad jie galėtų bendrauti su kitais socialiniais tinklais",
     "JsonContinueButton": "Tęsti",
     "JsonSaveButton": "Įrašas",
     "JsonMale": "Vyras",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Veikla su specifikacijomis",
     "JsonGirlsOnly": "Tik merginoms",
     "JsonGuysOnly": "Tik vaikinams",
-    "Json50Guys50Girls": "Reikia 50 % vaikinų ir 50 % merginų",
+    "Json50Guys50Girls": "50% vaikinų 50% merginų",
+    "JsonInfos": "Jūsų telefono numeris bus paskelbtas kaip automatinis atsakymas jūsų renginio metu",
     "JsonWithPeopleIAlreadyMet": "Su žmonėmis, kuriuos jau sutikau",
     "JsonAge": "Amžius",
     "JsonPastEvent": "Praėję renginiai",
