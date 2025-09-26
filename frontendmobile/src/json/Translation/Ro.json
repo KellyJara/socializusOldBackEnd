@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ups... Aproape ai terminat, mai trebuie completat un câmp",
     "JsonTitleCreateProfile": "Crearea unui profil",
+    "JsonVipAmbassador": "Vip sau utilizator cu o Stea",
+    "JsonAmbassadorOptionalFeature": "Funcționalități opționale disponibile pentru ambasadori, moderatori și administratori pentru a interacționa cu alte rețele sociale",
     "JsonContinueButton": "Continua",
     "JsonSaveButton": "Disc",
     "JsonMale": "Bărbat",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Activități cu specificații",
     "JsonGirlsOnly": "Doar pentru fete",
     "JsonGuysOnly": "Doar pentru băieți",
-    "Json50Guys50Girls": "Sunt necesari 50% băieți și 50% fete",
+    "Json50Guys50Girls": "50% bărbați 50% femei",
+    "JsonInfos": "Numărul tău de telefon va fi publicat ca răspuns automat la ora evenimentului tău",
     "JsonWithPeopleIAlreadyMet": "Cu persoane pe care le-am întâlnit deja",
     "JsonAge": "Vârstă",
     "JsonPastEvent": "Evenimente trecute",

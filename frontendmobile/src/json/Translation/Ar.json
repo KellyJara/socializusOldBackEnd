@@ -133,7 +133,8 @@
   },
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "عذرًا... أنت على وشك الانتهاء، لا يزال هناك حقل واحد لإكماله",
-
+    "JsonVipAmbassador": "شخصية مهمة جدًا أو مستخدم يحمل نجمة",
+    "JsonAmbassadorOptionalFeature": "ميزات اختيارية متاحة للسفراء والمشرفين والمديرين للأنشطة من أجل التفاعل مع الشبكات الاجتماعية الأخرى",
     "JsonTitleCreateProfile": "إنشاء ملف تعريف",
     "JsonContinueButton": "استمرار",
     "JsonSaveButton": "حفظ",
@@ -899,7 +900,8 @@
     "JsonActivitySpecifications": "الأنشطة ذات المواصفات",
     "JsonGirlsOnly": "للبنات فقط",
     "JsonGuysOnly": "للشباب فقط",
-    "Json50Guys50Girls": "مطلوب توازن 50٪ شباب و50٪ بنات",
+    "Json50Guys50Girls": "٥٠٪ شباب ٥٠٪ فتيات",
+    "JsonInfos": "سيتم نشر رقم هاتفك كرد تلقائي في وقت حدثك",
     "JsonWithPeopleIAlreadyMet": "مع أشخاص قابلتهم من قبل",
     "JsonAge": "العمر",
     "JsonPastEvent": "الأحداث الماضية",

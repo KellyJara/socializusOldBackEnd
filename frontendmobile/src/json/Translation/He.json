@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "אופס... אתה כמעט סיימת, נשאר שדה אחד למלא",
     "JsonTitleCreateProfile": "יצירת פרופיל",
+    "JsonVipAmbassador": "VIP או משתמש עם כוכב",
+    "JsonAmbassadorOptionalFeature": "תכונות נוספות זמינות לשגרירים, למנהלים ולמנחים כדי ליצור אינטראקציה עם רשתות חברתיות אחרות",
     "JsonContinueButton": "נמשך",
     "JsonSaveButton": "שיא",
     "JsonMale": "איש",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "פעילויות עם מפרטים",
     "JsonGirlsOnly": "לבנות בלבד",
     "JsonGuysOnly": "לבנים בלבד",
-    "Json50Guys50Girls": "נדרשים 50% בנים ו־50% בנות",
+    "Json50Guys50Girls": "50% בנים 50% בנות",
+    "JsonInfos": "מספר הטלפון שלך יפורסם כתשובה אוטומטית בזמן האירוע שלך",
     "JsonWithPeopleIAlreadyMet": "עם אנשים שכבר פגשתי",
     "JsonAge": "גיל",
     "JsonPastEvent": "אירועים קודמים",

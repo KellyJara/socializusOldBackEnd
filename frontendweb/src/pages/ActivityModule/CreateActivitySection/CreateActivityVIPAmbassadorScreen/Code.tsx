@@ -39,7 +39,7 @@ const CreateActivityVIPAmbassadorScreen = ({
       <View style={Web.titleContainer}>
         <View style={{...Web.bande, backgroundColor: isHeaderTitle ? 'red' : '#59C09B'}}>
           <Text style={Web.bandeTitle}>
-            Vip or user with a Star
+            {translations.JsonCreateProfilePages.JsonVipAmbassador}
           </Text>
         </View>
       </View>

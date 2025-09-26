@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Úbbs... Þú ert næstum búinn, en eitt svæði vantar enn að fylla út",
     "JsonTitleCreateProfile": "Búa til forstillingu",
+    "JsonVipAmbassador": "Vip eða notandi með stjörnu",
+    "JsonAmbassadorOptionalFeature": "Valfrjálsir eiginleikar í boði fyrir sendiherra, stjórnendur og kerfisstjóra til að eiga samskipti við önnur samfélagsnet",
     "JsonContinueButton": "Halda áfram",
     "JsonSaveButton": "Hljómplata",
     "JsonMale": "Maður",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Starfsemi með forskriftir",
     "JsonGirlsOnly": "Aðeins fyrir stelpur",
     "JsonGuysOnly": "Aðeins fyrir stráka",
-    "Json50Guys50Girls": "Krafist er 50% stráka og 50% stelpna",
+    "Json50Guys50Girls": "50% karlmenn 50% konur",
+    "JsonInfos": "Símanúmerið þitt verður birt sem sjálfvirkt svar á viðburðatímanum þínum",
     "JsonWithPeopleIAlreadyMet": "Með fólki sem ég hef þegar hitt",
     "JsonAge": "Aldur",
     "JsonPastEvent": "Eldri viðburðir",

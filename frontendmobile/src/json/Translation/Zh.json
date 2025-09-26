@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "哎呀……你快完成了，还有一个字段需要填写",
     "JsonTitleCreateProfile": "创建个人简介",
+    "JsonVipAmbassador": "Vip 或带星标的用户",
+    "JsonAmbassadorOptionalFeature": "可供大使、版主和管理员使用的可选功能，用于与其他社交网络互动",
     "JsonContinueButton": "继续",
     "JsonSaveButton": "保存",
     "JsonMale": "男",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "活动规格",
     "JsonGirlsOnly": "仅限女生",
     "JsonGuysOnly": "仅限男生",
-    "Json50Guys50Girls": "需要50%男生和50%女生",
+    "Json50Guys50Girls": "50% 男生 50% 女生",
+    "JsonInfos": "您的电话号码将在活动时间作为自动回复发布",
     "JsonWithPeopleIAlreadyMet": "与我已经见过的人一起",
     "JsonAge": "年龄",
     "JsonPastEvent": "过往活动",

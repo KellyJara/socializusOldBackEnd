@@ -135,6 +135,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "O mo chreach... Tha thu cha mhòr deiseil, ach tha aon raon fhathast ri lìonadh",
     "JsonTitleCreateProfile": "Cruthaich pròifil",
+    "JsonVipAmbassador": "VIP no cleachdaiche le rionnag",
+    "JsonAmbassadorOptionalFeature": "Feartan roghainneil ri fhaighinn do ghnìomhan thosgairean, luchd-measaidh agus rianairean gus eadar-obrachadh le lìonraidhean sòisealta eile",
     "JsonContinueButton": "Lean ort",
     "JsonSaveButton": "Sàbhail",
     "JsonMale": "Duine",
@@ -899,7 +901,8 @@
     "JsonActivitySpecifications": "Gníomhan le freagairtean",
     "JsonGirlsOnly": "Nigheanach a-mhàin",
     "JsonGuysOnly": "Dhaoine òga a-mhàin",
-    "Json50Guys50Girls": "Feumar 50% gillean & 50% nigheanan",
+    "Json50Guys50Girls": "50% balaich 50% nigheanan",
+    "JsonInfos": "Thèid d’ àireamh fòn fhoillseachadh mar fhreagairt fèin-obrachail aig àm do thachartais",
     "JsonWithPeopleIAlreadyMet": "Le daoine a choinnich mi mu thràth",
     "JsonAge": "Aois",
     "JsonPastEvent": "Gníomhan air a bheil iad seachd a chur seachad",

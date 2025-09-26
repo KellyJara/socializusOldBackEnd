@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Uups... Tá tú beagnach críochnaithe, ach tá réimse amháin fágtha le líonadh fós",
     "JsonTitleCreateProfile": "Cruthaigh próifíl",
+    "JsonVipAmbassador": "VIP nó úsáideoir le Réalta",
+    "JsonAmbassadorOptionalFeature": "Gnéithe roghnacha ar fáil d’ambasadóirí, modhnóirí agus riarthóirí le haghaidh gníomhaíochtaí chun idirghníomhú le líonraí sóisialta eile",
     "JsonContinueButton": "Lean ar aghaidh",
     "JsonSaveButton": "Taifead",
     "JsonMale": "Fear",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Gníomhaíochtaí le sonraíochtaí",
     "JsonGirlsOnly": "Do chailíní amháin",
     "JsonGuysOnly": "Do bhuachaillí amháin",
-    "Json50Guys50Girls": "Éilítear 50% buachaillí agus 50% cailíní",
+    "Json50Guys50Girls": "50% buachaillí 50% cailíní",
+    "JsonInfos": "Foilseofar d’uimhir ghutháin mar fhreagra uathoibríoch le linn d’imeachta",
     "JsonWithPeopleIAlreadyMet": "Le daoine a bhuail mé leo cheana",
     "JsonAge": "Aois",
     "JsonPastEvent": "Imeachtaí Roimhe Seo",

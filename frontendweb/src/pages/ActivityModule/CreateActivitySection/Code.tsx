@@ -40,7 +40,6 @@ interface Props {
   navigation: MyScreenNavigationProp;
 };
 
-
 const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
   const navigations = useNavigation<NavigationProp<ParamListBase>>();
   //const {users}= useUser();

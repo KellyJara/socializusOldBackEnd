@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Oho... Olet melkein valmis, yksi kenttä on vielä täyttämättä",
     "JsonTitleCreateProfile": "Luo profiili",
+    "JsonVipAmbassador": "VIP tai käyttäjä tähdellä",
+    "JsonAmbassadorOptionalFeature": "Valinnaisia ominaisuuksia, jotka ovat käytettävissä lähettiläiden, moderaattorien ja ylläpitäjien toiminnoissa vuorovaikutukseen muiden sosiaalisten verkostojen kanssa",
     "JsonContinueButton": "Jatkaa",
     "JsonSaveButton": "Ennätys",
     "JsonMale": "Mies",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Toiminnot, joilla on eritelmät",
     "JsonGirlsOnly": "Vain tytöille",
     "JsonGuysOnly": "Vain pojille",
-    "Json50Guys50Girls": "Tarvitaan 50 % poikia ja 50 % tyttöjä",
+    "Json50Guys50Girls": "50 % poikia 50 % tyttöjä",
+    "JsonInfos": "Puhelinnumerosi julkaistaan automaattisena vastauksena tapahtumasi aikana",
     "JsonWithPeopleIAlreadyMet": "Henkilöiden kanssa, jotka olen jo tavannut",
     "JsonAge": "Ikä",
     "JsonPastEvent": "Menneet tapahtumat",

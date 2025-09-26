@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ой... Ви майже закінчили, залишилося заповнити ще одне поле",
     "JsonTitleCreateProfile": "Створити профіль",
+    "JsonVipAmbassador": "Vip або користувач із Зіркою",
+    "JsonAmbassadorOptionalFeature": "Додаткові функції, доступні для амбасадорів, модераторів та адміністраторів для взаємодії з іншими соціальними мережами",
     "JsonContinueButton": "Продовжити",
     "JsonSaveButton": "Запис",
     "JsonMale": "Людина",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Заходи зі специфікаціями",
     "JsonGirlsOnly": "Лише для дівчат",
     "JsonGuysOnly": "Лише для хлопців",
-    "Json50Guys50Girls": "Потрібно 50 % хлопців і 50 % дівчат",
+    "Json50Guys50Girls": "50% хлопців 50% дівчат",
+    "JsonInfos": "Ваш номер телефону буде опублікований як автоматична відповідь під час вашої події",
     "JsonWithPeopleIAlreadyMet": "З людьми, яких я вже зустрічав",
     "JsonAge": "Вік",
     "JsonPastEvent": "Минулі події",

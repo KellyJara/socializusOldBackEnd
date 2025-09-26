@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Hoppá... Majdnem kész vagy, de még egy mezőt ki kell tölteni",
     "JsonTitleCreateProfile": "Profil létrehozása",
+    "JsonVipAmbassador": "Vip vagy Csillaggal rendelkező felhasználó",
+    "JsonAmbassadorOptionalFeature": "Opcionális funkciók, amelyek az nagykövetek, moderátorok és adminisztrátorok számára érhetők el, hogy kapcsolatba léphessenek más közösségi hálózatokkal",
     "JsonContinueButton": "Folytatódik",
     "JsonSaveButton": "Rekord",
     "JsonMale": "Férfi",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Tevékenységek specifikációkkal",
     "JsonGirlsOnly": "Csak lányoknak",
     "JsonGuysOnly": "Csak fiúknak",
-    "Json50Guys50Girls": "50% fiú és 50% lány szükséges",
+    "Json50Guys50Girls": "50% férfi 50% nő",
+    "JsonInfos": "Az Ön telefonszáma automatikus válaszként lesz közzétéve az esemény idején",
     "JsonWithPeopleIAlreadyMet": "Olyanokkal, akikkel már találkoztam",
     "JsonAge": "Kor",
     "JsonPastEvent": "Korábbi események",

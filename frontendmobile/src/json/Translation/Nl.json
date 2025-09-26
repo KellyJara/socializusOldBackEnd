@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Oeps... Je bent bijna klaar, maar er ontbreekt nog één veld",
     "JsonTitleCreateProfile": "Maak een profiel aan",
+    "JsonVipAmbassador": "Vip of gebruiker met een Ster",
+    "JsonAmbassadorOptionalFeature": "Optionele functies beschikbaar voor ambassadeurs, moderators en beheerders om te communiceren met andere sociale netwerken",
     "JsonContinueButton": "Voortzetten",
     "JsonSaveButton": "Record",
     "JsonMale": "Man",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Activiteiten met specificaties",
     "JsonGirlsOnly": "Alleen voor meisjes",
     "JsonGuysOnly": "Alleen voor jongens",
-    "Json50Guys50Girls": "Vereist: 50% jongens, 50% meisjes",
+    "Json50Guys50Girls": "50% mannen 50% vrouwen",
+    "JsonInfos": "Uw telefoonnummer wordt geplaatst als een automatisch antwoord tijdens de tijd van uw evenement",
     "JsonWithPeopleIAlreadyMet": "Met mensen die ik al heb ontmoet",
     "JsonAge": "Leeftijd",
     "JsonPastEvent": "Evenementen uit het verleden",

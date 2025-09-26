@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Hoppsan... Du är nästan klar, ett fält återstår att fylla i",
     "JsonTitleCreateProfile": "Skapa en profil",
+    "JsonVipAmbassador": "Vip eller användare med en Stjärna",
+    "JsonAmbassadorOptionalFeature": "Valfria funktioner tillgängliga för ambassadörer, moderatorer och administratörer för att interagera med andra sociala nätverk",
     "JsonContinueButton": "Fortsätta",
     "JsonSaveButton": "Rekord",
     "JsonMale": "Man",
@@ -898,7 +900,8 @@
     "JsonActivitySpecifications": "Aktiviteter med specifikationer",
     "JsonGirlsOnly": "Endast för tjejer",
     "JsonGuysOnly": "Endast för killar",
-    "Json50Guys50Girls": "Kräver 50 % killar och 50 % tjejer",
+    "Json50Guys50Girls": "50% killar 50% tjejer",
+    "JsonInfos": "Ditt telefonnummer kommer att publiceras som ett automatiskt svar vid tiden för ditt evenemang",
     "JsonWithPeopleIAlreadyMet": "Med personer jag redan har träffat",
     "JsonAge": "Ålder",
     "JsonPastEvent": "Tidigare evenemang",

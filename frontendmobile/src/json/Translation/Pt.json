@@ -134,6 +134,8 @@
   "JsonCreateProfilePages": {
     "JsonCompleteAllBeforeContinuingMessage": "Ops... Você quase terminou, ainda falta preencher um campo",
     "JsonTitleCreateProfile": "Criar um perfil",
+    "JsonVipAmbassador": "Vip ou utilizador com uma Estrela",
+    "JsonAmbassadorOptionalFeature": "Funcionalidades opcionais disponíveis para embaixadores, moderadores e administradores interagirem com outras redes sociais",
     "JsonContinueButton": "Continuar",
     "JsonSaveButton": "Recorde",
     "JsonMale": "Homem",
@@ -899,7 +901,8 @@
     "JsonActivitySpecifications": "Atividades com especificações",
     "JsonGirlsOnly": "Só para meninas",
     "JsonGuysOnly": "Só para rapazes",
-    "Json50Guys50Girls": "Exige-se 50% rapazes e 50% raparigas",
+    "Json50Guys50Girls": "50% homens 50% mulheres",
+    "JsonInfos": "O seu número de telefone será publicado como resposta automática na hora do seu evento",
     "JsonWithPeopleIAlreadyMet": "Com pessoas que já conheci",
     "JsonAge": "Idade",
     "JsonPastEvent": "Eventos Passados",
