@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Voeg een eindtijd toe",
         "JsonLocalisationOnlyForAttendees": "Adres alleen zichtbaar voor deelnemers?",
         "JsonInviteYourCommunity": "Wil je meer mensen uitnodigen?",
-        "JsonTitleErrorMessage": "U moet een titel invoeren",
-        "JsonDateErrorMessage": "Geef alstublieft een datum op.",
+        "JsonTitleErrorMessage": "Hé, je activiteit heeft een naam nodig… geef haar een mooie titel ✨",
+        "JsonDateErrorMessage": "Oeps! Je bent vergeten een datum te kiezen… voeg een datum toe om het avontuur voort te zetten!",
         "JsonDateTimeErrorMessage": "U moet een datum en tijd selecteren",
         "JsonEndTimeBeforeStartTimeErrorMessage": "De eindtijd moet na de begindatum liggen",
         "JsonConflictOfActivityErrorMessage": "Er moet minimaal één uur tussen je activiteiten zitten",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Geef een geldige URL op.",
         "JsonGoogleMapPlaceholder": "Voeg hier de Google Maps-link toe",
         "JsonAddMetroIndication": "Voeg een metro-aanduiding toe",
-        "JsonAddressErrorMessage": "U moet een adres invoeren of een punt op de kaart selecteren",
+        "JsonAddressErrorMessage": "Geen adres, geen ontmoeting 🤷! Geef een locatie op zodat je activiteit werkelijkheid wordt.",
         "JsonMetroErrorMessage": "Je moet een metro pakken"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Een cadeau of een glimlach",
         "JsonCoOrganizerOtherGiftName": "Wat ga je aanbieden?",
         "JsonCoOrganizerError": "Selecteer ten minste één verzoek of cadeau",
-        "JsonTicketingLinkErrorMessage": "De ticketverkooplink moet beginnen met 'http://' of 'https://'"
+        "JsonTicketingLinkErrorMessage": "Gelieve het adres van de ticketverkoop 🔗 op te geven, zodat iedereen eenvoudig zijn plaats kan reserveren met 'http://' of 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Kies een onderwerp:",
         "JsonIncreaseYourActivityInterestMessage": "Om de interesse in uw activiteiten te vergroten, raden we u aan uw evenement aan te passen met een omslagafbeelding, maar u ontvangt een automatische illustratie op basis van uw onderwerp voor het geval u die nodig heeft.",
-        "JsonTopicErrorMessage": "U moet een onderwerp selecteren"
+        "JsonTopicErrorMessage": "Elke activiteit heeft zijn eigen universum ✨… kies een onderwerp zodat geïnteresseerden een melding ontvangen!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Kunt u iets meer vertellen over uw activiteit:",
         "JsonAddPhoto": "Foto's toevoegen",
         "JsonDescription": "Omschrijving:",
         "JsonHowToFindMe": "Hoe kan ik mij vinden",
-        "JsonImageErrorMessage": "U moet een afbeelding selecteren",
-        "JsonDescriptionErrorMessage": "Je moet een beschrijving schrijven",
-        "JsonHowToFindMeErrorMessage": "Je moet uitleggen hoe je jezelf kunt vinden",
+        "JsonImageErrorMessage": "Vergeet niet, een kleine afbeelding voor je evenement 🖼️ – en hop, het wordt nog aantrekkelijker!",
+        "JsonDescriptionErrorMessage": "Je activiteit moet haar verhaal vertellen 📖… voeg een korte beschrijving toe zodat iedereen het programma begrijpt!",
+        "JsonHowToFindMeErrorMessage": "Help je deelnemers je te vinden 👀! Vermeld je nummer, de kleur van je jas of een geheime code. Deze informatie blijft privé en is alleen zichtbaar voor ingeschrevenen.",
         "JsonDescriptionPlaceholder": "HIER is de ruimte voor de beschrijving!! 👍\n\nDe applicatie is gratis en zonder beperkingen om de organisatoren te helpen\n\n\nBedankt 🙏 schrijf hier gewoon een korte beschrijving zodat leden de activiteit kunnen begrijpen die je wilt aanbieden 😉\n\nLET OP je moet schrijven een paar regels om uw activiteit te kunnen publiceren",
         "JsonHowToFindMePlaceholder": "HIER is de ruimte om uit te leggen hoe we u zullen vinden!! 👍\n\nGebruikers hebben een telefoonnummer of een specifiek ontmoetingspunt nodig of om te weten hoe je gekleed bent of om een ​​code te hebben om door de voordeur te komen MAAR\n de informatie ervan is alleen beschikbaar voor deelnemers als je het vakje 'adres beschikbaar' hebt achtergelaten alleen voor deelnemers 😉",
         "JsonEditButton": "Bewerken"

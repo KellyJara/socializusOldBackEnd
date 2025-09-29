@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Ampio fotoana farany",
         "JsonLocalisationOnlyForAttendees": "Ny adiresy dia hita ho an'ny mpandray anjara ihany?",
         "JsonInviteYourCommunity": "Te hanainga olona maro kokoa ve ianao?",
-        "JsonTitleErrorMessage": "Mila mampiditra lohateny iray ianao",
-        "JsonDateErrorMessage": "Manaova fandraisana daty azonao atao.",
+        "JsonTitleErrorMessage": "Hey, mila anarana ny hetsikao… omeo lohateny tsara izy ✨",
+        "JsonDateErrorMessage": "Oups! Hadinonao ny nifidy daty… ampio daty iray mba hitohizan’ny dia!",
         "JsonDateTimeErrorMessage": "Mila mifidy ny daty sy ny fotoana",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Ny fotoana farany dia tsy maintsy aorian'ny daty fanombohana",
         "JsonConflictOfActivityErrorMessage": "Tokony hisy elanelam-potoana iray ora farafahakeliny eo amin’ny hetsika ataonao",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Manaova URL manan-danja.",
         "JsonGoogleMapPlaceholder": "Ampidiro eto ny rohy Google Maps",
         "JsonAddMetroIndication": "Ampio famantarana metro",
-        "JsonAddressErrorMessage": "Tsy maintsy miditra adiresy ianao na misafidy teboka iray eo amin'ny sarintany",
+        "JsonAddressErrorMessage": "Tsy misy adiresy, tsy misy fihaonana 🤷 ! Ampidiro toerana iray mba hahatonga ny hetsika ho tena izy.",
         "JsonMetroErrorMessage": "Tsy maintsy maka metro ianao"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Fanomezana na tsiky",
         "JsonCoOrganizerOtherGiftName": "Inona no hatolotrao?",
         "JsonCoOrganizerError": "Azafady, mifidiana farafahakeliny fangatahana iray na fanomezana iray",
-        "JsonTicketingLinkErrorMessage": "Ny rohy fivarotana tapakila dia tsy maintsy manomboka amin'ny 'http://' na 'https://'"
+        "JsonTicketingLinkErrorMessage": "Misaotra anao manome ny rohin'ny fivarotana tapakila 🔗, hahafahan'ny tsirairay misoratra mora foana amin'ny alalan'ny 'http://' na 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Mifidiana lohahevitra iray:",
         "JsonIncreaseYourActivityInterestMessage": "Mba hampitomboana ny fahalianana amin'ny hetsika ataonao, dia manoro hevitra anao izahay mba hampifanaraka ny hetsika amin'ny sary fonony, saingy hahazo sary mandeha ho azy mifototra amin'ny lohahevitra ianao raha toa ka mila izany.",
-        "JsonTopicErrorMessage": "Mila mifidy lohahevitra iray ianao"
+        "JsonTopicErrorMessage": "Ny hetsika tsirairay dia manana ny tontolony ✨… mifidiana lohahevitra mba hahazoan’ny olona liana fampandrenesana!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Azafady mba hazavao kely ny momba ny zavatra ataonao:",
         "JsonAddPhoto": "Ampio sary",
         "JsonDescription": "Famaritana",
         "JsonHowToFindMe": "Ahoana no hahitana ahy",
-        "JsonImageErrorMessage": "Mila mifidy sary iray ianao",
-        "JsonDescriptionErrorMessage": "Tsy maintsy manoratra fanoritsoritana ianao",
-        "JsonHowToFindMeErrorMessage": "Tsy maintsy hazavainao ny fomba hahitana ny tenanao",
+        "JsonImageErrorMessage": "Aza adino, sary kely iray ho an’ny hetsikao 🖼️ – dia lasa mbola manintona kokoa izany!",
+        "JsonDescriptionErrorMessage": "Ny hetsikao dia mila mitantara ny tantarany 📖… ampio famaritana fohy mba hahafahan’ny rehetra mahatakatra ny programa!",
+        "JsonHowToFindMeErrorMessage": "Ampio ny mpandray anjara hahita anao 👀! Lazao ny laharanao, ny lokon’ny palitaonao na kaody miafina iray. Ireo vaovao ireo dia mijanona ho tsiambaratelo ary hita ihany ho an’ny voasoratra anarana.",
         "JsonDescriptionPlaceholder": "ETO ny toerana hanaovana ny famaritana!! 👍\n\nMbola maimaim-poana ny fampiharana ary tsy misy fameperana hanampiana ny mpikarakara\n\n\nMisaotra 🙏 manorata famariparitana fohy eto fotsiny izay ahafahan'ny mpikambana mahazo ny hetsika tianao hatolotra 😉\n\nFANDINIHANA tsy maintsy soratanao andalana vitsivitsy ahafahana mamoaka ny hetsikao",
         "JsonHowToFindMePlaceholder": "ETO ny toerana hanazavana ny fomba hahitanay anao!! 👍\n\nMila nomeraon-telefaonina na toeram-pivoriana manokana ny mpampiasa na mahafantatra ny fomba fiakanjonao na manana kaody hidirana amin'ny varavarana fidirana FA\n ny mombamomba azy dia tsy misy afa-tsy ho an'ny mpandray anjara raha navelanao ilay boaty 'adiresy misy ho an'ny mpandray anjara ihany 😉",
         "JsonEditButton": "Hanova"

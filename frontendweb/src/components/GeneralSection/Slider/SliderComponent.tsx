@@ -166,7 +166,7 @@ const computeX = (val: number) => {
     );
   }
 
-  const PARITY_SIDE_GUTTER = 32;     // marge latérale spécifique au mode parity (icônes)
+/*  const PARITY_SIDE_GUTTER = 32;     // marge latérale spécifique au mode parity (icônes)
   const PARITY_BADGE_MARGIN = 4;     // petite marge pour éviter que le badge touche les bords
   // Spécifique au type "parity" : tient compte d'un gutter plus large pour les icônes
   const computeX2 = (val: number) => {
@@ -200,50 +200,83 @@ const computeX = (val: number) => {
     return (clamp(rawX, minX, maxX));
     //return clamp(val, min, max);
   };
+*/
 
+  // util générique — version correcte sans retirer THUMB_VISUAL_SIZE
+  const computeBadgeX = (
+    val: number,
+    trackW: number,
+    labelW: number,
+    sidePadding: number,
+    badgeMargin: number
+  ) => {
+    if (!trackW) return 0;
+
+    const v = clamp(val, min, max);
+    const progress = (v - min) / (max - min || 1);
+
+    // largeur utile (si tu as un gutter/padding visuel, il reste ici)
+    const usable = Math.max(trackW - 2 * sidePadding, 0);
+
+    // *** la valeur se mappe au CENTRE du pouce sur toute la largeur utile ***
+    const thumbCenterX = sidePadding + progress * usable;
+
+    // centre le badge + clamp pour rester visible
+    const rawX = thumbCenterX - (labelW || 0) / 2;
+    const minX = sidePadding + badgeMargin;
+    const maxX = Math.max(trackW - sidePadding - (labelW || 0) - badgeMargin, 0);
+
+    return clamp(rawX, minX, maxX);
+  };
+
+
+  // version "parity" (gutter élargi pour laisser respirer les icônes)
+  const PARITY_SIDE_GUTTER = 32;
+  const PARITY_BADGE_MARGIN = 4;
+
+  const computeX2 = (val:number) => computeBadgeX(val, trackWidth2, labelWidth2, PARITY_SIDE_GUTTER, PARITY_BADGE_MARGIN);
 
   if (type === 'parity') {
     return (
       <View style={styles.containerForParity}>
-
         <View style={styles.VectorsContainerTop}>
           <Vectors.ProfilesMaleSign />
           <Vectors.ProfilesFemaleSign />
         </View>
-        {/* Badge */}
-        {(Number(currentValue) !== 0 && Number(currentValue) !== 100) ? (
-          <View
-            onLayout={onLabelLayout2}
-            style={[
-              styles.sliderValueFollowerTop,
-              { transform: [{ translateX: computeX2(Number(currentValue) || 0) }] }
-            ]}
-          >
-            <Text style={{ ...styles.sliderValue, transform: [{ translateY: dragging ? -17 : 5 }] }}>
-              {Number.isFinite(Number(currentValue)) ? Math.round(Number(currentValue)) : ""}
-              %
-            </Text>
-          </View>
-        ) : (
-          <View />
-        )}
 
-        <View style={{ width: '100%' }} onLayout={onTrackLayout2}>
+        {/* Conteneur de piste + badge, mesuré, en position relative */}
+        <View
+          style={{ width: '100%', position: 'relative' }}
+          onLayout={onTrackLayout2}
+        >
+          {/* Badge */}
+          {(Number(currentValue) !== 0 && Number(currentValue) !== 100) && (
+            <View
+              onLayout={onLabelLayout2}
+              pointerEvents="none"
+              style={[
+                { position: 'absolute', left: 0, top: -24 }, // ajuste top selon ton design
+                { transform: [{ translateX: computeX2(Number(currentValue) || 0) }] },
+              ]}
+            >
+              <Text style={{ ...styles.sliderValue, transform: [{ translateY: dragging ? -17 : 5 }] }}>
+                {Number.isFinite(Number(currentValue)) ? Math.round(Number(currentValue)) : ''}%
+              </Text>
+            </View>
+          )}
+
+          {/* Piste */}
           <Slider
-            style={{...styles.slider, marginTop: dragging ? 40 : 17}}
+            style={{ ...styles.slider, marginTop: dragging ? 40 : 17 }}
             minimumValue={min}
             maximumValue={max}
-            value={typeof sliderValue !== "number" ? 0 : sliderValue}
+            value={typeof sliderValue !== 'number' ? 0 : sliderValue}
             onSlidingStart={() => setDragging(true)}
             onSlidingComplete={() => setDragging(false)}
             onValueChange={(value: number) => {
-              if (isNaN(value)) {
-                setSliderValue(0);
-                if (callBack) callBack(0);
-              } else {
-                setSliderValue(value);
-                if (callBack) callBack(Math.round(value));
-              }
+              const v = isNaN(value) ? 0 : value;
+              setSliderValue(v);
+              if (callBack) callBack(Math.round(v));
             }}
             thumbTintColor="#A5CCF2"
             minimumTrackTintColor="#A5CCF2"
@@ -252,13 +285,13 @@ const computeX = (val: number) => {
         </View>
 
         <View style={styles.valueContainer}>
-          <Text style={{...styles.label, fontWeight: currentValue === 0 ? 'bold' : 'normal'}}>{min}%</Text>
-          <Text style={{...styles.label, fontWeight: currentValue === 100 ? 'bold' : 'normal'}}>{max}%</Text>
+          <Text style={{ ...styles.label, fontWeight: currentValue === 0 ? 'bold' : 'normal' }}>{min}%</Text>
+          <Text style={{ ...styles.label, fontWeight: currentValue === 100 ? 'bold' : 'normal' }}>{max}%</Text>
         </View>
-
       </View>
     );
   }
+
 
   // Cas range (miblanchard)
   return (

@@ -211,7 +211,7 @@ const CreateActivityTopicDescriptionScreen = ({ onPrevStep, navigateToCalendar }
     }
     if(!isDescription2){
       setIsHeaderTitle(true);
-      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonDescriptionErrorMessage); 
+      setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityManagement.JsonExplainYourActivityScreen.JsonHowToFindMeErrorMessage); 
       setInterval(() => {
         // Logique à exécuter toutes les 7 secondes
         setTitleDescriptionTopic(translations.JsonActivityPages.JsonActivityScreen.JsonManageInviteActivity);

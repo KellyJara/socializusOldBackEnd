@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Beigu laika pievienošana",
         "JsonLocalisationOnlyForAttendees": "Adrese redzama tikai dalībniekiem?",
         "JsonInviteYourCommunity": "Vai vēlies uzaicināt vēl cilvēkus?",
-        "JsonTitleErrorMessage": "Jums jāievada nosaukums",
-        "JsonDateErrorMessage": "Lūdzu, norādiet datumu.",
+        "JsonTitleErrorMessage": "Hei, tavai aktivitātei ir vajadzīgs nosaukums… dod tai skaistu virsrakstu ✨",
+        "JsonDateErrorMessage": "Ups! Tu aizmirsis izvēlēties datumu… pievieno datumu, lai piedzīvojums varētu turpināties!",
         "JsonDateTimeErrorMessage": "Jums jāizvēlas datums un laiks",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Beigu laikam jābūt pēc sākuma datuma",
         "JsonConflictOfActivityErrorMessage": "Starp jūsu aktivitātēm ir jābūt vismaz vienas stundas atstarpei",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Lūdzu, norādiet derīgu URL.",
         "JsonGoogleMapPlaceholder": "Pievienojiet šeit Google Maps saiti",
         "JsonAddMetroIndication": "Pievienojiet metro indikāciju",
-        "JsonAddressErrorMessage": "Jums jāievada adrese vai jāizvēlas punkts kartē",
+        "JsonAddressErrorMessage": "Nav adreses, nav tikšanās 🤷 ! Norādiet vietu, lai jūsu aktivitāte kļūtu par realitāti.",
         "JsonMetroErrorMessage": "Jums ir jāķer metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Dāvana vai smaids",
         "JsonCoOrganizerOtherGiftName": "Ko jūs piedāvāsiet?",
         "JsonCoOrganizerError": "Lūdzu, izvēlieties vismaz vienu pieprasījumu vai dāvanu",
-        "JsonTicketingLinkErrorMessage": "Biļešu pārdošanas saitei jāsākas ar 'http://' vai 'https://'"
+        "JsonTicketingLinkErrorMessage": "Lūdzu, norādiet biļešu tirdzniecības adresi 🔗, tas ļaus ikvienam vienkārši rezervēt savu vietu, izmantojot 'http://' vai 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Izvēlieties tēmu:",
         "JsonIncreaseYourActivityInterestMessage": "Lai palielinātu interesi par jūsu aktivitātēm, mēs iesakām pielāgot savu pasākumu ar vāka attēlu, bet, ja jums tas būs nepieciešams, jūs saņemsiet automātisku ilustrāciju, pamatojoties uz jūsu tēmu.",
-        "JsonTopicErrorMessage": "Jums jāizvēlas tēma"
+        "JsonTopicErrorMessage": "Katrai aktivitātei ir sava pasaule ✨… izvēlies tēmu, lai ieinteresētie cilvēki saņemtu paziņojumu!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Lūdzu, paskaidrojiet nedaudz vairāk par savu darbību:",
         "JsonAddPhoto": "Fotoattēlu pievienošana",
         "JsonDescription": "Apraksts",
         "JsonHowToFindMe": "Kā mani atrast",
-        "JsonImageErrorMessage": "Jums jāizvēlas attēls",
-        "JsonDescriptionErrorMessage": "Jums ir jāraksta apraksts",
-        "JsonHowToFindMeErrorMessage": "Jums ir jāpaskaidro, kā atrast sevi",
+        "JsonImageErrorMessage": "Neaizmirsti, neliels attēls tavam pasākumam 🖼️ – un, lūk, tas kļūst vēl pievilcīgāks!",
+        "JsonDescriptionErrorMessage": "Tavai aktivitātei ir jāizstāsta savs stāsts 📖… pievieno īsu aprakstu, lai visi saprastu programmu!",
+        "JsonHowToFindMeErrorMessage": "Palīdzi saviem dalībniekiem tevi atrast 👀! Norādi savu numuru, jakas krāsu vai slepenu kodu. Šī informācija paliek privāta un ir redzama tikai reģistrētajiem.",
         "JsonDescriptionPlaceholder": "ŠEIT ir vieta aprakstam!! 👍\n\nAplikācija ir bezmaksas un bez ierobežojumiem, lai palīdzētu organizatoriem\n\n\nPaldies 🙏 Vienkārši ierakstiet šeit īsu aprakstu, kas ļaus dalībniekiem saprast aktivitāti, kuru vēlaties piedāvāt 😉\n\nUZMANĪBU, jums ir jāraksta dažas rindiņas, lai varētu publicēt savu darbību",
         "JsonHowToFindMePlaceholder": "ŠEIT ir vieta, kur paskaidrot, kā mēs jūs atradīsim!! 👍\n\nLietotājiem ir nepieciešams tālruņa numurs vai konkrēts tikšanās punkts vai lai zinātu, kā tu esi ģērbies, vai lai būtu kods, lai tiktu pa ārdurvīm, BET\n tā informācija ir pieejama tikai dalībniekiem, ja atstājāt lodziņu 'pieejama adrese tikai dalībniekiem 😉",
         "JsonEditButton": "Rediģēt"

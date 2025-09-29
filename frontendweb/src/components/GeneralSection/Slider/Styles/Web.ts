@@ -44,7 +44,6 @@ const styles: StylesType = StyleSheet.create<StylesType>({
     position: "absolute"
   },
   sliderValueFollowerTop: {
-    position: "absolute",
   },
   sliderValueFollowerAge: {
     alignItems: 'center',

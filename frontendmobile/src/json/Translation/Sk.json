@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Pridanie času ukončenia",
         "JsonLocalisationOnlyForAttendees": "Adresa je viditeľná len pre účastníkov?",
         "JsonInviteYourCommunity": "Chceš pozvať viac ľudí?",
-        "JsonTitleErrorMessage": "Musíte zadať názov",
-        "JsonDateErrorMessage": "Prosím, uveďte dátum.",
+        "JsonTitleErrorMessage": "Hej, tvoja aktivita potrebuje názov… daj jej pekný titulok ✨",
+        "JsonDateErrorMessage": "Ups! Zabudol si vybrať dátum… pridaj dátum, aby sa dobrodružstvo mohlo pokračovať!",
         "JsonDateTimeErrorMessage": "Musíte vybrať dátum a čas",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Čas ukončenia musí byť po dátume začatia",
         "JsonConflictOfActivityErrorMessage": "Medzi vašimi aktivitami musí byť aspoň hodinový odstup",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Prosím, uveďte platnú URL adresu.",
         "JsonGoogleMapPlaceholder": "Sem pridajte odkaz na Google Maps",
         "JsonAddMetroIndication": "Pridanie označenia metra",
-        "JsonAddressErrorMessage": "Musíte zadať adresu alebo vybrať bod na mape",
+        "JsonAddressErrorMessage": "Bez adresy niet stretnutia 🤷 ! Uveď miesto, aby sa tvoja aktivita stala realitou.",
         "JsonMetroErrorMessage": "Musíte chytiť metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Darček alebo úsmev",
         "JsonCoOrganizerOtherGiftName": "Čo ponúkate?",
         "JsonCoOrganizerError": "Prosím, vyber aspoň jednu požiadavku alebo darček",
-        "JsonTicketingLinkErrorMessage": "Odkaz na predaj vstupeniek musí začínať písmenami 'http://' alebo 'https://'"
+        "JsonTicketingLinkErrorMessage": "Prosím, uveď adresu predaja vstupeniek 🔗, aby si každý mohol jednoducho rezervovať svoje miesto pomocou 'http://' alebo 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Vyberte tému:",
         "JsonIncreaseYourActivityInterestMessage": "Aby ste zvýšili záujem o svoje aktivity, odporúčame vám prispôsobiť si podujatie titulným obrázkom, ale v prípade potreby dostanete automatickú ilustráciu na základe vašej témy.",
-        "JsonTopicErrorMessage": "Musíte vybrať tému"
+        "JsonTopicErrorMessage": "Každá aktivita má svoj vlastný vesmír ✨… vyber tému, aby záujemcovia dostali upozornenie!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Vysvetlite trochu viac o svojej aktivite:",
         "JsonAddPhoto": "Pridanie fotiek",
         "JsonDescription": "Popis",
         "JsonHowToFindMe": "Ako ma nájdem",
-        "JsonImageErrorMessage": "Musíte vybrať obrázok",
-        "JsonDescriptionErrorMessage": "Musíte napísať popis",
-        "JsonHowToFindMeErrorMessage": "Musíte vysvetliť, ako sa nájsť",
+        "JsonImageErrorMessage": "Nezabudni, malý obrázok pre tvoju udalosť 🖼️ – a hneď je ešte atraktívnejšia!",
+        "JsonDescriptionErrorMessage": "Tvoja aktivita potrebuje porozprávať svoj príbeh 📖… pridaj krátky popis, aby všetci pochopili program!",
+        "JsonHowToFindMeErrorMessage": "Pomôž svojim účastníkom, aby ťa našli 👀! Uveď svoje číslo, farbu bundy alebo tajný kód. Tieto informácie zostávajú súkromné a sú viditeľné len pre prihlásených.",
         "JsonDescriptionPlaceholder": "TU je priestor pre popis !! 👍\n\nAplikácia je bezplatná a bez obmedzení, aby pomohla organizátorom\n\n\nĎakujeme 🙏 jednoducho napíšte tu krátky popis, ktorý umožní členom porozumieť aktivity, ktorú chcete navrhnúť 😉\n\nPOZOR, musíte napísať niekoľko riadkov, aby ste mohli zverejniť svoju aktivitu",
         "JsonHowToFindMePlaceholder": "TU je priestor na vysvetlenie, ako ma nájsť !! 👍\n\nPoužívatelia potrebujú telefónne číslo alebo presné miesto stretnutia, alebo vedieť, ako ste oblečení alebo mať kód na otvorenie vstupnej brány, ALE\n tieto informácie sú k dispozícii iba pre účastníkov, ak ste označili políčko „adresa k dispozícii iba pre účastníkov“ 😉",
         "JsonEditButton": "Upraviť"

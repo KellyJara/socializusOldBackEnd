@@ -344,8 +344,8 @@
         "JsonAddActivityEnd": "Adicionar uma hora de fim",
         "JsonLocalisationOnlyForAttendees": "Endereço visível apenas para os participantes?",
         "JsonInviteYourCommunity": "Queres convidar mais pessoas?",
-        "JsonTitleErrorMessage": "Você precisa inserir um título",
-        "JsonDateErrorMessage": "Por favor, forneça uma data.",
+        "JsonTitleErrorMessage": "Ei, a tua atividade precisa de um nome… dá-lhe um bom título ✨",
+        "JsonDateErrorMessage": "Ups! Esqueceste-te de escolher uma data… adiciona uma data para relançar a aventura!",
         "JsonDateTimeErrorMessage": "Você precisa selecionar uma data e hora",
         "JsonEndTimeBeforeStartTimeErrorMessage": "A hora de término deve ser após a data de início",
         "JsonConflictOfActivityErrorMessage": "Deve haver pelo menos uma hora de intervalo entre as suas atividades",
@@ -378,7 +378,7 @@
         "JsonOnlineErrorMessage": "Por favor, forneça uma URL válida.",
         "JsonGoogleMapPlaceholder": "Adicione aqui o link do Google Maps",
         "JsonAddMetroIndication": "Adicionar uma indicação de metrô",
-        "JsonAddressErrorMessage": "Você tem que digitar um endereço ou selecionar um ponto no mapa",
+        "JsonAddressErrorMessage": "Sem endereço, sem encontro 🤷! Indica um local para que a tua atividade se torne realidade.",
         "JsonMetroErrorMessage": "Você tem que pegar um metrô"
       },
       "JsonGeneralOptionsScreen": {
@@ -406,21 +406,21 @@
         "JsonCoOrganizerOfferOtherGift": "Um presente ou um sorriso",
         "JsonCoOrganizerOtherGiftName": "O que você vai oferecer?",
         "JsonCoOrganizerError": "Por favor, selecione pelo menos um pedido ou presente",
-        "JsonTicketingLinkErrorMessage": "O link de venda de ingressos deve começar com 'http://' ou 'https://'"
+        "JsonTicketingLinkErrorMessage": "Obrigado por indicar o endereço da bilheteira 🔗, isso permitirá que todos reservem o seu lugar de forma simples com 'http://' ou 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Escolha um tópico:",
         "JsonIncreaseYourActivityInterestMessage": "Para aumentar o interesse pelas suas atividades, sugerimos que personalize o seu evento com uma imagem de capa, mas receberá uma ilustração automática com base no seu tópico, caso necessite.",
-        "JsonTopicErrorMessage": "Você precisa selecionar um tópico"
+        "JsonTopicErrorMessage": "Cada atividade tem o seu próprio universo ✨… escolha um tema para que as pessoas interessadas recebam uma notificação!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Explique um pouco mais sobre a sua atividade:",
         "JsonAddPhoto": "Adicionar fotos",
         "JsonDescription": "Descrição",
         "JsonHowToFindMe": "Como me encontrar",
-        "JsonImageErrorMessage": "Você precisa selecionar uma imagem",
-        "JsonDescriptionErrorMessage": "Você tem que escrever uma descrição",
-        "JsonHowToFindMeErrorMessage": "Você tem que explicar como se encontrar",
+        "JsonImageErrorMessage": "Não se esqueça, uma pequena imagem para o seu evento 🖼️ – e pronto, ele fica ainda mais atrativo!",
+        "JsonDescriptionErrorMessage": "A sua atividade precisa contar a sua história 📖… adicione uma breve descrição para que todos compreendam o programa!",
+        "JsonHowToFindMeErrorMessage": "Ajude os seus participantes a encontrá-lo 👀! Indique o seu número, a cor da sua jaqueta ou um código secreto. Essas informações permanecem privadas e são visíveis apenas para os inscritos.",
         "JsonDescriptionPlaceholder": "AQUI é o espaço para a descrição !! 👍\n\nO aplicativo é gratuito e sem restrições para ajudar os organizadores\n\n\nObrigado 🙏 simplesmente por escrever uma pequena descrição aqui que permitirá aos membros entender a atividade que você deseja propor 😉\n\nATENÇÃO você precisa escrever algumas linhas para poder publicar sua atividade",
         "JsonHowToFindMePlaceholder": "AQUI é o espaço para explicar como nos encontraremos !! 👍\n\nOs usuários precisam de um número de telefone ou de um ponto de encontro preciso ou saber como você está vestido ou ter um código para passar pela porta de entrada MAS\n essas informações estão disponíveis apenas para os participantes se você marcar a opção 'endereço disponível apenas para os participantes' 😉",
         "JsonEditButton": "Editar"

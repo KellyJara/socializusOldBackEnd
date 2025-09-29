@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Dodaj vrijeme završetka",
         "JsonLocalisationOnlyForAttendees": "Adresa je vidljiva samo učesnicima?",
         "JsonInviteYourCommunity": "Želiš li pozvati još ljudi?",
-        "JsonTitleErrorMessage": "Morate da unesete titulu",
-        "JsonDateErrorMessage": "Unesite datum, molimo.",
+        "JsonTitleErrorMessage": "Hej, tvoja aktivnost treba ime… daj joj lijep naslov ✨",
+        "JsonDateErrorMessage": "Ups! Zaboravio si odabrati datum… dodaj datum kako bi ponovno pokrenuo avanturu!",
         "JsonDateTimeErrorMessage": "Morate odabrati datum i vrijeme",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Kraj mora biti nakon datuma početka",
         "JsonConflictOfActivityErrorMessage": "Mora postojati razmak od najmanje jednog sata između vaših aktivnosti",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Unesite valjanu URL adresu, molimo.",
         "JsonGoogleMapPlaceholder": "Добавете тук връзката към Google Maps",
         "JsonAddMetroIndication": "Dodaj indikaciju podzemne željeznice",
-        "JsonAddressErrorMessage": "Morate unijeti adresu ili odabrati tačku na mapi",
+        "JsonAddressErrorMessage": "Bez adrese, nema susreta 🤷 ! Navedi lokaciju da bi tvoja aktivnost postala stvarnost.",
         "JsonMetroErrorMessage": "Moraš da uhvatiš metro."
       },
       "JsonGeneralOptionsScreen": {
@@ -401,21 +401,21 @@
         "JsonCoOrganizerOfferOtherGift": "Drugi poklon",
         "JsonCoOrganizerOtherGiftName": "Šta ćeš ponuditi?",
         "JsonCoOrganizerError": "Molimo izaberite bar jedan zahtev ili poklon",
-        "JsonTicketingLinkErrorMessage": "Link za prodaju karata mora početi sa 'http://' ili 'https://'"
+        "JsonTicketingLinkErrorMessage": "Molimo navedite adresu za prodaju karata 🔗, to će omogućiti svima da lako rezervišu svoje mjesto pomoću 'http://' ili 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Odaberite temu:",
         "JsonIncreaseYourActivityInterestMessage": "Da biste povećali interesovanje za svoje aktivnosti, predlažemo da svoj događaj prilagodite slikom na naslovnoj strani, ali ćete dobiti automatsku ilustraciju na osnovu vaše teme u slučaju da vam zatreba.",
-        "JsonTopicErrorMessage": "Morate odabrati temu"
+        "JsonTopicErrorMessage": "Svaka aktivnost ima svoj univerzum ✨… izaberi temu da bi zainteresovani ljudi dobili obaveštenje!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Molimo Vas da malo više pojasnite o Vašim aktivnostima:",
         "JsonAddPhoto": "Dodaj fotografije",
         "JsonDescription": "Opis",
         "JsonHowToFindMe": "kako da me nadjes",
-        "JsonImageErrorMessage": "Morate odabrati sliku",
-        "JsonDescriptionErrorMessage": "Morate da napišete opis",
-        "JsonHowToFindMeErrorMessage": "Moraš da objasniš kako da se nađeš.",
+        "JsonImageErrorMessage": "Ne zaboravi, mala slika za tvoj događaj 🖼️ i hop – postaje još privlačniji!",
+        "JsonDescriptionErrorMessage": "Tvoja aktivnost treba da ispriča svoju priču 📖… dodaj kratak opis da bi svi razumeli program!",
+        "JsonHowToFindMeErrorMessage": "Pomozi učesnicima da te pronađu 👀! Navedite svoj broj, boju jakne ili tajni kod. Ove informacije ostaju privatne i vidljive samo prijavljenima.",
         "JsonDescriptionPlaceholder": "OVDJE je prostor za opis !! 👍\n\nAplikacija je besplatna i bez ograničenja za pomoć organizatorima\n\n\nHVALA 🙏 jednostavno napišite kratak opis ovdje koji će omogućiti članovima da razumiju aktivnost koju želite ponuditi 😉\n\nPAŽNJA morate napisati nekoliko redaka da biste mogli objaviti svoju aktivnost",
         "JsonHowToFindMePlaceholder": "OVDJE je prostor da objasnimo kako ćemo vas pronaći !! 👍\n\nKorisnicima je potreban broj telefona ili određeno mjesto sastanka ili da znaju kako ste obučeni ili da imaju šifru da prođu kroz ulazna vrata ALI\n njegove informacije su dostupne samo učesnicima ako ostavite polje 'adresa dostupna samo učesnicima' 😉",
         "JsonEditButton": "Uredi"

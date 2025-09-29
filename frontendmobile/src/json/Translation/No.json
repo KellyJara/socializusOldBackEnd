@@ -343,8 +343,8 @@
         "JsonAddActivityEndTimeTitle": "Er slutten planlagt til et bestemt tidspunkt?",
         "JsonLocalisationOnlyForAttendees": "Adresse kun synlig for deltakere?",
         "JsonInviteYourCommunity": "Vil du invitere flere mennesker?",
-        "JsonTitleErrorMessage": "Du må skrive inn en tittel",
-        "JsonDateErrorMessage": "Vennligst oppgi en dato.",
+        "JsonTitleErrorMessage": "Hei, aktiviteten din trenger et navn… gi den en fin tittel ✨",
+        "JsonDateErrorMessage": "Oups! Du glemte å velge en dato… legg til en dato for å fortsette eventyret!",
         "JsonDateTimeErrorMessage": "Du må velge dato og klokkeslett",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Sluttidspunktet må være etter startdatoen",
         "JsonConflictOfActivityErrorMessage": "Det må være minst én time mellom aktivitetene dine",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Vennligst oppgi en gyldig URL.",
         "JsonGoogleMapPlaceholder": "Legg til Google Maps-lenken her",
         "JsonAddMetroIndication": "Legg til en undergrunnsangivelse",
-        "JsonAddressErrorMessage": "Du må skrive inn en adresse eller velge et punkt på kartet",
+        "JsonAddressErrorMessage": "Ingen adresse, ingen møte 🤷! Angi et sted slik at aktiviteten din kan bli en realitet.",
         "JsonMetroErrorMessage": "Du må ta en t-bane"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "En gave eller et smil",
         "JsonCoOrganizerOtherGiftName": "Hva skal du tilby?",
         "JsonCoOrganizerError": "Velg minst én forespørsel eller gave",
-        "JsonTicketingLinkErrorMessage": "Lenken for billettsalg må starte med 'http://' eller 'https://'"
+        "JsonTicketingLinkErrorMessage": "Vennligst oppgi billettsalgsadressen 🔗, slik at alle enkelt kan reservere en plass med 'http://' eller 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Velg et emne:",
         "JsonIncreaseYourActivityInterestMessage": "For å øke interessen for aktivitetene dine, foreslår vi at du tilpasser arrangementet ditt med et forsidebilde, men du vil motta en automatisk illustrasjon basert på emnet ditt i tilfelle du trenger det.",
-        "JsonTopicErrorMessage": "Du må velge et emne"
+        "JsonTopicErrorMessage": "Hver aktivitet har sitt eget univers ✨… velg et tema slik at interesserte personer får et varsel!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Forklar litt mer om aktiviteten din:",
         "JsonAddPhoto": "Legg til bilder",
         "JsonDescription": "Beskrivelse",
         "JsonHowToFindMe": "Hvordan finne meg",
-        "JsonImageErrorMessage": "Du må velge et bilde",
-        "JsonDescriptionErrorMessage": "Du må skrive en beskrivelse",
-        "JsonHowToFindMeErrorMessage": "Du må forklare hvordan du finner deg selv",
+        "JsonImageErrorMessage": "Ikke glem, et lite bilde til arrangementet ditt 🖼️ – og vipps, det blir enda mer attraktivt!",
+        "JsonDescriptionErrorMessage": "Aktiviteten din må fortelle sin historie 📖… legg til en kort beskrivelse slik at alle forstår programmet!",
+        "JsonHowToFindMeErrorMessage": "Hjelp deltakerne dine med å finne deg 👀! Oppgi nummeret ditt, fargen på jakken din eller en hemmelig kode. Denne informasjonen forblir privat og er kun synlig for registrerte.",
         "JsonDescriptionPlaceholder": "HER er plass til beskrivelsen!! 👍\n\nApplikasjonen er gratis og uten begrensninger for å hjelpe arrangørene\n\n\nTakk 🙏 bare skriv en kort beskrivelse her som lar medlemmene forstå aktiviteten du ønsker å tilby 😉\n\nOBS du må skrive noen få linjer for å kunne publisere aktiviteten din",
         "JsonHowToFindMePlaceholder": "HER er plassen for å forklare hvordan vi finner deg!! 👍\n\nBrukere trenger et telefonnummer eller et spesifikt møtepunkt eller for å vite hvordan du er kledd eller for å ha en kode for å komme gjennom inngangsdøren MEN\n informasjonen er kun tilgjengelig for deltakere hvis du lar boksen 'adresse tilgjengelig kun for deltakernes 😉",
         "JsonEditButton": "Rediger"

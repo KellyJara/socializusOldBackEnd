@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Cuir am deiridh leis",
         "JsonLocalisationOnlyForAttendees": "Tá an seoladh le feiceáil ag rannpháirtithe amháin?",
         "JsonInviteYourCommunity": "Ar mhaith leat tuilleadh daoine a thabhairt leat?",
-        "JsonTitleErrorMessage": "Ní mór duit teideal a chur isteach",
-        "JsonDateErrorMessage": "Tabhair dáta.",
+        "JsonTitleErrorMessage": "A dhuine, tá ainm de dhíth ar do ghníomhaíocht… tabhair teideal deas di ✨",
+        "JsonDateErrorMessage": "Úps! D'úsáid tú dearmad dáta a roghnú… cuir dáta leis chun an eachtra a athosrú!",
         "JsonDateTimeErrorMessage": "Ní mór duit dáta agus am a roghnú",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Ní mór an t-am deiridh a bheith tar éis an dáta tosaithe",
         "JsonConflictOfActivityErrorMessage": "Caithfidh bearna uair an chloig ar a laghad a bheith idir do chuid gníomhaíochtaí",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Tabhair seoladh URL bailí.",
         "JsonGoogleMapPlaceholder": "Cuir anseo nasc Google Maps",
         "JsonAddMetroIndication": "Cuir tásc fobhealach leis",
-        "JsonAddressErrorMessage": "Caithfidh tú seoladh a iontráil nó pointe a roghnú ar an léarscáil",
+        "JsonAddressErrorMessage": "Gan seoladh, gan cruinniú 🤷 ! Luaigh áit chun go mbeidh do ghníomhaíocht fíor.",
         "JsonMetroErrorMessage": "Caithfidh tú greim a fháil ar fhobhealach"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Bronntanas nó aoibh gháire",
         "JsonCoOrganizerOtherGiftName": "Cad atá tú ag dul a thairiscint?",
         "JsonCoOrganizerError": "Roghnaigh le do thoil ar a laghad iarratas nó bronntanas amháin",
-        "JsonTicketingLinkErrorMessage": "Ní mór tús a chur leis an nasc díolacháin ticéad le 'http://' nó 'https://'"
+        "JsonTicketingLinkErrorMessage": "Go raibh maith agat as seoladh na ticéalaíochta a thabhairt 🔗, ligfidh sé seo do chách a n-áit a chur in áirithe go héasca le 'http://' nó 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Roghnaigh topaic:",
         "JsonIncreaseYourActivityInterestMessage": "D'fhonn spéis a mhéadú i do ghníomhaíochtaí, molaimid duit d'imeacht a shaincheapadh le híomhá chlúdaigh, ach gheobhaidh tú léaráid uathoibríoch bunaithe ar do thopaic i gcás go dteastaíonn sé uait.",
-        "JsonTopicErrorMessage": "Ní mór duit topaic a roghnú"
+        "JsonTopicErrorMessage": "Tá a dhomhan féin ag gach gníomhaíocht ✨… roghnaigh ábhar ionas go bhfaighidh daoine le suim fógra!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Mínigh beagán níos mó faoi do ghníomhaíocht:",
         "JsonAddPhoto": "Cuir grianghraif leis",
         "JsonDescription": "Cur síos",
         "JsonHowToFindMe": "Conas teacht orm",
-        "JsonImageErrorMessage": "Ní mór duit íomhá a roghnú",
-        "JsonDescriptionErrorMessage": "Caithfidh tú cur síos a scríobh",
-        "JsonHowToFindMeErrorMessage": "Caithfidh tú a mhíniú conas tú féin a aimsiú",
+        "JsonImageErrorMessage": "Ná déan dearmad, pictiúr beag do d’imeacht 🖼️ – agus beidh sé i bhfad níos tarraingtí fós!",
+        "JsonDescriptionErrorMessage": "Caithfidh do ghníomhaíocht a scéal féin a insint 📖… cuir cur síos gairid leis ionas go dtuigfidh gach duine an clár!",
+        "JsonHowToFindMeErrorMessage": "Cabhraigh le do rannpháirtithe tú a aimsiú 👀! Luaigh d’uimhir, dath do seaicéid nó cód rúnda. Fanann an fhaisnéis seo príobháideach agus ní fheiceann ach na daoine cláraithe í.",
         "JsonDescriptionPlaceholder": "ANSEO tá spás le haghaidh cur síos !! 👍\n\nTá an feidhmchlár saor in aisce agus gan srianta chun cabhrú leis na heagraithe\n\n\nGRMA 🙏 níl le déanamh ach cur síos gairid a scríobh anseo a thabharfaidh deis do bhaill an ghníomhaíocht a theastaíonn uait a thairiscint a thuiscint 😉\n\nAIRD caithfidh tú cúpla líne a scríobh le bheith in ann do ghníomhaíocht a fhoilsiú",
         "JsonHowToFindMePlaceholder": "Seo é an spás chun a mhíniú conas a bhfaighidh muid tú  !! 👍\n\nTeastaíonn uimhir theileafóin nó pointe cruinnithe ar leith ó úsáideoirí nó beidh a fhios acu conas atá tú gléasta nó cód a bheith acu chun dul tríd an doras tosaigh ACH\n níl a fhaisnéis ar fáil ach do rannpháirtithe má fhágann tú an bosca 'seoladh ar fáil do rannpháirtithe amháin'  😉",
         "JsonEditButton": "Cuir in Eagar"

@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Päättymisajan lisääminen",
         "JsonLocalisationOnlyForAttendees": "Osoite näkyy vain osallistujille",
         "JsonInviteYourCommunity": "Haluatko kutsua lisää ihmisiä?",
-        "JsonTitleErrorMessage": "Sinun on annettava otsikko",
-        "JsonDateErrorMessage": "Anna päivämäärä.",
+        "JsonTitleErrorMessage": "Hei, sinu tegevus vajab nime… anna sellele ilus pealkiri ✨",
+        "JsonDateErrorMessage": "Oih! Sa unustasid kuupäeva valida… lisa kuupäev, et seiklus saaks jätkuda!",
         "JsonDateTimeErrorMessage": "Sinun on valittava päivämäärä ja kellonaika",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Päättymisajan on oltava alkamispäivän jälkeen",
         "JsonConflictOfActivityErrorMessage": "Toimintojesi välillä on oltava vähintään tunnin tauko",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Anna kelvollinen URL-osoite.",
         "JsonGoogleMapPlaceholder": "Lisää tähän Google Mapsin linkki",
         "JsonAddMetroIndication": "Metron ilmaisimen lisääminen",
-        "JsonAddressErrorMessage": "Sinun on annettava osoite tai valittava piste kartalta",
+        "JsonAddressErrorMessage": "Ei osoitetta, ei tapaamista 🤷 ! Ilmoita paikka, jotta toimintasi toteutuu.",
         "JsonMetroErrorMessage": "Sinun täytyy napata metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Lahja tai hymy",
         "JsonCoOrganizerOtherGiftName": "Mitä aiot tarjota?",
         "JsonCoOrganizerError": "Valitse vähintään yksi pyyntö tai lahja",
-        "JsonTicketingLinkErrorMessage": "Lipunmyyntilinkin alussa on oltava 'http://' tai 'https://'"
+        "JsonTicketingLinkErrorMessage": "Ilmoita lipunmyynnin osoite 🔗, jotta jokainen voi varata paikkansa helposti käyttämällä 'http://' tai 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Valitse aihe:",
         "JsonIncreaseYourActivityInterestMessage": "Kiinnostuksen lisäämiseksi toimintaasi kohtaan suosittelemme, että muokkaat tapahtumaasi kansikuvalla, mutta saat tarvittaessa aiheeseesi perustuvan automaattisen kuvituksen.",
-        "JsonTopicErrorMessage": "Sinun on valittava aihe"
+        "JsonTopicErrorMessage": "Jokaisella aktiviteetilla on oma universuminsa ✨… valitse aihe, jotta kiinnostuneet ihmiset saavat ilmoituksen!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Kerro hieman lisää toiminnastasi:",
         "JsonAddPhoto": "Lisää valokuvia",
         "JsonDescription": "Kuvaus",
         "JsonHowToFindMe": "Kuinka löytää minut",
-        "JsonImageErrorMessage": "Sinun on valittava kuva",
-        "JsonDescriptionErrorMessage": "Sinun on kirjoitettava kuvaus",
-        "JsonHowToFindMeErrorMessage": "Sinun on selitettävä, kuinka löytää itsesi",
+        "JsonImageErrorMessage": "Älä unohda, pieni kuva tapahtumaasi varten 🖼️ – ja kas, siitä tulee vieläkin houkuttelevampi!",
+        "JsonDescriptionErrorMessage": "Aktiviteettisi täytyy kertoa oma tarinansa 📖… lisää lyhyt kuvaus, jotta kaikki ymmärtävät ohjelman!",
+        "JsonHowToFindMeErrorMessage": "Auta osallistujiasi löytämään sinut 👀! Ilmoita numerosi, takin väri tai salainen koodi. Nämä tiedot pysyvät yksityisinä ja näkyvät vain rekisteröityneille.",
         "JsonDescriptionPlaceholder": "TÄÄLLÄ on tilaa kuvaukselle !! 👍\n\nSovellus on ilmainen ja ilman rajoituksia järjestäjien auttamiseksi\n\n\nKIITOS 🙏 Kirjoita tähän lyhyt kuvaus, jonka avulla jäsenet ymmärtävät, mitä aktiviteetteja haluat tarjota 😉\n\nHUOMIO, sinun on kirjoitettava muutama rivi, jotta voit julkaista toimintasi",
         "JsonHowToFindMePlaceholder": "TÄSSÄ on tila selittää, kuinka löydämme sinut  !! 👍\n\nKäyttäjät tarvitsevat puhelinnumeron tai tietyn kohtaamispaikan tai tietääkseen, miten olet pukeutunut, tai koodin päästäkseen etuovesta läpi, MUTTA\n sen tiedot ovat vain osallistujien saatavilla, jos jätät ruudun 'osoite saatavilla vain osallistujille'  😉",
         "JsonEditButton": "Muokkaa"

@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Як додати час завершення",
         "JsonLocalisationOnlyForAttendees": "Адреса видна лише учасникам?",
         "JsonInviteYourCommunity": "Хочеш запросити більше людей?",
-        "JsonTitleErrorMessage": "Потрібно ввести заголовок",
-        "JsonDateErrorMessage": "Будь ласка, вкажіть дату.",
+        "JsonTitleErrorMessage": "Гей, твоя активність потребує назви… подаруй їй гарний заголовок ✨",
+        "JsonDateErrorMessage": "Ой! Ти забув вибрати дату… додай дату, щоб продовжити пригоду!",
         "JsonDateTimeErrorMessage": "Потрібно вибрати дату і час",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Час закінчення має бути після дати початку",
         "JsonConflictOfActivityErrorMessage": "Між вашими активностями має бути щонайменше одна година",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Будь ласка, вкажіть дійсну URL-адресу.",
         "JsonGoogleMapPlaceholder": "Додайте тут посилання Google Maps",
         "JsonAddMetroIndication": "Як додати індикацію метро",
-        "JsonAddressErrorMessage": "Вам потрібно ввести адресу або вибрати точку на карті",
+        "JsonAddressErrorMessage": "Немає адреси – немає зустрічі 🤷! Вкажіть місце, щоб ваша подія стала реальністю.",
         "JsonMetroErrorMessage": "Ви повинні сісти на метро"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Подарунок або усмішка",
         "JsonCoOrganizerOtherGiftName": "Що ви збираєтеся запропонувати?",
         "JsonCoOrganizerError": "Будь ласка, оберіть принаймні один запит або подарунок",
-        "JsonTicketingLinkErrorMessage": "Посилання на продаж квитків має починатися з 'http://' або 'https://'"
+        "JsonTicketingLinkErrorMessage": "Будь ласка, вкажіть адресу квиткової системи 🔗, це дозволить кожному легко забронювати місце через 'http://' або 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Виберіть тему:",
         "JsonIncreaseYourActivityInterestMessage": "Для того, щоб підвищити інтерес до вашої діяльності, ми пропонуємо вам персоналізувати подію за допомогою зображення обкладинки, але ви отримаєте автоматичну ілюстрацію на основі вашої теми, якщо вона вам знадобиться.",
-        "JsonTopicErrorMessage": "Потрібно вибрати тему"
+        "JsonTopicErrorMessage": "Кожна активність має свій всесвіт ✨… оберіть тему, щоб зацікавлені люди отримали сповіщення!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Розкажіть, будь ласка, трохи більше про вашу активність:",
         "JsonAddPhoto": "Додавання фотографій",
         "JsonDescription": "Опис",
         "JsonHowToFindMe": "Як мене знайти",
-        "JsonImageErrorMessage": "Потрібно вибрати зображення",
-        "JsonDescriptionErrorMessage": "Ви повинні написати опис",
-        "JsonHowToFindMeErrorMessage": "Ви повинні пояснити, як знайти себе",
+        "JsonImageErrorMessage": "Не забудь, маленьке зображення для твоєї події 🖼️ – і ось, вона стає ще привабливішою!",
+        "JsonDescriptionErrorMessage": "Твоя активність повинна розповісти свою історію 📖… додай короткий опис, щоб усі зрозуміли програму!",
+        "JsonHowToFindMeErrorMessage": "Допоможи своїм учасникам знайти тебе 👀! Вкажи свій номер, колір куртки або секретний код. Ця інформація залишається приватною і доступна лише зареєстрованим.",
         "JsonDescriptionPlaceholder": "ТУТ це простір для опису !! 👍\n\nДодаток є безкоштовним та не має обмежень, щоб допомогти організаторам\n\n\nДякуємо 🙏 просто напишіть тут короткий опис, який дозволить учасникам зрозуміти активність, яку ви хочете запропонувати 😉\n\nУВАГА! Вам потрібно написати кілька рядків, щоб опублікувати свою активність",
         "JsonHowToFindMePlaceholder": "ТУТ це простір для пояснення, як тебе знайдуть !! 👍\n\nКористувачі потребують номер телефону або точного місця зустрічі, або знати, як ви одягнені, або мати код для проходу через вхідні двері, АЛЕ\n ця інформація доступна лише для учасників, якщо ви встановили прапорець 'адреса доступна лише для учасників' 😉",
         "JsonEditButton": "Редагувати"
