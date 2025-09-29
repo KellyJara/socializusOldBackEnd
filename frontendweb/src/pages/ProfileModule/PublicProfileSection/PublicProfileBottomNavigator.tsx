@@ -16,7 +16,7 @@ import PublicProfileResponsiveBottoms from './PublicProfileResponsiveBottoms/Cod
     initialProfileOwner: User;
     users: User[];
     userActivities: Activity[];
-    user: User;
+    user: User | null;
     status: boolean;
   }
 const PublicProfileBottomNavigator = ({users, profileOwner, userActivities, userId, user, status }:PublicProfileBottomNavigatorProps) => {

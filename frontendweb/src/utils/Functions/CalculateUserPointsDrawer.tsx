@@ -8,7 +8,7 @@ import {RootState} from '../../redux/Store';
 
 export const CalculateUserPointsDrawer = (userId: string) => {
   const {users} = useSelector((state: RootState) => state.user);
-  const {userToken} = useSelector((state: RootState) => state.auth);
+  const {authToken} = useSelector((state: RootState) => state.auth);
   const [userPoints, setUserPoints] = useState(0);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export const CalculateUserPointsDrawer = (userId: string) => {
         await fetch(`${hostname}/users/${userId}/updatePoints`, {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${userToken}`,
+            Authorization: `Bearer ${authToken}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({appPoints: calculatedPoints}),
@@ -44,7 +44,7 @@ export const CalculateUserPointsDrawer = (userId: string) => {
     };
 
     fetchUserDetails();
-  }, [userId, userToken, users]);
+  }, [userId, authToken, users]);
 
   return userPoints;
 };

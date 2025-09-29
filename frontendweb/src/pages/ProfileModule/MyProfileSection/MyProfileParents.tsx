@@ -37,7 +37,7 @@ type ProfileParentProps = {
 const MyProfileParent = ({navigation}: ProfileParentProps) => {
   // Utiliser le contexte pour accéder aux données de l'utilisateur
   const {user, users} = useSelector((state: RootState) => state.user);
-  const {activities} = useSelector((state: RootState) => state.activities);
+  const {activities} = useSelector((state: RootState) => state.activity);
   const [userActivities, setUserActivities] = useState<Activity[]>([]);
   const {width} = useWindowDimensions();
   const {isOpen, toggleDrawer} = useWebDrawer();
@@ -52,7 +52,8 @@ const MyProfileParent = ({navigation}: ProfileParentProps) => {
   // const status = route.params.status
   const userID = user?._id;
   const _status = user?.basicInfo.status;
-  const profileOwner: User = userID === user?._id ? user : users.find((u: {_id: string}) => u._id === userID); // Charger les détails de l'utilisateur au montage du composant
+  const profileOwner: User =userID === user?._id ? user : users.find(u => u._id === userID) ?? user; 
+
 
   useEffect(() => {
     // User is organising

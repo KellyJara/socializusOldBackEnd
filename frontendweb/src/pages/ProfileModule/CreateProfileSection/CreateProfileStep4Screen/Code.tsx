@@ -26,8 +26,8 @@ import { RootState, AppDispatch } from '../../../../redux/Store';
 import { userServices } from '../../../../services/user/UserServices';
 import UserSlice from '../../../../redux/Features/Users/userSlice';
 import AuthSlice from '../../../../redux/Features/Auth/authSlice';
-import {User} from '../../../../redux/Features/Users/userTypes';
-import {login} from '../../../../redux/Features/Auth/authSlice'
+import { setUser as setAuthUser, login as authLogin } from '../../../../redux/Features/Auth/authSlice';
+import { User } from '../../../../redux/Features/Auth/authTypes';
 // Import Styles
 import StylesWeb from './Styles/Web';
 
@@ -71,30 +71,27 @@ const Step4Screen = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   const setUser = (user: User) => {
-    dispatch(UserSlice.actions.setUser({ id: nanoid(), value: user }));
+    dispatch(setAuthUser(user));
   };
 
-  const login = (token: string, userData: UserDataType) => {
-    dispatch(
-      AuthSlice.actions.login({
-        id: nanoid(),
-        value: {
-          isAuthenticated: true,
-          user: userData.user,
-          userId: userData._id,
-          profileImage: userData.profileImage || '',
-          userName: userData.userName || '',
-          userToken: token,
-          authToken: token,
-          loginTimestamp: new Date().getTime().toString(),
-          token,
-          userData: userData.user,
-          role: userData.user.basicInfo.roleApp || 'USER',
-        },
-      })
-    );
-    setToken(token);
-  };
+  const login = (token: string, userData: User) => {
+      dispatch(
+        authLogin.fulfilled(
+          {
+            message: 'Login successful',
+            action: 'login',
+            data: {
+              authToken: token,
+              refreshToken: '',
+              user: userData,
+            },
+          },
+          nanoid(),
+          { email: userData.email, password: '' }
+        )
+      );
+      setToken(token);
+    };
 
   const navigation: NavigationProp<ParamListBase> = useNavigation();
   const { language } = useSelector((state: RootState) => state);

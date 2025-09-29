@@ -23,7 +23,7 @@ import Vectors from '../../../constants/Vectors';
 
 // Composant principal pour gérer les notifications
 // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
-const NotificationsManageScreen = ({ user }: { user: User }) => {
+const NotificationsManageScreen = ({ user }: { user: User | null }) => {
   const { translations : _translations} = useSelector((state: RootState) => state.language); // Traductions depuis Redux
     const { width } = useWindowDimensions();
     const isMobile = width <= 468; // Define mobile breakpoint

@@ -9,8 +9,8 @@ import PhonePicker from '../../PickerSection/PhonePicker/Code';
 import {useDispatch, useSelector} from 'react-redux';
 import {RootState} from '../../../redux/Store';
 import {userServices} from '../../../services/user/UserServices';
-import IUser from '../../../types/User/IUser';
-import UserSlice from '../../../redux/Features/User/UserSlice';
+import {User} from '../../../redux/Features/Users/userTypes';
+import UserSlice from '../../../redux/Features/Users/userSlice';
 import CustomDatePicker from '../../PickerSection/DateWheelPicker/Code';
 import {useNavigation, NavigationProp, ParamListBase} from '@react-navigation/native';
 import {countries as COUNTRY_CODES} from 'country-codes-flags-phone-codes';
@@ -20,7 +20,7 @@ import styles from './Styles/Web';
 
 interface InputScreenProps {
   icon: ReactNode;
-  currentUser: IUser;
+  currentUser: User;
   onClose: () => void;
   placeholder: string;
   validationKey: string;
@@ -42,7 +42,7 @@ const InputScreen: React.FC<InputScreenProps> = ({icon, currentUser, onClose, pl
   const [country, setCountry] = useState<string>('FR'); // Default country code
 
   const [isOnline, setIsOnline] = useState<string | boolean>('');
-  const [userFriend, setUserFriend] = useState<IUser>();
+  const [userFriend, setUserFriend] = useState<User>();
   const navigation: NavigationProp<ParamListBase> = useNavigation();
 
   const phoneRegexDialCode = /^\+\d{2,4}[1-9]\d{8}$/; // ex : +33612345678
@@ -127,79 +127,104 @@ const InputScreen: React.FC<InputScreenProps> = ({icon, currentUser, onClose, pl
   };
 
   const handleSubmit = async () => {
-    setButtonClicked(true);
-    if (
-      validationKey === 'email' ||
-      validationKey === 'phone' ||
-      validationKey === 'dateOfBirth' ||
-      validationKey === 'lastName' ||
-      validationKey === 'memberId'
-    ) {
-      const value = validationKey === 'dateOfBirth' ? currentUser[validationKey]?.toString().split('T')[0] : currentUser[validationKey];
+  setButtonClicked(true);
 
-      console.log('handleSubmit value', value);
-      console.log('handleSubmit inputValue', inputValue);
+  // Definir las keys válidas
+  type ValidationKey = 'email' | 'phone' | 'dateOfBirth' | 'lastName' | 'memberId';
 
-      if (validationKey === 'phone') {
-        // If the phone number is invalid then return an error message
-        let newPhoneInput = inputValue.replace(/ /g, ''); // Remove spaces from the phone number
-        if (newPhoneInput.length > 0) {
-          if (!phoneRegexDialCode.test(newPhoneInput) && !phoneRegexZero.test(newPhoneInput) && !phoneRegexNoZero.test(newPhoneInput)) {
-            setError(translations.JsonProfilePages.JsonEditProfileScreen.JsonStep2.JsonPhoneNumberCharLimit);
-            return;
-          }
-
-          // We first remove the dial code from the phone number if it is present
-          if (newPhoneInput.startsWith('+')) {
-            const countryDialCode = COUNTRY_CODES.find(c => c.code === country);
-            console.log('countryDialCode', countryDialCode);
-            console.log('countryDialCode.dialCode', countryDialCode?.dialCode);
-
-            if (countryDialCode) newPhoneInput = newPhoneInput.slice(countryDialCode.dialCode.length);
-          }
-
-          if (phoneRegexZero.test(newPhoneInput)) {
-            newPhoneInput = newPhoneInput.slice(1); // We remove the first 0
-          }
-
-          // We add the dial code to the phone number if it is not already present
-          if (!newPhoneInput.startsWith('+')) {
-            // Rechercher un dialCode qui correspond au début du numéro
-            const countryDialCode = COUNTRY_CODES.find(c => c.code === country);
-            newPhoneInput = countryDialCode?.dialCode + newPhoneInput;
-          }
-        }
-      }
-
-      if (inputValue === value) {
-        // 🇫🇷 Mettre à jour l'utilisateur côté backend
-        // 🇬🇧 Update user on the backend
-        setVerificationSuccess(true);
-        const success = await userServices.addFriendPostRequest(user._id, currentUser._id);
-
-        //  🇫🇷 Permet d’ajouter des points à un utilisateur lorsqu’il est ajouté comme ami
-        //  🇬🇧 Adds points to a user when they are added as a friend
-        const userFriendData = await userServices.getUserById(currentUser._id);
-        setUserFriend(userFriendData);
-        const userFriendIsOnline = user._id === user._id ? 'online' : userFriend?.status === 'online';
-        setIsOnline(userFriendIsOnline);
-
-        navigation.navigate('ProfileScreen', {userId: currentUser._id, status: isOnline});
-
-        // 🇫🇷 Mettre à jour l'état local de l'utilisateur
-        // 🇬🇧 Update User Local State
-        if (success) {
-          const updatedUser = await userServices.getUserById(user._id);
-          dispatch(
-            UserSlice.actions.updateUser({
-              value: updatedUser,
-              id: user._id,
-            }),
-          );
-        }
-      }
+  const getUserValue = (user: User, key: ValidationKey) => {
+    switch (key) {
+      case 'email':
+        return user.basicInfo.email;
+      case 'memberId':
+        return user.basicInfo.memberId;
+      case 'lastName':
+        return user.profile.lastName;
+      case 'dateOfBirth':
+        return user.profile.dateOfBirth;
+      case 'phone':
+        return user.profile.phone;
     }
   };
+
+  if (
+    validationKey === 'email' ||
+    validationKey === 'phone' ||
+    validationKey === 'dateOfBirth' ||
+    validationKey === 'lastName' ||
+    validationKey === 'memberId'
+  ) {
+    let value = getUserValue(currentUser, validationKey as ValidationKey);
+
+    // Formatear dateOfBirth
+    if (validationKey === 'dateOfBirth' && value) {
+      value = value.toString().split('T')[0];
+    }
+
+    console.log('handleSubmit value', value);
+    console.log('handleSubmit inputValue', inputValue);
+
+    if (validationKey === 'phone') {
+      let newPhoneInput = inputValue.replace(/ /g, '');
+
+      if (newPhoneInput.length > 0) {
+        if (
+          !phoneRegexDialCode.test(newPhoneInput) &&
+          !phoneRegexZero.test(newPhoneInput) &&
+          !phoneRegexNoZero.test(newPhoneInput)
+        ) {
+          setError(translations.JsonProfilePages.JsonEditProfileScreen.JsonStep2.JsonPhoneNumberCharLimit);
+          return;
+        }
+
+        // Remover dial code si está presente
+        if (newPhoneInput.startsWith('+')) {
+          const countryDialCode = COUNTRY_CODES.find(c => c.code === country);
+          if (countryDialCode) newPhoneInput = newPhoneInput.slice(countryDialCode.dialCode.length);
+        }
+
+        // Remover primer 0 si corresponde
+        if (phoneRegexZero.test(newPhoneInput)) {
+          newPhoneInput = newPhoneInput.slice(1);
+        }
+
+        // Agregar dial code si no está presente
+        if (!newPhoneInput.startsWith('+')) {
+          const countryDialCode = COUNTRY_CODES.find(c => c.code === country);
+          if (countryDialCode) newPhoneInput = countryDialCode.dialCode + newPhoneInput;
+        }
+
+        console.log('Processed phone:', newPhoneInput);
+      }
+    }
+
+    // Comparar con el valor actual del usuario
+    if (inputValue === value) {
+      setVerificationSuccess(true);
+
+      const success = await userServices.addFriendPostRequest(user._id, currentUser._id);
+
+      const userFriendData = await userServices.getUserById(currentUser._id);
+      setUserFriend(userFriendData);
+
+      const userFriendIsOnline = user._id === user._id ? 'online' : userFriend?.basicInfo.status === 'online';
+      setIsOnline(userFriendIsOnline);
+
+      navigation.navigate('ProfileScreen', { userId: currentUser._id, status: isOnline });
+
+      if (success) {
+        const updatedUser = await userServices.getUserById(user._id);
+        dispatch(
+          UserSlice.actions.updateUser({
+            value: updatedUser,
+            id: user._id,
+          }),
+        );
+      }
+    }
+  }
+};
+
 
   function handleSave(date: string): void {
     setInputValue(date); // Mettre à jour la valeur de l'input avec la nouvelle date;

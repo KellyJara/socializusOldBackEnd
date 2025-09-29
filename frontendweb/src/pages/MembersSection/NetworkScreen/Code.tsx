@@ -15,7 +15,7 @@ import styles from './Styles/Web';
 import {NativeSyntheticEvent} from 'react-native';
 
 interface NetworkScreenProps {
-  profileOwner: User;
+  profileOwner: User | null;
   users: User[];
   userActivities: Activity[];
   handleScrolling: (_event: NativeSyntheticEvent<NativeScrollEvent>) => void;

@@ -18,7 +18,7 @@ const styles = getStyles();
 const PastScreen = ( route: { params: { isDisplayBannerVisible: boolean; setIsDisplayBannerVisible: (_value: boolean) => void } }) => {
   const [activities, setActivities] = useState<Activity[]>([]);
   const {translations}=useSelector((state: RootState)=>state.language);
-  const activitiesStore = useSelector((state: RootState) => state.activities);
+  const activitiesStore = useSelector((state: RootState) => state.activity);
   const {user}=useSelector((state: RootState)=>state.user);
   const [userId, setUserId] = useState<string>(''); // Ajouter l'état pour userId
   const { setIsDisplayBannerVisible } = route.params;

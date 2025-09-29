@@ -10,7 +10,7 @@ import StyleDesktop from '../../../pages/ProfileModule/PublicProfileSection/Publ
 import StyleMobile from '../../../pages/ProfileModule/PublicProfileSection/PublicProfileResponsiveBottoms/Styles/StyleMobile'
 
 interface BlockUnblockButtonProps {
-  currentUserId: string;
+  currentUserId: string | undefined;
   profileOwnerId: string;
   style?: ViewStyle;
   onToggle?: () => void;

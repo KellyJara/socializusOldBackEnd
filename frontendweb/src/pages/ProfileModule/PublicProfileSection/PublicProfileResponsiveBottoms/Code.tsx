@@ -24,10 +24,11 @@ import BlockUnblockButton from '../../../../components/ButtonSection/BlockUserBu
 import AddFriendButton from '../../../../components/ButtonSection/AddFriendButton/Code';
 import UserChatButton from '../../../../components/ButtonSection/UserChatButton/Code';
 
+
 interface PublicProfileResponsiveBottomsProps {
   userId: string;
   status: boolean;
-  user: string;
+  user: User | null;
   initialProfileOwner: User;
 }
 
@@ -85,21 +86,24 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
   }, [userId]);
 
   useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        await userServices.addVisiteProfile(user?._id, profileOwnerState._id);
-      } catch (error) {
-        console.error('Erreur lors de la récupération des points :', error);
-      }
-    };
-    fetchUserData();
-  }, [userId, profileOwnerState._id]);
+  const fetchUserData = async () => {
+    if (!user?._id || !profileOwnerState?._id) return;
+
+    try {
+      await userServices.addVisiteProfile(user._id, profileOwnerState._id);
+    } catch (error) {
+      console.error('Erreur lors de la récupération des points :', error);
+    }
+  };
+
+  fetchUserData();
+}, [user?._id, profileOwnerState?._id]); 
 
   useEffect(() => {
     console.log('ProfileOwnerState a changé:');
     console.trace();
     if (profileOwnerState) {
-      console.log('Friends du profileOwnerState:', profileOwnerState.friends);
+     {/*console.log('Friends du profileOwnerState:', profileOwnerState.friends);*/} 
     }
   }, [profileOwnerState]);
   if (!profileOwnerState) {
@@ -280,14 +284,15 @@ const PublicProfileResponsiveBottoms = ({userId, initialProfileOwner, status}: P
                 toggleOnlyFriendsChatModal={toggleOnlyFriendsChatModal}
                 friendsWithUser={friendsWithUser}
               />
-              {showChatModal && (
+              {showChatModal && user?._id && profileOwnerState?._id && (
               <ChatModal
-                  activityId={''}
-                  isVisible={showChatModal}
-                  closeModal={() => toggleChatModal()}
-                  participants={[user?._id, profileOwnerState._id]}
-                />
+                activityId={''}
+                isVisible={showChatModal}
+                closeModal={() => toggleChatModal()}
+                participants={[user._id, profileOwnerState._id]} // IDs garantizados
+              />
               )}
+
               <BlockUnblockButton 
                 currentUserId={user?._id} 
                 profileOwnerId={profileOwnerState._id} 

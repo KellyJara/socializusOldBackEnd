@@ -8,7 +8,7 @@ import {Activity} from '../../redux/Features/Activity/activityTypes';
 
 export const calculateUserPoints = (userId: string) => {
   const {users} = useSelector((state: RootState) => state.user);
-  const {userToken} = useSelector((state: RootState) => state.auth);
+  const {authToken} = useSelector((state: RootState) => state.auth);
   const [userOrganisedActivities, setUserOrganisedActivities] = useState([]);
   const [userCoOrganisedActivities, setUserCoOrganisedActivities] = useState([]);
   const [userAttendedActivities, setUserAttendedActivities] = useState([]);
@@ -20,7 +20,7 @@ export const calculateUserPoints = (userId: string) => {
       try {
         const response = await fetch(`${hostname}/activities`, {
           headers: {
-            Authorization: `Bearer ${userToken}`,
+            Authorization: `Bearer ${authToken}`,
             'Content-Type': 'application/json',
           },
         });
@@ -60,7 +60,7 @@ export const calculateUserPoints = (userId: string) => {
         const response = await fetch(`${hostname}/users/${userId}/updatePoints`, {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${userToken}`,
+            Authorization: `Bearer ${authToken}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({appPoints: userPoints}),

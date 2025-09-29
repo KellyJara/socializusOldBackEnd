@@ -16,9 +16,9 @@ import StyleMobile from './Styles/StyleMobile';
 
 interface MyProfileTopScreenProps {
   userId?: string;
-  user: User;
+  user: User | null;
   status: boolean;
-  profileOwner: User;
+  profileOwner: User | null;
   navigation: {
     navigate: (_screen: string, _params: object) => void;
   };

@@ -72,7 +72,11 @@ const PublicProfileParent = ({route}: PublicProfileParentProps) => {
   // 🇬🇧 Filters the activities organized and attended by the user, then updates userActivities with this data.
   useEffect(() => {
     const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user?._id);
-    const userAttendedActivities = activities.filter((activity: Activity) => activity.social.attendees?.includes(user?._id));
+    const userAttendedActivities = user?._id
+  ? activities.filter((activity: Activity) =>
+      activity.social.attendees?.includes(user._id)
+    )
+  : [];
     setUserActivities([...userOrganisedActivities, ...userAttendedActivities]);
   }, [userID, user, activities]);
 

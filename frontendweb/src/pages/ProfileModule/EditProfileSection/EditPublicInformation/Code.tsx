@@ -252,41 +252,47 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
     };
 
     try {
-      const updated = await updateUser(user?._id, submitData);
-      if (updated) dispatch(UserSlice.actions.updateUserProperties({id: nanoid(), value: submitData}));
-      await AsyncStorage.removeItem('profileData1');
-      await AsyncStorage.removeItem('profileData2');
-      await AsyncStorage.removeItem('profileData3');
-      getUserByFilter(users, user?._id);
+      if (!user?._id) {
+    console.warn('User ID is missing, cannot update user.');
+    return;
+  }
 
-      // 🇫🇷 Bouton "Save" — gère l'enregistrement et la redirection après la sauvegarde.
-      // 🇬🇧 "Save" button — handles saving and redirects after completion.
+  const updated = await updateUser(user._id, submitData);
 
-      if (action === 'createActivity') {
-        await AsyncStorage.setItem('isAdded', 'true');
-        navigation.navigate('CreateActivity');
-      } else if (action === 'participateActivity') {
-        await AsyncStorage.setItem('isAdded', 'true');
-        navigation.navigate('Activity', {activityId: activityId});
-        if (activityId) {
-          navigation.navigate('Activity', {activityId: activityId});
-        } else {
-          console.warn('Missing activityId for participateActivity action after save.');
-          navigation.navigate('MyProfileScreen', {userId: user?._id});
-        }
-      } else if (userFriendId && userFriendId !== user?._id) {
-        navigation.navigate('ProfileScreen', {
-          userId: userFriendId,
-          status: isOnline,
-        });
-      } else {
-        navigation.navigate('MyProfileScreen', {userId: user?._id});
-      }
-    } catch (error) {
-      console.error('Error updating user:', error);
-    } finally {
-      setIsLoading(false);
+  if (updated) {
+    dispatch(UserSlice.actions.updateUserProperties({ id: nanoid(), value: submitData }));
+  }
+
+  // Remove temporary form data
+  await AsyncStorage.multiRemove(['profileData1', 'profileData2', 'profileData3']);
+
+  // Refresh user info
+  getUserByFilter(users, user._id);
+
+  // Handle post-save navigation
+  if (action === 'createActivity') {
+    await AsyncStorage.setItem('isAdded', 'true');
+    navigation.navigate('CreateActivity');
+  } else if (action === 'participateActivity') {
+    await AsyncStorage.setItem('isAdded', 'true');
+    if (activityId) {
+      navigation.navigate('Activity', { activityId });
+    } else {
+      console.warn('Missing activityId for participateActivity action after save.');
+      navigation.navigate('MyProfileScreen', { userId: user._id });
     }
+  } else if (userFriendId && userFriendId !== user._id) {
+    navigation.navigate('ProfileScreen', {
+      userId: userFriendId,
+      status: isOnline,
+    });
+  } else {
+    navigation.navigate('MyProfileScreen', { userId: user._id });
+  }
+} catch (error) {
+  console.error('Error updating user:', error);
+} finally {
+  setIsLoading(false);
   };
 
   const handleCancel = async () => {
@@ -542,5 +548,5 @@ const EditProfileStep3Screen = ({onPrevStep}: EditProfileStep3ScreenProps) => {
     </View>
   );
 };
-
+}
 export default EditProfileStep3Screen;

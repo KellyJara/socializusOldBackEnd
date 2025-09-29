@@ -64,44 +64,49 @@ const NotificationsInteractScreen = () => {
   };
 
   const fetchActivities = async () => {
-    try {
-      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser") ;
+  if (!user?._id) {
+    console.warn("No user ID available, skipping fetchActivities");
+    return; // Salir si no hay user ID
+  }
 
-      const result = await ActivityServices.getActivities(user._id,isAdmin);
-      if (!result) return;
+  try {
+    const isAdmin = user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser";
 
-      const pastOrganised = (result.userOrganisedActivities || []).filter(
-        (a: Activity) => new Date(a.schedule.date) < new Date()
-      );
-      const pastParticipated = (result.userAttendedActivities || []).filter(
-        (a: Activity) => new Date(a.schedule.date) < new Date()
-      );
+    // Llamada segura con user._id garantizado
+    const result = await ActivityServices.getActivities(user._id, isAdmin);
+    if (!result) return;
 
-      const allPast = [...pastOrganised, ...pastParticipated];
-      const sorted = allPast.sort((a, b) => new Date(b.schedule.date).getTime() - new Date(a.schedule.date).getTime());
+    const pastOrganised = (result.userOrganisedActivities || []).filter(
+      (a: Activity) => new Date(a.schedule.date) < new Date()
+    );
+    const pastParticipated = (result.userAttendedActivities || []).filter(
+      (a: Activity) => new Date(a.schedule.date) < new Date()
+    );
 
-      setActivities(sorted);
-      
-      if (sorted.length > 0) {
-        const latest = sorted[0];
-        const isOrganizer = result.userOrganisedActivities.some((act: Activity) => act._id === latest._id);
-        setIsOrganizer(isOrganizer);
+    const allPast = [...pastOrganised, ...pastParticipated];
+    const sorted = allPast.sort(
+      (a, b) => new Date(b.schedule.date).getTime() - new Date(a.schedule.date).getTime()
+    );
 
+    setActivities(sorted);
 
-      
-      
-        const updatedActivity = {...latest,};
-        console.log("==================================================================");
-        console.log(JSON.stringify(updatedActivity,null,2));
-        console.log("==================================================================");
-        
+    if (sorted.length > 0) {
+      const latest = sorted[0];
+      const isOrganizer = result.userOrganisedActivities.some((act: Activity) => act._id === latest._id);
+      setIsOrganizer(isOrganizer);
 
-        setLastPastActivity(updatedActivity);
-      }
-    } catch (error) {
-      console.error("Erreur lors de la récupération des activités:", error);
+      const updatedActivity = { ...latest };
+      console.log("==================================================================");
+      console.log(JSON.stringify(updatedActivity, null, 2));
+      console.log("==================================================================");
+
+      setLastPastActivity(updatedActivity);
     }
-  };
+  } catch (error) {
+    console.error("Erreur lors de la récupération des activités:", error);
+  }
+};
+
 
   useEffect(() => {
     fetchActivities();
@@ -293,10 +298,10 @@ const NotificationsInteractScreen = () => {
                                 <View style={styles.defaultImage} />
                               )}
                               <ProfileMedal
-                                role={user.preferences.rolePremium}
-                                noOfSponsorships={user.social.sponsoredUsers?.length || 0}
-                                points={user.basicInfo.appPoints ?? 0}
-                                isAmbassador={user.basicInfo.roleApp === 'ambassadorUser'}
+                                role={user?.preferences.rolePremium}
+                                noOfSponsorships={user?.social.sponsoredUsers?.length || 0}
+                                points={user?.basicInfo.appPoints ?? 0}
+                                isAmbassador={user?.basicInfo.roleApp === 'ambassadorUser'}
                                 size={40}
                               />
                               <Text style={styles.participantName}>
@@ -331,7 +336,7 @@ const NotificationsInteractScreen = () => {
                   </>
                 ) : (
                   // PARTICIPANT
-                  lastPastActivity?.attendeesPresent?.includes(user._id) ? (
+                  lastPastActivity?.attendeesPresent?.includes(user?._id) ? (
                     <View style={styles.titleContainer}>
                       <Text style={styles.titleTextOpinion}>{translations.JsonNotificationsScreen.JsonInteractionScreen.JsonYourOpinionMatter}</Text>
                       {typeof lastPastActivity?.features.mainActivityImageUrl === 'string' && (
@@ -377,7 +382,7 @@ const NotificationsInteractScreen = () => {
               )}
             </ScrollView>
 
-            {!isOrganizer && activities.length > 0 && lastPastActivity?.attendeesPresent?.includes(user._id) && (
+            {!isOrganizer && activities.length > 0 && lastPastActivity?.attendeesPresent?.includes(user?._id) && (
               <View style={{
                 position: 'absolute',
                 bottom: 20,

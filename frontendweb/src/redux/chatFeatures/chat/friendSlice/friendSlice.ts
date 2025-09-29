@@ -150,11 +150,11 @@ const friendSlice = createSlice({
       }
     },
     removeTempFollow(state, action: PayloadAction<string>) {
-      const followedId = action.payload;
+      const followedId = payload;
       state.followedUsers = state.followedUsers.filter((id) => id !== followedId);
     },
     removeFriendOptimistic(state, action: PayloadAction<{ userId: string; friendId: string }>) {
-      const { friendId } = action.payload;
+      const { friendId } = payload;
       state.friends = state.friends.filter((id) => id !== friendId);
     },
     receiveFriendAdded(state, action: PayloadAction<AddFriendPayload>) {

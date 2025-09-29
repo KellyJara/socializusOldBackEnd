@@ -20,7 +20,7 @@ import AuthSlice from '../../../../redux/Features/Auth/authSlice';
 import { setToken } from '../../../../services/Axios/AxiosService';
 import {User} from '../../../../redux/Features/Users/userTypes';
 import { updateUser } from '../../../../redux/Features/Auth/authSlice';
-
+import { login as authLogin } from '../../../../redux/Features/Auth/authSlice';
 
 // Import Styles
 import StylesWeb from "./Styles/Web";
@@ -50,19 +50,21 @@ const VerifyPhoneExistingUserScreen = ({ navigation, route }: VerifyPhoneExistin
     dispatch(updateUser({id: nanoid(), value: loginData}));
   };
   const login = (token: string, userData: User) => {
-      dispatch(AuthSlice.actions.login({ id: nanoid(), value: {
-        token,
-        userData,
-        isAuthenticated: false,
-        user: null,
-        userId: '',
-        profileImage: '',
-        userName: '',
-        userToken: '',
-        authToken: '',
-        loginTimestamp: '',
-        role: userData && (userData as any).role ? (userData as any).role : '', // Add role property
-      }}));
+      dispatch(
+        authLogin.fulfilled(
+          {
+            message: 'Login successful',
+            action: 'login',
+            data: {
+              authToken: token,
+              refreshToken: '',
+              user: userData,
+            },
+          },
+          nanoid(),
+          { email: userData.basicInfo.email, password: '' }
+        )
+      );
       setToken(token);
   };
 

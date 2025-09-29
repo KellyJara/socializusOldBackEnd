@@ -70,6 +70,10 @@ const MapsWebUser = () => {
   }, [scriptLoaded, locationType]);
 
   const initMap = () => {
+     if (!user?._id) {
+    console.error('User ID is missing. Cannot update location.');
+    return;
+  }
     navigator.geolocation.getCurrentPosition(
       async success => {
         const currentPosition = {

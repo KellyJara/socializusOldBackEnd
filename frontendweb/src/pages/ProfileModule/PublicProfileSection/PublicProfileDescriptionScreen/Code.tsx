@@ -30,7 +30,7 @@ import OrganizerRating from '../../../../components/ProfileSection/Rating/Organi
 interface PublicProfileDescriptionScreenProps {
   userId: string;
   status: boolean;
-  user: User;
+  user: User | null;
   profileOwner: User;
 }
 
@@ -184,7 +184,7 @@ const PublicProfileDescriptionScreen = ({userId, profileOwner}: PublicProfileDes
    * 🇬🇧 This function checks if the current user is in the profile owner's friend list. It returns `true` if the user is friends with the profile owner, otherwise `false`.
    */
   function _friendsWithUser(): boolean {
-    return profileOwner?.friends?.includes(user._id) ?? false;
+    return profileOwner?.friends?.includes(user?._id) ?? false;
   }
 
   // 🇫🇷 Cette fonction vérifie si le profil est complet.

@@ -87,16 +87,23 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
     fetchProfileOwner();
   }, [userId]);
 
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        await userServices.addVisiteProfile(user?._id, profileOwnerState._id);
-      } catch (error) {
-        console.error('Erreur lors de la récupération des points :', error);
-      }
-    };
-    fetchUserData();
-  }, [userId, profileOwnerState._id]);
+ useEffect(() => {
+  const fetchUserData = async () => {
+    if (!user?._id || !profileOwnerState?._id) {
+      console.warn("User ID or profileOwnerState ID is missing, skipping addVisiteProfile");
+      return;
+    }
+
+    try {
+      await userServices.addVisiteProfile(user._id, profileOwnerState._id);
+    } catch (error) {
+      console.error('Erreur lors de la récupération des points :', error);
+    }
+  };
+
+  fetchUserData();
+}, [user?._id, profileOwnerState?._id]);
+
 
   useEffect(() => {
     console.log('ProfileOwnerState a changé:');
@@ -310,13 +317,14 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
               />
               
               {showChatModal && (
+                user?._id && profileOwnerState?._id && (
                 <ChatModal
                   activityId={''}
                   isVisible={showChatModal}
                   closeModal={() => toggleChatModal()}
                   participants={[user?._id, profileOwnerState._id]}
                 />
-              )}
+              ))}
               
               <BlockUnblockButton currentUserId={user?._id} profileOwnerId={profileOwnerState._id} onToggle={fetchProfileOwner} />
         

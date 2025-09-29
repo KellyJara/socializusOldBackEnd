@@ -597,6 +597,11 @@ const EditProfileStep1Screen = ({onNextStep}: EditProfileStep1ScreenProps) => {
       return;
     }
     setIsLoading(true);
+
+    if (!user?._id) {
+    setError('User ID is missing.');
+    return;
+}
     try {
       const updated = await updateUser(user?._id, formData); // Update user information without profile image
       const submitData: Partial<User> = {

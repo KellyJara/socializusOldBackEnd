@@ -64,8 +64,14 @@ const NotificationsInteractionRateAuthorScreen = () => {
 
   const fetchActivities = async () => {
     try {
-      const isAdmin = (user.basicInfo.roleApp === "admin" || user.basicInfo.roleApp === "moderatorUser");
-      const result = await ActivityServices.getActivities(user._id, isAdmin);
+      const isAdmin = (user?.basicInfo.roleApp === "admin" || user?.basicInfo.roleApp === "moderatorUser");
+      if (!user?._id) {
+  console.error("User ID is undefined");
+  return;
+}
+
+const result = await ActivityServices.getActivities(user._id, isAdmin);
+
       if (!result) return;
 
       const pastOrganised = (result.userOrganisedActivities || []).filter((a: Activity) => new Date(a.schedule.date) < new Date());
@@ -105,7 +111,7 @@ const NotificationsInteractionRateAuthorScreen = () => {
         <View style={{ alignItems: 'center' }}>
         {/* Image */}
         <Image
-          source={{ uri: user.profile.mainProfileImageUrl }}
+          source={{ uri: user?.profile.mainProfileImageUrl }}
           style={styles.profileImage}
           resizeMode="cover"
         />

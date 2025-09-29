@@ -25,7 +25,7 @@ interface User {
 
 interface UserCardHorizontalProps {
     user:  {
-        user: User;
+        user: User | null;
         hasMet: boolean;
         isFriend: boolean;
     }
@@ -49,9 +49,9 @@ const UserCardHorizontal: React.FC<UserCardHorizontalProps> = ({ user }) => {
 
     const navigation = useNavigation<ProfileScreenNavigationProp>();
 
-    const imageUrl = user.user.profileImage
+    const imageUrl = user.user?.profileImage
         ? user.user.profileImage
-        : `${hostname}/uploads/${user.user.profileImage}`;
+        : `${hostname}/uploads/${user.user?.profileImage}`;
 
         
 
@@ -65,7 +65,7 @@ const UserCardHorizontal: React.FC<UserCardHorizontalProps> = ({ user }) => {
                     />
                 )}
             </Pressable>
-            <Text style={user.user.profile.sexe === "Male" ? styles.nameMale : styles.nameFemale}>
+            <Text style={user.user?.sexe === "Male" ? styles.nameMale : styles.nameFemale}>
                 {user.user.userName.length > 14 ? user.user.userName.substring(0, 11) + '...' : user.user.userName}
             </Text>
         </View>

@@ -71,6 +71,7 @@ const PublicProfileParent = ({ route }: PublicProfileParentProps) => {
 // 🇫🇷 Filtre les activités organisées et les activités auxquelles l'utilisateur a assisté, puis met à jour userActivities avec ces informations.
 // 🇬🇧 Filters the activities organized and attended by the user, then updates userActivities with this data.
   useEffect(() => {
+     if (!user?._id) return; 
     const userOrganisedActivities = activities.filter((activity: Activity) => activity.basicInfo.author === user?._id);
     const userAttendedActivities = activities.filter((activity: Activity) =>
       activity.social.attendees?.includes(user?._id)
@@ -93,9 +94,13 @@ const PublicProfileParent = ({ route }: PublicProfileParentProps) => {
       <WhiteUpperTabBar withBurgerButton={true} />
       <MyProfileTopScreen userId={userID} user={user} initialProfileOwner={profileOwner} status={status as boolean}/>
       <MyProfileBottomNavigator
+        status={status as boolean}
         users={users.map((u) => ({ ...u, lastName: u.profile.lastName ?? '' }))}
         profileOwner={profileOwner}
         userActivities={userActivities}
+        userId={userID}
+        initialProfileOwner={profileOwner}
+        user={user}
       />
     </ScrollView>
   );

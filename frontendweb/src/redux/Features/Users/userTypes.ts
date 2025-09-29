@@ -69,7 +69,7 @@ export interface User {
 }
 
 export interface UserState {
-  user: User;
+  user: User | null;
   users: User[];
   loading: boolean;
   error: string | null;

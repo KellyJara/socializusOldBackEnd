@@ -30,10 +30,10 @@ const MembersResponsive = (_props: {navigation: NavigationProp<ParamListBase>}) 
   const [searchValue, setSearchValue] = useState('');
   const [isScrolling, setIsScrolling] = useState(false);
   const {user, users} = useSelector((state: RootState) => state.user);
-  const {activities} = useSelector((state: RootState) => state.activities);
+  const {activities} = useSelector((state: RootState) => state.activity);
   const [userActivities, setUserActivities] = useState<Activity[]>([]);
   const userID = user?._id;
-  const profileOwner: User = userID === user?._id ? user : users.find((u: {_id: string}) => u._id === userID) || user;
+  const profileOwner: User | null = userID === user?._id ? user : users.find((u: {_id: string}) => u._id === userID) || user;
 
   const headerAnim = useRef(new Animated.Value(0)).current;
   const scrollOffset = useRef(0);

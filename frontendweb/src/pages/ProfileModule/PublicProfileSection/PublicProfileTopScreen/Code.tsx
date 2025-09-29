@@ -29,7 +29,7 @@ import UserChatButton from '../../../../components/ButtonSection/UserChatButton/
 interface PublicProfileTopScreenProps {
   userId: string;
   status: boolean;
-  user: User;
+  user: User | null;
   initialProfileOwner: User;
 }
 
@@ -86,16 +86,23 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
     fetchProfileOwner();
   }, [userId]);
 
-  useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        await userServices.addVisiteProfile(user._id, profileOwnerState._id);
-      } catch (error) {
-        console.error('Erreur lors de la récupération des points :', error);
-      }
-    };
-    fetchUserData();
-  }, [userId, profileOwnerState._id]);
+useEffect(() => {
+  const fetchUserData = async () => {
+    // Validar que los IDs existen antes de llamar al servicio
+    if (!user?._id || !profileOwnerState?._id) {
+      console.warn('User ID o Profile Owner ID no están definidos');
+      return;
+    }
+
+    try {
+      await userServices.addVisiteProfile(user._id, profileOwnerState._id);
+    } catch (error) {
+      console.error('Erreur lors de la récupération des points :', error);
+    }
+  };
+
+  fetchUserData();
+}, [user?._id, profileOwnerState?._id]);
 
   useEffect(() => {
     console.log('ProfileOwnerState a changé:');
@@ -302,13 +309,14 @@ const PublicProfileTopScreen = ({userId, initialProfileOwner, status}: PublicPro
                 friendsWithUser={friendsWithUser}
               />
               {showChatModal && (
+              user?._id && profileOwnerState?._id && (
               <ChatModal
                   activityId={''}
                   isVisible={showChatModal}
                   closeModal={() => toggleChatModal()}
                   participants={[user?._id, profileOwnerState._id]}
                 />
-              )}
+              ))}
               <BlockUnblockButton 
                 currentUserId={user?._id} 
                 profileOwnerId={profileOwnerState._id} 
