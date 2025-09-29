@@ -383,24 +383,22 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (user.rolePremium !== 'noStarUser' || user.roleApp === 'ambassadorUser' || user.roleApp === 'adminUser') {
           return (
             console.log('user.rolePremium', user.rolePremium),
             (
               <CreateActivityPremiumFeaturesScreen
-                rolePremium={user.rolePremium ?? null}
+                rolePremium={rolePremium}
                 onPrevStep={onPrevStep}
                 onNextStep={onNextStep}
                 setHeaderTitle={setHeaderTitle}
               />
             )
           );
-        } else {
-          onNextStep();
-        }
-        break;
       case 6:
-        if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+        if (
+            rolePremium.includes('ambassadorUser') || rolePremium.includes('adminUser') 
+            || rolePremium.includes('moderator')
+          ) {
           return <CreateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

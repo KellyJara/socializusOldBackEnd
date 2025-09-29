@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "أضف وقت الانتهاء",
         "JsonLocalisationOnlyForAttendees": "؟العنوان مرئي للمشاركين فقط",
         "JsonInviteYourCommunity": "هل ترغب في دعوة المزيد من الأشخاص؟",
-        "JsonTitleErrorMessage": "يجب عليك إدخال عنوان",
-        "JsonDateErrorMessage": "يجب إدخال تاريخ",
+        "JsonTitleErrorMessage": "مرحباً، نشاطك يحتاج إلى اسم… امنحه عنواناً جميلاً ✨",
+        "JsonDateErrorMessage": "عذراً! لقد نسيت اختيار تاريخ… أضف تاريخاً لإعادة إطلاق المغامرة!",
         "JsonDateTimeErrorMessage": "يجب عليك تحديد التاريخ والوقت",
         "JsonEndTimeBeforeStartTimeErrorMessage": "يجب أن يكون وقت الانتهاء بعد تاريخ البدء",
         "JsonConflictOfActivityErrorMessage": "يجب أن يكون هناك فارق لا يقل عن ساعة واحدة بين أنشطتك",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "يرجى إدخال عنوان الرابط صالح",
         "JsonGoogleMapPlaceholder": "قدم رابط خرائط جوجل الخاص بك هنا",
         "JsonAddMetroIndication": "إضافة إشارة المترو",
-        "JsonAddressErrorMessage": "يجب عليك إدخال عنوان أو تحديد نقطة على الخريطة",
+        "JsonAddressErrorMessage": "لا عنوان، لا لقاء 🤷! حدد مكانًا حتى تصبح نشاطك حقيقة.",
         "JsonMetroErrorMessage": "عليك أن تستقل مترو الأنفاق"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "هدية أو ابتسامة",
         "JsonCoOrganizerOtherGiftName": "ماذا ستقدم؟",
         "JsonCoOrganizerError": "الرجاء تحديد طلب واحد على الأقل أو هدية",
-        "JsonTicketingLinkErrorMessage": "يجب أن يبدأ رابط مبيعات التذاكر بـ 'http://' أو 'https://'"
+        "JsonTicketingLinkErrorMessage": "شكرًا لتحديد رابط التذاكر 🔗، فهذا سيسمح للجميع بحجز مقعدهم بسهولة باستخدام 'http://' أو 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "اختر موضوعا:",
         "JsonIncreaseYourActivityInterestMessage": "لزيادة الاهتمام بأنشطتك، نقترح تخصيص حدثك بصورة غلاف، ولكنك ستتلقى رسمًا توضيحيًا تلقائيًا بناءً على موضوعك في حالة احتياجك إليه.",
-        "JsonTopicErrorMessage": "يجب عليك تحديد الموضوع"
+        "JsonTopicErrorMessage": "لكل نشاط عالمه ✨… اختر موضوعًا لكي يتلقى الأشخاص المهتمون إشعارًا!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "يرجى توضيح نشاطك أكثر قليلاً:",
         "JsonAddPhoto": "أضف الصور",
         "JsonDescription": "وصف",
         "JsonHowToFindMe": "كيف تجدني",
-        "JsonImageErrorMessage": "يجب عليك تحديد صورة",
-        "JsonDescriptionErrorMessage": "يجب عليك كتابة الوصف",
-        "JsonHowToFindMeErrorMessage": "عليك أن تشرح كيف تجد نفسك",
+        "JsonImageErrorMessage": "لا تنسَ، صورة صغيرة لحدثك 🖼️، وهكذا يصبح أكثر جاذبية!",
+        "JsonDescriptionErrorMessage": "نشاطك يحتاج إلى أن يروي قصته 📖… أضف وصفًا صغيرًا حتى يفهم الجميع البرنامج!",
+        "JsonHowToFindMeErrorMessage": "ساعد المشاركين على العثور عليك 👀! اذكر رقمك، لون سترتك أو رمزًا سريًا. تبقى هذه المعلومات خاصة ولا تظهر إلا للمسجلين.",
         "JsonDescriptionPlaceholder": "هنا هو المكان للوصف !! 👍\n\nالتطبيق مجاني وبدون قيود لمساعدة المنظمين\n\n\nشكرا 🙏 ببساطة على كتابة وصف صغير هنا الذي سيسمح للأعضاء بفهم النشاط الذي ترغب في تقديمه 😉\n\nتنبيه: يجب كتابة بضع سطور لنشر نشاطك",
         "JsonHowToFindMePlaceholder": "هنا هو المكان لشرح كيف سنجدك !! 👍\n\nيحتاج المستخدمون إلى رقم هاتف أو نقطة تجمع دقيقة أو معرفة كيف أنت ملابس أو الحصول على رمز لتمرير بوابة الدخول لكن\n هذه المعلومات متاحة فقط للمشاركين إذا كنت قد تركت خانة 'العنوان متاح فقط للمشاركين' 😉",
         "JsonEditButton": "تعديل"

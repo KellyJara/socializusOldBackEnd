@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Befejezési időpont hozzáadása",
         "JsonLocalisationOnlyForAttendees": "A cím csak a résztvevők számára látható?",
         "JsonInviteYourCommunity": "Szeretnél több embert meghívni?",
-        "JsonTitleErrorMessage": "Meg kell adnia egy címet",
-        "JsonDateErrorMessage": "Kérjük, adjon meg egy dátumot.",
+        "JsonTitleErrorMessage": "Hé, az aktivitásodnak szüksége van egy névre… adj neki egy szép címet ✨",
+        "JsonDateErrorMessage": "Hoppá! Elfelejtettél dátumot választani… adj hozzá egy dátumot, hogy folytatódhasson a kaland!",
         "JsonDateTimeErrorMessage": "Ki kell választania egy dátumot és időt",
         "JsonEndTimeBeforeStartTimeErrorMessage": "A befejezési időpontnak a kezdő dátumnál későbbinek kell lennie",
         "JsonConflictOfActivityErrorMessage": "A tevékenységeid között legalább egy óra szünetnek kell lennie",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Kérjük, adjon meg egy érvényes URL-címet.",
         "JsonGoogleMapPlaceholder": "Add ide a Google Térkép linkjét",
         "JsonAddMetroIndication": "Metrójelzés hozzáadása",
-        "JsonAddressErrorMessage": "Meg kell adnia egy címet, vagy ki kell választania egy pontot a térképen",
+        "JsonAddressErrorMessage": "Nincs cím, nincs találkozó 🤷! Adj meg egy helyszínt, hogy a tevékenységed valósággá váljon.",
         "JsonMetroErrorMessage": "Meg kell ragadnia egy metrót"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Egy ajándék vagy egy mosoly",
         "JsonCoOrganizerOtherGiftName": "Mit fogsz kínálni?",
         "JsonCoOrganizerError": "Kérlek, válassz legalább egy kérést vagy ajándékot",
-        "JsonTicketingLinkErrorMessage": "A jegyértékesítési linknek 'http://' vagy 'https://' betűvel kell kezdődnie"
+        "JsonTicketingLinkErrorMessage": "Kérjük, add meg a jegyértékesítés címét 🔗, így mindenki egyszerűen lefoglalhatja a helyét egy 'http://' vagy 'https://' használatával."
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Válasszon témát:",
         "JsonIncreaseYourActivityInterestMessage": "Annak érdekében, hogy növeljük az érdeklődést a tevékenységeid iránt, javasoljuk, hogy szabd testre az eseményedet borítóképpel, de szükség esetén automatikus illusztrációt kapsz a témád alapján.",
-        "JsonTopicErrorMessage": "Ki kell választania egy témát"
+        "JsonTopicErrorMessage": "Minden tevékenységnek megvan a saját univerzuma ✨… válassz egy témát, hogy az érdeklődők értesítést kapjanak!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Kérjük, magyarázza el egy kicsit jobban tevékenységét:",
         "JsonAddPhoto": "Fényképek hozzáadása",
         "JsonDescription": "Leírás",
         "JsonHowToFindMe": "Hogyan találhat meg engem?",
-        "JsonImageErrorMessage": "Ki kell választania egy képet",
-        "JsonDescriptionErrorMessage": "Leírást kell írnia",
-        "JsonHowToFindMeErrorMessage": "El kell magyaráznod, hogyan találd meg magad",
+        "JsonImageErrorMessage": "Ne felejtsd el, egy kis kép az eseményedhez 🖼️ – és máris még vonzóbb lesz!",
+        "JsonDescriptionErrorMessage": "A tevékenységednek el kell mesélnie a saját történetét 📖… adj hozzá egy rövid leírást, hogy mindenki megértse a programot!",
+        "JsonHowToFindMeErrorMessage": "Segíts a résztvevőidnek megtalálni téged 👀! Add meg a számodat, a kabátod színét vagy egy titkos kódot. Ezek az információk privátak maradnak, és csak a regisztráltak számára láthatók.",
         "JsonDescriptionPlaceholder": "ITT a hely a leírásnak!! 👍\n\nAz alkalmazás ingyenes és korlátozások nélkül segíti a szervezőket.\n\n\nKöszönjük 🙏 Egyszerűen írj ide egy rövid leírást, amely lehetővé teszi a tagoknak, hogy megértsék a felajánlani kívánt tevékenységet 😉\n\nFIGYELEM, amit írnod ​​kell néhány sort, hogy közzé tudd tenni a tevékenységedet",
         "JsonHowToFindMePlaceholder": "ITT a hely, hogy elmagyarázzuk, hogyan találunk meg! 👍\n\nA felhasználóknak szükségük van egy telefonszámra vagy egy konkrét találkozási pontra, vagy tudniuk kell, hogyan öltözködsz, vagy egy kóddal kell átjutniuk a bejárati ajtón, DE\n az információ csak akkor érhető el a résztvevők számára, ha a 'cím elérhető' mezőt hagytad csak résztvevőknek 😉",
         "JsonEditButton": "Szerkesztés"

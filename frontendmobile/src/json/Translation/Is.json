@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Bæta við lokatíma",
         "JsonLocalisationOnlyForAttendees": "Heimilisfang aðeins sýnilegt þátttakendum?",
         "JsonInviteYourCommunity": "Viltu bjóða fleirum?",
-        "JsonTitleErrorMessage": "Þú þarft að slá inn titil",
-        "JsonDateErrorMessage": "Vinsamlegast gefðu upp dagsetningu.",
+        "JsonTitleErrorMessage": "Hæ, viðburðurinn þinn þarf nafn… gefðu honum fallegan titil ✨",
+        "JsonDateErrorMessage": "Úbbs! Þú gleymdir að velja dagsetningu… bættu við dagsetningu til að halda ævintýrinu áfram!",
         "JsonDateTimeErrorMessage": "Þú þarft að velja dagsetningu og tíma",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Lokatíminn verður að vera á eftir upphafsdagsetningunni",
         "JsonConflictOfActivityErrorMessage": "Það þarf að vera að minnsta kosti ein klukkustund á milli athafna þinna",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Vinsamlegast gefðu upp gilt URL.",
         "JsonGoogleMapPlaceholder": "Bættu hér við Google Maps tengilinn",
         "JsonAddMetroIndication": "Bættu við neðanjarðarlestarábendingu",
-        "JsonAddressErrorMessage": "Þú verður að slá inn heimilisfang eða velja stað á kortinu",
+        "JsonAddressErrorMessage": "Engin heimilisfang, engin fundur 🤷! Tilgreindu stað svo að viðburðurinn þinn verði að veruleika.",
         "JsonMetroErrorMessage": "Þú verður að fara í neðanjarðarlest"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Gjaf eða bros",
         "JsonCoOrganizerOtherGiftName": "Hvað ætlarðu að bjóða?",
         "JsonCoOrganizerError": "Vinsamlegast veldu að minnsta kosti eina beiðni eða gjöf",
-        "JsonTicketingLinkErrorMessage": "Miðasölutengillinn verður að byrja á 'http://' eða 'https://'"
+        "JsonTicketingLinkErrorMessage": "Vinsamlegast tilgreindu slóðina á miðasöluna 🔗, þannig getur hver og einn auðveldlega bókað sér sæti með 'http://' eða 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Veldu efni:",
         "JsonIncreaseYourActivityInterestMessage": "Til að auka áhuga á athöfnum þínum mælum við með að þú sérsníðir viðburðinn þinn með forsíðumynd, en þú færð sjálfvirka mynd byggða á efninu þínu ef þú þarft á því að halda.",
-        "JsonTopicErrorMessage": "Þú þarft að velja efnisatriði"
+        "JsonTopicErrorMessage": "Hver starfsemi hefur sitt eigið alheim ✨… veldu viðfangsefni svo áhugasamir fái tilkynningu!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Vinsamlegast útskýrðu aðeins meira um virkni þína:",
         "JsonAddPhoto": "Bæta við myndum",
         "JsonDescription": "Lýsing",
         "JsonHowToFindMe": "Hvernig á að finna mig",
-        "JsonImageErrorMessage": "Þú þarft að velja mynd",
-        "JsonDescriptionErrorMessage": "Þú verður að skrifa lýsingu",
-        "JsonHowToFindMeErrorMessage": "Þú verður að útskýra hvernig þú finnur sjálfan þig",
+        "JsonImageErrorMessage": "Ekki gleyma, lítil mynd fyrir viðburðinn þinn 🖼️ – og vips, hann verður enn meira aðlaðandi!",
+        "JsonDescriptionErrorMessage": "Starfsemin þín þarf að segja sína sögu 📖… bættu við stuttri lýsingu svo allir skilji dagskrána!",
+        "JsonHowToFindMeErrorMessage": "Hjálpaðu þátttakendum þínum að finna þig 👀! Gefðu upp númerið þitt, litinn á jakkanum þínum eða leynikóða. Þessar upplýsingar haldast einkamál og sjást aðeins fyrir skráða þátttakendur.",
         "JsonDescriptionPlaceholder": "HÉR er plássið fyrir lýsinguna!! 👍\n\nForritið er ókeypis og án takmarkana til að hjálpa skipuleggjendum\n\n\nTakk fyrir 🙏 skrifaðu einfaldlega stutta lýsingu hér sem gerir meðlimum kleift að skilja starfsemina sem þú vilt bjóða upp á 😉\n\nATHUGIÐ þú verður að skrifa nokkrar línur til að geta birt virkni þína",
         "JsonHowToFindMePlaceholder": "HÉR er rýmið til að útskýra hvernig við finnum þig!! 👍\n\nNotendur þurfa símanúmer eða ákveðinn fundarstað eða til að vita hvernig þú ert klæddur eða að hafa kóða til að komast inn um útidyrnar EN\n upplýsingar þess eru aðeins tiltækar fyrir þátttakendur ef þú skildir eftir reitinn 'heimilisfang tiltækt aðeins fyrir þátttakendur 😉",
         "JsonEditButton": "Breyta"

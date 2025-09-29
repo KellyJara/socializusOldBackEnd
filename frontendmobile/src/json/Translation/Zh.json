@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "添加结束时间",
         "JsonLocalisationOnlyForAttendees": "地址仅对参与者可见?",
         "JsonInviteYourCommunity": "你想邀请更多人吗？",
-        "JsonTitleErrorMessage": "你需要输入标题",
-        "JsonDateErrorMessage": "你需要提供日期。",
+        "JsonTitleErrorMessage": "嘿，你的活动需要一个名字… 给它取一个好听的标题 ✨",
+        "JsonDateErrorMessage": "哎呀！你忘了选择日期… 添加一个日期来重新开启冒险吧！",
         "JsonDateTimeErrorMessage": "你需要选择日期和时间",
         "JsonEndTimeBeforeStartTimeErrorMessage": "结束时间必须晚于开始日期",
         "JsonConflictOfActivityErrorMessage": "您的活动之间必须至少间隔一小时",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "请输入有效的链接。",
         "JsonGoogleMapPlaceholder": "在这里添加 Google Maps 网址",
         "JsonAddMetroIndication": "添加地铁指示点",
-        "JsonAddressErrorMessage": "你必须在地图上输入地址或选择一个点",
+        "JsonAddressErrorMessage": "没有地址，就没有见面 🤷！请注明一个地点，让你的活动成为现实。",
         "JsonMetroErrorMessage": "你需要输入地铁站名称"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "一份礼物或一个微笑",
         "JsonCoOrganizerOtherGiftName": "你打算提供什么？",
         "JsonCoOrganizerError": "请至少选择一个请求或礼品",
-        "JsonTicketingLinkErrorMessage": "售票链接必须以 'http://' 或 'https://' 开头"
+        "JsonTicketingLinkErrorMessage": "请提供售票链接 🔗，这样大家就可以通过 'http://' 或 'https://' 轻松预订座位。"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "选择一个主题：",
         "JsonIncreaseYourActivityInterestMessage": "为了增加对你的活动的兴趣，我们建议你使用封面图片自定义你的活动，但你将收到基于你的主题的自动插图，以备不时之需。",
-        "JsonTopicErrorMessage": "你需要选择一个主题"
+        "JsonTopicErrorMessage": "每个活动都有它自己的宇宙 ✨… 请选择一个主题，让感兴趣的人收到通知！"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "请进一步解释一下你的活动：",
         "JsonAddPhoto": "添加照片",
         "JsonDescription": "描述",
         "JsonHowToFindMe": "如何找到我",
-        "JsonImageErrorMessage": "你需要选择一个图像",
-        "JsonDescriptionErrorMessage": "你必须填写描述",
-        "JsonHowToFindMeErrorMessage": "你必须解释如何找到你",
+        "JsonImageErrorMessage": "别忘了，为你的活动加上一张小图片 🖼️，这样它会变得更有吸引力！",
+        "JsonDescriptionErrorMessage": "你的活动需要讲述它的故事 📖… 添加一个简短的描述，让大家都能理解节目！",
+        "JsonHowToFindMeErrorMessage": "帮你的参与者找到你 👀！请注明你的号码、外套的颜色或一个秘密代码。这些信息将保持私密，只对已报名的人可见。",
         "JsonDescriptionPlaceholder": "这里是描述的空间!! 👍\n\n该应用程序是免费的，没有限制，旨在帮助组织者\n\n\n请在这里简要描述你想提供的活动，以便会员们了解\n\n请注意，必须写几行才能发布你的活动",
         "JsonHowToFindMePlaceholder": "这里是解释如何找到我的空间!! 👍\n\n用户需要一个电话号码或明确的见面地点，或者知道你穿什么衣服，或者有一个门禁码\n 但是，这些信息仅对参与者可见，如果你勾选了 '地址仅供参与者使用'  😉",
         "JsonEditButton": "编辑"

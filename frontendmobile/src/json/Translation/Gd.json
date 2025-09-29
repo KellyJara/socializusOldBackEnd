@@ -344,8 +344,8 @@
         "JsonAddActivityEnd": "Cur ri deireadh",
         "JsonLocalisationOnlyForAttendees": "Àiteachas a-mhàin airson na h-iomairtich?",
         "JsonInviteYourCommunity": "A bheil thu airson barrachd dhaoine a thoirt leat?",
-        "JsonTitleErrorMessage": "Feumaidh tu àite a thoirt seachad",
-        "JsonDateErrorMessage": "Thoir seachad ceann-là.",
+        "JsonTitleErrorMessage": "Hey, feumaidh an gnìomh agad ainm… thoir dhi tiotal snog ✨",
+        "JsonDateErrorMessage": "Oich! Dhìochuimhnich thu ceann-latha a thaghadh… cuir ceann-latha ris gus an turas a thoirt air ais!",
         "JsonDateTimeErrorMessage": "Feumaidh tu dàta agus ìre a thagh",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Feumaidh àm crìochnachaidh a bhith às dèidh an ceann-là tòiseachaidh",
         "JsonConflictOfActivityErrorMessage": "Feumaidh co-dhiù uair a thìde a bhith eadar na gnìomhan agad",
@@ -378,7 +378,7 @@
         "JsonOnlineErrorMessage": "Thoir seachad seòladh URL dligheach.",
         "JsonGoogleMapPlaceholder": "Cuir an seo a 'bhuidheann Google Maps",
         "JsonAddMetroIndication": "Cuir freagairt ann an meadhan-làimhe",
-        "JsonAddressErrorMessage": "Feumaidh tu àite a sgrìobhadh no àite a thaghadh air a' mapa",
+        "JsonAddressErrorMessage": "Gun seòladh, gun choinneamh 🤷 ! Cuir àite gus am bi do ghnìomhachd na fhìrinn.",
         "JsonMetroErrorMessage": "Feumaidh tu meadhan-làimhe a sgrìobhadh"
       },
       "JsonGeneralOptionsScreen": {
@@ -406,21 +406,21 @@
         "JsonCoOrganizerOfferOtherGift": "Tiodhlac no gàire",
         "JsonCoOrganizerOtherGiftName": "Dè a tha thu a’ dol a thabhann?",
         "JsonCoOrganizerError": "Tagh co-dhiù aon iarrtas no tiodhlac",
-        "JsonTicketingLinkErrorMessage": "Feumaidh an ceangal reic thiocaidean tòiseachadh le 'http://' no 'https://'"
+        "JsonTicketingLinkErrorMessage": "Mòran taing airson seòladh na tiogaideachaidh 🔗 a chomharrachadh, leigidh seo le gach neach àite a ghlèidheadh gu furasta le 'http://' no 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Tagh cuspair:",
         "JsonIncreaseYourActivityInterestMessage": "Gus ìomhaigh a mhìneachadh airson do ghnìomhan, molamaid duit do thachartas a dhèanamh le dealbh clò dhachaigh, ach gheibh thu ìomhaigh adhartach ann an ìre do chuspair ma thèid thu air adhart.",
-        "JsonTopicErrorMessage": "Feumaidh tu cuspair a thaghadh"
+        "JsonTopicErrorMessage": "Tha a h-uile gnìomhachd air a h-universe fhèin ✨… tagh cuspair gus am faigh daoine aig a bheil ùidh brath!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Ma 'se do thoil leat, mìnich beagan nas motha mu d' ghnìomh:",
         "JsonAddPhoto": "Cuir dealbh",
         "JsonDescription": "Mìneachadh",
         "JsonHowToFindMe": "Mar a gheibh thu mi",
-        "JsonImageErrorMessage": "Feumaidh tu dealbh a thaghadh",
-        "JsonDescriptionErrorMessage": "Feumaidh tu mìneachadh a sgriobhadh",
-        "JsonHowToFindMeErrorMessage": "Feumaidh tu mìneachadh mar a gheibh thu mi",
+        "JsonImageErrorMessage": "Na dìochuimhnich, dealbh beag airson d’ thachartas 🖼️ – agus thig e gu bhith eadhon nas tarraingiche!",
+        "JsonDescriptionErrorMessage": "Feumaidh do ghnìomhachd an sgeulachd aice fhèin innse 📖… cuir tuairisgeul goirid ris gus am bi a h-uile duine a’ tuigsinn a’ phrògraim!",
+        "JsonHowToFindMeErrorMessage": "Cuidich na com-pàirtichean agad gus do lorg 👀! Thoir seachad d’ àireamh, dath do sheacaid no còd dìomhair. Bidh am fiosrachadh seo prìobhaideach agus ri fhaicinn dìreach dhaibhsan a tha clàraichte.",
         "JsonDescriptionPlaceholder": "AN SEO tha àite airson tuairisgeul !! 👍\n\nTha an tagradh an-asgaidh agus gun chuingealachaidhean gus luchd-eagrachaidh a chuideachadh\n\n\nMÒRAN TAING 🙏 dìreach sgrìobh tuairisgeul goirid an seo a leigeas le buill an gnìomhachd a tha thu airson a thabhann a thuigsinn 😉\n\nATTENTION feumaidh tu beagan loidhnichean a sgrìobhadh gus an urrainn dhut do ghnìomhachd fhoillseachadh",
         "JsonHowToFindMePlaceholder": "Seo an t-àite airson mìneachadh mar a lorgas sinn thu  !! 👍\n\nFeumaidh luchd-cleachdaidh àireamh fòn no àite coinneimh sònraichte no fios a bhith agad ciamar a tha thu air do sgeadachadh no còd a bhith agad airson faighinn tron ​​​​doras aghaidh ACH\n chan eil am fiosrachadh aige ri fhaighinn ach do chom-pàirtichean ma dh’ fhàgas tu am bogsa ‘seòladh ri fhaighinn airson com-pàirtichean a-mhàin’  😉",
         "JsonEditButton": "Deasaich"

@@ -344,8 +344,8 @@
         "JsonAddActivityEnd": "समाप्ति समय जोड़ें",
         "JsonLocalisationOnlyForAttendees": "पता केवल प्रतिभागियों के लिए दृश्यमान है?",
         "JsonInviteYourCommunity": "क्या आप और लोगों को आमंत्रित करना चाहते हैं?",
-        "JsonTitleErrorMessage": "आपको एक शीर्षक दर्ज करने की आवश्यकता है",
-        "JsonDateErrorMessage": "कृपया तिथि प्रदान करें।",
+        "JsonTitleErrorMessage": "अरे, तुम्हारी गतिविधि को एक नाम चाहिए… इसे एक अच्छा शीर्षक दो ✨",
+        "JsonDateErrorMessage": "उफ़! तुम तारीख़ चुनना भूल गए… रोमांच को जारी रखने के लिए एक तारीख़ जोड़ो!",
         "JsonDateTimeErrorMessage": "आपको एक तिथि और समय का चयन करने की आवश्यकता है",
         "JsonEndTimeBeforeStartTimeErrorMessage": "समाप्ति समय प्रारंभ दिनांक के बाद होना चाहिए",
         "JsonConflictOfActivityErrorMessage": "आपकी गतिविधियों के बीच कम से कम एक घंटे का अंतर होना चाहिए",
@@ -378,7 +378,7 @@
         "JsonOnlineErrorMessage": "कृपया मान्य URL प्रदान करें।",
         "JsonGoogleMapPlaceholder": "यहाँ Google मानचित्र का लिंक जोड़ें",
         "JsonAddMetroIndication": "एक मेट्रो संकेत जोड़ें",
-        "JsonAddressErrorMessage": "आपको एक पता दर्ज करना होगा या मानचित्र पर एक बिंदु का चयन करना होगा",
+        "JsonAddressErrorMessage": "कोई पता नहीं, कोई मुलाकात नहीं 🤷! अपनी गतिविधि को वास्तविकता बनाने के लिए एक स्थान बताएं।",
         "JsonMetroErrorMessage": "आपको एक मेट्रो पकड़ना होगा।"
       },
       "JsonGeneralOptionsScreen": {
@@ -406,21 +406,21 @@
         "JsonCoOrganizerOfferOtherGift": "एक उपहार या एक मुस्कान",
         "JsonCoOrganizerOtherGiftName": "आप क्या पेशकश करने जा रहे हैं?",
         "JsonCoOrganizerError": "कृपया कम से कम एक अनुरोध या उपहार चुनें",
-        "JsonTicketingLinkErrorMessage": "टिकट बिक्री लिंक 'http://' या 'https://' से शुरू होना चाहिए।"
+        "JsonTicketingLinkErrorMessage": "कृपया टिकटिंग लिंक 🔗 प्रदान करें, ताकि हर कोई आसानी से अपनी जगह आरक्षित कर सके, 'http://' या 'https://' के साथ।"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "कोई विषय चुनें:",
         "JsonIncreaseYourActivityInterestMessage": "अपनी गतिविधियों में रुचि बढ़ाने के लिए, हमारा सुझाव है कि आप अपने ईवेंट को कवर छवि के साथ अनुकूलित करें, लेकिन यदि आपको इसकी आवश्यकता है तो आपको अपने विषय के आधार पर एक स्वचालित चित्रण प्राप्त होगा।",
-        "JsonTopicErrorMessage": "आपको एक विषय का चयन करने की आवश्यकता है"
+        "JsonTopicErrorMessage": "हर गतिविधि का अपना ब्रह्मांड होता है ✨… एक विषय चुनें ताकि इच्छुक लोगों को सूचना मिल सके!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "कृपया अपनी गतिविधि के बारे में थोड़ा और बताएं:",
         "JsonAddPhoto": "फ़ोटो जोड़ें",
         "JsonDescription": "विवरण",
         "JsonHowToFindMe": "मुझे कैसे ढूँढें",
-        "JsonImageErrorMessage": "आपको एक छवि का चयन करने की आवश्यकता है",
-        "JsonDescriptionErrorMessage": "आपको एक विवरण लिखना होगा",
-        "JsonHowToFindMeErrorMessage": "आपको समझाना होगा कि खुद को कैसे खोजना है।",
+        "JsonImageErrorMessage": "ना भूलें, अपने कार्यक्रम के लिए एक छोटी सी तस्वीर 🖼️ – और देखिए, यह और भी आकर्षक बन जाएगा!",
+        "JsonDescriptionErrorMessage": "आपकी गतिविधि को अपनी कहानी बताने की ज़रूरत है 📖… एक छोटा सा विवरण जोड़ें ताकि सभी लोग कार्यक्रम को समझ सकें!",
+        "JsonHowToFindMeErrorMessage": "अपने प्रतिभागियों को आपकी पहचान करने में मदद करें 👀! अपना नंबर, अपनी जैकेट का रंग या कोई गुप्त कोड बताइए। यह जानकारी निजी रहती है और केवल पंजीकृत लोगों के लिए दृश्यमान होती है।",
         "JsonDescriptionPlaceholder": "यहाँ विवरण के लिए जगह है!! 👍\n\nआयोजकों की मदद के लिए एप्लिकेशन नि:शुल्क और बिना किसी प्रतिबंध के है\n\n\nधन्यवाद 🙏 बस यहां एक संक्षिप्त विवरण लिखें जो सदस्यों को उस गतिविधि को समझने की अनुमति देगा जो आप पेश करना चाहते हैं 😉\n\nध्यान आपको लिखना होगा अपनी गतिविधि प्रकाशित करने में सक्षम होने के लिए कुछ पंक्तियाँ",
         "JsonHowToFindMePlaceholder": "यहां यह बताने का स्थान है कि हम आपको कैसे ढूंढेंगे!! 👍\n\nउपयोगकर्ताओं को एक फोन नंबर या एक विशिष्ट बैठक स्थल की आवश्यकता होती है या यह जानने के लिए कि आपने कैसे कपड़े पहने हैं या सामने के दरवाजे से अंदर जाने के लिए एक कोड होना चाहिए लेकिन\n इसकी जानकारी केवल प्रतिभागियों के लिए उपलब्ध है यदि आपने 'पता उपलब्ध' बॉक्स छोड़ दिया है केवल प्रतिभागियों के लिए 😉",
         "JsonEditButton": "संपादित करें"

@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Add an end time",
         "JsonLocalisationOnlyForAttendees": "Address visible only to participants?",
         "JsonInviteYourCommunity": "Do you want to invite more people?",
-        "JsonTitleErrorMessage": "You must enter a title",
-        "JsonDateErrorMessage": "You must enter a date",
+        "JsonTitleErrorMessage": "Hey, your activity needs a name… give it a nice title ✨",
+        "JsonDateErrorMessage": "Oops! You forgot to choose a date… add a date to kick off the adventure!",
         "JsonDateTimeErrorMessage": "You must select a date and time",
         "JsonEndTimeBeforeStartTimeErrorMessage": "End time must be after the start date",
         "JsonConflictOfActivityErrorMessage": "There must be at least one hour gap between your activities",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Please input a valid url",
         "JsonGoogleMapPlaceholder": "Add here the Google Maps link",
         "JsonAddMetroIndication": "Add a metro indication",
-        "JsonAddressErrorMessage": "You must enter an address or select a point on the map",
+        "JsonAddressErrorMessage": "No address, no meeting 🤷! Please specify a location so your activity can become a reality.",
         "JsonMetroErrorMessage": "You must enter a subway",
         "JsonOnlineUrlErrorMessage": "Hep Hep Hep, You must enter a valid address"
       },
@@ -406,21 +406,21 @@
         "JsonCoOrganizerOfferOtherGift": "A gift or a smile",
         "JsonCoOrganizerOtherGiftName": "What will you offer?",
         "JsonCoOrganizerError": "Please select at least one request or gift",
-        "JsonTicketingLinkErrorMessage": "The ticket sales link must start with 'http://' or 'https://'"
+        "JsonTicketingLinkErrorMessage": "Please provide the ticketing link 🔗, so everyone can easily book their spot with 'http://' or 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Choose a topic:",
         "JsonIncreaseYourActivityInterestMessage": "To increase interest in your activities, we suggest customizing your event with a cover image, but you will receive an automatic illustration based on your topic in case you need it.",
-        "JsonTopicErrorMessage": "You must select a topic"
+        "JsonTopicErrorMessage": "Each activity has its own universe ✨… choose a topic so that interested people receive a notification!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Please, explain a bit more about your activity:",
         "JsonAddPhoto": "Add photos",
         "JsonDescription": "Description",
         "JsonHowToFindMe": "How to find me",
-        "JsonImageErrorMessage": "You must select an image",
-        "JsonDescriptionErrorMessage": "You must write a description",
-        "JsonHowToFindMeErrorMessage": "You must explain how to find you",
+        "JsonImageErrorMessage": "Don’t forget, a small image for your event 🖼️ — and voilà, it becomes even more attractive!",
+        "JsonDescriptionErrorMessage": "Your activity needs to tell its story 📖… add a short description so everyone understands the program!",
+        "JsonHowToFindMeErrorMessage": "Help your participants find you 👀! Provide your number, the color of your jacket, or a secret code. This information remains private and is only visible to registered participants.",
         "JsonDescriptionPlaceholder": "HERE is space for description !! 👍\n\nThe application is free and without restrictions to help organizers\n\n\nThanks 🙏 simply write a short description here which will allow members to understand the activity you want to offer 😉\n\nATTENTION you have to write a few lines to be able to publish your activity",
         "JsonHowToFindMePlaceholder": "HERE is the space to explain how we will find you  !! 👍\n\nUsers need a phone number or a specific meeting point or to know how you are dressed or to have a code to get through the front door BUT\n its information is only available to participants if you leave the 'address available only to participants' box'  😉",
         "JsonEditButton": "Edit"

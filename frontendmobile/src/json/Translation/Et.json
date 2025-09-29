@@ -335,24 +335,24 @@
         "JsonMainInformationScreen": {
           "JsonMainInformation": "Põhiteave",
           "JsonActivityTitle": "Tegevuse pealkiri",
-          "JsonActivityTitlePlaceholder": "Liikmete huvi suurendamiseks kirjuta siia kena tegevuse pealkiri",
+          "JsonActivityTitlePlaceholder": "Kirjuta siia kena tegevuse pealkiri, et suurendada liikmete huvi",
           "JsonDateTime": "Kuupäev ja kellaaeg",
           "JsonAddActivityEndTimeTitle": "Kas lõpp on planeeritud kindlale kellaajale?",
-          "JsonAddActivityEnd": "Lõppaja lisamine",
+          "JsonAddActivityEnd": "Lisa lõppaeg",
           "JsonLocalisationOnlyForAttendees": "Aadress on nähtav ainult osalejatele?",
           "JsonInviteYourCommunity": "Kas soovid kutsuda rohkem inimesi?",
-          "JsonTitleErrorMessage": "Peate sisestama pealkirja",
-          "JsonDateErrorMessage": "Peate sisestama kuupäeva.",
+          "JsonTitleErrorMessage": "Hei, sinu tegevus vajab nime… anna sellele ilus pealkiri ✨",
+          "JsonDateErrorMessage": "Oih! Sa unustasid kuupäeva valida… lisa kuupäev, et seiklus saaks jätkuda!",
           "JsonDateTimeErrorMessage": "Peate valima kuupäeva ja kellaaja",
           "JsonEndTimeBeforeStartTimeErrorMessage": "Lõppaeg peab olema pärast alguskuupäeva",
           "JsonConflictOfActivityErrorMessage": "Teie tegevuste vahel peab olema vähemalt ühe tunni pikkune vahe",
           "JsonDatePassedErrorMessage": "Te ei saa luua tegevust minevikus",
-          "JsonBirthDayPartcipateActivity": "Es momento de añadir tu cumpleaños 🎂→ Ve a tu perfil secreto para seguir.",
-          "JsonAboutMe": "Sinu profiil saab kuju 🎉Lisa isiklik puudutus „Minust“ sektsiooni!",
-          "JsonUpdateDone": "Aitäh uuenduse eest! 👍Kõik on korras, võid jätkata.",
-          "JsonPhone": "Sinu number on vajalik tegevuse loomiseks.Lisa see oma salajasse profiili ☎️",
-          "JsonBirthDayCreateActivity": "Kiire samm enne jätkamist: sinu sünnipäev 🎂Vaikimisi jääb see privaatseks.",
-          "JsonAboutMePrompt":"Vinge kõik need tegevused! 👏 Kuidas oleks, kui ütleksid „Minust“ natuke rohkem enda kohta? 😊"
+          "JsonBirthDayPartcipateActivity": "On aeg lisada oma sünnikuupäev 🎂→ Jätkamiseks mine oma salajasse profiili.",
+          "JsonAboutMe": "Sinu profiil saab kuju 🎉 Lisa isiklik puudutus ja täida jaotis „Minust“!",
+          "JsonUpdateDone": "Aitäh uuenduse eest! 👍 Kõik on korras, võid jätkata.",
+          "JsonPhone": "Sinu number on vajalik tegevuse loomiseks. Lisa see oma salajasse profiili ☎️",
+          "JsonBirthDayCreateActivity": "Kiire samm enne jätkamist: sinu sünnipäev 🎂 Vaikimisi jääb see privaatseks.",
+          "JsonAboutMePrompt": "Vinge, kõik need tegevused! 👏 Kuidas oleks, kui kirjutaksid jaotises „Minust“ veidi rohkem enda kohta? 😊"
         },
         "JsonActivitiesWithStepScreen": {
           "JsonPubcrawlOrBarathon": "Kas see on pubcrawl või barathon?",
@@ -375,7 +375,7 @@
           "JsonOnlineErrorMessage": "Palun sisestage kehtiv URL.",
           "JsonGoogleMapPlaceholder": "Lisa siia Google Mapsi link",
           "JsonAddMetroIndication": "Lisage metroo näit",
-          "JsonAddressErrorMessage": "Peate sisestama aadressi või valima kaardil punkti",
+          "JsonAddressErrorMessage": "Ilma aadressita pole kohtumist 🤷 ! Märgi koht, et sinu tegevus saaks teoks.",
           "JsonMetroErrorMessage": "Peate haarama metroo"
         },
         "JsonGeneralOptionsScreen": {
@@ -403,21 +403,21 @@
           "JsonCoOrganizerOfferOtherGift": "Kingitus või naeratus",
           "JsonCoOrganizerOtherGiftName": "Mida kavatsete pakkuda?",
           "JsonCoOrganizerError": "Palun valige vähemalt üks taotlus või kingitus",
-          "JsonTicketingLinkErrorMessage": "Piletimüügi link peab algama sõnadega 'http://' või 'https://'"
+          "JsonTicketingLinkErrorMessage": "Palun märgi piletimüügi link 🔗, see võimaldab kõigil oma koha lihtsalt broneerida, kasutades 'http://' või 'https://'"
         },
         "JsonChooseTopicScreen": {
           "JsonChooseTopic": "Valige teema:",
           "JsonIncreaseYourActivityInterestMessage": "Huvi suurendamiseks oma tegevuse vastu soovitame teil kohandada oma sündmust kaanepildiga, kuid vajadusel saate oma teema põhjal automaatse illustratsiooni.",
-          "JsonTopicErrorMessage": "Peate valima teema"
+          "JsonTopicErrorMessage": "Igal tegevusel on oma universum ✨… vali teema, et huvilised saaksid teavituse!"
         },
         "JsonExplainYourActivityScreen": {
           "JsonExplainYourActivityMessage": "Palun selgitage veidi rohkem oma tegevuse kohta:",
           "JsonAddPhoto": "Fotode lisamine",
           "JsonDescription": "Kirjeldus",
           "JsonHowToFindMe": "Kuidas mind leida",
-          "JsonImageErrorMessage": "Peate valima pildi",
-          "JsonDescriptionErrorMessage": "Sa pead kirjutama kirjelduse",
-          "JsonHowToFindMeErrorMessage": "Peate selgitama, kuidas ennast leida",
+          "JsonImageErrorMessage": "Ära unusta, väike pilt sinu sündmuse jaoks 🖼️ – ja hopsti, see muutub veelgi atraktiivsemaks!",
+          "JsonDescriptionErrorMessage": "Sinu tegevus peab jutustama oma loo 📖… lisa lühike kirjeldus, et kõik saaksid programmist aru!",
+          "JsonHowToFindMeErrorMessage": "Aita oma osalejatel sind üles leida 👀! Märgi oma number, jope värv või salajane kood. Need andmed jäävad privaatselt ainult registreerunutele nähtavaks.",
           "JsonDescriptionPlaceholder": "SIIN on ruumi kirjeldamiseks !! 👍\n\nRakendus on korraldajate abistamiseks tasuta ja piiranguteta\n\n\nAITÄH 🙏 lihtsalt kirjutage siia lühike kirjeldus, mis võimaldab liikmetel mõista, millist tegevust soovite pakkuda 😉\n\nATTENTION il faut écrire quelques lignes pour pouvoir publier ton activité",
           "JsonHowToFindMePlaceholder": "SIIN on koht, kus saate selgitada, kuidas me teid leiame  !! 👍\n\nKasutajad vajavad telefoninumbrit või kindlat kohtumiskohta või teada, kuidas olete riietatud või koodi, et pääseda välisuksest läbi, AGA\n selle teave on osalejatele saadaval ainult siis, kui jätate kasti 'aadress on saadaval ainult osalejatele'  😉",
           "JsonEditButton": "Muuda"

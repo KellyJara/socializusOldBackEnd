@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Tilføj et sluttidspunkt",
         "JsonLocalisationOnlyForAttendees": "Adressen er kun synlig for deltagere?",
         "JsonInviteYourCommunity": "Vil du invitere flere mennesker?",
-        "JsonTitleErrorMessage": "Du skal indtaste en titel",
-        "JsonDateErrorMessage": "Indtast venligst en dato.",
+        "JsonTitleErrorMessage": "Hey, din aktivitet har brug for et navn… giv den en flot titel ✨",
+        "JsonDateErrorMessage": "Ups! Du har glemt at vælge en dato… tilføj en dato for at sætte eventyret i gang igen!",
         "JsonDateTimeErrorMessage": "Du skal vælge en dato og et klokkeslæt",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Sluttidspunktet skal være efter startdatoen",
         "JsonConflictOfActivityErrorMessage": "Der skal være mindst en times mellemrum mellem dine aktiviteter",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Indtast venligst en gyldig URL-adresse.",
         "JsonGoogleMapPlaceholder": "Tilføj her Google Maps-linket",
         "JsonAddMetroIndication": "Tilføj en metroindikation",
-        "JsonAddressErrorMessage": "Du skal indtaste en adresse eller vælge et punkt på kortet",
+        "JsonAddressErrorMessage": "Ingen adresse, ingen møde 🤷! Angiv et sted, så din aktivitet kan blive til virkelighed.",
         "JsonMetroErrorMessage": "Du er nødt til at få fat i en metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "En gave eller et smil",
         "JsonCoOrganizerOtherGiftName": "Hvad vil du tilbyde?",
         "JsonCoOrganizerError": "Vælg venligst mindst én anmodning eller gave",
-        "JsonTicketingLinkErrorMessage": "Billetsalgslinket skal starte med 'http://' eller 'https://'"
+        "JsonTicketingLinkErrorMessage": "Angiv venligst billetlinket 🔗, så alle nemt kan reservere deres plads med 'http://' eller 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Vælg et emne:",
         "JsonIncreaseYourActivityInterestMessage": "For at øge interessen for dine aktiviteter foreslår vi, at du tilpasser din begivenhed med et coverbillede, men du modtager en automatisk illustration baseret på dit emne, hvis du har brug for det.",
-        "JsonTopicErrorMessage": "Du skal vælge et emne"
+        "JsonTopicErrorMessage": "Hver aktivitet har sit eget univers ✨… vælg et emne, så de interesserede får en notifikation!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Forklar lidt mere om din aktivitet:",
         "JsonAddPhoto": "Tilføj billeder",
         "JsonDescription": "Beskrivelse",
         "JsonHowToFindMe": "Sådan finder du mig",
-        "JsonImageErrorMessage": "Du skal vælge et billede",
-        "JsonDescriptionErrorMessage": "Du skal skrive en beskrivelse",
-        "JsonHowToFindMeErrorMessage": "Du skal forklare, hvordan du finder dig selv",
+        "JsonImageErrorMessage": "Glem ikke, et lille billede til dit arrangement 🖼️ – og vupti, det bliver endnu mere attraktivt!",
+        "JsonDescriptionErrorMessage": "Din aktivitet har brug for at fortælle sin historie 📖… tilføj en kort beskrivelse, så alle kan forstå programmet!",
+        "JsonHowToFindMeErrorMessage": "Hjælp dine deltagere med at finde dig 👀! Angiv dit nummer, farven på din jakke eller en hemmelig kode. Disse oplysninger forbliver private og er kun synlige for tilmeldte.",
         "JsonDescriptionPlaceholder": "HER er pladsen til beskrivelsen !! 👍\n\nApplikationen er gratis og uden begrænsninger for at hjælpe arrangører\n\n\nTAK 🙏 skriv blot en kort beskrivelse her, som giver medlemmerne mulighed for at forstå den aktivitet, du ønsker at tilbyde 😉\n\nOBS du skal skrive et par linjer for at kunne offentliggøre din aktivitet",
         "JsonHowToFindMePlaceholder": "HER er pladsen til at forklare, hvordan vi finder dig  !! 👍\n\nBrugere har brug for et telefonnummer eller et specifikt mødested eller for at vide, hvordan du er klædt eller at have en kode for at komme gennem hoveddøren MEN\n dens oplysninger er kun tilgængelige for deltagere, hvis du lader feltet 'adresse kun tilgængelig for deltagere'  😉",
         "JsonEditButton": "Rediger"

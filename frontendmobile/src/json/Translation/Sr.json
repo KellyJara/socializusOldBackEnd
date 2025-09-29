@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Додавање времена завршека",
         "JsonLocalisationOnlyForAttendees": "Adresa je vidljiva samo učesnicima?",
         "JsonInviteYourCommunity": "Želiš li da pozoveš još ljudi?",
-        "JsonTitleErrorMessage": "Потребно је да унесете наслов",
-        "JsonDateErrorMessage": "Мораш унети датум",
+        "JsonTitleErrorMessage": "Hej, tvojoj aktivnosti je potrebno ime… daj joj lep naslov ✨",
+        "JsonDateErrorMessage": "Ups! Zaboravio si da izabereš datum… dodaj datum da bi avantura mogla da se nastavi!",
         "JsonDateTimeErrorMessage": "Треба да изаберете датум и време",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Време завршетка мора бити после датума почетка",
         "JsonConflictOfActivityErrorMessage": "Između vaših aktivnosti mora postojati razmak od najmanje jednog sata",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Молимо унесите важећи URL ",
         "JsonGoogleMapPlaceholder": "Наведи овде свој линк за Google Maps",
         "JsonAddMetroIndication": "Додавање индикације метроа",
-        "JsonAddressErrorMessage": "Морате унети адресу или изабрати тачку на мапи",
+        "JsonAddressErrorMessage": "Bez adrese, nema susreta 🤷! Navedi mesto da bi tvoja aktivnost postala stvarnost.",
         "JsonMetroErrorMessage": "Мораљ да зграбиљ метро."
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Поклон или осмех",
         "JsonCoOrganizerOtherGiftName": "Шта желиш да понудиш?",
         "JsonCoOrganizerError": "Молимо изабери бар један захтев или поклон",
-        "JsonTicketingLinkErrorMessage": "Линк за продају карата мора почети са 'http://' или 'https://'"
+        "JsonTicketingLinkErrorMessage": "Molimo navedite adresu za prodaju karata 🔗, što će omogućiti svima da jednostavno rezervišu svoje mesto pomoću 'http://' ili 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Одаберите тему:",
         "JsonIncreaseYourActivityInterestMessage": "Да бисте повећали интересовање за своје активности, предлажемо вам да прилагодите догађај са насловном сликом, али ћете добити аутоматску илустрацију засновану на вашој теми у случају да вам затреба.",
-        "JsonTopicErrorMessage": "Потребно је да изаберете тему"
+        "JsonTopicErrorMessage": "Свака активност има свој универзум ✨… изабери тему како би заинтересовани добили обавештење!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Молимо вас да објасните мало више о вашој активности:",
         "JsonAddPhoto": "Додавање фотографија",
         "JsonDescription": "Опис фирме",
         "JsonHowToFindMe": "Како ме наћи",
-        "JsonImageErrorMessage": "Треба да изаберете слику",
-        "JsonDescriptionErrorMessage": "Морате да напишете опис",
-        "JsonHowToFindMeErrorMessage": "Морате објаснити како да се нађете",
+        "JsonImageErrorMessage": "Не заборави, мала слика за твој догађај 🖼️ – и ето, постаје још привлачнији!",
+        "JsonDescriptionErrorMessage": "Твоја активност мора да исприча своју причу 📖… додај кратак опис да би сви разумели програм!",
+        "JsonHowToFindMeErrorMessage": "Помози својим учесницима да те пронађу 👀! Наведи свој број, боју јакне или тајни код. Ове информације остају приватне и видљиве су само пријављенима.",
         "JsonDescriptionPlaceholder": "ОВДЕ је простор за опис !! 👍\n\nАпликација је бесплатна и без ограничења како би помогла организаторима\n\n\nХвала 🙏 једноставно напишите кратак опис овде који ће омогућити члановима да разумеју активност коју желите да предложите 😉\n\nПАЖЊА потребно је написати неколико редова да бисте објавили своју активност",
         "JsonHowToFindMePlaceholder": "ОВДЕ је простор да објасните како ће вас пронаћи !! 👍\n\nКорисници требају број телефона или тачку састанка или да знају како сте обучени или да имају код за улазак, АЛИ\n ове информације су доступне само учесницима ако сте оставили поље 'адреса доступна само за учеснике' 😉",
         "JsonEditButton": "Изменити"

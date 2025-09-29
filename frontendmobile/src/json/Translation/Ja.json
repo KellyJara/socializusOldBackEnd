@@ -343,8 +343,8 @@
         "JsonAddActivityEndTimeTitle": "終了は特定の時間に予定されていますか？",
         "JsonLocalisationOnlyForAttendees": "住所は参加者のみに表示されます？",
         "JsonInviteYourCommunity": "もっと人を招待しますか？",
-        "JsonTitleErrorMessage": "タイトルを入力する必要があります",
-        "JsonDateErrorMessage": "日付を提供してください。",
+        "JsonTitleErrorMessage": "ねえ、あなたのアクティビティには名前が必要です… 素敵なタイトルをつけてあげましょう ✨",
+        "JsonDateErrorMessage": "おっと！ 日付を選ぶのを忘れています… 日付を追加して冒険を再開しましょう！",
         "JsonDateTimeErrorMessage": "日付と時刻を選択する必要があります",
         "JsonEndTimeBeforeStartTimeErrorMessage": "終了時刻は開始日より後である必要があります",
         "JsonConflictOfActivityErrorMessage": "アクティビティの間には少なくとも1時間の間隔が必要です",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "有効なURLを提供してください。",
         "JsonGoogleMapPlaceholder": "ここに Google マップのリンクを追加してください",
         "JsonAddMetroIndication": "地下鉄の標識を追加する",
-        "JsonAddressErrorMessage": "住所を入力するか、地図上のポイントを選択する必要があります",
+        "JsonAddressErrorMessage": "住所がなければ出会いもありません 🤷！アクティビティを実現するために場所を指定してください。",
         "JsonMetroErrorMessage": "地下鉄に乗らなきゃ"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "プレゼントや笑顔",
         "JsonCoOrganizerOtherGiftName": "あなたは何を提供しますか？",
         "JsonCoOrganizerError": "少なくとも1つのリクエストまたはプレゼントを選択してください",
-        "JsonTicketingLinkErrorMessage": "チケット販売リンクは「http://」または「https://」で始まる必要があります"
+        "JsonTicketingLinkErrorMessage": "チケット販売のリンク 🔗 を入力してください。そうすれば、みんなが 'http://' または 'https://' を使って簡単に席を予約できます。"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "トピックを選択します。",
         "JsonIncreaseYourActivityInterestMessage": "活動への関心を高めるために、カバー画像でイベントをカスタマイズすることをお勧めしますが、必要に応じて、トピックに基づいて自動的にイラストを受け取ります。",
-        "JsonTopicErrorMessage": "トピックを選択する必要があります"
+        "JsonTopicErrorMessage": "各アクティビティにはそれぞれの世界があります ✨… トピックを選択すると、関心のある人に通知が届きます！"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "あなたの活動についてもう少し説明してください。",
         "JsonAddPhoto": "写真を追加する",
         "JsonDescription": "説明",
         "JsonHowToFindMe": "私を見つける方法",
-        "JsonImageErrorMessage": "画像を選択する必要があります",
-        "JsonDescriptionErrorMessage": "説明を書かないといけない",
-        "JsonHowToFindMeErrorMessage": "あなたは自分自身を見つける方法を説明しなければなりません",
+        "JsonImageErrorMessage": "忘れずに、イベントに小さな画像を追加しましょう 🖼️ — そうすればさらに魅力的になります！",
+        "JsonDescriptionErrorMessage": "あなたのアクティビティには物語が必要です 📖… 全員がプログラムを理解できるように、簡単な説明を追加してください！",
+        "JsonHowToFindMeErrorMessage": "参加者があなたを見つけられるように手助けしましょう 👀！ あなたの番号、ジャケットの色、または秘密のコードを記入してください。これらの情報は非公開で、登録者のみに表示されます。",
         "JsonDescriptionPlaceholder": "ここは説明スペースです!! 👍\n\nアプリケーションは無料で、主催者を支援するための制限はありません\n\n\nありがとうございます 🙏 ここに簡単な説明を書くだけで、あなたが提供したいアクティビティをメンバーが理解できるようになります 😉\n\n必ず記入する必要がありますのでご注意ください数行でアクティビティを公開できるようになります",
         "JsonHowToFindMePlaceholder": "ここは私たちがあなたを見つける方法を説明するスペースです!! 👍\n\nユーザーは、電話番号や特定の集合場所、服装を知る、正面玄関を通過するためのコードが必要ですが、\n その情報は、「アドレスが利用可能」ボックスを残した場合にのみ参加者に提供されます。参加者限定です😉",
         "JsonEditButton": "編集"

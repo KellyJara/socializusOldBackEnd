@@ -15,15 +15,20 @@ const Web = StyleSheet.create({
     alignItems: 'center',
   },
   bande:{
+    flex: 1,
     width: '100%',
-    height: 45,
+    padding: 10,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    flexWrap: 'wrap',
   },
   bandeTitle:{
+    width: 800,
+    textAlign: 'center',
     fontWeight: 'bold',
     fontSize: 25,
     color: '#FFF',
+    marginRight: 150
   },
   titleActivity: {
     alignItems: 'center'

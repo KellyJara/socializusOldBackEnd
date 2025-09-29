@@ -343,8 +343,8 @@
         "JsonAddActivityEndTimeTitle": "Är slutet planerat till en specifik tid?",
         "JsonLocalisationOnlyForAttendees": "Adress synlig endast för deltagare?",
         "JsonInviteYourCommunity": "Vill du bjuda in fler människor?",
-        "JsonTitleErrorMessage": "Du måste ange en titel",
-        "JsonDateErrorMessage": "Vänligen ange ett datum.",
+        "JsonTitleErrorMessage": "Hej, din aktivitet behöver ett namn… ge den en fin titel ✨",
+        "JsonDateErrorMessage": "Hoppsan! Du har glömt att välja ett datum … lägg till ett datum för att återuppta äventyret!",
         "JsonDateTimeErrorMessage": "Du måste välja ett datum och en tid",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Sluttiden måste vara efter startdatumet",
         "JsonConflictOfActivityErrorMessage": "Det måste vara minst en timmes mellanrum mellan dina aktiviteter",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Vänligen ange en giltig URL.",
         "JsonGoogleMapPlaceholder": "Lägg till här Google Maps-länken",
         "JsonAddMetroIndication": "Lägga till en tunnelbaneindikering",
-        "JsonAddressErrorMessage": "Du måste ange en adress eller välja en punkt på kartan",
+        "JsonAddressErrorMessage": "Ingen adress, inget möte 🤷 ! Ange en plats så att din aktivitet blir verklighet.",
         "JsonMetroErrorMessage": "Du måste ta en tunnelbana"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,7 +405,7 @@
         "JsonCoOrganizerOfferOtherGift": "En gåva eller ett leende",
         "JsonCoOrganizerOtherGiftName": "Vad kommer du att erbjuda?",
         "JsonCoOrganizerError": "Vänligen välj minst en begäran eller en gåva",
-        "JsonTicketingLinkErrorMessage": "Biljettförsäljningslänken ska börja med 'http://' eller 'https://'"
+        "JsonTicketingLinkErrorMessage": "Tack för att du anger biljettlänkens adress 🔗, det gör det enkelt för alla att boka sin plats med ett 'http://' eller 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Välj ett ämne:",
@@ -417,9 +417,10 @@
         "JsonAddPhoto": "Lägg till foton",
         "JsonDescription": "Beskrivning",
         "JsonHowToFindMe": "Hitta hit",
-        "JsonImageErrorMessage": "Du måste välja en bild",
-        "JsonDescriptionErrorMessage": "Du måste skriva en beskrivning",
-        "JsonHowToFindMeErrorMessage": "Du måste förklara hur du hittar dig själv",
+        "JsonTopicErrorMessage": "Varje aktivitet har sitt eget universum ✨… välj ett ämne så att intresserade personer får en avisering!",
+        "JsonImageErrorMessage": "Glöm inte, en liten bild för ditt evenemang 🖼️ – och vips blir det ännu mer attraktivt!",
+        "JsonDescriptionErrorMessage": "Din aktivitet behöver berätta sin historia 📖… lägg till en kort beskrivning så att alla förstår programmet!",
+        "JsonHowToFindMeErrorMessage": "Hjälp dina deltagare att hitta dig 👀! Ange ditt nummer, färgen på din jacka eller en hemlig kod. Denna information förblir privat och är endast synlig för registrerade.",
         "JsonDescriptionPlaceholder": "HÄR är utrymmet för beskrivningen !! 👍\n\nAppen är gratis och utan begränsningar för att hjälpa organisatörer\n\n\nTack 🙏 för att du helt enkelt skriver en liten beskrivning här som kommer att hjälpa medlemmarna att förstå den aktivitet du vill föreslå 😉\n\nOBS! Du måste skriva några rader för att kunna publicera din aktivitet",
         "JsonHowToFindMePlaceholder": "HÄR är utrymmet för att förklara hur man hittar dig !! 👍\n\nAnvändarna behöver ett telefonnummer eller en exakt mötesplats eller veta hur du är klädd eller ha en kod för att komma in genom dörren MEN\n denna information är endast tillgänglig för deltagare om du har kryssat i rutan 'adress endast tillgänglig för deltagare' 😉",
         "JsonEditButton": "Redigera"

@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Agregar hora de finalización",
         "JsonLocalisationOnlyForAttendees": "Dirección visible solo para los participantes",
         "JsonInviteYourCommunity": "¿Quieres invitar a más gente?",
-        "JsonTitleErrorMessage": "Debes ingresar un título",
-        "JsonDateErrorMessage": "Debes ingresar una hora",
+        "JsonTitleErrorMessage": "Hei, sinu tegevus vajab nime… anna sellele kena pealkiri ✨",
+        "JsonDateErrorMessage": "Oih! Sa unustasid kuupäeva valida… lisa kuupäev, et seiklus saaks taas alguse!",
         "JsonDateTimeErrorMessage": "Debes seleccionar una fecha y una hora",
         "JsonEndTimeBeforeStartTimeErrorMessage": "La hora de finalización debe ser después de la fecha de inicio",
         "JsonConflictOfActivityErrorMessage": "Debe haber al menos una hora de diferencia entre tus actividades",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Por favor ingresa una url válida",
         "JsonGoogleMapPlaceholder": "Añade aquí el enlace de Google Maps",
         "JsonAddMetroIndication": "Agregar indicación del metro",
-        "JsonAddressErrorMessage": "Debes ingresar una dirección o seleccionar un punto en el mapa",
+        "JsonAddressErrorMessage": "¡Sin dirección, no hay encuentro 🤷! Indica un lugar para que tu actividad se haga realidad.",
         "JsonMetroErrorMessage": "Debes ingresar un metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Un regalo o una sonrisa",
         "JsonCoOrganizerOtherGiftName": "¿Qué vas a ofrecer?",
         "JsonCoOrganizerError": "Por favor, selecciona al menos una solicitud o un regalo",
-        "JsonTicketingLinkErrorMessage": "El enlace de venta de boletos debe comenzar con 'http://' o 'https://'"
+        "JsonTicketingLinkErrorMessage": "Por favor, indica la dirección de la taquilla 🔗, esto permitirá a todos reservar su plaza fácilmente con un 'http://' o 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Elegir un tema:",
         "JsonIncreaseYourActivityInterestMessage": "Para aumentar el interés en tus actividades, te sugerimos personalizar tu evento con una imagen de portada, pero recibirás una ilustración automática según tu tema en caso de que la necesites.",
-        "JsonTopicErrorMessage": "Debes seleccionar un tema"
+        "JsonTopicErrorMessage": "¡Cada actividad tiene su propio universo ✨… elige un tema para que las personas interesadas reciban una notificación!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Por favor, explique un poco más sobre tu actividad:",
         "JsonAddPhoto": "Agregar fotos",
         "JsonDescription": "Descripción",
         "JsonHowToFindMe": "Cómo encontrarme",
-        "JsonImageErrorMessage": "Debes seleccionar una imagen",
-        "JsonDescriptionErrorMessage": "Debes escribir una descripción",
-        "JsonHowToFindMeErrorMessage": "Debes explicar cómo encontrarte",
+        "JsonImageErrorMessage": "¡No lo olvides, una pequeña imagen para tu evento 🖼️, y listo, se vuelve aún más atractivo!",
+        "JsonDescriptionErrorMessage": "Tu actividad necesita contar su historia 📖… añade una breve descripción para que todos comprendan el programa.",
+        "JsonHowToFindMeErrorMessage": "¡Ayuda a tus participantes a encontrarte 👀! Indica tu número, el color de tu chaqueta o un código secreto. Esta información permanece privada y solo es visible para los inscritos.",
         "JsonDescriptionPlaceholder": "AQUÍ hay espacio para la descripción. !! 👍\n\nLa aplicación es gratuita y sin restricciones para ayudar a los organizadores.\n\n\nGracias 🙏 simplemente escriba aquí una breve descripción que permitirá a los miembros comprender la actividad que desea ofrecer 😉\n\nATENCIÓN tienes que escribir unas líneas para poder publicar tu actividad",
         "JsonHowToFindMePlaceholder": "AQUÍ está el espacio para explicarte cómo te encontraremos  !! 👍\n\nLos usuarios necesitan un número de teléfono o un punto de encuentro concreto o saber cómo van vestidos o tener un código para pasar por la puerta principal PERO\n su información solo está disponible para participantes si dejas la casilla 'dirección disponible solo para participantes' 😉",
         "JsonEditButton": "Editar"

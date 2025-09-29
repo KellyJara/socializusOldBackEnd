@@ -343,8 +343,8 @@
         "JsonAddActivityEnd": "Pabaigos laiko pridėjimas",
         "JsonLocalisationOnlyForAttendees": "Adresas matomas tik dalyviams?",
         "JsonInviteYourCommunity": "Ar norite pakviesti daugiau žmonių?",
-        "JsonTitleErrorMessage": "Turite įvesti pavadinimą",
-        "JsonDateErrorMessage": "Prašome nurodyti datą.",
+        "JsonTitleErrorMessage": "Ei, tavo veiklai reikia pavadinimo… suteik jai gražų titulą ✨",
+        "JsonDateErrorMessage": "Ups! Pamiršai pasirinkti datą… pridėk datą, kad nuotykis galėtų tęstis!",
         "JsonDateTimeErrorMessage": "Turite pasirinkti datą ir laiką",
         "JsonEndTimeBeforeStartTimeErrorMessage": "Pabaigos laikas turi būti po pradžios datos",
         "JsonConflictOfActivityErrorMessage": "Tarp jūsų veiklų turi būti bent vienos valandos skirtumas",
@@ -377,7 +377,7 @@
         "JsonOnlineErrorMessage": "Prašome nurodyti galiojantį URL.",
         "JsonGoogleMapPlaceholder": "Pridėkite čia Google Maps nuorodą",
         "JsonAddMetroIndication": "Metro nuorodos pridėjimas",
-        "JsonAddressErrorMessage": "Turite įvesti adresą arba pasirinkti tašką žemėlapyje",
+        "JsonAddressErrorMessage": "Nėra adreso, nėra susitikimo 🤷! Nurodykite vietą, kad jūsų veikla taptų realybe.",
         "JsonMetroErrorMessage": "Jūs turite patraukti metro"
       },
       "JsonGeneralOptionsScreen": {
@@ -405,21 +405,21 @@
         "JsonCoOrganizerOfferOtherGift": "Dovana arba šypsena",
         "JsonCoOrganizerOtherGiftName": "Ką ketinate pasiūlyti?",
         "JsonCoOrganizerError": "Pasirinkite bent vieną užklausą arba dovaną",
-        "JsonTicketingLinkErrorMessage": "Bilietų pardavimo nuoroda turi prasidėti 'http://' arba 'https://'"
+        "JsonTicketingLinkErrorMessage": "Prašome nurodyti bilietų pardavimo nuorodą 🔗, tai leis kiekvienam paprastai rezervuoti savo vietą naudodamasis 'http://' arba 'https://'"
       },
       "JsonChooseTopicScreen": {
         "JsonChooseTopic": "Pasirinkite temą:",
         "JsonIncreaseYourActivityInterestMessage": "Norėdami padidinti susidomėjimą savo veikla, siūlome pritaikyti savo renginį viršelio vaizdu, tačiau prireikus gausite automatinę iliustraciją pagal savo temą.",
-        "JsonTopicErrorMessage": "Turite pasirinkti temą"
+        "JsonTopicErrorMessage": "Kiekviena veikla turi savo visatą ✨… pasirink temą, kad suinteresuoti žmonės gautų pranešimą!"
       },
       "JsonExplainYourActivityScreen": {
         "JsonExplainYourActivityMessage": "Paaiškinkite šiek tiek daugiau apie savo veiklą:",
         "JsonAddPhoto": "Pridėkite nuotraukų",
         "JsonDescription": "Aprašymas",
         "JsonHowToFindMe": "Kaip mane rasti",
-        "JsonImageErrorMessage": "Turite pasirinkti vaizdą",
-        "JsonDescriptionErrorMessage": "Turite parašyti aprašymą",
-        "JsonHowToFindMeErrorMessage": "Turite paaiškinti, kaip rasti save",
+        "JsonImageErrorMessage": "Nepamiršk, maža nuotrauka tavo renginiui 🖼️ – ir štai, jis tampa dar patrauklesnis!",
+        "JsonDescriptionErrorMessage": "Tavo veiklai reikia papasakoti savo istoriją 📖… pridėk trumpą aprašymą, kad visi suprastų programą!",
+        "JsonHowToFindMeErrorMessage": "Padėk dalyviams tave surasti 👀! Nurodyk savo numerį, švarko spalvą arba slaptą kodą. Ši informacija lieka privati ir matoma tik užsiregistravusiems.",
         "JsonDescriptionPlaceholder": "ČIA vieta aprašymui!! 👍\n\nAplikacija nemokama ir be apribojimų, padedanti organizatoriams\n\n\nAčiū 🙏 Tiesiog parašykite čia trumpą aprašymą, kuris leis nariams suprasti, kokią veiklą norite pasiūlyti 😉\n\nDĖMESIO turite parašyti kelias eilutes, kad galėtumėte paskelbti savo veiklą",
         "JsonHowToFindMePlaceholder": "ČIA yra vieta paaiškinti, kaip mes jus surasime!! 👍\n\nVartotojams reikia telefono numerio arba konkrečios susitikimo vietos arba žinoti, kur esate apsirengęs, arba turėti kodą, leidžiantį praeiti pro priekines duris BET\n jo informacija pasiekiama tik dalyviams, jei paliksite laukelį 'Adresas pasiekiamas tik dalyviams' 😉",
         "JsonEditButton": "Redaguoti"
