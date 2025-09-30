@@ -213,6 +213,10 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
       switchBtn17: !!(activityView.coOrganizerGifts?.includes('2')),
       switchBtn18: !!(activityView.coOrganizerGifts?.includes('3')),
       price: !!activityView.hasPrice,
+      ageRestriction: !!(activityView.ageRestriction),
+      manageParityIsSelected: !!(activityView.manageParityIsSelected),
+      switchBtnOption: !!activityView.optionalFeaturesOptions && (activityView.optionalFeaturesOptions.length > 0 ? true : false),
+      guestWithFriends: !!activityView.manageParityFriendsAllowed,
       switchBtnUnlimitted:
         activityView.attendeeLimit === 1000000
           ? true
@@ -324,6 +328,10 @@ const ActivityDetailsButtonsBottomComponent: React.FC<
       switchBtn16: !!(activityView.coOrganizerGifts?.includes('1')),
       switchBtn17: !!(activityView.coOrganizerGifts?.includes('2')),
       switchBtn18: !!(activityView.coOrganizerGifts?.includes('3')),
+      ageRestriction: !!(activityView.ageRestriction),
+      manageParityIsSelected: !!(activityView.manageParityIsSelected),
+      switchBtnOption: !!activityView.optionalFeaturesOptions && (activityView.optionalFeaturesOptions.length > 0 ? true : false),
+      guestWithFriends: !!activityView.manageParityFriendsAllowed,
       price: !!activityView.hasPrice,
       switchBtnUnlimitted:
         activityView.attendeeLimit === 1000000

@@ -40,7 +40,7 @@ const styles: StylesType = StyleSheet.create<StylesType>({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginTop: -22,
+    marginTop: -10,
     position: 'absolute',
   },
 

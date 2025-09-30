@@ -51,8 +51,6 @@ const DuplicateActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   const { translations } = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
@@ -69,8 +67,9 @@ const DuplicateActivityScreen = () => {
     }); // Réinitialisez la date de l'activité actuelle
     setCurrentActivitySwitch({
       date: undefined,
-      switchBtn: false,
       endTime: '',
+      price: false,
+      switchBtn: false,
       butLoc: '',
       googleResponse: undefined,
       switchMetroBtn: false,
@@ -80,21 +79,24 @@ const DuplicateActivityScreen = () => {
       switchBtn16: false,
       switchBtn15: false,
       switchBtn14: false,
-      switchBtn13: false,
-      switchBtn12: false,
-      switchBtn11: false,
-      switchBtn10: false,
-      switchBtn9: false,
-      switchBtn8: false,
       switchBtn7: false,
+      switchBtn8: false,
+      switchBtn9: false,
+      switchBtn10: false,
+      switchBtn11: false,
+      switchBtn12: false,
+      switchBtn13: false,
       switchBtn6: false,
       switchBtn5: false,
       switchBtn4: false,
       switchBtn3: false,
       switchBtn2: false,
       switchBtn1: false,
+      switchBtnOption: false,
       switchBtnUnlimitted: false,
-      price: false,
+      guestWithFriends: false,
+      ageRestriction: false,
+      manageParityIsSelected: false,
       id: '',
       _id: '',
       repeatEvent: false,
@@ -146,6 +148,8 @@ const DuplicateActivityScreen = () => {
     });
   }, [navigation, step, headerTitle]);
 
+  const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
+
   const renderStep = () => {
     switch (step) {
       case 1:
@@ -180,21 +184,19 @@ const DuplicateActivityScreen = () => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (rolePremium !== 'noStarUser') {
-          return (
-            <DuplicateActivityPremiumFeaturesScreen
-              rolePremium={rolePremium}
-              onPrevStep={onPrevStep}
-              onNextStep={onNextStep}
-              setHeaderTitle={setHeaderTitle}
-            />
-          );
-        } else {
-          onNextStep();
-          break;
-        }
+        return (
+          <DuplicateActivityPremiumFeaturesScreen
+            rolePremium={rolePremium}
+            onPrevStep={onPrevStep}
+            onNextStep={onNextStep}
+            setHeaderTitle={setHeaderTitle}
+          />
+        );
       case 6:
-        if (roleApp === 'adminUser' || roleApp === 'ambassadorUser') {
+        if (
+            rolePremium.includes('ambassadorUser') || rolePremium.includes('adminUser') 
+            || rolePremium.includes('moderator')
+        ) {
           return <DuplicateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

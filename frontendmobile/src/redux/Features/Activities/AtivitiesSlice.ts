@@ -49,6 +49,10 @@ export interface CurrentActivityDate {
     price: boolean;
     repeatEvent: boolean;
     editAll?: boolean;
+    ageRestriction: boolean;
+    switchBtnOption: boolean;
+    guestWithFriends: boolean;
+    manageParityIsSelected: boolean;
   }
 
 interface ActivityType {

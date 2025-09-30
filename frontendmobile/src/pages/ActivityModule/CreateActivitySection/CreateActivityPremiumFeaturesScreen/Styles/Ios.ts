@@ -7,25 +7,20 @@ export default StyleSheet.create({
     paddingHorizontal: 16, // Ajout de marges latérales
   },
   issueButtonRow: {
-    width: '100%',
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    marginBottom: 40,
-    marginTop: 20,
-    gap: 4,
+    marginTop: 10,
+    gap: 5
   },
   issueButton: {
-    flex: 1,
     borderRadius: 8,
     borderWidth: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 35,
-    minHeight: 42,
-    minWidth: 180,
+    width: 180,
+    height: 60,
     borderColor: '#59C09B',
-    marginVertical: '1%',
   },
   btnsRowContainer: {
     width: '100%',
@@ -76,6 +71,7 @@ export default StyleSheet.create({
   },
   buttonTextWhite: {
     color: 'white',
+    textAlign: 'center',
   },
   textbtn: {
     fontSize: 18,

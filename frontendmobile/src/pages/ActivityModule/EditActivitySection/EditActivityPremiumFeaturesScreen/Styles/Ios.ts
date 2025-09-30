@@ -1,35 +1,26 @@
-// Fr  Styles de EditActivityPremiumFeaturesScreen(FrameFigma039)
-// En  Styles of EditActivityPremiumFeaturesScreen(FrameFigma039)
-
 import {StyleSheet} from 'react-native';
 
 export default StyleSheet.create({
   container: {
     marginVertical: 15,
     gap: 30,
-    paddingLeft: 25,
-    paddingRight: 25,
+    paddingHorizontal: 16, // Ajout de marges latérales
   },
   issueButtonRow: {
-    width: '100%',
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    marginBottom: 40,
-    marginTop: 20,
-    gap: 4,
+    marginTop: 10,
+    gap: 5
   },
   issueButton: {
-    flex: 1,
     borderRadius: 8,
     borderWidth: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 35,
-    minHeight: 42,
-    minWidth: 180,
+    width: 180,
+    height: 60,
     borderColor: '#59C09B',
-    marginVertical: '1%',
   },
   btnsRowContainer: {
     width: '100%',
@@ -80,16 +71,20 @@ export default StyleSheet.create({
   },
   buttonTextWhite: {
     color: 'white',
+    textAlign: 'center',
   },
   textbtn: {
     fontSize: 18,
     fontWeight: 'bold',
+    flex: 1, // Force le texte à occuper l'espace disponible
   },
   switchBtn: {
     marginTop: 20,
     marginBottom: 2.5,
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center', // Alignement vertical
+    justifyContent: 'space-between', // Espacement texte/bouton
+    width: '100%', // Prend toute la largeur
   },
   parityContainer: {
     gap: 15,
@@ -103,11 +98,12 @@ export default StyleSheet.create({
     marginVertical: 10,
   },
   btnContainer: {
-    width: '100%',
-    alignContent: 'center',
+    width: '90%', // Réduit la largeur pour éviter le collage
+    alignSelf: 'center', // Centre le conteneur
     marginTop: 30,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    gap: 20, // Espace entre les boutons
   },
   inputContainer: {
     marginTop: 20,
@@ -128,16 +124,10 @@ export default StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 5,
   },
-      dateContainer: {
-        width: 'auto',
-        height: 'auto',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 4,
-        paddingVertical: 1,
-        borderWidth: 2,
-        borderColor: 'black',
-        borderRadius: 5,
-        minWidth: '60%',
-    }
+    dateContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical:'5%',
+  },
 });

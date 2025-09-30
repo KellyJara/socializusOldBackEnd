@@ -26,7 +26,7 @@ export interface CreateActivityHelpForOrganizersScreenProps{
   }
   
 export interface CreateActivityPremiumFeaturesScreenProps {
-    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
+    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium: string[]
   }
 
 export interface CreateActivityAmbassadorFeaturesScreenProps{

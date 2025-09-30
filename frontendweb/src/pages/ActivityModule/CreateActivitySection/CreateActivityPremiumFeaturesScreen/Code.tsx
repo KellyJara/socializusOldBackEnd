@@ -114,7 +114,6 @@ const CreateActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderT
         {id: 'friendsOnly', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonFriendsOnly},
         {id: 'parity', text: translations.JsonFilterScreen.Json50Guys50Girls},
         {id: 'PhoneVisible', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonPhoneNumberVisible},
-        {id: 'infos', text: translations.JsonFilterScreen.JsonInfos},
         {id: 'selectPeople', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonSelectPeople},
       ])
     }else{
@@ -122,7 +121,6 @@ const CreateActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderT
         {id: 'girls', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGirlsOnly},
         {id: 'guys', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonGuysOnly},
         {id: 'PhoneVisible', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonPhoneNumberVisible},
-        {id: 'infos', text: translations.JsonFilterScreen.JsonInfos},
         {id: 'selectPeople', text: translations.JsonActivityPages.JsonActivityManagement.JsonAdminAndPremiumAccountAdditionalFeatures.JsonSelectPeople},        
       ]);
     }
@@ -159,73 +157,71 @@ const CreateActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderT
   };
 
   const handleOptionPress = (btn: optionalFeaturesProps) => {
-    if (btn.id !== 'infos') {
-      if (btn.id === 'parity') {
-        if (formData.optionalselected.includes('parity')) {
-          functionParityNegatif();
-        } else {
-          functionParityPositif();
-        }
+    if (btn.id === 'parity') {
+      if (formData.optionalselected.includes('parity')) {
+        functionParityNegatif();
+      } else {
+        functionParityPositif();
       }
-      if (
-        rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
-        || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
-        || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
-      ) {
+    }
+    if (
+      rolePremium.includes('goldStarUser') || rolePremium.includes('rubyStarUser')
+      || rolePremium.includes('emeraldStarUser') || rolePremium.includes('diamondStarUser')
+      || rolePremium.includes('adminUser') || rolePremium.includes('ambassadorUser') || rolePremium.includes('moderatorUser')
+    ) {
 
-        setFormData((prevFormData: formDataProps) => {
+      setFormData((prevFormData: formDataProps) => {
 
-          const selectedNext = prevFormData.optionalselected;
-          let nextSelected:string[] = [];
-          if (selectedNext.includes(btn.id)) {
-            nextSelected = selectedNext.filter((id: string) => id !== btn.id);
-          } else {
-            if (selectedNext.includes('guys')) {
-              if(btn.id === 'girls') {
-                nextSelected = selectedNext;
-              } else {
-                nextSelected = [...selectedNext, btn.id];
-              }
-            }
-            else if (selectedNext.includes('girls')) {
-              if(btn.id === 'guys') {
-                nextSelected = selectedNext;
-              } else {
-                nextSelected = [...selectedNext, btn.id];
-              }
+        const selectedNext = prevFormData.optionalselected;
+        let nextSelected:string[] = [];
+        if (selectedNext.includes(btn.id)) {
+          nextSelected = selectedNext.filter((id: string) => id !== btn.id);
+        } else {
+          if (selectedNext.includes('guys')) {
+            if(btn.id === 'girls') {
+              nextSelected = selectedNext;
             } else {
               nextSelected = [...selectedNext, btn.id];
             }
           }
-          setCurrentActivity({
-            ...currentActivity,
-            optionalFeaturesOptions: nextSelected,
-          } as IActivity);
-          return {
-            ...prevFormData,
-            optionalselected: nextSelected,
+          else if (selectedNext.includes('girls')) {
+            if(btn.id === 'guys') {
+              nextSelected = selectedNext;
+            } else {
+              nextSelected = [...selectedNext, btn.id];
+            }
+          } else {
+            nextSelected = [...selectedNext, btn.id];
           }
-        });
-      } else {
+        }
         setCurrentActivity({
           ...currentActivity,
-          optionalFeaturesOptions: formData.optionalselected.includes(btn.id)
-            ? formData.optionalselected.filter((id: string) => id !== btn.id)
-            : (user.sexe === "Female") ? (
-                (btn.id !== 'guys') ? [...formData.optionalselected, btn.id] : formData.optionalselected
-            ) : (btn.id !== 'girls') ? [...formData.optionalselected, btn.id] : formData.optionalselected,
+          optionalFeaturesOptions: nextSelected,
         } as IActivity);
-      
-
-        setFormData((prevFormData: formDataProps) => ({
+        return {
           ...prevFormData,
-          optionalselected: prevFormData.optionalselected.includes(btn.id)
-            ? prevFormData.optionalselected.filter((id: string) => id !== btn.id)
-            : (user.sexe === "Female") ? (
-                (btn.id !== 'guys') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected
-            ) : (btn.id !== 'girls') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected,
-        }));
-      }
+          optionalselected: nextSelected,
+        }
+      });
+    } else {
+      setCurrentActivity({
+        ...currentActivity,
+        optionalFeaturesOptions: formData.optionalselected.includes(btn.id)
+          ? formData.optionalselected.filter((id: string) => id !== btn.id)
+          : (user.sexe === "Female") ? (
+              (btn.id !== 'guys') ? [...formData.optionalselected, btn.id] : formData.optionalselected
+          ) : (btn.id !== 'girls') ? [...formData.optionalselected, btn.id] : formData.optionalselected,
+      } as IActivity);
+    
+
+      setFormData((prevFormData: formDataProps) => ({
+        ...prevFormData,
+        optionalselected: prevFormData.optionalselected.includes(btn.id)
+          ? prevFormData.optionalselected.filter((id: string) => id !== btn.id)
+          : (user.sexe === "Female") ? (
+              (btn.id !== 'guys') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected
+          ) : (btn.id !== 'girls') ? [...prevFormData.optionalselected, btn.id] : prevFormData.optionalselected,
+      }));
     }
   };
 
@@ -677,14 +673,13 @@ const CreateActivityPremiumFeaturesScreen = ({onNextStep, onPrevStep, setHeaderT
                 style={[
                   styles.issueButton,
                   formData.optionalselected.includes(button.id) && styles.btnSelectedGreen,
-                  button.id === 'infos' && {borderRadius: 100, borderColor: 'black'},
+                  (button.id === 'PhoneVisible') && {width: 400}
                 ]}
                 onPress={() => handleOptionPress(button)}>
                 <Text
                   style={[
                     styles.buttonText,
                     formData.optionalselected.includes(button.id) && styles.buttonTextWhite,
-                    button.id === 'infos' && {fontSize: 12},
                   ]}>
                   {button.text}
                 </Text>

@@ -42,7 +42,7 @@ import { CroppedImage } from '../../../../types/Activity/ImageTypes';
 
 
 
-const EditActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderTitle, resetSteps }: EditActivityDescriptionScreenProps) => {
+const EditActivityDescriptionScreen = ({ onPrevStep, onNextStep, setHeaderTitle, /*resetSteps*/ }: EditActivityDescriptionScreenProps) => {
 
   const navigation = useNavigation<NavigationProp<ParamListBase>>();
 
@@ -176,23 +176,27 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
           conditionNeedLoc: false,
           switchBtn18: false,
           switchBtn17: false,
-          switchBtn16: true,
-          switchBtn15: true,
-          switchBtn14: true,
-          switchBtn13: false,
-          switchBtn12: false,
-          switchBtn11: false,
-          switchBtn10: false,
-          switchBtn9: false,
-          switchBtn8: false,
+          switchBtn16: false,
+          switchBtn15: false,
+          switchBtn14: false,
           switchBtn7: false,
+          switchBtn8: false,
+          switchBtn9: false,
+          switchBtn10: false,
+          switchBtn11: false,
+          switchBtn12: false,
+          switchBtn13: false,
           switchBtn6: false,
           switchBtn5: false,
           switchBtn4: false,
           switchBtn3: false,
           switchBtn2: false,
           switchBtn1: false,
+          switchBtnOption: false,
           switchBtnUnlimitted: false,
+          guestWithFriends: false,
+          ageRestriction: false,
+          manageParityIsSelected: false,
           id: '',
           _id: '',
           repeatEvent: false,
@@ -373,7 +377,7 @@ const [activityImage, setActivityImage] = useState<ActivityImage>(initialActivit
         <BottomWhiteNav 
               items={[
                 {label: translations.JsonActivityPages.JsonActivityManagement.JsonPreviousButton, onPress: () => handlePrevState()},
-                {label: translations.JsonActivityPages.JsonActivityManagement.JsonPublishButton, onPress: () => {!isSavingActivity && handleNextStep();}, disabled:!activityImage || description.trim().length === 0 || howToFind.trim().length === 0}
+                {label: translations.JsonActivityPages.JsonActivityManagement.JsonPublishButton, onPress: () => {if(!isSavingActivity) handleNextStep();}, disabled:!activityImage || description.trim().length === 0 || howToFind.trim().length === 0}
               ]}
             />
       </View>

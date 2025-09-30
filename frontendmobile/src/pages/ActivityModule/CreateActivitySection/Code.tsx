@@ -95,7 +95,11 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
       switchBtn3: false,
       switchBtn2: false,
       switchBtn1: false,
+      switchBtnOption: false,
       switchBtnUnlimitted: false,
+      guestWithFriends: false,
+      ageRestriction: false,  
+      manageParityIsSelected: false,
       id: '',
       _id: '',
       repeatEvent: false,
@@ -157,6 +161,8 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
     });
   }, [navigation, step, headerTitle]);
 
+  const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
+
   const renderStep = (): React.ReactNode => {
     switch (step) {
       case 1:
@@ -195,22 +201,20 @@ const setCurrentActivitySwitch = (data: CurrentActivitySwitch) => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (user.rolePremium !== 'noStarUser' || user.roleApp === 'ambassadorUser' || user.roleApp === 'adminUser') {
-          return (
-            console.log('user.rolePremium', user.rolePremium),
-            <CreateActivityPremiumFeaturesScreen
-              rolePremium={user.rolePremium ?? null}
-              onPrevStep={onPrevStep}
-              onNextStep={onNextStep}
-              setHeaderTitle={setHeaderTitle}
-            />
-          );
-        } else {
-          onNextStep();
-          break;
-        }
+        return (
+          console.log('user.rolePremium', user.rolePremium),
+          <CreateActivityPremiumFeaturesScreen
+            rolePremium={rolePremium}
+            onPrevStep={onPrevStep}
+            onNextStep={onNextStep}
+            setHeaderTitle={setHeaderTitle}
+          />
+        );
       case 6:
-        if (user.roleApp === 'adminUser' || user.roleApp === 'ambassadorUser') {
+        if (
+            rolePremium.includes('ambassadorUser') || rolePremium.includes('adminUser') 
+            || rolePremium.includes('moderator')
+        ) {
           return <CreateActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

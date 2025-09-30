@@ -49,10 +49,8 @@ const EditActivityScreen = () => {
   const [questionType, setQuestionType] = useState<string | null>(null);
   const [step, setStep] = useState(1);
   const [sliderValue, setSliderValue] = useState<number>(0);
-  // const {translations} = useLanguage();
+  const {translations} = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium] = useState<string | null>(user.rolePremium ?? null);
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
   const resetSteps = () => {
@@ -69,8 +67,9 @@ const EditActivityScreen = () => {
     }); // Réinitialisez la date de l'activité actuelle
     setCurrentActivitySwitch({
       date: undefined,
-      switchBtn: false,
       endTime: '',
+      price: false,
+      switchBtn: false,
       butLoc: '',
       googleResponse: undefined,
       switchMetroBtn: false,
@@ -80,21 +79,24 @@ const EditActivityScreen = () => {
       switchBtn16: false,
       switchBtn15: false,
       switchBtn14: false,
-      switchBtn13: false,
-      switchBtn12: false,
-      switchBtn11: false,
-      switchBtn10: false,
-      switchBtn9: false,
-      switchBtn8: false,
       switchBtn7: false,
+      switchBtn8: false,
+      switchBtn9: false,
+      switchBtn10: false,
+      switchBtn11: false,
+      switchBtn12: false,
+      switchBtn13: false,
       switchBtn6: false,
       switchBtn5: false,
       switchBtn4: false,
       switchBtn3: false,
       switchBtn2: false,
       switchBtn1: false,
+      switchBtnOption: false,
       switchBtnUnlimitted: false,
-      price: false,
+      guestWithFriends: false,
+      ageRestriction: false,
+      manageParityIsSelected: false,
       id: '',
       _id: '',
       repeatEvent: false,
@@ -103,7 +105,7 @@ const EditActivityScreen = () => {
   };
 
   const onNextStep = async (sliderValue?: number, selectedQuestion?: string) => {
-    sliderValue && setSliderValue(sliderValue);
+    if(sliderValue) setSliderValue(sliderValue);
     if (step === 1 && selectedQuestion) {
       // await AsyncStorage.setItem('selectedQuestion', selectedQuestion === 'classic'|| selectedQuestion === 'hello' ? 'classic' : 'withStep');
       setQuestionType(selectedQuestion === 'Classic' || selectedQuestion === 'Parcours' ? 'Classic' : 'withStep');
@@ -112,7 +114,9 @@ const EditActivityScreen = () => {
       setStep(prevStep => prevStep + 1);
     }
   };
-  
+
+  const defaultTitle: string = translations.JsonActivityPages.JsonActivityManagement.JsonTitleCopyActivity
+
   const onPrevStep = () => {
     if (step === 7 && user.roleApp === 'basicUser') {
       if (useInviteMorePeople) {
@@ -121,9 +125,12 @@ const EditActivityScreen = () => {
         setStep(3);
       }
     } else {
-      step === 2 ? setHeaderTitle(currentActivity?.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType!) :
-      step === 3 ? setHeaderTitle(`Activity ${currentActivitySwitch.butLoc}`) :
-      step === 4 ? setHeaderTitle('Manage Participation') : setHeaderTitle(defaultTitle);
+      if (step === 2) setHeaderTitle(currentActivity?.createActivityType === 'classic' ? 'Classic' : currentActivity.createActivityType!); 
+      else setHeaderTitle(defaultTitle);
+      if (step === 3) setHeaderTitle(`Activity ${currentActivitySwitch.butLoc}`); 
+      else setHeaderTitle(defaultTitle);
+      if (step === 4) setHeaderTitle('Manage Participation'); 
+      else setHeaderTitle(defaultTitle);
       setStep(prevStep => prevStep - 1);
     }
   };
@@ -141,6 +148,8 @@ const EditActivityScreen = () => {
       headerTitleStyle: { fontWeight: 'bold', fontSize: 20 },
     });
   }, [navigation, step, headerTitle]);
+
+  const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
 
   const renderStep = () => {
     switch (step) {
@@ -176,21 +185,19 @@ const EditActivityScreen = () => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (rolePremium !== 'noStarUser') {
-          return (
-            <EditActivityPremiumFeaturesScreen
-              rolePremium={rolePremium}
-              onPrevStep={onPrevStep}
-              onNextStep={onNextStep}
-              setHeaderTitle={setHeaderTitle}
-            />
-          );
-        } else {
-          onNextStep();
-          break;
-        }
+        return (
+          <EditActivityPremiumFeaturesScreen
+            rolePremium={rolePremium}
+            onPrevStep={onPrevStep}
+            onNextStep={onNextStep}
+            setHeaderTitle={setHeaderTitle}
+          />
+        );
       case 6:
-        if (roleApp === 'adminUser' || roleApp === 'ambassadorUser') {
+        if (
+            rolePremium.includes('ambassadorUser') || rolePremium.includes('adminUser') 
+            || rolePremium.includes('moderator')
+        ) {
           return <EditActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

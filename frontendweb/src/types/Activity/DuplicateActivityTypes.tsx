@@ -28,7 +28,7 @@ export interface DuplicateActivityHelpForOrganizersScreenProps{
   }
   
 export interface DuplicateActivityPremiumFeaturesScreenProps {
-    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string|null
+    onNextStep:()=>void, onPrevStep:()=>void, setHeaderTitle:(_title:string)=>void, rolePremium:string[]
   }
 
 export interface DuplicateActivityAmbassadorFeaturesScreenProps{

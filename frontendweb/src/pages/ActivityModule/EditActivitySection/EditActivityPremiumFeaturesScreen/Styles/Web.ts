@@ -1,5 +1,5 @@
-// Fr  Styles de CreateActivityPremiumFeaturesScreen(FrameFigma039)
-// En  Styles of CreateActivityPremiumFeaturesScreen(FrameFigma039)
+// Fr  Styles de EditActivityPremiumFeaturesScreen(FrameFigma039)
+// En  Styles of EditActivityPremiumFeaturesScreen(FrameFigma039)
 
 import {StyleSheet} from 'react-native';
 
@@ -13,8 +13,9 @@ export default StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
-    marginBottom: 40,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+    marginBottom: 10,
     marginTop: 20,
     gap: 4,
   },
@@ -24,11 +25,12 @@ export default StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 35,
+    paddingHorizontal: 15,
     minHeight: 42,
-    minWidth: 180,
     borderColor: '#59C09B',
     marginVertical: '1%',
+    flexWrap: 'wrap',
+    width: 200
   },
   btnsRowContainer: {
     width: '100%',
@@ -68,7 +70,7 @@ export default StyleSheet.create({
     height: 46,
     padding: 8,
     borderWidth: 1,
-    marginBottom: '2%',
+    //marginBottom: '2%',
   },
   buttonText: {
     fontSize: 16,
@@ -82,7 +84,7 @@ export default StyleSheet.create({
   },
   switchBtn: {
     marginTop: 20,
-    marginBottom: 2.5,
+    marginBottom: 10,
     flexDirection: 'row',
     alignItems: 'center', // Ceci aligne verticalement les éléments
     justifyContent: 'space-between', // Ceci espace les éléments horizontalement
@@ -91,9 +93,8 @@ export default StyleSheet.create({
   },
   
   textbtn: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
-    flex: 1, // Permet au texte de prendre l'espace disponible
   },
   
   parityContainer: {
@@ -108,7 +109,7 @@ export default StyleSheet.create({
     marginVertical: 10,
   },
   btnContainer: {
-    width: '100%',
+    flex: 1,
     alignContent: 'center',
     marginTop: 30,
     flexDirection: 'row',
@@ -134,16 +135,11 @@ export default StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 5,
   },
-      dateContainer: {
-        width: 'auto',
-        height: 'auto',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingHorizontal: 4,
-        paddingVertical: 1,
-        borderWidth: 2,
-        borderColor: 'black',
-        borderRadius: 5,
-        minWidth: '60%',
-    }
+    dateContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    //marginVertical:'2%',
+  },
+
 });

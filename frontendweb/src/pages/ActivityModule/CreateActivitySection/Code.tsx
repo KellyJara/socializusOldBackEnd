@@ -345,7 +345,6 @@ const CreateActivityScreen: React.FC<Props> = ({ navigation }) => {
 
   const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
 
-
   const renderStep = () => {
     switch (step) {
       case 1:

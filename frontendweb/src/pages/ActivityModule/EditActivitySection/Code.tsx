@@ -51,8 +51,6 @@ const EditActivityScreen = () => {
   const [sliderValue, setSliderValue] = useState<number>(0);
   // const { translations } = useSelector((state: RootState) => state.language);
   const [headerTitle, setHeaderTitle] = useState(currentActivity?.createActivityType === 'classic' ? 'Classic' : 'Parcours');
-  const [roleApp, _setRoleApp] = useState<string | null>(user.roleApp ?? null);
-  const [rolePremium, _setRolePremium] = useState<string | null>(user.rolePremium ?? null);
   const [_locationActif, _setLocationActif] = useState<string>(currentActivitySwitch.butLoc)
   const [useInviteMorePeople, setUseInviteMorePeople] = useState(false);
 
@@ -152,6 +150,8 @@ const EditActivityScreen = () => {
     });
   }, [navigation, step, headerTitle]);
 
+  const rolePremium:string[]= [user.rolePremium ?? '', user.roleApp];
+
   const renderStep = () => {
     switch (step) {
       case 1:
@@ -186,21 +186,19 @@ const EditActivityScreen = () => {
           <>{onNextStep()}</>
         );
       case 5:
-        if (rolePremium !== 'noStarUser') {
-          return (
-            <EditActivityPremiumFeaturesScreen
-              rolePremium={rolePremium}
-              onPrevStep={onPrevStep}
-              onNextStep={onNextStep}
-              setHeaderTitle={setHeaderTitle}
-            />
-          );
-        } else {
-          onNextStep();
-          break;
-        }
+        return (
+          <EditActivityPremiumFeaturesScreen
+            rolePremium={rolePremium}
+            onPrevStep={onPrevStep}
+            onNextStep={onNextStep}
+            setHeaderTitle={setHeaderTitle}
+          />
+        );
       case 6:
-        if (roleApp === 'adminUser' || roleApp === 'ambassadorUser') {
+        if (
+            rolePremium.includes('ambassadorUser') || rolePremium.includes('adminUser') 
+            || rolePremium.includes('moderator')
+        ){
           return <EditActivityAmbassadorFeaturesScreen onPrevStep={onPrevStep} onNextStep={onNextStep} setHeaderTitle={setHeaderTitle} />;
         } else {
           onNextStep();

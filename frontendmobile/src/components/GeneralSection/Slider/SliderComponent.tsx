@@ -137,10 +137,10 @@ const SliderComponent = ({min, max, sliderValue, setSliderValue, type = '', tran
             onValueChange={(value: number) => {
               if (isNaN(value)) {
                 setSliderValue(0);
-                callBack && callBack(0)
+                if(callBack) callBack(0)
               } else {
                 setSliderValue(value);
-                callBack && callBack(Math.round(value));
+                if(callBack) callBack(Math.round(value));
               }
             }}
           />
@@ -166,7 +166,15 @@ const SliderComponent = ({min, max, sliderValue, setSliderValue, type = '', tran
           value={typeof sliderValue !== "number" ? 0 : sliderValue}
           onSlidingStart={() => setDragging(true)}
           onSlidingComplete={() => setDragging(false)}
-          onValueChange={(value: number) => setSliderValue(value)}
+          onValueChange={(value: number) => {
+            if (isNaN(value)) {
+              setSliderValue(0);
+              if(callBack) callBack(0)
+            } else {
+              setSliderValue(value);
+              if(callBack) callBack(Math.round(value));
+            }
+          }}
           thumbTintColor="#A5CCF2"
           minimumTrackTintColor="#A5CCF2"
           maximumTrackTintColor="#FF4181"
